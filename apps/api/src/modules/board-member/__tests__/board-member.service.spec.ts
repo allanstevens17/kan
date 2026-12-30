@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as boardMemberRepo from "@kan/db/repository/boardMember.repo";
 import * as memberRepo from "@kan/db/repository/member.repo";
+import * as avatarUrls from "@kan/server/utils/avatarUrls";
 import * as permissions from "@kan/server/utils/permissions";
 
 import * as realtime from "../../../common/realtime.js";
@@ -80,6 +81,43 @@ describe("BoardMemberService.all", () => {
         user: { id: "user_2", name: "Jo", email: "member@kan.bn", image: null },
       },
     ]);
+  });
+
+  it("signs a member's avatar key instead of returning it raw", async () => {
+    const resolveAvatarUrl = vi.fn((key: string) =>
+      Promise.resolve(`https://signed.example/${key}`),
+    );
+    vi.spyOn(avatarUrls, "createAvatarUrlResolver").mockReturnValue(
+      resolveAvatarUrl,
+    );
+    vi.spyOn(boardMemberRepo, "getByBoardId").mockResolvedValue([
+      {
+        role: "admin",
+        createdAt: new Date("2024-01-01"),
+        member: {
+          publicId: "member_12345",
+          email: "member@kan.bn",
+          role: "member",
+          status: "active",
+          user: {
+            id: "user_2",
+            name: "Jo",
+            email: "member@kan.bn",
+            image: "user_2/avatar.png",
+          },
+        },
+      },
+    ] as never);
+
+    const [member] = await service.all({
+      boardPublicId: "board_12345",
+      userId: "user_1",
+    });
+
+    expect(resolveAvatarUrl).toHaveBeenCalledWith("user_2/avatar.png");
+    expect(member?.user?.image).toBe(
+      "https://signed.example/user_2/avatar.png",
+    );
   });
 
   it("hides emails when the workspace doesn't show them", async () => {

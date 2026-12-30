@@ -8,6 +8,7 @@ import {
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as boardMemberRepo from "@kan/db/repository/boardMember.repo";
 import * as memberRepo from "@kan/db/repository/member.repo";
+import { createAvatarUrlResolver } from "@kan/server/utils/avatarUrls";
 import {
   assertBoardAccess,
   assertCanManageBoardMembers,
@@ -75,15 +76,26 @@ export class BoardMemberService {
       board.workspaceId,
     );
 
-    const results = members.map((boardMember) => ({
-      publicId: boardMember.member.publicId,
-      email: boardMember.member.email,
-      status: boardMember.member.status,
-      role: boardMember.role,
-      workspaceRole: boardMember.member.role,
-      createdAt: boardMember.createdAt.toISOString(),
-      user: boardMember.member.user,
-    }));
+    // Fork change: sign avatar keys here, as the board and workspace endpoints
+    // do. A raw key only renders when the bucket is public.
+    const resolveAvatarUrl = createAvatarUrlResolver();
+
+    const results = await Promise.all(
+      members.map(async (boardMember) => {
+        const user = boardMember.member.user;
+        return {
+          publicId: boardMember.member.publicId,
+          email: boardMember.member.email,
+          status: boardMember.member.status,
+          role: boardMember.role,
+          workspaceRole: boardMember.member.role,
+          createdAt: boardMember.createdAt.toISOString(),
+          user: user?.image
+            ? { ...user, image: await resolveAvatarUrl(user.image) }
+            : user,
+        };
+      }),
+    );
     return showEmails ? results : results.map(withoutEmails);
   }
 
