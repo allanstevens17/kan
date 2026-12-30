@@ -56,8 +56,7 @@ COPY --from=pruner /app/out/pnpm-workspace.yaml ./pnpm-workspace.yaml
 COPY --from=pruner /app/out/json/ .
 
 ENV CI=true
-RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store,sharing=locked \
-    pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile
 
 # ============================================
 # Stage 3b: Install dependencies for the api build
@@ -70,8 +69,7 @@ COPY --from=pruner-api /app/out/pnpm-workspace.yaml ./pnpm-workspace.yaml
 COPY --from=pruner-api /app/out/json/ .
 
 ENV CI=true
-RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store,sharing=locked \
-    pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile
 
 # ============================================
 # Stage 3c: Bundle the api into one file
@@ -102,17 +100,10 @@ COPY --from=pruner /app/out/full/ .
 ENV NEXT_PUBLIC_USE_STANDALONE_OUTPUT=true
 ENV CI=true
 
-# Optional: with the posthog_api_key secret, the build uploads source maps to
-# PostHog. A secret mount keeps the key out of the image and its layers.
-ARG POSTHOG_PROJECT_ID=""
-ARG POSTHOG_HOST=""
-
-RUN --mount=type=cache,id=next-cache,target=/app/apps/web/.next/cache,sharing=locked \
-    --mount=type=cache,id=turbo-cache,target=/app/.turbo,sharing=locked \
-    --mount=type=secret,id=posthog_api_key,required=false \
-    POSTHOG_PERSONAL_API_KEY="$(cat /run/secrets/posthog_api_key 2>/dev/null)" \
-    POSTHOG_PROJECT_ID="$POSTHOG_PROJECT_ID" POSTHOG_HOST="$POSTHOG_HOST" \
-    NEXT_PUBLIC_APP_VERSION="$APP_VERSION" pnpm build --filter=@kan/web
+# Fork change: built on Railway, which rejects BuildKit cache mounts unless
+# their id is "s/<service id>-<path>", so the cache and secret mounts are gone.
+# The upstream PostHog source-map upload is dropped with them.
+RUN NEXT_PUBLIC_APP_VERSION="$APP_VERSION" pnpm build --filter=@kan/web
 
 # ============================================
 # Stage 5: Migration image (run-once container)
@@ -126,8 +117,7 @@ WORKDIR /db
 COPY packages/db/drizzle.config.ts ./drizzle.config.ts
 COPY packages/db/migrations/ ./migrations/
 
-RUN --mount=type=cache,id=npm-cache,target=/root/.npm,sharing=locked \
-    npm init -y && \
+RUN npm init -y && \
     npm install drizzle-kit drizzle-orm pg --save-exact && \
     # Strip unnecessary files from node_modules
     find node_modules -type f \( \
