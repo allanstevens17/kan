@@ -229,7 +229,7 @@ export default function List({
           type="button"
           aria-label={t`Add card to ${list.name}`}
           onClick={() => openNewCardForm(list.publicId)}
-          className="mr-1 flex w-[calc(100%-0.25rem)] items-center gap-1 rounded-md px-2.5 py-1 text-xs text-light-800 transition-colors hover:bg-black/5 hover:text-light-1000 dark:text-dark-800 dark:hover:bg-white/10 dark:hover:text-dark-1000"
+          className="mr-1 flex w-[calc(100%-0.25rem)] items-center gap-1 rounded-md px-2.5 py-1 text-[14px] leading-[20px] text-light-800 transition-colors hover:bg-black/5 hover:text-light-1000 dark:text-dark-800 dark:hover:bg-white/10 dark:hover:text-dark-1000"
         >
           <HiOutlinePlusSmall className="h-3.5 w-3.5" aria-hidden="true" />
           {t`Add card`}

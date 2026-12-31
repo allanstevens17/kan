@@ -869,6 +869,8 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
               "flex w-full flex-col justify-between p-6 md:flex-row md:gap-4 md:p-8",
               background &&
                 "mb-4 bg-black/40 px-6 py-4 backdrop-blur-sm md:px-8 md:py-4",
+              // Lines the board name up with the text in the first list
+              view === "board" && "pl-[calc(10px+1.25rem)] md:pl-13",
             )}
           >
             {isLoading && !boardData && (

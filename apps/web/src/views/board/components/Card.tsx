@@ -89,7 +89,7 @@ const Card = ({
   const hasDueDate = !!dueDate;
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-lg bg-light-50 px-3 py-2 text-sm text-neutral-900 shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-black/5 transition-colors hover:bg-white dark:bg-dark-200 dark:text-dark-1000 dark:shadow-none dark:ring-white/5 dark:hover:bg-dark-300">
+    <div className="flex flex-col overflow-hidden rounded-lg bg-light-50 px-3 py-2 text-[14px] leading-[20px] text-neutral-900 shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-black/5 outline-offset-2 outline-[#2684ff] hover:outline-2 dark:bg-[#242528] dark:text-dark-1000 dark:shadow-none dark:ring-white/5 dark:outline-[#99c8ff]">
       {ticketNumber && (
         <span className="mb-1 text-xs text-light-800 dark:text-dark-800">
           {ticketNumber}

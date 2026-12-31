@@ -158,7 +158,7 @@ export default function PublicBoardView() {
           <div className={background ? "board-chrome dark" : "contents"}>
             <div
               className={twMerge(
-                "z-10 flex w-full justify-between p-8",
+                "z-10 flex w-full justify-between p-8 pl-[calc(10px+1.25rem)] md:pl-13",
                 background && "relative mb-4 bg-black/40 py-4 backdrop-blur-sm",
               )}
             >
@@ -233,7 +233,7 @@ export default function PublicBoardView() {
                         {list.cards.length}
                       </span>
                     </div>
-                    <div className="scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-w-[8px] z-10 -mt-0.5 -ml-1 scrollbar h-full max-h-[calc(100dvh-265px)] min-h-8 overflow-y-auto pt-0.5 pr-1 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pl-1 dark:scrollbar-thumb-dark-600 dark:scrollbar-track-dark-100">
+                    <div className="scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-w-[8px] z-10 -mt-1.25 -mr-0.25 -ml-1.25 scrollbar h-full max-h-[calc(100dvh-265px)] min-h-8 overflow-y-auto pt-1.25 pr-1.25 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pl-1.25 dark:scrollbar-thumb-dark-600 dark:scrollbar-track-dark-100">
                       {list.cards.map((card) => {
                         return (
                           <Link
