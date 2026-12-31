@@ -9,6 +9,7 @@ import * as workspaceSlugRepo from "@kan/db/repository/workspaceSlug.repo";
 import * as avatarUrls from "@kan/server/utils/avatarUrls";
 import * as permissions from "@kan/server/utils/permissions";
 
+import { UpdateWorkspaceSchema } from "../dto/workspace.dto.js";
 import { WorkspaceService } from "../workspace.service.js";
 
 const workspace = {
@@ -408,6 +409,36 @@ describe("WorkspaceService.update", () => {
       1,
       "workspace:edit",
     );
+  });
+
+  it("saves a new card prefix", async () => {
+    const update = vi
+      .spyOn(workspaceRepo, "update")
+      .mockResolvedValue({ cardPrefix: "BEN" } as never);
+
+    await service.update({
+      workspacePublicId: "workspace_12345",
+      userId: "user_1",
+      cardPrefix: "BEN",
+    });
+
+    expect(update).toHaveBeenCalledWith(
+      expect.anything(),
+      "workspace_12345",
+      expect.objectContaining({ cardPrefix: "BEN" }),
+    );
+  });
+});
+
+describe("UpdateWorkspaceSchema cardPrefix", () => {
+  it("trims and uppercases the prefix", () => {
+    expect(UpdateWorkspaceSchema.parse({ cardPrefix: " ben " })).toEqual({
+      cardPrefix: "BEN",
+    });
+  });
+
+  it.each(["", "BE-N", "B N", "ABCDEFGHIJK"])("rejects %j", (cardPrefix) => {
+    expect(UpdateWorkspaceSchema.safeParse({ cardPrefix }).success).toBe(false);
   });
 });
 

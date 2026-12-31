@@ -10296,6 +10296,11 @@
             "minLength": 3,
             "maxLength": 280
           },
+          "cardPrefix": {
+            "description": "New card ID prefix of 1 to 10 letters and numbers, such as KAN for KAN-12. Existing cards show the new prefix too.",
+            "type": "string",
+            "pattern": "^[A-Z0-9]{1,10}$"
+          },
           "showEmailsToMembers": {
             "description": "Whether members can see each other's email addresses.",
             "type": "boolean"

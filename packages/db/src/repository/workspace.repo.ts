@@ -143,6 +143,7 @@ export const update = async (
     slug?: string;
     plan?: "free" | "team" | "pro" | "enterprise";
     description?: string;
+    cardPrefix?: string;
     showEmailsToMembers?: boolean;
     weekStartDay?: number;
   },
@@ -154,6 +155,7 @@ export const update = async (
       slug: workspaceInput.slug,
       plan: workspaceInput.plan,
       description: workspaceInput.description,
+      cardPrefix: workspaceInput.cardPrefix,
       showEmailsToMembers: workspaceInput.showEmailsToMembers,
       weekStartDay: workspaceInput.weekStartDay,
     })

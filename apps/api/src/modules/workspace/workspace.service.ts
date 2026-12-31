@@ -299,6 +299,7 @@ export class WorkspaceService {
     name?: string;
     slug?: string;
     description?: string;
+    cardPrefix?: string;
     showEmailsToMembers?: boolean;
     weekStartDay?: 0 | 1 | 6;
   }) {
@@ -339,6 +340,7 @@ export class WorkspaceService {
       name: input.name,
       slug: input.slug,
       description: input.description,
+      cardPrefix: input.cardPrefix,
       showEmailsToMembers: input.showEmailsToMembers,
       weekStartDay: input.weekStartDay,
     });

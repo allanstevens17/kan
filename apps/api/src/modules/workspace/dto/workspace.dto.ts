@@ -217,6 +217,15 @@ export const UpdateWorkspaceSchema = z.object({
     .max(280)
     .optional()
     .describe("New workspace description."),
+  cardPrefix: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .regex(/^[A-Z0-9]{1,10}$/)
+    .optional()
+    .describe(
+      "New card ID prefix of 1 to 10 letters and numbers, such as KAN for KAN-12. Existing cards show the new prefix too.",
+    ),
   showEmailsToMembers: z
     .boolean()
     .optional()

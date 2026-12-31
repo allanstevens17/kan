@@ -2162,6 +2162,11 @@ export interface UpdateWorkspaceDto {
      * @maxLength 280
      */
   description?: string;
+  /**
+     * New card ID prefix of 1 to 10 letters and numbers, such as KAN for KAN-12. Existing cards show the new prefix too.
+     * @pattern ^[A-Z0-9]{1,10}$
+     */
+  cardPrefix?: string;
   /** Whether members can see each other's email addresses. */
   showEmailsToMembers?: boolean;
   /** First day of the week: 0 Sunday, 1 Monday or 6 Saturday. */

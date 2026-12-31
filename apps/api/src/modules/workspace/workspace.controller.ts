@@ -206,6 +206,7 @@ export class WorkspaceController {
       name: input.name,
       slug: input.slug,
       description: input.description,
+      cardPrefix: input.cardPrefix,
       showEmailsToMembers: input.showEmailsToMembers,
       weekStartDay: input.weekStartDay,
     });
