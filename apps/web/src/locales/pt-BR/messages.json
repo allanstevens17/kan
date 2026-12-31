@@ -140,7 +140,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        76
+        79
       ]
     ],
     "translation": "{0} foi adicionado aos seus favoritos."
@@ -156,7 +156,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        77
+        80
       ]
     ],
     "translation": "{0} foi removido dos seus favoritos."
@@ -188,7 +188,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        869
+        890
       ]
     ],
     "translation": "{0} não encontrado"
@@ -834,7 +834,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        216
+        230
       ]
     ],
     "translation": "Adicionar aos favoritos"
@@ -1013,7 +1013,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        73
+        76
       ]
     ],
     "translation": "Adicionado aos favoritos"
@@ -1457,7 +1457,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        196
+        210
       ]
     ],
     "translation": "Arquivar quadro"
@@ -1505,7 +1505,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        160
+        163
       ]
     ],
     "translation": "Cartões arquivados"
@@ -1776,6 +1776,10 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BackgroundPicker.tsx",
+        431
+      ],
+      [
         "src/views/onboarding/workspace-details/index.tsx",
         285
       ]
@@ -1991,6 +1995,10 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BackgroundPicker.tsx",
+        84
+      ],
+      [
         "src/views/board/components/ListOptionsMenu.tsx",
         38
       ]
@@ -2008,7 +2016,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        841
+        848
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2020,7 +2028,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        124
+        137
       ]
     ],
     "translation": "Quadro"
@@ -2045,7 +2053,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        62
+        65
       ]
     ],
     "translation": "Quadro arquivado"
@@ -2081,7 +2089,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        149
+        152
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2125,7 +2133,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        859
+        880
       ]
     ],
     "translation": "Nome do quadro"
@@ -2161,7 +2169,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        180
+        209
       ]
     ],
     "translation": "Quadro não encontrado"
@@ -2173,7 +2181,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        245
+        259
       ]
     ],
     "translation": "Opções do quadro"
@@ -2197,7 +2205,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        63
+        66
       ]
     ],
     "translation": "Quadro desarquivado"
@@ -2233,11 +2241,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        122
+        125
       ],
       [
         "src/views/public/board/index.tsx",
-        89
+        102
       ]
     ],
     "translation": "URL do quadro copiada para a área de transferência"
@@ -2302,7 +2310,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        81
+        84
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -2990,7 +2998,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        957
+        983
       ]
     ],
     "translation": "Cartão movido"
@@ -3099,6 +3107,26 @@
     ],
     "translation": "Os cartões que você arquivar aparecerão aqui."
   },
+  "sIpTuZ": {
+    "message": "Change background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        410
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        416
+      ],
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        185
+      ]
+    ],
+    "translation": "Alterar plano de fundo"
+  },
   "VhMDMg": {
     "message": "Change Password",
     "placeholders": {},
@@ -3192,6 +3220,18 @@
     ],
     "translation": "Confira alguns dos nossos projetos open source favoritos.",
     "obsolete": true
+  },
+  "FoTooQ": {
+    "message": "Check that the file is a picture, then try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        388
+      ]
+    ],
+    "translation": "Verifique se o arquivo é uma imagem e tente novamente."
   },
   "5IXWmO": {
     "message": "Check your inbox",
@@ -3352,11 +3392,15 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        269
+        313
       ],
       [
         "src/components/WhatsNew.tsx",
         116
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        444
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -3432,6 +3476,22 @@
       ]
     ],
     "translation": "Colaboração"
+  },
+  "1HfW_F": {
+    "message": "Colors",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        409
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        508
+      ]
+    ],
+    "translation": "Cores"
   },
   "AUYALh": {
     "message": "Coming soon",
@@ -3861,7 +3921,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        133
+        136
       ]
     ],
     "translation": "Copiar link do quadro"
@@ -3941,7 +4001,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        140
+        143
       ]
     ],
     "translation": "Copiar link público"
@@ -4161,11 +4221,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        160
+        163
       ],
       [
         "src/views/board/index.tsx",
-        1023
+        1063
       ]
     ],
     "translation": "Criar nova lista"
@@ -4266,6 +4326,18 @@
     ],
     "translation": "Recortar seu avatar"
   },
+  "FVK-uE": {
+    "message": "Crystal",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        65
+      ]
+    ],
+    "translation": "Cristal"
+  },
   "MtNNDo": {
     "message": "Current list",
     "placeholders": {},
@@ -4289,6 +4361,18 @@
       ]
     ],
     "translation": "Senha atual é obrigatória"
+  },
+  "8Tg_JR": {
+    "message": "Custom",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        532
+      ]
+    ],
+    "translation": "Personalizado"
   },
   "nqdIhs": {
     "message": "Custom board templates",
@@ -4576,7 +4660,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        227
+        241
       ]
     ],
     "translation": "Excluir quadro"
@@ -4644,7 +4728,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        227
+        241
       ]
     ],
     "translation": "Excluir modelo"
@@ -5124,6 +5208,18 @@
     "translation": "Duplicando…",
     "obsolete": true
   },
+  "SKHs-D": {
+    "message": "Earth",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        73
+      ]
+    ],
+    "translation": "Terra"
+  },
   "ePK91l": {
     "message": "Edit",
     "placeholders": {},
@@ -5163,7 +5259,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        187
+        201
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
@@ -6122,6 +6218,18 @@
     ],
     "translation": "Encontre-o em Cartões arquivados, no menu do quadro."
   },
+  "abEdHK": {
+    "message": "Flower",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        71
+      ]
+    ],
+    "translation": "Flor"
+  },
   "o1n7hQ": {
     "message": "Follow our <0>step-by-step guide</0> to bring your Trello boards across in a few clicks.",
     "placeholders": {},
@@ -6401,7 +6509,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1005
+        1045
       ]
     ],
     "translation": "Comece criando uma nova lista"
@@ -6544,7 +6652,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        89
+        92
       ],
       [
         "src/pages/404.tsx",
@@ -6572,7 +6680,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        113
+        116
       ]
     ],
     "translation": "Ir para membros"
@@ -6584,7 +6692,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        125
+        128
       ]
     ],
     "translation": "Ir para configurações"
@@ -6596,7 +6704,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        101
+        104
       ]
     ],
     "translation": "Ir para modelos"
@@ -6653,11 +6761,27 @@
     ],
     "translation": "Google SSO + SAML"
   },
+  "qS5__Q": {
+    "message": "Gray",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        100
+      ]
+    ],
+    "translation": "Cinza"
+  },
   "VmkjGB": {
     "message": "Green",
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        88
+      ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
         42
@@ -7519,7 +7643,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        182
+        196
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7741,6 +7865,18 @@
     ],
     "translation": "Claro"
   },
+  "9EqSGz": {
+    "message": "Lime",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        96
+      ]
+    ],
+    "translation": "Lima"
+  },
   "TCt_8K": {
     "message": "Limited API access",
     "placeholders": {},
@@ -7760,7 +7896,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        106
+        109
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7776,7 +7912,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        87
+        100
       ]
     ],
     "translation": "Link copiado"
@@ -8019,7 +8155,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        171
+        174
       ]
     ],
     "translation": "Criar modelo"
@@ -8200,7 +8336,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        105
+        108
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -8264,6 +8400,18 @@
       ]
     ],
     "translation": "Menções"
+  },
+  "yt_wR6": {
+    "message": "Midnight",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        59
+      ]
+    ],
+    "translation": "Meia-noite"
   },
   "hty0d5": {
     "message": "Monday",
@@ -8374,7 +8522,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        207
+        221
       ]
     ],
     "translation": "Mover para workspace"
@@ -8613,7 +8761,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        925
+        949
       ]
     ],
     "translation": "Nova lista"
@@ -8944,7 +9092,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1001
+        1041
       ]
     ],
     "translation": "Nenhuma lista"
@@ -8956,7 +9104,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1006
+        1046
       ]
     ],
     "translation": "Nenhuma lista foi criada ainda"
@@ -8972,6 +9120,18 @@
       ]
     ],
     "translation": "Nenhum cartão correspondente"
+  },
+  "5TsZDD": {
+    "message": "No photos found",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        228
+      ]
+    ],
+    "translation": "Nenhuma foto encontrada"
   },
   "i30J2U": {
     "message": "No projects found",
@@ -9024,6 +9184,18 @@
       ]
     ],
     "translation": "Nenhum webhook configurado. Adicione um webhook para receber notificações."
+  },
+  "dX_n9x": {
+    "message": "Ocean",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        63
+      ]
+    ],
+    "translation": "Oceano"
   },
   "9h7RDh": {
     "message": "Offer",
@@ -9224,6 +9396,10 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BackgroundPicker.tsx",
+        86
+      ],
+      [
         "src/views/board/components/ListOptionsMenu.tsx",
         30
       ]
@@ -9339,7 +9515,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        259
+        303
       ]
     ],
     "translation": "Senha já definida"
@@ -9468,6 +9644,18 @@
     ],
     "translation": "Frequência de pagamento"
   },
+  "68-2yw": {
+    "message": "Peach",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        69
+      ]
+    ],
+    "translation": "Pêssego"
+  },
   "UbRKMZ": {
     "message": "Pending",
     "placeholders": {},
@@ -9584,6 +9772,86 @@
     ],
     "translation": "Projeto pessoal"
   },
+  "qJLk2X": {
+    "message": "Photo by",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        526
+      ]
+    ],
+    "translation": "Foto de"
+  },
+  "6FR_By": {
+    "message": "Photo by {0}",
+    "placeholders": {
+      "0": [
+        "photo.authorName"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        243
+      ]
+    ],
+    "translation": "Foto de {0}"
+  },
+  "UMGe3Q": {
+    "message": "Photo search has reached its hourly limit. Try again later.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        217
+      ]
+    ],
+    "translation": "A busca de fotos atingiu o limite por hora. Tente novamente mais tarde."
+  },
+  "LXdhFY": {
+    "message": "Photos",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        407
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        495
+      ]
+    ],
+    "translation": "Fotos"
+  },
+  "O5UjJh": {
+    "message": "Photos could not be loaded. Try again later.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        218
+      ]
+    ],
+    "translation": "Não foi possível carregar as fotos. Tente novamente mais tarde."
+  },
+  "cRvYSQ": {
+    "message": "Photos from Unsplash",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        272
+      ]
+    ],
+    "translation": "Fotos do Unsplash"
+  },
   "mFuPvv": {
     "message": "Pick a date...",
     "placeholders": {},
@@ -9625,6 +9893,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        94
+      ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
         34
@@ -9803,7 +10075,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        85
+        88
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -9827,11 +10099,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        312
+        319
       ],
       [
         "src/views/board/index.tsx",
-        377
+        384
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -10006,6 +10278,14 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BackgroundPicker.tsx",
+        354
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        399
+      ],
+      [
         "src/views/members/components/InviteMemberForm.tsx",
         140
       ],
@@ -10023,7 +10303,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        111
+        114
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -10047,7 +10327,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        96
+        109
       ]
     ],
     "translation": "Por favor, tente novamente."
@@ -10233,7 +10513,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        128
+        131
       ]
     ],
     "translation": "URL do quadro público copiada para a área de transferência"
@@ -10255,6 +10535,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        92
+      ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
         36
@@ -10299,6 +10583,18 @@
     ],
     "translation": "Vitória rápida"
   },
+  "L-Hrsi": {
+    "message": "Rainbow",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        67
+      ]
+    ],
+    "translation": "Arco-íris"
+  },
   "vtWnZd": {
     "message": "Read the docs →",
     "placeholders": {},
@@ -10328,6 +10624,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        90
+      ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
         32
@@ -10391,6 +10691,18 @@
     ],
     "translation": "Remover"
   },
+  "ylbfBl": {
+    "message": "Remove background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        604
+      ]
+    ],
+    "translation": "Remover plano de fundo"
+  },
   "WliI9l": {
     "message": "Remove due date",
     "placeholders": {},
@@ -10434,10 +10746,26 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        216
+        230
       ]
     ],
     "translation": "Remover dos favoritos"
+  },
+  "0rD3mg": {
+    "message": "Remove from uploads",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        581
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        582
+      ]
+    ],
+    "translation": "Remover dos envios"
   },
   "99VIgC": {
     "message": "Remove member",
@@ -10529,7 +10857,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        74
+        77
       ]
     ],
     "translation": "Removido dos favoritos"
@@ -10944,6 +11272,22 @@
       ]
     ],
     "translation": "Pesquisar quadros e cartões..."
+  },
+  "-T3JJI": {
+    "message": "Search photos",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        205
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        206
+      ]
+    ],
+    "translation": "Buscar fotos"
   },
   "66Jmqh": {
     "message": "Seat limit reached",
@@ -11364,7 +11708,7 @@
       ],
       [
         "src/components/SideNavigation.tsx",
-        117
+        120
       ]
     ],
     "translation": "Configurações"
@@ -11476,6 +11820,18 @@
       ]
     ],
     "translation": "Mostrar ID do cartão"
+  },
+  "fMPkxb": {
+    "message": "Show more",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        261
+      ]
+    ],
+    "translation": "Mostrar mais"
   },
   "0XmVWH": {
     "message": "Show newest activity first",
@@ -11689,6 +12045,18 @@
     "translation": "Gerenciamento de tarefas visual e simples que funciona. Arraste e solte cartões, colabore com sua equipe e faça mais.",
     "obsolete": true
   },
+  "BIZl8w": {
+    "message": "Sky",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        98
+      ]
+    ],
+    "translation": "Céu"
+  },
   "zEcnBA": {
     "message": "SLA",
     "placeholders": {},
@@ -11701,6 +12069,18 @@
     ],
     "translation": "SLA"
   },
+  "QIIV0m": {
+    "message": "Slate",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        75
+      ]
+    ],
+    "translation": "Ardósia"
+  },
   "4Revpc": {
     "message": "Small",
     "placeholders": {},
@@ -11712,6 +12092,18 @@
       ]
     ],
     "translation": "Pequeno"
+  },
+  "JiA8JY": {
+    "message": "Snow",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        61
+      ]
+    ],
+    "translation": "Neve"
   },
   "--rVAm": {
     "message": "Social Media",
@@ -12131,11 +12523,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        841
+        848
       ],
       [
         "src/views/board/index.tsx",
-        878
+        899
       ]
     ],
     "translation": "Modelo"
@@ -12195,7 +12587,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        121
+        124
       ]
     ],
     "translation": "URL do modelo copiada para a área de transferência"
@@ -12207,7 +12599,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        93
+        96
       ],
       [
         "src/views/boards/index.tsx",
@@ -12340,7 +12732,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        65
+        68
       ]
     ],
     "translation": "O quadro foi arquivado."
@@ -12368,7 +12760,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        66
+        69
       ]
     ],
     "translation": "O quadro foi desarquivado."
@@ -12413,7 +12805,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        958
+        984
       ]
     ],
     "translation": "O cartão agora está em {listName}."
@@ -12614,7 +13006,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        183
+        212
       ]
     ],
     "translation": "Este quadro é privado ou não existe"
@@ -13121,6 +13513,18 @@
     ],
     "translation": "Não foi possível adicionar o membro"
   },
+  "82wVXk": {
+    "message": "Unable to change background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        353
+      ]
+    ],
+    "translation": "Não foi possível alterar o plano de fundo"
+  },
   "LeM5RY": {
     "message": "Unable to clear overrides",
     "placeholders": {},
@@ -13156,7 +13560,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        110
+        113
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -13172,7 +13576,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        94
+        107
       ]
     ],
     "translation": "Não foi possível copiar link"
@@ -13386,6 +13790,18 @@
     "translation": "Não foi possível mover o cartão",
     "obsolete": true
   },
+  "o9YO4G": {
+    "message": "Unable to remove image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        398
+      ]
+    ],
+    "translation": "Não foi possível remover a imagem"
+  },
   "8yFGGF": {
     "message": "Unable to remove member",
     "placeholders": {},
@@ -13473,7 +13889,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        84
+        87
       ]
     ],
     "translation": "Não foi possível atualizar o quadro"
@@ -13513,7 +13929,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        376
+        383
       ],
       [
         "src/views/board/useCardQuickActions.ts",
@@ -13593,7 +14009,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        311
+        318
       ],
       [
         "src/views/card/components/ListSelector.tsx",
@@ -13658,6 +14074,18 @@
     ],
     "translation": "Não foi possível atualizar o webhook"
   },
+  "GgTkiO": {
+    "message": "Unable to upload image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        387
+      ]
+    ],
+    "translation": "Não foi possível enviar a imagem"
+  },
   "5JOLV9": {
     "message": "Unarchive",
     "placeholders": {},
@@ -13677,7 +14105,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        196
+        210
       ]
     ],
     "translation": "Desarquivar quadro"
@@ -14111,6 +14539,22 @@
     ],
     "translation": "Faça upgrade do seu plano"
   },
+  "ISKWIA": {
+    "message": "Upload an image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        539
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        540
+      ]
+    ],
+    "translation": "Enviar uma imagem"
+  },
   "b3Thhd": {
     "message": "Upload failed",
     "placeholders": {},
@@ -14122,6 +14566,18 @@
       ]
     ],
     "translation": "Falha no upload"
+  },
+  "Cz_Z4e": {
+    "message": "Uploaded image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        567
+      ]
+    ],
+    "translation": "Imagem enviada"
   },
   "BBUDfW": {
     "message": "Urgent",
@@ -14323,7 +14779,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        152
+        180
       ]
     ],
     "translation": "Somente visualização"
@@ -14348,7 +14804,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        186
+        215
       ]
     ],
     "translation": "Ver workspace"
@@ -14364,6 +14820,18 @@
       ]
     ],
     "translation": "Visibilidade"
+  },
+  "N5uU0a": {
+    "message": "Volcano",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        77
+      ]
+    ],
+    "translation": "Vulcão"
   },
   "BJbLe4": {
     "message": "We are using the <0>AGPL-3.0 license</0>.",
@@ -14739,7 +15207,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        124
+        137
       ],
       [
         "src/views/public/boards/index.tsx",
@@ -15174,11 +15642,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        912
+        933
       ],
       [
         "src/views/board/index.tsx",
-        1012
+        1052
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -15341,7 +15809,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        261
+        305
       ]
     ],
     "translation": "Sua conta já possui uma senha. Você pode alterá-la nas configurações da sua conta."

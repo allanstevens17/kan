@@ -159,6 +159,33 @@ export const BoardDetailDtoOutputVisibility = {
   public: 'public',
 } as const;
 
+/**
+ * What the board is drawn on. Null is the plain page.
+ */
+export type BoardDetailDtoOutputBackground = {
+  type: 'gradient';
+  key: 'bubble' | 'snow' | 'ocean' | 'crystal' | 'rainbow' | 'peach' | 'flower' | 'earth' | 'alien' | 'volcano';
+} | {
+  type: 'colour';
+  key: 'blue' | 'orange' | 'green' | 'red' | 'purple' | 'pink' | 'lime' | 'sky' | 'gray';
+} | {
+  /** The photo's ID on Unsplash. */
+  photoId: string;
+  /** Image URL; add w and q parameters to resize it. */
+  url: string;
+  authorName: string;
+  authorUsername: string;
+  type: 'photo';
+} | {
+  imagePublicId: string;
+  /**
+     * Signed image URL. Null when file storage isn't set up.
+     * @nullable
+     */
+  url: string | null;
+  type: 'upload';
+} | null;
+
 export type BoardDetailDtoOutputWorkspaceMembersItemStatus = typeof BoardDetailDtoOutputWorkspaceMembersItemStatus[keyof typeof BoardDetailDtoOutputWorkspaceMembersItemStatus];
 
 
@@ -346,6 +373,8 @@ export interface BoardDetailDtoOutput {
   visibility: BoardDetailDtoOutputVisibility;
   isArchived: boolean;
   favorite: boolean;
+  /** What the board is drawn on. Null is the plain page. */
+  background: BoardDetailDtoOutputBackground;
   /** Members assigned to at least one card on the board. */
   assignedMemberPublicIds: string[];
   workspace: BoardDetailDtoOutputWorkspace;
@@ -413,6 +442,32 @@ export const UpdateBoardDtoVisibility = {
   private: 'private',
 } as const;
 
+/**
+ * What to draw the board on. Null goes back to the plain page.
+ */
+export type UpdateBoardDtoBackground = {
+  type: 'gradient';
+  key: 'bubble' | 'snow' | 'ocean' | 'crystal' | 'rainbow' | 'peach' | 'flower' | 'earth' | 'alien' | 'volcano';
+} | {
+  type: 'colour';
+  key: 'blue' | 'orange' | 'green' | 'red' | 'purple' | 'pink' | 'lime' | 'sky' | 'gray';
+} | {
+  type: 'photo';
+  /**
+     * An Unsplash photo ID.
+     * @pattern ^[A-Za-z0-9_-]{1,32}$
+     */
+  photoId: string;
+} | {
+  type: 'upload';
+  /**
+     * One of the workspace's uploaded background images.
+     * @minLength 12
+     * @maxLength 12
+     */
+  imagePublicId: string;
+} | null;
+
 export interface UpdateBoardDto {
   /**
      * New board name.
@@ -432,6 +487,8 @@ export interface UpdateBoardDto {
   favorite?: boolean;
   /** Archive (true) or restore (false) the board. */
   isArchived?: boolean;
+  /** What to draw the board on. Null goes back to the plain page. */
+  background?: UpdateBoardDtoBackground;
   /**
      * Public IDs of the workspace board labels to set on the board, replacing the current ones.
      * @maxItems 50
@@ -459,6 +516,33 @@ export const BoardBySlugDtoOutputVisibility = {
   private: 'private',
   public: 'public',
 } as const;
+
+/**
+ * What the board is drawn on. Null is the plain page.
+ */
+export type BoardBySlugDtoOutputBackground = {
+  type: 'gradient';
+  key: 'bubble' | 'snow' | 'ocean' | 'crystal' | 'rainbow' | 'peach' | 'flower' | 'earth' | 'alien' | 'volcano';
+} | {
+  type: 'colour';
+  key: 'blue' | 'orange' | 'green' | 'red' | 'purple' | 'pink' | 'lime' | 'sky' | 'gray';
+} | {
+  /** The photo's ID on Unsplash. */
+  photoId: string;
+  /** Image URL; add w and q parameters to resize it. */
+  url: string;
+  authorName: string;
+  authorUsername: string;
+  type: 'photo';
+} | {
+  imagePublicId: string;
+  /**
+     * Signed image URL. Null when file storage isn't set up.
+     * @nullable
+     */
+  url: string | null;
+  type: 'upload';
+} | null;
 
 export type BoardBySlugDtoOutputWorkspace = {
   publicId: string;
@@ -556,10 +640,51 @@ export interface BoardBySlugDtoOutput {
   name: string;
   slug: string;
   visibility: BoardBySlugDtoOutputVisibility;
+  /** What the board is drawn on. Null is the plain page. */
+  background: BoardBySlugDtoOutputBackground;
   workspace: BoardBySlugDtoOutputWorkspace;
   labels: BoardBySlugDtoOutputLabelsItem[];
   lists: BoardBySlugDtoOutputListsItem[];
   allLists: BoardBySlugDtoOutputAllListsItem[];
+}
+
+export type BackgroundImagesDtoOutputResultsItem = {
+  imagePublicId: string;
+  /**
+     * Signed image URL. Null when file storage isn't set up.
+     * @nullable
+     */
+  url: string | null;
+};
+
+export interface BackgroundImagesDtoOutput {
+  /** Images uploaded to the board's workspace, newest first. */
+  results: BackgroundImagesDtoOutputResultsItem[];
+}
+
+export interface BackgroundImageDtoOutput {
+  imagePublicId: string;
+  /**
+     * Signed image URL. Null when file storage isn't set up.
+     * @nullable
+     */
+  url: string | null;
+}
+
+export type BackgroundPhotosDtoOutputResultsItem = {
+  /** The photo's ID on Unsplash. */
+  photoId: string;
+  /** Image URL; add w and q parameters to resize it. */
+  url: string;
+  authorName: string;
+  authorUsername: string;
+};
+
+export interface BackgroundPhotosDtoOutput {
+  results: BackgroundPhotosDtoOutputResultsItem[];
+  hasMore: boolean;
+  /** Whether this server has an Unsplash key to search with. */
+  searchEnabled: boolean;
 }
 
 export type BoardMemberListResponseDtoOutputResultsItemRole = typeof BoardMemberListResponseDtoOutputResultsItemRole[keyof typeof BoardMemberListResponseDtoOutputResultsItemRole];
@@ -2185,6 +2310,19 @@ export const GetPublicBoardBySlugDueDateFiltersItem = {
   'no-due-date': 'no-due-date',
 } as const;
 
+export type GetBackgroundPhotosParams = {
+  /**
+   * What to search Unsplash for. Leave out for the starter set.
+   * @maxLength 100
+   */
+  query?: string;
+  /**
+   * @minimum 1
+   * @maximum 50
+   */
+  page?: number;
+};
+
 export type GetCardActivitiesParams = {
   /**
    * Maximum number of items to return.
@@ -3791,6 +3929,448 @@ export function useGetPublicBoardBySlug<TData = Awaited<ReturnType<typeof getPub
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetPublicBoardBySlugQueryOptions(workspaceSlug,boardSlug,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getBackgroundImagesResponse200 = {
+  data: BackgroundImagesDtoOutput
+  status: 200
+}
+
+export type getBackgroundImagesResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getBackgroundImagesResponseSuccess = (getBackgroundImagesResponse200) & {
+  headers: Headers;
+};
+export type getBackgroundImagesResponseError = (getBackgroundImagesResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetBackgroundImagesUrl = (boardPublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/backgrounds`
+}
+
+/**
+ * @summary List the background images uploaded to a board's workspace
+ */
+export const getBackgroundImages = async (boardPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getBackgroundImagesResponseSuccess> => {
+
+  return customFetch<getBackgroundImagesResponseSuccess>(getGetBackgroundImagesUrl(boardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetBackgroundImagesQueryKey = (boardPublicId: string,) => {
+    return [
+    `/boards/${boardPublicId}/backgrounds`
+    ] as const;
+    }
+
+
+export const getGetBackgroundImagesQueryOptions = <TData = Awaited<ReturnType<typeof getBackgroundImages>>, TError = ApiError>(boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBackgroundImages>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetBackgroundImagesQueryKey(boardPublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getBackgroundImages>>> = ({ signal }) => getBackgroundImages(boardPublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: boardPublicId !== null && boardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getBackgroundImages>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetBackgroundImagesQueryResult = NonNullable<Awaited<ReturnType<typeof getBackgroundImages>>>
+export type GetBackgroundImagesQueryError = ApiError
+
+
+/** @summary List the background images uploaded to a board's workspace */
+export function useGetBackgroundImages<TData = Awaited<ReturnType<typeof getBackgroundImages>>, TError = ApiError>(
+ boardPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBackgroundImages>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBackgroundImages>>,
+          TError,
+          Awaited<ReturnType<typeof getBackgroundImages>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the background images uploaded to a board's workspace */
+export function useGetBackgroundImages<TData = Awaited<ReturnType<typeof getBackgroundImages>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBackgroundImages>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBackgroundImages>>,
+          TError,
+          Awaited<ReturnType<typeof getBackgroundImages>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the background images uploaded to a board's workspace */
+export function useGetBackgroundImages<TData = Awaited<ReturnType<typeof getBackgroundImages>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBackgroundImages>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the background images uploaded to a board's workspace */
+export function useGetBackgroundImages<TData = Awaited<ReturnType<typeof getBackgroundImages>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBackgroundImages>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetBackgroundImagesQueryOptions(boardPublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type uploadBackgroundImageResponse201 = {
+  data: BackgroundImageDtoOutput
+  status: 201
+}
+
+export type uploadBackgroundImageResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type uploadBackgroundImageResponseSuccess = (uploadBackgroundImageResponse201) & {
+  headers: Headers;
+};
+export type uploadBackgroundImageResponseError = (uploadBackgroundImageResponseDefault) & {
+  headers: Headers;
+};
+
+export const getUploadBackgroundImageUrl = (boardPublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/backgrounds`
+}
+
+/**
+ * @summary Upload a background image to a board's workspace
+ */
+export const uploadBackgroundImage = async (boardPublicId: string,
+    uploadBackgroundImageBody: Blob, options?: Parameters<typeof customFetch>[1]): Promise<uploadBackgroundImageResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<uploadBackgroundImageResponseSuccess>(getUploadBackgroundImageUrl(boardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/octet-stream', ...getHeaders(options?.headers) },
+    body: uploadBackgroundImageBody
+  }
+);}
+
+
+
+
+
+export const getUploadBackgroundImageMutationKey = () => ['uploadBackgroundImage'] as const;
+
+export const getUploadBackgroundImageMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof uploadBackgroundImage>>, TError,UploadBackgroundImageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof uploadBackgroundImage>>, TError,UploadBackgroundImageMutationVariables, TContext> => {
+
+const mutationKey = getUploadBackgroundImageMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof uploadBackgroundImage>>, UploadBackgroundImageMutationVariables> = (props) => {
+          const {boardPublicId,data} = props ?? {};
+
+          return  uploadBackgroundImage(boardPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UploadBackgroundImageMutationResult = NonNullable<Awaited<ReturnType<typeof uploadBackgroundImage>>>
+    export type UploadBackgroundImageMutationBody = Blob
+    export type UploadBackgroundImageMutationError = ApiError
+    export type UploadBackgroundImageMutationVariables = {boardPublicId: string;data: Blob}
+
+    /** @summary Upload a background image to a board's workspace */
+export const useUploadBackgroundImage = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof uploadBackgroundImage>>, TError,UploadBackgroundImageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof uploadBackgroundImage>>,
+        TError,
+        UploadBackgroundImageMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUploadBackgroundImageMutationOptions(options), queryClient);
+    }
+
+export type removeBackgroundImageResponse204 = {
+  data: void
+  status: 204
+}
+
+export type removeBackgroundImageResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 204>
+}
+
+export type removeBackgroundImageResponseSuccess = (removeBackgroundImageResponse204) & {
+  headers: Headers;
+};
+export type removeBackgroundImageResponseError = (removeBackgroundImageResponseDefault) & {
+  headers: Headers;
+};
+
+export const getRemoveBackgroundImageUrl = (boardPublicId: string,
+    imagePublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/backgrounds/${imagePublicId}`
+}
+
+/**
+ * @summary Take a background image out of a board's workspace
+ */
+export const removeBackgroundImage = async (boardPublicId: string,
+    imagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<removeBackgroundImageResponseSuccess> => {
+
+  return customFetch<removeBackgroundImageResponseSuccess>(getRemoveBackgroundImageUrl(boardPublicId,imagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getRemoveBackgroundImageMutationKey = () => ['removeBackgroundImage'] as const;
+
+export const getRemoveBackgroundImageMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeBackgroundImage>>, TError,RemoveBackgroundImageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof removeBackgroundImage>>, TError,RemoveBackgroundImageMutationVariables, TContext> => {
+
+const mutationKey = getRemoveBackgroundImageMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof removeBackgroundImage>>, RemoveBackgroundImageMutationVariables> = (props) => {
+          const {boardPublicId,imagePublicId} = props ?? {};
+
+          return  removeBackgroundImage(boardPublicId,imagePublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RemoveBackgroundImageMutationResult = NonNullable<Awaited<ReturnType<typeof removeBackgroundImage>>>
+
+    export type RemoveBackgroundImageMutationError = ApiError
+    export type RemoveBackgroundImageMutationVariables = {boardPublicId: string;imagePublicId: string}
+
+    /** @summary Take a background image out of a board's workspace */
+export const useRemoveBackgroundImage = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeBackgroundImage>>, TError,RemoveBackgroundImageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof removeBackgroundImage>>,
+        TError,
+        RemoveBackgroundImageMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRemoveBackgroundImageMutationOptions(options), queryClient);
+    }
+
+export type getBackgroundPhotosResponse200 = {
+  data: BackgroundPhotosDtoOutput
+  status: 200
+}
+
+export type getBackgroundPhotosResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getBackgroundPhotosResponseSuccess = (getBackgroundPhotosResponse200) & {
+  headers: Headers;
+};
+export type getBackgroundPhotosResponseError = (getBackgroundPhotosResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetBackgroundPhotosUrl = (params?: GetBackgroundPhotosParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/background-photos?${stringifiedParams}` : `/background-photos`
+}
+
+/**
+ * @summary Find Unsplash photos to use behind a board
+ */
+export const getBackgroundPhotos = async (params?: GetBackgroundPhotosParams, options?: Parameters<typeof customFetch>[1]): Promise<getBackgroundPhotosResponseSuccess> => {
+
+  return customFetch<getBackgroundPhotosResponseSuccess>(getGetBackgroundPhotosUrl(params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetBackgroundPhotosQueryKey = (params?: GetBackgroundPhotosParams,) => {
+    return [
+    `/background-photos`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetBackgroundPhotosQueryOptions = <TData = Awaited<ReturnType<typeof getBackgroundPhotos>>, TError = ApiError>(params?: GetBackgroundPhotosParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBackgroundPhotos>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetBackgroundPhotosQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getBackgroundPhotos>>> = ({ signal }) => getBackgroundPhotos(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getBackgroundPhotos>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetBackgroundPhotosQueryResult = NonNullable<Awaited<ReturnType<typeof getBackgroundPhotos>>>
+export type GetBackgroundPhotosQueryError = ApiError
+
+
+/** @summary Find Unsplash photos to use behind a board */
+export function useGetBackgroundPhotos<TData = Awaited<ReturnType<typeof getBackgroundPhotos>>, TError = ApiError>(
+ params: undefined |  GetBackgroundPhotosParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBackgroundPhotos>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBackgroundPhotos>>,
+          TError,
+          Awaited<ReturnType<typeof getBackgroundPhotos>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Find Unsplash photos to use behind a board */
+export function useGetBackgroundPhotos<TData = Awaited<ReturnType<typeof getBackgroundPhotos>>, TError = ApiError>(
+ params?: GetBackgroundPhotosParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBackgroundPhotos>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBackgroundPhotos>>,
+          TError,
+          Awaited<ReturnType<typeof getBackgroundPhotos>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Find Unsplash photos to use behind a board */
+export function useGetBackgroundPhotos<TData = Awaited<ReturnType<typeof getBackgroundPhotos>>, TError = ApiError>(
+ params?: GetBackgroundPhotosParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBackgroundPhotos>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Find Unsplash photos to use behind a board */
+export function useGetBackgroundPhotos<TData = Awaited<ReturnType<typeof getBackgroundPhotos>>, TError = ApiError>(
+ params?: GetBackgroundPhotosParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBackgroundPhotos>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetBackgroundPhotosQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

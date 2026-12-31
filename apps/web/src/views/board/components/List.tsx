@@ -41,7 +41,7 @@ interface FormValues {
 
 type PublicListId = string;
 
-// 14px at every screen size, as Allan asked.
+// 14px at every screen size, by choice.
 const listNameClass = "px-3 py-1 text-[14px] font-bold tracking-tight";
 
 export default function List({

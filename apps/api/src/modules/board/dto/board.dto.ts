@@ -4,6 +4,10 @@ import { z } from "zod";
 import { memberStatuses } from "@kan/db/schema";
 
 import { nextCursor, paginationQuery } from "../../../common/pagination.js";
+import {
+  boardBackgroundInputSchema,
+  boardBackgroundSchema,
+} from "../../board-background/dto/board-background.dto.js";
 import { EMAIL_VISIBILITY } from "../../board-member/dto/board-member.dto.js";
 import {
   listColourSchema,
@@ -137,6 +141,7 @@ export const BoardDetailSchema = z.object({
   visibility: z.enum(["private", "public"]),
   isArchived: z.boolean(),
   favorite: z.boolean(),
+  background: boardBackgroundSchema,
   assignedMemberPublicIds: z
     .array(z.string())
     .describe("Members assigned to at least one card on the board."),
@@ -231,6 +236,7 @@ export const BoardBySlugSchema = z.object({
   name: z.string(),
   slug: z.string(),
   visibility: z.enum(["private", "public"]),
+  background: boardBackgroundSchema,
   workspace: z.object({
     publicId: z.string(),
     name: z.string(),
@@ -322,6 +328,7 @@ export const UpdateBoardSchema = z.object({
     .boolean()
     .optional()
     .describe("Archive (true) or restore (false) the board."),
+  background: boardBackgroundInputSchema.optional(),
   labelPublicIds: z
     .array(z.string().min(12))
     .max(50)

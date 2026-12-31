@@ -151,7 +151,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        76
+        79
       ]
     ],
     "translation": "{0} favorilerinize eklendi."
@@ -167,7 +167,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        77
+        80
       ]
     ],
     "translation": "{0} favorilerinizden kaldırıldı."
@@ -199,7 +199,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        869
+        890
       ]
     ],
     "translation": "{0} bulunamadı"
@@ -961,7 +961,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        216
+        230
       ]
     ],
     "translation": "Favorilere ekle"
@@ -1140,7 +1140,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        73
+        76
       ]
     ],
     "translation": "Favorilere eklendi"
@@ -1571,7 +1571,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        196
+        210
       ]
     ],
     "translation": "Panoyu arşivle"
@@ -1619,7 +1619,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        160
+        163
       ]
     ],
     "translation": "Arşivlenmiş kartlar"
@@ -1890,6 +1890,10 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BackgroundPicker.tsx",
+        431
+      ],
+      [
         "src/views/onboarding/workspace-details/index.tsx",
         285
       ]
@@ -2079,6 +2083,10 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BackgroundPicker.tsx",
+        84
+      ],
+      [
         "src/views/board/components/ListOptionsMenu.tsx",
         38
       ]
@@ -2096,7 +2104,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        841
+        848
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2108,7 +2116,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        124
+        137
       ]
     ],
     "translation": "Pano"
@@ -2120,7 +2128,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        62
+        65
       ]
     ],
     "translation": "Pano arşivlendi"
@@ -2156,7 +2164,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        149
+        152
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2200,7 +2208,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        859
+        880
       ]
     ],
     "translation": "Pano adı"
@@ -2236,7 +2244,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        180
+        209
       ]
     ],
     "translation": "Pano bulunamadı"
@@ -2248,7 +2256,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        245
+        259
       ]
     ],
     "translation": "Pano seçenekleri"
@@ -2272,7 +2280,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        63
+        66
       ]
     ],
     "translation": "Pano arşivden çıkarıldı"
@@ -2308,11 +2316,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        122
+        125
       ],
       [
         "src/views/public/board/index.tsx",
-        89
+        102
       ]
     ],
     "translation": "Pano URL'si kopyalandı"
@@ -2364,7 +2372,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        81
+        84
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -3117,7 +3125,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        957
+        983
       ]
     ],
     "translation": "Kart taşındı"
@@ -3226,6 +3234,26 @@
     ],
     "translation": "Arşivlediğiniz kartlar burada görünecek."
   },
+  "sIpTuZ": {
+    "message": "Change background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        410
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        416
+      ],
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        185
+      ]
+    ],
+    "translation": "Arka planı değiştir"
+  },
   "VhMDMg": {
     "message": "Change Password",
     "placeholders": {},
@@ -3319,6 +3347,18 @@
     ],
     "translation": "En sevdiğimiz açık kaynaklı projelerden bazılarına göz atın.",
     "obsolete": true
+  },
+  "FoTooQ": {
+    "message": "Check that the file is a picture, then try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        388
+      ]
+    ],
+    "translation": "Dosyanın bir resim olduğunu kontrol edip tekrar deneyin."
   },
   "5IXWmO": {
     "message": "Check your inbox",
@@ -3479,11 +3519,15 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        269
+        313
       ],
       [
         "src/components/WhatsNew.tsx",
         116
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        444
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -3559,6 +3603,22 @@
       ]
     ],
     "translation": "İş birliği"
+  },
+  "1HfW_F": {
+    "message": "Colors",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        409
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        508
+      ]
+    ],
+    "translation": "Renkler"
   },
   "AUYALh": {
     "message": "Coming soon",
@@ -3949,7 +4009,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        133
+        136
       ]
     ],
     "translation": "Pano bağlantısını kopyala"
@@ -4029,7 +4089,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        140
+        143
       ]
     ],
     "translation": "Herkese açık bağlantıyı kopyala"
@@ -4249,11 +4309,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        160
+        163
       ],
       [
         "src/views/board/index.tsx",
-        1023
+        1063
       ]
     ],
     "translation": "Yeni liste oluştur"
@@ -4354,6 +4414,18 @@
     ],
     "translation": "Avatarınızı kırpın"
   },
+  "FVK-uE": {
+    "message": "Crystal",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        65
+      ]
+    ],
+    "translation": "Kristal"
+  },
   "MtNNDo": {
     "message": "Current list",
     "placeholders": {},
@@ -4377,6 +4449,18 @@
       ]
     ],
     "translation": "Mevcut parola gereklidir"
+  },
+  "8Tg_JR": {
+    "message": "Custom",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        532
+      ]
+    ],
+    "translation": "Özel"
   },
   "nqdIhs": {
     "message": "Custom board templates",
@@ -4608,7 +4692,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        227
+        241
       ]
     ],
     "translation": "Panoyu sil"
@@ -4676,7 +4760,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        227
+        241
       ]
     ],
     "translation": "Şablonu sil"
@@ -5169,6 +5253,18 @@
     "translation": "E-posta tercihlerinizi onaylayın:",
     "obsolete": true
   },
+  "SKHs-D": {
+    "message": "Earth",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        73
+      ]
+    ],
+    "translation": "Dünya"
+  },
   "ePK91l": {
     "message": "Edit",
     "placeholders": {},
@@ -5208,7 +5304,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        187
+        201
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
@@ -6128,6 +6224,18 @@
     ],
     "translation": "Panonun menüsündeki Arşivlenmiş kartlar bölümünde bulabilirsiniz."
   },
+  "abEdHK": {
+    "message": "Flower",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        71
+      ]
+    ],
+    "translation": "Çiçek"
+  },
   "o1n7hQ": {
     "message": "Follow our <0>step-by-step guide</0> to bring your Trello boards across in a few clicks.",
     "placeholders": {},
@@ -6377,7 +6485,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1005
+        1045
       ]
     ],
     "translation": "Yeni bir liste oluşturarak başlayın"
@@ -6507,7 +6615,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        89
+        92
       ],
       [
         "src/pages/404.tsx",
@@ -6535,7 +6643,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        113
+        116
       ]
     ],
     "translation": "Üyelere git"
@@ -6547,7 +6655,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        125
+        128
       ]
     ],
     "translation": "Ayarlara git"
@@ -6559,7 +6667,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        101
+        104
       ]
     ],
     "translation": "Şablonlara git"
@@ -6616,11 +6724,27 @@
     ],
     "translation": "Google SSO + SAML"
   },
+  "qS5__Q": {
+    "message": "Gray",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        100
+      ]
+    ],
+    "translation": "Gri"
+  },
   "VmkjGB": {
     "message": "Green",
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        88
+      ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
         42
@@ -7538,7 +7662,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        182
+        196
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7734,6 +7858,18 @@
     ],
     "translation": "Açık"
   },
+  "9EqSGz": {
+    "message": "Lime",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        96
+      ]
+    ],
+    "translation": "Limon yeşili"
+  },
   "TCt_8K": {
     "message": "Limited API access",
     "placeholders": {},
@@ -7753,7 +7889,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        106
+        109
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7769,7 +7905,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        87
+        100
       ]
     ],
     "translation": "Bağlantı kopyalandı"
@@ -8103,7 +8239,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        171
+        174
       ]
     ],
     "translation": "Şablon oluştur"
@@ -8284,7 +8420,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        105
+        108
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -8348,6 +8484,18 @@
       ]
     ],
     "translation": "Bahsetmeler"
+  },
+  "yt_wR6": {
+    "message": "Midnight",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        59
+      ]
+    ],
+    "translation": "Gece yarısı"
   },
   "hty0d5": {
     "message": "Monday",
@@ -8458,7 +8606,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        207
+        221
       ]
     ],
     "translation": "Çalışma alanına taşı"
@@ -8697,7 +8845,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        925
+        949
       ]
     ],
     "translation": "Yeni liste"
@@ -9015,7 +9163,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1001
+        1041
       ]
     ],
     "translation": "Liste yok"
@@ -9027,7 +9175,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1006
+        1046
       ]
     ],
     "translation": "Henüz hiç liste oluşturulmadı"
@@ -9043,6 +9191,18 @@
       ]
     ],
     "translation": "Eşleşen kart yok"
+  },
+  "5TsZDD": {
+    "message": "No photos found",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        228
+      ]
+    ],
+    "translation": "Fotoğraf bulunamadı"
   },
   "i30J2U": {
     "message": "No projects found",
@@ -9095,6 +9255,18 @@
       ]
     ],
     "translation": "Yapılandırılmış webhook yok. Bildirim almak için bir webhook ekleyin."
+  },
+  "dX_n9x": {
+    "message": "Ocean",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        63
+      ]
+    ],
+    "translation": "Okyanus"
   },
   "9h7RDh": {
     "message": "Offer",
@@ -9295,6 +9467,10 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BackgroundPicker.tsx",
+        86
+      ],
+      [
         "src/views/board/components/ListOptionsMenu.tsx",
         30
       ]
@@ -9479,7 +9655,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        259
+        303
       ]
     ],
     "translation": "Parola zaten ayarlanmış"
@@ -9608,6 +9784,18 @@
     ],
     "translation": "Ödeme sıklığı"
   },
+  "68-2yw": {
+    "message": "Peach",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        69
+      ]
+    ],
+    "translation": "Şeftali"
+  },
   "UbRKMZ": {
     "message": "Pending",
     "placeholders": {},
@@ -9724,6 +9912,86 @@
     ],
     "translation": "Kişisel proje"
   },
+  "qJLk2X": {
+    "message": "Photo by",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        526
+      ]
+    ],
+    "translation": "Fotoğraf:"
+  },
+  "6FR_By": {
+    "message": "Photo by {0}",
+    "placeholders": {
+      "0": [
+        "photo.authorName"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        243
+      ]
+    ],
+    "translation": "Fotoğraf: {0}"
+  },
+  "UMGe3Q": {
+    "message": "Photo search has reached its hourly limit. Try again later.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        217
+      ]
+    ],
+    "translation": "Fotoğraf araması saatlik sınırına ulaştı. Daha sonra tekrar deneyin."
+  },
+  "LXdhFY": {
+    "message": "Photos",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        407
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        495
+      ]
+    ],
+    "translation": "Fotoğraflar"
+  },
+  "O5UjJh": {
+    "message": "Photos could not be loaded. Try again later.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        218
+      ]
+    ],
+    "translation": "Fotoğraflar yüklenemedi. Daha sonra tekrar deneyin."
+  },
+  "cRvYSQ": {
+    "message": "Photos from Unsplash",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        272
+      ]
+    ],
+    "translation": "Unsplash fotoğrafları"
+  },
   "mFuPvv": {
     "message": "Pick a date...",
     "placeholders": {},
@@ -9765,6 +10033,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        94
+      ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
         34
@@ -9943,7 +10215,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        85
+        88
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -9967,11 +10239,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        312
+        319
       ],
       [
         "src/views/board/index.tsx",
-        377
+        384
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -10146,6 +10418,14 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BackgroundPicker.tsx",
+        354
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        399
+      ],
+      [
         "src/views/members/components/InviteMemberForm.tsx",
         140
       ],
@@ -10163,7 +10443,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        111
+        114
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -10187,7 +10467,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        96
+        109
       ]
     ],
     "translation": "Lütfen tekrar deneyin."
@@ -10438,7 +10718,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        128
+        131
       ]
     ],
     "translation": "Herkese açık pano URL'si kopyalandı"
@@ -10460,6 +10740,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        92
+      ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
         36
@@ -10504,6 +10788,18 @@
     ],
     "translation": "Hızlı Kazanım"
   },
+  "L-Hrsi": {
+    "message": "Rainbow",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        67
+      ]
+    ],
+    "translation": "Gökkuşağı"
+  },
   "vtWnZd": {
     "message": "Read the docs →",
     "placeholders": {},
@@ -10533,6 +10829,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        90
+      ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
         32
@@ -10596,6 +10896,18 @@
     ],
     "translation": "Kaldır"
   },
+  "ylbfBl": {
+    "message": "Remove background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        604
+      ]
+    ],
+    "translation": "Arka planı kaldır"
+  },
   "WliI9l": {
     "message": "Remove due date",
     "placeholders": {},
@@ -10639,10 +10951,26 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        216
+        230
       ]
     ],
     "translation": "Favorilerden kaldır"
+  },
+  "0rD3mg": {
+    "message": "Remove from uploads",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        581
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        582
+      ]
+    ],
+    "translation": "Yüklenenlerden kaldır"
   },
   "99VIgC": {
     "message": "Remove member",
@@ -10734,7 +11062,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        74
+        77
       ]
     ],
     "translation": "Favorilerden kaldırıldı"
@@ -11136,6 +11464,22 @@
       ]
     ],
     "translation": "Pano ve kartlarda ara..."
+  },
+  "-T3JJI": {
+    "message": "Search photos",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        205
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        206
+      ]
+    ],
+    "translation": "Fotoğraf ara"
   },
   "66Jmqh": {
     "message": "Seat limit reached",
@@ -11543,7 +11887,7 @@
       ],
       [
         "src/components/SideNavigation.tsx",
-        117
+        120
       ]
     ],
     "translation": "Ayarlar"
@@ -11655,6 +11999,18 @@
       ]
     ],
     "translation": "Kart kimliğini göster"
+  },
+  "fMPkxb": {
+    "message": "Show more",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        261
+      ]
+    ],
+    "translation": "Daha fazla göster"
   },
   "0XmVWH": {
     "message": "Show newest activity first",
@@ -11890,6 +12246,18 @@
     "translation": "Sınırsız yorum",
     "obsolete": true
   },
+  "BIZl8w": {
+    "message": "Sky",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        98
+      ]
+    ],
+    "translation": "Gökyüzü"
+  },
   "zEcnBA": {
     "message": "SLA",
     "placeholders": {},
@@ -11902,6 +12270,18 @@
     ],
     "translation": "SLA"
   },
+  "QIIV0m": {
+    "message": "Slate",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        75
+      ]
+    ],
+    "translation": "Arduvaz"
+  },
   "4Revpc": {
     "message": "Small",
     "placeholders": {},
@@ -11913,6 +12293,18 @@
       ]
     ],
     "translation": "Küçük"
+  },
+  "JiA8JY": {
+    "message": "Snow",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        61
+      ]
+    ],
+    "translation": "Kar"
   },
   "--rVAm": {
     "message": "Social Media",
@@ -12293,11 +12685,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        841
+        848
       ],
       [
         "src/views/board/index.tsx",
-        878
+        899
       ]
     ],
     "translation": "Şablon"
@@ -12357,7 +12749,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        121
+        124
       ]
     ],
     "translation": "Şablon URL'si kopyalandı"
@@ -12369,7 +12761,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        93
+        96
       ],
       [
         "src/views/boards/index.tsx",
@@ -12502,7 +12894,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        65
+        68
       ]
     ],
     "translation": "Pano arşivlendi."
@@ -12530,7 +12922,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        66
+        69
       ]
     ],
     "translation": "Pano arşivden çıkarıldı."
@@ -12575,7 +12967,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        958
+        984
       ]
     ],
     "translation": "Kart artık {listName} listesinde."
@@ -12776,7 +13168,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        183
+        212
       ]
     ],
     "translation": "Bu pano özel veya mevcut değil"
@@ -13309,6 +13701,18 @@
     ],
     "translation": "Üye eklenemiyor"
   },
+  "82wVXk": {
+    "message": "Unable to change background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        353
+      ]
+    ],
+    "translation": "Arka plan değiştirilemedi"
+  },
   "LeM5RY": {
     "message": "Unable to clear overrides",
     "placeholders": {},
@@ -13344,7 +13748,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        110
+        113
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -13360,7 +13764,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        94
+        107
       ]
     ],
     "translation": "Bağlantı kopyalanamıyor"
@@ -13574,6 +13978,18 @@
     "translation": "Kart taşınamadı",
     "obsolete": true
   },
+  "o9YO4G": {
+    "message": "Unable to remove image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        398
+      ]
+    ],
+    "translation": "Resim kaldırılamadı"
+  },
   "8yFGGF": {
     "message": "Unable to remove member",
     "placeholders": {},
@@ -13661,7 +14077,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        84
+        87
       ]
     ],
     "translation": "Pano güncellenemedi"
@@ -13701,7 +14117,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        376
+        383
       ],
       [
         "src/views/board/useCardQuickActions.ts",
@@ -13781,7 +14197,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        311
+        318
       ],
       [
         "src/views/card/components/ListSelector.tsx",
@@ -13846,6 +14262,18 @@
     ],
     "translation": "Webhook güncellenemedi"
   },
+  "GgTkiO": {
+    "message": "Unable to upload image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        387
+      ]
+    ],
+    "translation": "Resim yüklenemedi"
+  },
   "5JOLV9": {
     "message": "Unarchive",
     "placeholders": {},
@@ -13865,7 +14293,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        196
+        210
       ]
     ],
     "translation": "Panoyu arşivden çıkar"
@@ -14191,6 +14619,22 @@
     ],
     "translation": "Planınızı yükseltin"
   },
+  "ISKWIA": {
+    "message": "Upload an image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        539
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        540
+      ]
+    ],
+    "translation": "Resim yükle"
+  },
   "b3Thhd": {
     "message": "Upload failed",
     "placeholders": {},
@@ -14202,6 +14646,18 @@
       ]
     ],
     "translation": "Yükleme başarısız oldu"
+  },
+  "Cz_Z4e": {
+    "message": "Uploaded image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        567
+      ]
+    ],
+    "translation": "Yüklenen resim"
   },
   "BBUDfW": {
     "message": "Urgent",
@@ -14429,7 +14885,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        152
+        180
       ]
     ],
     "translation": "Yalnızca görüntüleme"
@@ -14454,7 +14910,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        186
+        215
       ]
     ],
     "translation": "Çalışma alanını görüntüle"
@@ -14470,6 +14926,18 @@
       ]
     ],
     "translation": "Görünürlük"
+  },
+  "N5uU0a": {
+    "message": "Volcano",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        77
+      ]
+    ],
+    "translation": "Yanardağ"
   },
   "BJbLe4": {
     "message": "We are using the <0>AGPL-3.0 license</0>.",
@@ -14815,7 +15283,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        124
+        137
       ],
       [
         "src/views/public/boards/index.tsx",
@@ -15237,11 +15705,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        912
+        933
       ],
       [
         "src/views/board/index.tsx",
-        1012
+        1052
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -15378,7 +15846,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        261
+        305
       ]
     ],
     "translation": "Hesabınızda zaten bir parola var. Parolanızı hesap ayarlarınızdan değiştirebilirsiniz."

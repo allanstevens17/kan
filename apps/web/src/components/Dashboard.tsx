@@ -2,21 +2,25 @@ import { useRouter } from "next/navigation";
 import { t } from "@lingui/core/macro";
 import { useTheme } from "next-themes";
 import posthog from "posthog-js";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   TbLayoutSidebarLeftCollapse,
   TbLayoutSidebarLeftExpand,
   TbLayoutSidebarRightCollapse,
   TbLayoutSidebarRightExpand,
 } from "react-icons/tb";
+import { twMerge } from "tailwind-merge";
 
 import { useGetUser } from "@kan/api-client/hooks";
 import { authClient } from "@kan/auth/client";
 import { env } from "@kan/shared/env";
 
+import type { BoardBackground } from "~/utils/boardBackground";
 import { useClickOutside } from "~/hooks/useClickOutside";
 import { useModal } from "~/providers/modal";
+import { ShellBackgroundContext } from "~/providers/shell-background";
 import { useWorkspace, WorkspaceProvider } from "~/providers/workspace";
+import { backgroundStyle, photoWidthFor } from "~/utils/boardBackground";
 import { ChangePasswordFormConfirmation } from "~/views/settings/components/ChangePasswordConfirmation";
 import Button from "./Button";
 import Modal from "./modal";
@@ -74,6 +78,19 @@ export default function Dashboard({
       posthog.setPersonProperties({ workspace_plan: workspace.plan });
     }
   }, [sessionUser, workspace.publicId, workspace.plan]);
+
+  // Fork addition: the open board's background, drawn behind everything.
+  const [background, setBackground] = useState<BoardBackground | null>(null);
+  const shellStyle = useMemo(
+    () =>
+      background
+        ? backgroundStyle(
+            background,
+            photoWidthFor(window.innerWidth, window.devicePixelRatio),
+          )
+        : undefined,
+    [background],
+  );
 
   const [isSideNavOpen, setIsSideNavOpen] = useState(false);
   const [isRightPanelOpen, setIsRightPanelOpen] = useState(false);
@@ -158,7 +175,7 @@ export default function Dashboard({
   const isDarkMode = resolvedTheme === "dark";
 
   return (
-    <>
+    <ShellBackgroundContext.Provider value={setBackground}>
       <style jsx global>{`
         html {
           height: 100vh;
@@ -167,52 +184,70 @@ export default function Dashboard({
           background-color: ${!isDarkMode ? "var(--color-light-100)" : "var(--color-dark-100)"};
         }
       `}</style>
-      <div className="relative flex h-screen flex-col bg-light-50 md:bg-light-100 md:p-3 dark:bg-dark-50 md:dark:bg-dark-100">
+      <div
+        style={shellStyle}
+        className="relative flex h-screen flex-col bg-light-50 md:bg-light-100 md:p-3 dark:bg-dark-50 md:dark:bg-dark-100"
+      >
         {/* Mobile Header */}
-        <div className="flex h-12 items-center justify-between border-b border-light-300 bg-light-50 px-3 md:hidden dark:border-dark-300 dark:bg-dark-50">
-          <button
-            ref={sideNavButtonRef}
-            onClick={toggleSideNav}
-            className="rounded-sm p-1.5 transition-all hover:bg-light-200 dark:hover:bg-dark-100"
-          >
-            {isSideNavOpen ? (
-              <TbLayoutSidebarLeftCollapse
-                size={20}
-                className="text-light-900 dark:text-dark-900"
-              />
-            ) : (
-              <TbLayoutSidebarLeftExpand
-                size={20}
-                className="text-light-900 dark:text-dark-900"
-              />
+        <div className={background ? "board-chrome dark" : undefined}>
+          <div
+            className={twMerge(
+              "flex h-12 items-center justify-between border-b border-light-300 bg-light-50 px-3 md:hidden dark:border-dark-300 dark:bg-dark-50",
+              // Above the shade the panel below casts around itself.
+              background &&
+                "relative z-10 dark:border-white/10 dark:bg-transparent",
             )}
-          </button>
-
-          {hasRightPanel && (
+          >
             <button
-              ref={rightPanelButtonRef}
-              onClick={toggleRightPanel}
+              ref={sideNavButtonRef}
+              onClick={toggleSideNav}
               className="rounded-sm p-1.5 transition-all hover:bg-light-200 dark:hover:bg-dark-100"
             >
-              {isRightPanelOpen ? (
-                <TbLayoutSidebarRightCollapse
+              {isSideNavOpen ? (
+                <TbLayoutSidebarLeftCollapse
                   size={20}
                   className="text-light-900 dark:text-dark-900"
                 />
               ) : (
-                <TbLayoutSidebarRightExpand
+                <TbLayoutSidebarLeftExpand
                   size={20}
                   className="text-light-900 dark:text-dark-900"
                 />
               )}
             </button>
-          )}
+
+            {hasRightPanel && (
+              <button
+                ref={rightPanelButtonRef}
+                onClick={toggleRightPanel}
+                className="rounded-sm p-1.5 transition-all hover:bg-light-200 dark:hover:bg-dark-100"
+              >
+                {isRightPanelOpen ? (
+                  <TbLayoutSidebarRightCollapse
+                    size={20}
+                    className="text-light-900 dark:text-dark-900"
+                  />
+                ) : (
+                  <TbLayoutSidebarRightExpand
+                    size={20}
+                    className="text-light-900 dark:text-dark-900"
+                  />
+                )}
+              </button>
+            )}
+          </div>
         </div>
 
-        <div className="flex h-[calc(100dvh-4.5rem)] min-h-0 w-full md:h-[calc(100dvh-1.5rem)]">
+        <div
+          className={twMerge(
+            "flex h-[calc(100dvh-4.5rem)] min-h-0 w-full md:h-[calc(100dvh-1.5rem)]",
+            // Down to the bottom edge on phones, or a dark strip shows there.
+            background && "h-[calc(100dvh-3rem)]",
+          )}
+        >
           <div
             ref={sideNavRef}
-            className={`fixed top-12 z-40 h-[calc(100dvh-3rem)] w-[calc(100vw-1.5rem)] transform transition-transform duration-300 ease-in-out md:relative md:top-0 md:h-full md:w-auto md:translate-x-0 ${isSideNavOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"} `}
+            className={`${background ? "board-chrome dark" : ""} fixed top-12 z-40 h-[calc(100dvh-3rem)] w-[calc(100vw-1.5rem)] transform transition-transform duration-300 ease-in-out md:relative md:top-0 md:h-full md:w-auto md:translate-x-0 ${isSideNavOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"} `}
           >
             <SideNavigation
               user={{
@@ -222,10 +257,19 @@ export default function Dashboard({
               }}
               isLoading={sessionLoading || userLoading}
               onCloseSideNav={closeSideNav}
+              onBackground={!!background}
             />
           </div>
 
-          <div className="relative h-full min-h-0 w-full overflow-hidden md:rounded-lg md:border md:border-light-300 md:bg-light-50 md:dark:border-dark-300 md:dark:bg-dark-50">
+          <div
+            className={twMerge(
+              "relative h-full min-h-0 w-full overflow-hidden md:rounded-lg md:border md:border-light-300 md:bg-light-50 md:dark:border-dark-300 md:dark:bg-dark-50",
+              // The background shows clear in here. The oversized shadow
+              // shades everything outside: the navigation and the frame.
+              background &&
+                "shadow-[0_0_0_100vmax_rgb(0_0_0/0.5)] md:border-white/15 md:bg-transparent md:dark:border-white/15 md:dark:bg-transparent",
+            )}
+          >
             <div className="relative flex h-full min-h-0 w-full overflow-hidden">
               <div className="h-full w-full overflow-y-auto">{children}</div>
 
@@ -273,6 +317,6 @@ export default function Dashboard({
           <ChangePasswordFormConfirmation hasPassword={false} />
         )}
       </Modal>
-    </>
+    </ShellBackgroundContext.Provider>
   );
 }

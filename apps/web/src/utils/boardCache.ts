@@ -74,6 +74,20 @@ export function useBoardCache() {
         };
       }),
 
+    // Fork addition: change what one board is drawn on in every cached copy.
+    patchBoard: (
+      boardPublicId: string,
+      patch: Pick<BoardDetail, "background">,
+    ) =>
+      queryClient.setQueriesData<BoardResponse>(
+        boardPrefix(boardPublicId),
+        (old) =>
+          // The archived cards share this prefix and aren't a board.
+          old && Array.isArray(old.data.lists)
+            ? { ...old, data: { ...old.data, ...patch } }
+            : old,
+      ),
+
     cancel: (boardPublicId?: string) =>
       queryClient.cancelQueries(boardPrefix(boardPublicId)),
 

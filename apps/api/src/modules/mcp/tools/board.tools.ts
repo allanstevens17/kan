@@ -240,7 +240,7 @@ export class BoardTools {
   @Tool({
     name: "update_board",
     description:
-      "Update a board's name, slug, visibility, favourite or archived state.",
+      "Update a board's name, slug, visibility, favourite, archived state or background.",
     parameters: UpdateBoardWithIdSchema,
   })
   @McpResponse(BoardSummaryDto)

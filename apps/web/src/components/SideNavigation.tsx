@@ -28,6 +28,7 @@ interface SideNavigationProps {
   user: UserType;
   isLoading: boolean;
   onCloseSideNav?: () => void;
+  onBackground?: boolean;
 }
 
 interface UserType {
@@ -40,6 +41,7 @@ export default function SideNavigation({
   user,
   isLoading,
   onCloseSideNav,
+  onBackground = false,
 }: SideNavigationProps) {
   const router = useRouter();
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -68,7 +70,8 @@ export default function SideNavigation({
 
   const { i18n } = useLingui();
 
-  const isDarkMode = resolvedTheme === "dark";
+  // Over a board background the navigation is dark in either theme.
+  const isDarkMode = resolvedTheme === "dark" || onBackground;
 
   const navigation: {
     name: string;
@@ -140,6 +143,8 @@ export default function SideNavigation({
         className={twMerge(
           "flex h-full w-64 flex-col justify-between border-r border-light-300 bg-light-100 p-3 md:border-r-0 md:py-0 md:pl-0 dark:border-dark-300 dark:bg-dark-100",
           isCollapsed && "md:w-auto",
+          onBackground &&
+            "bg-black/80 backdrop-blur-md md:bg-transparent md:backdrop-blur-none dark:border-white/10 dark:bg-black/80 md:dark:bg-transparent",
         )}
       >
         <div>

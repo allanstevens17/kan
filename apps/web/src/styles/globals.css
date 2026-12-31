@@ -108,6 +108,17 @@
   }
 }
 
+/* Fork addition: the navigation and board header over a board background. They
+   use the dark theme whatever the page does, with its two darkest surfaces see
+   through and its muted text brighter. Menus use lighter surfaces, so they
+   stay solid. */
+.board-chrome {
+  --color-dark-100: transparent;
+  --color-dark-200: rgb(255 255 255 / 0.14);
+  --color-dark-900: rgb(255 255 255 / 0.85);
+  color: var(--color-dark-1000);
+}
+
 /* A gradient this faint shows banding, so the grain itself is faded out instead */
 .auth-gradient {
   position: relative;

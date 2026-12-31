@@ -31,6 +31,7 @@ import {
   HiOutlineRectangleStack,
   HiOutlineSquare3Stack3D,
 } from "react-icons/hi2";
+import { twMerge } from "tailwind-merge";
 
 import {
   useGetBoard,
@@ -60,6 +61,7 @@ import { useTrialEligible } from "~/hooks/useTrialEligible";
 import { useKeyboardShortcut } from "~/providers/keyboard-shortcuts";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
+import { useShellBackground } from "~/providers/shell-background";
 import { useWorkspace } from "~/providers/workspace";
 import { getApiErrorStatus } from "~/utils/apiError";
 import { useBoardCache } from "~/utils/boardCache";
@@ -68,6 +70,7 @@ import { formatToArray, isPlaceholderPublicId } from "~/utils/helpers";
 import { BoardLabelsModal } from "~/views/boards/components/BoardLabels";
 import { DeleteCardConfirmation } from "~/views/card/components/DeleteCardConfirmation";
 import { findCardInList } from "./boardUpdates";
+import BackgroundPicker from "./components/BackgroundPicker";
 import BoardDropdown from "./components/BoardDropdown";
 import CalendarView from "./components/CalendarView";
 import { CardContextMenu } from "./components/CardContextMenu";
@@ -253,6 +256,10 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
       }
     }
   }, [router, boardId, isQueryLoading, error, boardData]);
+
+  const background = boardData?.background ?? null;
+  useShellBackground(background);
+  const [isBackgroundPickerOpen, setIsBackgroundPickerOpen] = useState(false);
 
   const boardWorkspacePublicId = boardData?.workspace.publicId;
   useEffect(() => {
@@ -841,102 +848,121 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
         title={`${boardData?.name ?? (isTemplate ? t`Template` : t`Board`)} | ${workspace.name}`}
       />
       <div className="relative flex h-full flex-col">
-        <PatternedBackground />
-        <div className="z-10 flex w-full flex-col justify-between p-6 md:flex-row md:p-8">
-          {isLoading && !boardData && (
-            <div className="flex h-[2.3rem] items-center">
-              <div className="h-4 w-32 animate-pulse rounded bg-light-300 dark:bg-dark-300" />
-            </div>
-          )}
-          {boardData && (
-            <form
-              onSubmit={handleSubmit(onSubmit)}
-              className="order-2 focus-visible:outline-hidden md:order-1"
-            >
-              <input
-                id="name"
-                type="text"
-                aria-label={t`Board name`}
-                {...register("name")}
-                onBlur={canEditBoard ? handleSubmit(onSubmit) : undefined}
-                readOnly={!canEditBoard}
-                className="block border-0 bg-transparent p-0 py-0 text-[21px] leading-[2.3rem] font-black tracking-tight text-neutral-900 focus:ring-0 focus-visible:outline-hidden disabled:cursor-not-allowed md:text-[24px] dark:text-dark-1000"
-              />
-            </form>
-          )}
-          {!boardData && !isLoading && (
-            <p className="order-2 block p-0 py-0 text-[21px] leading-[2.3rem] font-black tracking-tight text-neutral-900 md:order-1 md:text-[24px] dark:text-dark-1000">
-              {t`${isTemplate ? "Template" : "Board"} not found`}
-            </p>
-          )}
-          <div className="order-1 mb-4 flex items-center justify-end space-x-1.5 sm:space-x-2 md:order-2 md:mb-0">
-            {isTemplate && (
-              <div className="inline-flex cursor-default items-center justify-center rounded-md border border-light-300 bg-light-50 px-3 py-2 text-xs font-semibold whitespace-nowrap text-light-950 shadow-xs dark:border-dark-300 dark:bg-dark-50 dark:text-dark-950">
-                <span className="mr-2">
-                  <HiOutlineRectangleStack />
-                </span>
-                {t`Template`}
+        {!background && <PatternedBackground />}
+        {isBackgroundPickerOpen && boardId && (
+          <BackgroundPicker
+            boardPublicId={boardId}
+            background={background}
+            onClose={() => setIsBackgroundPickerOpen(false)}
+          />
+        )}
+        <div className={background ? "board-chrome dark z-10" : "contents"}>
+          <div
+            className={twMerge(
+              "z-10 flex w-full flex-col justify-between p-6 md:flex-row md:p-8",
+              background &&
+                "mb-4 bg-black/40 px-6 py-4 backdrop-blur-sm md:px-8 md:py-4",
+            )}
+          >
+            {isLoading && !boardData && (
+              <div className="flex h-[2.3rem] items-center">
+                <div className="h-4 w-32 animate-pulse rounded bg-light-300 dark:bg-dark-300" />
               </div>
             )}
-            {!isTemplate && (
-              <>
-                <VisibilityButton
-                  visibility={boardData?.visibility ?? "private"}
-                  boardPublicId={boardId ?? ""}
-                  boardSlug={boardData?.slug ?? ""}
-                  queryParams={queryParams}
-                  isLoading={!boardData}
-                  isAdmin={workspace.role === "admin"}
-                />
-                {boardData && (
-                  <>
-                    <ViewToggle view={view} onChange={handleViewChange} />
-                    <Filters
-                      labels={boardData.labels}
-                      members={boardData.workspace.members.filter(
-                        (member) => member.user !== null,
-                      )}
-                      assignedMemberPublicIds={
-                        new Set(boardData.assignedMemberPublicIds)
-                      }
-                      lists={boardData.allLists}
-                      isLoading={!boardData}
-                    />
-                  </>
-                )}
-              </>
-            )}
-            <Tooltip
-              content={
-                !canCreateList
-                  ? t`You don't have permission`
-                  : createListShortcutTooltipContent
-              }
-            >
-              <Button
-                size="sm"
-                onClick={() => {
-                  if (boardId && canCreateList) openNewListForm(boardId);
-                }}
-                disabled={!boardData || !canCreateList}
+            {boardData && (
+              <form
+                onSubmit={handleSubmit(onSubmit)}
+                className="order-2 focus-visible:outline-hidden md:order-1"
               >
-                <span className="flex items-center gap-2">
-                  <HiOutlinePlusSmall className="h-4 w-4" aria-hidden="true" />
-                  <span className="hidden sm:inline">{t`New list`}</span>
-                </span>
-              </Button>
-            </Tooltip>
-            <BoardDropdown
-              isTemplate={!!isTemplate}
-              isLoading={!boardData}
-              boardPublicId={boardId ?? ""}
-              isArchived={boardData?.isArchived ?? false}
-              isFavorite={boardData?.favorite}
-              boardName={boardData?.name}
-              workspaceSlug={workspace.slug ?? ""}
-              boardSlug={boardData?.slug ?? ""}
-              visibility={boardData?.visibility ?? "private"}
-            />
+                <input
+                  id="name"
+                  type="text"
+                  aria-label={t`Board name`}
+                  {...register("name")}
+                  onBlur={canEditBoard ? handleSubmit(onSubmit) : undefined}
+                  readOnly={!canEditBoard}
+                  className="block border-0 bg-transparent p-0 py-0 text-[21px] leading-[2.3rem] font-black tracking-tight text-neutral-900 focus:ring-0 focus-visible:outline-hidden disabled:cursor-not-allowed md:text-[24px] dark:text-dark-1000"
+                />
+              </form>
+            )}
+            {!boardData && !isLoading && (
+              <p className="order-2 block p-0 py-0 text-[21px] leading-[2.3rem] font-black tracking-tight text-neutral-900 md:order-1 md:text-[24px] dark:text-dark-1000">
+                {t`${isTemplate ? "Template" : "Board"} not found`}
+              </p>
+            )}
+            <div className="order-1 mb-4 flex items-center justify-end space-x-1.5 sm:space-x-2 md:order-2 md:mb-0">
+              {isTemplate && (
+                <div className="inline-flex cursor-default items-center justify-center rounded-md border border-light-300 bg-light-50 px-3 py-2 text-xs font-semibold whitespace-nowrap text-light-950 shadow-xs dark:border-dark-300 dark:bg-dark-50 dark:text-dark-950">
+                  <span className="mr-2">
+                    <HiOutlineRectangleStack />
+                  </span>
+                  {t`Template`}
+                </div>
+              )}
+              {!isTemplate && (
+                <>
+                  <VisibilityButton
+                    visibility={boardData?.visibility ?? "private"}
+                    boardPublicId={boardId ?? ""}
+                    boardSlug={boardData?.slug ?? ""}
+                    queryParams={queryParams}
+                    isLoading={!boardData}
+                    isAdmin={workspace.role === "admin"}
+                  />
+                  {boardData && (
+                    <>
+                      <ViewToggle view={view} onChange={handleViewChange} />
+                      <Filters
+                        labels={boardData.labels}
+                        members={boardData.workspace.members.filter(
+                          (member) => member.user !== null,
+                        )}
+                        assignedMemberPublicIds={
+                          new Set(boardData.assignedMemberPublicIds)
+                        }
+                        lists={boardData.allLists}
+                        isLoading={!boardData}
+                      />
+                    </>
+                  )}
+                </>
+              )}
+              <Tooltip
+                content={
+                  !canCreateList
+                    ? t`You don't have permission`
+                    : createListShortcutTooltipContent
+                }
+              >
+                <Button
+                  size="sm"
+                  onClick={() => {
+                    if (boardId && canCreateList) openNewListForm(boardId);
+                  }}
+                  disabled={!boardData || !canCreateList}
+                >
+                  <span className="flex items-center gap-2">
+                    <HiOutlinePlusSmall
+                      className="h-4 w-4"
+                      aria-hidden="true"
+                    />
+                    <span className="hidden sm:inline">{t`New list`}</span>
+                  </span>
+                </Button>
+              </Tooltip>
+              <BoardDropdown
+                isTemplate={!!isTemplate}
+                isLoading={!boardData}
+                boardPublicId={boardId ?? ""}
+                isArchived={boardData?.isArchived ?? false}
+                isFavorite={boardData?.favorite}
+                boardName={boardData?.name}
+                workspaceSlug={workspace.slug ?? ""}
+                boardSlug={boardData?.slug ?? ""}
+                visibility={boardData?.visibility ?? "private"}
+                onChangeBackground={() => setIsBackgroundPickerOpen(true)}
+              />
+            </div>
           </div>
         </div>
 
@@ -963,21 +989,29 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
         >
           {view === "calendar" ? (
             boardData && (
-              <CalendarView
-                lists={boardData.lists}
-                cardPrefix={boardData.workspace.cardPrefix}
-                weekStartsOn={workspace.weekStartDay}
-                isTemplate={!!isTemplate}
-                boardId={boardId ?? ""}
-                canEditCard={canEditCard}
-                canCreateCard={canCreateCard}
-                cardReturnQuery={cardReturnQuery}
-                isLocked={isFreeCloudPlan}
-                trialEligible={trialEligible}
-                upgradeUrl={upgradeUrl}
-                onDateClick={openNewCardForDate}
-                onCardDrop={handleCalendarCardDrop}
-              />
+              <div
+                className={
+                  background
+                    ? "-mt-4 flex min-h-0 flex-1 flex-col bg-light-50 pt-4 dark:bg-dark-50"
+                    : "contents"
+                }
+              >
+                <CalendarView
+                  lists={boardData.lists}
+                  cardPrefix={boardData.workspace.cardPrefix}
+                  weekStartsOn={workspace.weekStartDay}
+                  isTemplate={!!isTemplate}
+                  boardId={boardId ?? ""}
+                  canEditCard={canEditCard}
+                  canCreateCard={canCreateCard}
+                  cardReturnQuery={cardReturnQuery}
+                  isLocked={isFreeCloudPlan}
+                  trialEligible={trialEligible}
+                  upgradeUrl={upgradeUrl}
+                  onDateClick={openNewCardForDate}
+                  onCardDrop={handleCalendarCardDrop}
+                />
+              </div>
             )
           ) : (
             <div
@@ -995,7 +1029,13 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                 <>
                   {boardData.lists.length === 0 ? (
                     <div className="z-10 flex h-full w-full flex-col items-center justify-center space-y-8 pb-[150px]">
-                      <div className="flex flex-col items-center">
+                      <div
+                        className={twMerge(
+                          "flex flex-col items-center",
+                          background &&
+                            "rounded-lg bg-light-50 px-8 py-6 dark:bg-dark-100",
+                        )}
+                      >
                         <HiOutlineSquare3Stack3D className="h-10 w-10 text-light-800 dark:text-dark-800" />
                         <p className="mt-4 mb-2 text-[14px] font-bold text-light-1000 dark:text-dark-950">
                           {t`No lists`}

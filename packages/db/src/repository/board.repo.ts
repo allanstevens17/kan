@@ -15,8 +15,8 @@ import {
 import { generateKeyBetween } from "fractional-indexing";
 
 import type { dbClient } from "@kan/db/client";
-import type { ListColour } from "@kan/shared/constants";
 import type { BoardVisibilityStatus } from "@kan/db/schema";
+import type { BoardBackground, ListColour } from "@kan/shared/constants";
 import {
   boardMembers,
   boards,
@@ -293,6 +293,7 @@ export const getByPublicId = async (
       slug: true,
       visibility: true,
       isArchived: true,
+      background: true,
     },
     with: {
       userFavorites: {
@@ -632,6 +633,7 @@ export const getBySlug = async (
       name: true,
       slug: true,
       visibility: true,
+      background: true,
     },
     with: {
       workspace: {
@@ -842,6 +844,7 @@ export const update = async (
     visibility: BoardVisibilityStatus | undefined;
     boardPublicId: string;
     isArchived?: boolean;
+    background?: BoardBackground | null;
   },
 ) => {
   const [result] = await db
@@ -853,6 +856,9 @@ export const update = async (
       updatedAt: new Date(),
       ...(boardInput.isArchived !== undefined && {
         isArchived: boardInput.isArchived,
+      }),
+      ...(boardInput.background !== undefined && {
+        background: boardInput.background,
       }),
     })
     .where(eq(boards.publicId, boardInput.boardPublicId))
@@ -984,6 +990,7 @@ export const createFromSnapshot = async (
   args: {
     source: {
       name: string;
+      background?: BoardBackground | null;
       labels: { publicId: string; name: string; colourCode: string | null }[];
       lists: {
         name: string;
@@ -1028,6 +1035,7 @@ export const createFromSnapshot = async (
         workspaceId: args.workspaceId,
         type: args.type,
         sourceBoardId: args.sourceBoardId,
+        background: args.source.background ?? null,
       })
       .returning({
         id: boards.id,

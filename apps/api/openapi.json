@@ -893,6 +893,243 @@
         ]
       }
     },
+    "/boards/{boardPublicId}/backgrounds": {
+      "get": {
+        "operationId": "getBackgroundImages",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BackgroundImagesDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "List the background images uploaded to a board's workspace",
+        "tags": [
+          "Boards"
+        ]
+      },
+      "post": {
+        "operationId": "uploadBackgroundImage",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-file-content-type",
+            "in": "header",
+            "description": "The file's MIME type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-original-filename",
+            "in": "header",
+            "description": "The URI-encoded original filename",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BackgroundImageDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Upload a background image to a board's workspace",
+        "tags": [
+          "Boards"
+        ]
+      }
+    },
+    "/boards/{boardPublicId}/backgrounds/{imagePublicId}": {
+      "delete": {
+        "operationId": "removeBackgroundImage",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "imagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Take a background image out of a board's workspace",
+        "tags": [
+          "Boards"
+        ]
+      }
+    },
+    "/background-photos": {
+      "get": {
+        "operationId": "getBackgroundPhotos",
+        "parameters": [
+          {
+            "name": "query",
+            "required": false,
+            "in": "query",
+            "description": "What to search Unsplash for. Leave out for the starter set.",
+            "schema": {
+              "maxLength": 100,
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BackgroundPhotosDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Find Unsplash photos to use behind a board",
+        "tags": [
+          "Boards"
+        ]
+      }
+    },
     "/boards/{boardPublicId}/members": {
       "get": {
         "operationId": "getBoardMembers",
@@ -5998,6 +6235,127 @@
           "favorite": {
             "type": "boolean"
           },
+          "background": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "gradient"
+                    ]
+                  },
+                  "key": {
+                    "type": "string",
+                    "enum": [
+                      "bubble",
+                      "snow",
+                      "ocean",
+                      "crystal",
+                      "rainbow",
+                      "peach",
+                      "flower",
+                      "earth",
+                      "alien",
+                      "volcano"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "key"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "colour"
+                    ]
+                  },
+                  "key": {
+                    "type": "string",
+                    "enum": [
+                      "blue",
+                      "orange",
+                      "green",
+                      "red",
+                      "purple",
+                      "pink",
+                      "lime",
+                      "sky",
+                      "gray"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "key"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "photoId": {
+                    "type": "string",
+                    "description": "The photo's ID on Unsplash."
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "Image URL; add w and q parameters to resize it."
+                  },
+                  "authorName": {
+                    "type": "string"
+                  },
+                  "authorUsername": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "photo"
+                    ]
+                  }
+                },
+                "required": [
+                  "photoId",
+                  "url",
+                  "authorName",
+                  "authorUsername",
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "imagePublicId": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "description": "Signed image URL. Null when file storage isn't set up.",
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "upload"
+                    ]
+                  }
+                },
+                "required": [
+                  "imagePublicId",
+                  "url",
+                  "type"
+                ]
+              }
+            ],
+            "description": "What the board is drawn on. Null is the plain page.",
+            "nullable": true
+          },
           "assignedMemberPublicIds": {
             "type": "array",
             "items": {
@@ -6392,6 +6750,7 @@
           "visibility",
           "isArchived",
           "favorite",
+          "background",
           "assignedMemberPublicIds",
           "workspace",
           "labels",
@@ -6535,6 +6894,112 @@
             "description": "Archive (true) or restore (false) the board.",
             "type": "boolean"
           },
+          "background": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "gradient"
+                    ]
+                  },
+                  "key": {
+                    "type": "string",
+                    "enum": [
+                      "bubble",
+                      "snow",
+                      "ocean",
+                      "crystal",
+                      "rainbow",
+                      "peach",
+                      "flower",
+                      "earth",
+                      "alien",
+                      "volcano"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "key"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "colour"
+                    ]
+                  },
+                  "key": {
+                    "type": "string",
+                    "enum": [
+                      "blue",
+                      "orange",
+                      "green",
+                      "red",
+                      "purple",
+                      "pink",
+                      "lime",
+                      "sky",
+                      "gray"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "key"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "photo"
+                    ]
+                  },
+                  "photoId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,32}$",
+                    "description": "An Unsplash photo ID."
+                  }
+                },
+                "required": [
+                  "type",
+                  "photoId"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "upload"
+                    ]
+                  },
+                  "imagePublicId": {
+                    "type": "string",
+                    "minLength": 12,
+                    "maxLength": 12,
+                    "description": "One of the workspace's uploaded background images."
+                  }
+                },
+                "required": [
+                  "type",
+                  "imagePublicId"
+                ]
+              }
+            ],
+            "description": "What to draw the board on. Null goes back to the plain page.",
+            "nullable": true
+          },
           "labelPublicIds": {
             "description": "Public IDs of the workspace board labels to set on the board, replacing the current ones.",
             "maxItems": 50,
@@ -6588,6 +7053,127 @@
               "private",
               "public"
             ]
+          },
+          "background": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "gradient"
+                    ]
+                  },
+                  "key": {
+                    "type": "string",
+                    "enum": [
+                      "bubble",
+                      "snow",
+                      "ocean",
+                      "crystal",
+                      "rainbow",
+                      "peach",
+                      "flower",
+                      "earth",
+                      "alien",
+                      "volcano"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "key"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "colour"
+                    ]
+                  },
+                  "key": {
+                    "type": "string",
+                    "enum": [
+                      "blue",
+                      "orange",
+                      "green",
+                      "red",
+                      "purple",
+                      "pink",
+                      "lime",
+                      "sky",
+                      "gray"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "key"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "photoId": {
+                    "type": "string",
+                    "description": "The photo's ID on Unsplash."
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "Image URL; add w and q parameters to resize it."
+                  },
+                  "authorName": {
+                    "type": "string"
+                  },
+                  "authorUsername": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "photo"
+                    ]
+                  }
+                },
+                "required": [
+                  "photoId",
+                  "url",
+                  "authorName",
+                  "authorUsername",
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "imagePublicId": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "description": "Signed image URL. Null when file storage isn't set up.",
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "upload"
+                    ]
+                  }
+                },
+                "required": [
+                  "imagePublicId",
+                  "url",
+                  "type"
+                ]
+              }
+            ],
+            "description": "What the board is drawn on. Null is the plain page.",
+            "nullable": true
           },
           "workspace": {
             "type": "object",
@@ -6823,10 +7409,102 @@
           "name",
           "slug",
           "visibility",
+          "background",
           "workspace",
           "labels",
           "lists",
           "allLists"
+        ]
+      },
+      "BackgroundImagesDto_Output": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "imagePublicId": {
+                  "type": "string"
+                },
+                "url": {
+                  "description": "Signed image URL. Null when file storage isn't set up.",
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "imagePublicId",
+                "url"
+              ]
+            },
+            "description": "Images uploaded to the board's workspace, newest first."
+          }
+        },
+        "required": [
+          "results"
+        ]
+      },
+      "BackgroundImageDto_Output": {
+        "type": "object",
+        "properties": {
+          "imagePublicId": {
+            "type": "string"
+          },
+          "url": {
+            "description": "Signed image URL. Null when file storage isn't set up.",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "imagePublicId",
+          "url"
+        ]
+      },
+      "BackgroundPhotosDto_Output": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "photoId": {
+                  "type": "string",
+                  "description": "The photo's ID on Unsplash."
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Image URL; add w and q parameters to resize it."
+                },
+                "authorName": {
+                  "type": "string"
+                },
+                "authorUsername": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "photoId",
+                "url",
+                "authorName",
+                "authorUsername"
+              ]
+            }
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "searchEnabled": {
+            "type": "boolean",
+            "description": "Whether this server has an Unsplash key to search with."
+          }
+        },
+        "required": [
+          "results",
+          "hasMore",
+          "searchEnabled"
         ]
       },
       "BoardMemberListResponseDto_Output": {

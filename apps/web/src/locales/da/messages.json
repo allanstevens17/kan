@@ -140,7 +140,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        76
+        79
       ]
     ],
     "translation": "{0} er føjet til dine favoritter."
@@ -156,7 +156,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        77
+        80
       ]
     ],
     "translation": "{0} er fjernet fra dine favoritter."
@@ -188,7 +188,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        869
+        890
       ]
     ],
     "translation": "{0} blev ikke fundet"
@@ -834,7 +834,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        216
+        230
       ]
     ],
     "translation": "Føj til favoritter"
@@ -1013,7 +1013,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        73
+        76
       ]
     ],
     "translation": "Føjet til favoritter"
@@ -1457,7 +1457,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        196
+        210
       ]
     ],
     "translation": "Arkivér tavle"
@@ -1505,7 +1505,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        160
+        163
       ]
     ],
     "translation": ""
@@ -1776,6 +1776,10 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BackgroundPicker.tsx",
+        431
+      ],
+      [
         "src/views/onboarding/workspace-details/index.tsx",
         285
       ]
@@ -1991,6 +1995,10 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BackgroundPicker.tsx",
+        84
+      ],
+      [
         "src/views/board/components/ListOptionsMenu.tsx",
         38
       ]
@@ -2008,7 +2016,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        841
+        848
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2020,7 +2028,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        124
+        137
       ]
     ],
     "translation": "Tavle"
@@ -2045,7 +2053,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        62
+        65
       ]
     ],
     "translation": "Tavle arkiveret"
@@ -2081,7 +2089,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        149
+        152
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2125,7 +2133,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        859
+        880
       ]
     ],
     "translation": ""
@@ -2161,7 +2169,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        180
+        209
       ]
     ],
     "translation": "Tavlen blev ikke fundet"
@@ -2173,7 +2181,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        245
+        259
       ]
     ],
     "translation": ""
@@ -2197,7 +2205,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        63
+        66
       ]
     ],
     "translation": "Tavle fjernet fra arkivet"
@@ -2233,11 +2241,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        122
+        125
       ],
       [
         "src/views/public/board/index.tsx",
-        89
+        102
       ]
     ],
     "translation": "Tavlens URL er kopieret til udklipsholderen"
@@ -2302,7 +2310,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        81
+        84
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -2990,7 +2998,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        957
+        983
       ]
     ],
     "translation": ""
@@ -3099,6 +3107,26 @@
     ],
     "translation": ""
   },
+  "sIpTuZ": {
+    "message": "Change background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        410
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        416
+      ],
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        185
+      ]
+    ],
+    "translation": "Skift baggrund"
+  },
   "VhMDMg": {
     "message": "Change Password",
     "placeholders": {},
@@ -3192,6 +3220,18 @@
     ],
     "translation": "Se nogle af vores foretrukne open source-projekter.",
     "obsolete": true
+  },
+  "FoTooQ": {
+    "message": "Check that the file is a picture, then try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        388
+      ]
+    ],
+    "translation": "Kontrollér, at filen er et billede, og prøv igen."
   },
   "5IXWmO": {
     "message": "Check your inbox",
@@ -3352,11 +3392,15 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        269
+        313
       ],
       [
         "src/components/WhatsNew.tsx",
         116
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        444
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -3432,6 +3476,22 @@
       ]
     ],
     "translation": "Samarbejde"
+  },
+  "1HfW_F": {
+    "message": "Colors",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        409
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        508
+      ]
+    ],
+    "translation": "Farver"
   },
   "AUYALh": {
     "message": "Coming soon",
@@ -3848,7 +3908,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        133
+        136
       ]
     ],
     "translation": "Kopiér link til tavle"
@@ -3928,7 +3988,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        140
+        143
       ]
     ],
     "translation": ""
@@ -4148,11 +4208,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        160
+        163
       ],
       [
         "src/views/board/index.tsx",
-        1023
+        1063
       ]
     ],
     "translation": "Opret ny liste"
@@ -4253,6 +4313,18 @@
     ],
     "translation": "Beskær din avatar"
   },
+  "FVK-uE": {
+    "message": "Crystal",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        65
+      ]
+    ],
+    "translation": "Krystal"
+  },
   "MtNNDo": {
     "message": "Current list",
     "placeholders": {},
@@ -4276,6 +4348,18 @@
       ]
     ],
     "translation": "Nuværende adgangskode er påkrævet"
+  },
+  "8Tg_JR": {
+    "message": "Custom",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        532
+      ]
+    ],
+    "translation": "Egne"
   },
   "nqdIhs": {
     "message": "Custom board templates",
@@ -4550,7 +4634,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        227
+        241
       ]
     ],
     "translation": "Slet tavle"
@@ -4618,7 +4702,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        227
+        241
       ]
     ],
     "translation": "Slet skabelon"
@@ -5085,6 +5169,18 @@
     "translation": "Duplikerer…",
     "obsolete": true
   },
+  "SKHs-D": {
+    "message": "Earth",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        73
+      ]
+    ],
+    "translation": "Jord"
+  },
   "ePK91l": {
     "message": "Edit",
     "placeholders": {},
@@ -5124,7 +5220,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        187
+        201
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
@@ -6070,6 +6166,18 @@
     ],
     "translation": ""
   },
+  "abEdHK": {
+    "message": "Flower",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        71
+      ]
+    ],
+    "translation": "Blomst"
+  },
   "o1n7hQ": {
     "message": "Follow our <0>step-by-step guide</0> to bring your Trello boards across in a few clicks.",
     "placeholders": {},
@@ -6349,7 +6457,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1005
+        1045
       ]
     ],
     "translation": "Kom i gang ved at oprette en ny liste"
@@ -6492,7 +6600,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        89
+        92
       ],
       [
         "src/pages/404.tsx",
@@ -6520,7 +6628,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        113
+        116
       ]
     ],
     "translation": "Gå til medlemmer"
@@ -6532,7 +6640,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        125
+        128
       ]
     ],
     "translation": "Gå til indstillinger"
@@ -6544,7 +6652,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        101
+        104
       ]
     ],
     "translation": "Gå til skabeloner"
@@ -6601,11 +6709,27 @@
     ],
     "translation": "Google SSO + SAML"
   },
+  "qS5__Q": {
+    "message": "Gray",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        100
+      ]
+    ],
+    "translation": "Grå"
+  },
   "VmkjGB": {
     "message": "Green",
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        88
+      ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
         42
@@ -7454,7 +7578,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        182
+        196
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7663,6 +7787,18 @@
     ],
     "translation": "Lys"
   },
+  "9EqSGz": {
+    "message": "Lime",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        96
+      ]
+    ],
+    "translation": "Lime"
+  },
   "TCt_8K": {
     "message": "Limited API access",
     "placeholders": {},
@@ -7682,7 +7818,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        106
+        109
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7698,7 +7834,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        87
+        100
       ]
     ],
     "translation": "Link kopieret"
@@ -7941,7 +8077,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        171
+        174
       ]
     ],
     "translation": "Gør til skabelon"
@@ -8122,7 +8258,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        105
+        108
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -8186,6 +8322,18 @@
       ]
     ],
     "translation": "Omtaler"
+  },
+  "yt_wR6": {
+    "message": "Midnight",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        59
+      ]
+    ],
+    "translation": "Midnat"
   },
   "hty0d5": {
     "message": "Monday",
@@ -8296,7 +8444,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        207
+        221
       ]
     ],
     "translation": "Flyt til arbejdsområde"
@@ -8535,7 +8683,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        925
+        949
       ]
     ],
     "translation": "Ny liste"
@@ -8866,7 +9014,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1001
+        1041
       ]
     ],
     "translation": "Ingen lister"
@@ -8878,7 +9026,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1006
+        1046
       ]
     ],
     "translation": "Der er endnu ikke oprettet nogen lister"
@@ -8894,6 +9042,18 @@
       ]
     ],
     "translation": ""
+  },
+  "5TsZDD": {
+    "message": "No photos found",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        228
+      ]
+    ],
+    "translation": "Ingen billeder fundet"
   },
   "i30J2U": {
     "message": "No projects found",
@@ -8946,6 +9106,18 @@
       ]
     ],
     "translation": "Ingen webhooks konfigureret. Tilføj en webhook for at modtage notifikationer."
+  },
+  "dX_n9x": {
+    "message": "Ocean",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        63
+      ]
+    ],
+    "translation": "Hav"
   },
   "9h7RDh": {
     "message": "Offer",
@@ -9146,6 +9318,10 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BackgroundPicker.tsx",
+        86
+      ],
+      [
         "src/views/board/components/ListOptionsMenu.tsx",
         30
       ]
@@ -9261,7 +9437,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        259
+        303
       ]
     ],
     "translation": "Adgangskode allerede indstillet"
@@ -9390,6 +9566,18 @@
     ],
     "translation": "Betalingsfrekvens"
   },
+  "68-2yw": {
+    "message": "Peach",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        69
+      ]
+    ],
+    "translation": "Fersken"
+  },
   "UbRKMZ": {
     "message": "Pending",
     "placeholders": {},
@@ -9506,6 +9694,86 @@
     ],
     "translation": "Personligt projekt"
   },
+  "qJLk2X": {
+    "message": "Photo by",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        526
+      ]
+    ],
+    "translation": "Foto af"
+  },
+  "6FR_By": {
+    "message": "Photo by {0}",
+    "placeholders": {
+      "0": [
+        "photo.authorName"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        243
+      ]
+    ],
+    "translation": "Foto af {0}"
+  },
+  "UMGe3Q": {
+    "message": "Photo search has reached its hourly limit. Try again later.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        217
+      ]
+    ],
+    "translation": "Billedsøgningen har nået sin timegrænse. Prøv igen senere."
+  },
+  "LXdhFY": {
+    "message": "Photos",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        407
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        495
+      ]
+    ],
+    "translation": "Billeder"
+  },
+  "O5UjJh": {
+    "message": "Photos could not be loaded. Try again later.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        218
+      ]
+    ],
+    "translation": "Billederne kunne ikke indlæses. Prøv igen senere."
+  },
+  "cRvYSQ": {
+    "message": "Photos from Unsplash",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        272
+      ]
+    ],
+    "translation": "Billeder fra Unsplash"
+  },
   "mFuPvv": {
     "message": "Pick a date...",
     "placeholders": {},
@@ -9547,6 +9815,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        94
+      ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
         34
@@ -9725,7 +9997,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        85
+        88
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -9749,11 +10021,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        312
+        319
       ],
       [
         "src/views/board/index.tsx",
-        377
+        384
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -9928,6 +10200,14 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BackgroundPicker.tsx",
+        354
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        399
+      ],
+      [
         "src/views/members/components/InviteMemberForm.tsx",
         140
       ],
@@ -9945,7 +10225,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        111
+        114
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -9969,7 +10249,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        96
+        109
       ]
     ],
     "translation": "Prøv igen."
@@ -10155,7 +10435,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        128
+        131
       ]
     ],
     "translation": ""
@@ -10177,6 +10457,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        92
+      ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
         36
@@ -10221,6 +10505,18 @@
     ],
     "translation": "Hurtig gevinst"
   },
+  "L-Hrsi": {
+    "message": "Rainbow",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        67
+      ]
+    ],
+    "translation": "Regnbue"
+  },
   "vtWnZd": {
     "message": "Read the docs →",
     "placeholders": {},
@@ -10250,6 +10546,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        90
+      ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
         32
@@ -10313,6 +10613,18 @@
     ],
     "translation": "Fjern"
   },
+  "ylbfBl": {
+    "message": "Remove background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        604
+      ]
+    ],
+    "translation": "Fjern baggrund"
+  },
   "WliI9l": {
     "message": "Remove due date",
     "placeholders": {},
@@ -10356,10 +10668,26 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        216
+        230
       ]
     ],
     "translation": "Fjern fra favoritter"
+  },
+  "0rD3mg": {
+    "message": "Remove from uploads",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        581
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        582
+      ]
+    ],
+    "translation": "Fjern fra uploads"
   },
   "99VIgC": {
     "message": "Remove member",
@@ -10451,7 +10779,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        74
+        77
       ]
     ],
     "translation": "Fjernet fra favoritter"
@@ -10866,6 +11194,22 @@
       ]
     ],
     "translation": "Søg i tavler og kort..."
+  },
+  "-T3JJI": {
+    "message": "Search photos",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        205
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        206
+      ]
+    ],
+    "translation": "Søg efter billeder"
   },
   "66Jmqh": {
     "message": "Seat limit reached",
@@ -11286,7 +11630,7 @@
       ],
       [
         "src/components/SideNavigation.tsx",
-        117
+        120
       ]
     ],
     "translation": "Indstillinger"
@@ -11398,6 +11742,18 @@
       ]
     ],
     "translation": "Vis kort-ID"
+  },
+  "fMPkxb": {
+    "message": "Show more",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        261
+      ]
+    ],
+    "translation": "Vis mere"
   },
   "0XmVWH": {
     "message": "Show newest activity first",
@@ -11611,6 +11967,18 @@
     "translation": "Enkel, visuel opgavestyring, der bare virker. Træk og slip kort, samarbejd med dit team, og få mere fra hånden.",
     "obsolete": true
   },
+  "BIZl8w": {
+    "message": "Sky",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        98
+      ]
+    ],
+    "translation": "Himmel"
+  },
   "zEcnBA": {
     "message": "SLA",
     "placeholders": {},
@@ -11623,6 +11991,18 @@
     ],
     "translation": "SLA"
   },
+  "QIIV0m": {
+    "message": "Slate",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        75
+      ]
+    ],
+    "translation": "Skifer"
+  },
   "4Revpc": {
     "message": "Small",
     "placeholders": {},
@@ -11634,6 +12014,18 @@
       ]
     ],
     "translation": "Lille"
+  },
+  "JiA8JY": {
+    "message": "Snow",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        61
+      ]
+    ],
+    "translation": "Sne"
   },
   "--rVAm": {
     "message": "Social Media",
@@ -12053,11 +12445,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        841
+        848
       ],
       [
         "src/views/board/index.tsx",
-        878
+        899
       ]
     ],
     "translation": "Skabelon"
@@ -12117,7 +12509,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        121
+        124
       ]
     ],
     "translation": ""
@@ -12129,7 +12521,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        93
+        96
       ],
       [
         "src/views/boards/index.tsx",
@@ -12262,7 +12654,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        65
+        68
       ]
     ],
     "translation": "Tavlen er blevet arkiveret."
@@ -12290,7 +12682,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        66
+        69
       ]
     ],
     "translation": "Tavlen er fjernet fra arkivet."
@@ -12335,7 +12727,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        958
+        984
       ]
     ],
     "translation": ""
@@ -12536,7 +12928,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        183
+        212
       ]
     ],
     "translation": "Denne tavle er privat eller findes ikke"
@@ -13043,6 +13435,18 @@
     ],
     "translation": ""
   },
+  "82wVXk": {
+    "message": "Unable to change background",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        353
+      ]
+    ],
+    "translation": "Baggrunden kunne ikke ændres"
+  },
   "LeM5RY": {
     "message": "Unable to clear overrides",
     "placeholders": {},
@@ -13078,7 +13482,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        110
+        113
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -13094,7 +13498,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        94
+        107
       ]
     ],
     "translation": "Kunne ikke kopiere link"
@@ -13308,6 +13712,18 @@
     "translation": "Kunne ikke flytte kort",
     "obsolete": true
   },
+  "o9YO4G": {
+    "message": "Unable to remove image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        398
+      ]
+    ],
+    "translation": "Billedet kunne ikke fjernes"
+  },
   "8yFGGF": {
     "message": "Unable to remove member",
     "placeholders": {},
@@ -13395,7 +13811,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        84
+        87
       ]
     ],
     "translation": "Kunne ikke opdatere tavle"
@@ -13435,7 +13851,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        376
+        383
       ],
       [
         "src/views/board/useCardQuickActions.ts",
@@ -13515,7 +13931,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        311
+        318
       ],
       [
         "src/views/card/components/ListSelector.tsx",
@@ -13580,6 +13996,18 @@
     ],
     "translation": "Kunne ikke opdatere webhook"
   },
+  "GgTkiO": {
+    "message": "Unable to upload image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        387
+      ]
+    ],
+    "translation": "Billedet kunne ikke uploades"
+  },
   "5JOLV9": {
     "message": "Unarchive",
     "placeholders": {},
@@ -13599,7 +14027,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        196
+        210
       ]
     ],
     "translation": "Fjern tavle fra arkiv"
@@ -14016,6 +14444,22 @@
     ],
     "translation": ""
   },
+  "ISKWIA": {
+    "message": "Upload an image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        539
+      ],
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        540
+      ]
+    ],
+    "translation": "Upload et billede"
+  },
   "b3Thhd": {
     "message": "Upload failed",
     "placeholders": {},
@@ -14027,6 +14471,18 @@
       ]
     ],
     "translation": "Upload mislykkedes"
+  },
+  "Cz_Z4e": {
+    "message": "Uploaded image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        567
+      ]
+    ],
+    "translation": "Uploadet billede"
   },
   "BBUDfW": {
     "message": "Urgent",
@@ -14228,7 +14684,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        152
+        180
       ]
     ],
     "translation": "Kun visning"
@@ -14253,7 +14709,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        186
+        215
       ]
     ],
     "translation": "Se arbejdsområde"
@@ -14269,6 +14725,18 @@
       ]
     ],
     "translation": "Synlighed"
+  },
+  "N5uU0a": {
+    "message": "Volcano",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BackgroundPicker.tsx",
+        77
+      ]
+    ],
+    "translation": "Vulkan"
   },
   "BJbLe4": {
     "message": "We are using the <0>AGPL-3.0 license</0>.",
@@ -14631,7 +15099,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        124
+        137
       ],
       [
         "src/views/public/boards/index.tsx",
@@ -15053,11 +15521,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        912
+        933
       ],
       [
         "src/views/board/index.tsx",
-        1012
+        1052
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -15194,7 +15662,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        261
+        305
       ]
     ],
     "translation": "Din konto har allerede en adgangskode. Du kan ændre den under dine kontoindstillinger."

@@ -7,6 +7,7 @@ import {
   HiOutlineDocumentDuplicate,
   HiOutlineInboxStack,
   HiOutlineLink,
+  HiOutlinePhoto,
   HiOutlineStar,
   HiOutlineTag,
   HiOutlineTrash,
@@ -33,6 +34,7 @@ export default function BoardDropdown({
   workspaceSlug,
   boardSlug,
   visibility,
+  onChangeBackground,
 }: {
   isTemplate: boolean;
   isLoading: boolean;
@@ -43,6 +45,7 @@ export default function BoardDropdown({
   workspaceSlug?: string;
   boardSlug?: string;
   visibility?: string;
+  onChangeBackground: () => void;
 }) {
   const router = useRouter();
   const { openModal } = useModal();
@@ -172,6 +175,17 @@ export default function BoardDropdown({
             action: () => openModal("CREATE_TEMPLATE"),
             icon: (
               <HiOutlineDocumentDuplicate className="h-[16px] w-[16px] text-dark-900" />
+            ),
+          },
+        ]
+      : []),
+    ...(canEditBoard
+      ? [
+          {
+            label: t`Change background`,
+            action: onChangeBackground,
+            icon: (
+              <HiOutlinePhoto className="h-[16px] w-[16px] text-dark-900" />
             ),
           },
         ]

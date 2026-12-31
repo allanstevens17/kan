@@ -120,6 +120,7 @@ describe("get_board", () => {
       visibility: "private",
       isArchived: false,
       favorite: false,
+      background: null,
       assignedMemberPublicIds: [],
       workspace: {
         id: 7,

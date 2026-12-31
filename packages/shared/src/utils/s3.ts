@@ -76,6 +76,39 @@ export async function generateDownloadUrl(
   );
 }
 
+const BACKGROUND_URL_WINDOW_MS = 6 * 60 * 60 * 1000;
+
+/**
+ * Fork addition. A board is refetched on every change, and a fresh signature
+ * each time would make the browser download its background again. Signing from
+ * the start of a six-hour window gives the same URL until the next one; it
+ * then stays valid for at least another 18 hours.
+ */
+export async function generateBackgroundUrl(
+  key: string,
+  now = Date.now(),
+): Promise<string | null> {
+  const bucket = process.env.NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME;
+  if (!bucket) return null;
+
+  try {
+    return await getSignedUrl(
+      createS3Client(),
+      new GetObjectCommand({
+        Bucket: bucket,
+        Key: key,
+        ResponseCacheControl: "private, max-age=86400",
+      }),
+      {
+        expiresIn: 24 * 60 * 60,
+        signingDate: new Date(now - (now % BACKGROUND_URL_WINDOW_MS)),
+      },
+    );
+  } catch {
+    return null;
+  }
+}
+
 export async function uploadObject(
   bucket: string,
   key: string,

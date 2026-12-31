@@ -17,8 +17,8 @@ import { createAvatarUrlResolver } from "@kan/server/utils/avatarUrls";
 import {
   assertBoardAccess,
   assertCanDelete,
-  assertContainedDeletesNotRevoked,
   assertCanEdit,
+  assertContainedDeletesNotRevoked,
   assertPermission,
   canSeeMemberEmails,
   filterBoardAssignable,
@@ -32,6 +32,7 @@ import {
   generateUID,
 } from "@kan/shared/utils";
 
+import type { BoardBackgroundInput } from "../board-background/dto/board-background.dto.js";
 import { assertFound } from "../../common/assert-found.util.js";
 import { badCursorAs400 } from "../../common/pagination.js";
 import {
@@ -40,6 +41,10 @@ import {
 } from "../../common/realtime.js";
 import { db } from "../../common/session.util.js";
 import { toJson } from "../../common/to-json.util.js";
+import {
+  toBackgroundResponse,
+  toStoredBackground,
+} from "../board-background/background.util.js";
 
 type WithIsoDueDates<B> = B extends { lists: (infer L)[] }
   ? Omit<B, "lists"> & {
@@ -155,6 +160,7 @@ export class BoardService {
     }
 
     const resolveAvatarUrl = createAvatarUrlResolver();
+    const background = await toBackgroundResponse(result.background);
 
     const workspaceWithAvatarUrls = {
       ...result.workspace,
@@ -196,6 +202,7 @@ export class BoardService {
     if (!(await canSeeMemberEmails(db, userId, board.workspaceId)))
       return withIsoDueDates({
         ...result,
+        background,
         members: members.map(withoutEmails),
         workspace: {
           ...workspaceWithAvatarUrls,
@@ -205,6 +212,7 @@ export class BoardService {
 
     return withIsoDueDates({
       ...result,
+      background,
       members,
       workspace: workspaceWithAvatarUrls,
     });
@@ -256,7 +264,10 @@ export class BoardService {
         `Board with slug ${input.boardSlug} not found`,
       );
 
-    return withIsoDueDates(result);
+    return withIsoDueDates({
+      ...result,
+      background: await toBackgroundResponse(result.background),
+    });
   }
 
   async create(input: {
@@ -404,6 +415,7 @@ export class BoardService {
     visibility?: "public" | "private";
     favorite?: boolean;
     isArchived?: boolean;
+    background?: BoardBackgroundInput;
     labelPublicIds?: string[];
     userId: string;
   }) {
@@ -449,7 +461,8 @@ export class BoardService {
       input.name !== undefined ||
       input.slug !== undefined ||
       input.visibility !== undefined ||
-      input.isArchived !== undefined;
+      input.isArchived !== undefined ||
+      input.background !== undefined;
 
     if (!hasOtherUpdates) return this.summary(input.boardPublicId);
 
@@ -473,6 +486,10 @@ export class BoardService {
       boardPublicId: input.boardPublicId,
       visibility: input.visibility,
       isArchived: input.isArchived,
+      background:
+        input.background === undefined
+          ? undefined
+          : await toStoredBackground(input.background, board.workspaceId),
     });
 
     if (!result)

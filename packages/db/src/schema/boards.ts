@@ -4,6 +4,7 @@ import {
   bigserial,
   boolean,
   index,
+  jsonb,
   pgEnum,
   pgTable,
   primaryKey,
@@ -13,6 +14,8 @@ import {
   uuid,
   varchar,
 } from "drizzle-orm/pg-core";
+
+import type { BoardBackground } from "@kan/shared/constants";
 
 import { boardsToBoardLabels } from "./boardLabels";
 import { imports } from "./imports";
@@ -66,6 +69,8 @@ export const boards = pgTable(
     type: boardTypeEnum("type").notNull().default("regular"),
     isArchived: boolean("isArchived").notNull().default(false),
     sourceBoardId: bigint("sourceBoardId", { mode: "number" }),
+    // Fork addition: what the board is drawn on. Null is the plain dotted page.
+    background: jsonb("background").$type<BoardBackground>(),
   },
   (table) => [
     index("board_is_archived_idx").on(table.isArchived),
@@ -106,6 +111,33 @@ export const boardsRelations = relations(boards, ({ one, many }) => ({
     relationName: "boardWorkspace",
   }),
 }));
+
+// Fork addition: images people uploaded to use behind boards. Everyone who can
+// edit boards in the workspace picks from the same set.
+export const boardBackgroundImages = pgTable(
+  "board_background_image",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    publicId: varchar("publicId", { length: 12 }).notNull().unique(),
+    workspaceId: bigint("workspaceId", { mode: "number" })
+      .notNull()
+      .references(() => workspaces.id, { onDelete: "cascade" }),
+    contentType: varchar("contentType", { length: 100 }).notNull(),
+    size: bigint("size", { mode: "number" }).notNull(),
+    s3Key: varchar("s3Key", { length: 500 }).notNull(),
+    createdBy: uuid("createdBy").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    deletedAt: timestamp("deletedAt"),
+  },
+  (table) => [
+    index("board_background_image_workspace_idx").on(
+      table.workspaceId,
+      table.createdAt,
+    ),
+  ],
+).enableRLS();
 
 export const userBoardFavorites = pgTable(
   "user_board_favorites",

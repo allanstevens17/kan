@@ -18,6 +18,7 @@ import ThemeToggle from "~/components/ThemeToggle";
 import { useDragToScroll } from "~/hooks/useDragToScroll";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
+import { backgroundStyle, photoWidthFor } from "~/utils/boardBackground";
 import { formatToArray } from "~/utils/helpers";
 import { listColumnClass } from "~/utils/listColours";
 import Card from "~/views/board/components/Card";
@@ -75,6 +76,18 @@ export default function PublicBoardView() {
     },
   );
 
+  const background = data?.background ?? null;
+  const shellStyle = useMemo(
+    () =>
+      background
+        ? backgroundStyle(
+            background,
+            photoWidthFor(window.innerWidth, window.devicePixelRatio),
+          )
+        : undefined,
+    [background],
+  );
+
   const labelsById = useMemo(
     () => new Map(data?.labels.map((label) => [label.publicId, label])),
     [data?.labels],
@@ -130,35 +143,51 @@ export default function PublicBoardView() {
         }
       `}</style>
 
-      <div className="relative flex h-screen flex-col bg-light-100 px-4 pt-4 dark:bg-dark-50">
-        <div className="relative h-full overflow-hidden rounded-md border pb-8 dark:border-dark-200">
-          <PatternedBackground />
-          <div className="z-10 flex w-full justify-between p-8">
-            {isLoading || !router.isReady ? (
-              <div className="flex h-[2.3rem] items-center">
-                <div className="h-4 w-32 animate-pulse rounded bg-light-300 dark:bg-dark-300" />
-              </div>
-            ) : (
-              <h1 className="text-[21px] leading-[2.3rem] font-black tracking-tight text-neutral-900 focus:ring-0 focus-visible:outline-hidden md:text-[24px] dark:text-dark-1000">
-                {data?.name}
-              </h1>
-            )}
-            {data && (
-              <div className="z-10 flex items-center space-x-2">
-                <div className="inline-flex cursor-default items-center justify-center rounded-md border border-light-300 bg-light-50 px-3 py-2 text-xs font-semibold whitespace-nowrap text-light-950 shadow-xs dark:border-dark-300 dark:bg-dark-50 dark:text-dark-950">
-                  <span className="mr-2">
-                    <HiOutlineLockClosed />
-                  </span>
-                  {t`View only`}
+      <div
+        style={shellStyle}
+        className="relative flex h-screen flex-col bg-light-100 px-4 pt-4 dark:bg-dark-50"
+      >
+        <div
+          className={twMerge(
+            "relative h-full overflow-hidden rounded-md border pb-8 dark:border-dark-200",
+            background &&
+              "border-white/15 shadow-[0_0_0_100vmax_rgb(0_0_0/0.5)] dark:border-white/15",
+          )}
+        >
+          {!background && <PatternedBackground />}
+          <div className={background ? "board-chrome dark" : "contents"}>
+            <div
+              className={twMerge(
+                "z-10 flex w-full justify-between p-8",
+                background && "relative mb-4 bg-black/40 py-4 backdrop-blur-sm",
+              )}
+            >
+              {isLoading || !router.isReady ? (
+                <div className="flex h-[2.3rem] items-center">
+                  <div className="h-4 w-32 animate-pulse rounded bg-light-300 dark:bg-dark-300" />
                 </div>
-                <Filters
-                  labels={data.labels}
-                  members={[]}
-                  lists={data.allLists}
-                  isLoading={isLoading}
-                />
-              </div>
-            )}
+              ) : (
+                <h1 className="text-[21px] leading-[2.3rem] font-black tracking-tight text-neutral-900 focus:ring-0 focus-visible:outline-hidden md:text-[24px] dark:text-dark-1000">
+                  {data?.name}
+                </h1>
+              )}
+              {data && (
+                <div className="z-10 flex items-center space-x-2">
+                  <div className="inline-flex cursor-default items-center justify-center rounded-md border border-light-300 bg-light-50 px-3 py-2 text-xs font-semibold whitespace-nowrap text-light-950 shadow-xs dark:border-dark-300 dark:bg-dark-50 dark:text-dark-950">
+                    <span className="mr-2">
+                      <HiOutlineLockClosed />
+                    </span>
+                    {t`View only`}
+                  </div>
+                  <Filters
+                    labels={data.labels}
+                    members={[]}
+                    lists={data.allLists}
+                    isLoading={isLoading}
+                  />
+                </div>
+              )}
+            </div>
           </div>
 
           <div
@@ -246,29 +275,31 @@ export default function PublicBoardView() {
             )}
           </div>
         </div>
-        <div className="flex h-[54px] items-center justify-center">
-          <div className="absolute left-4">
-            <ThemeToggle />
-            <button
-              type="button"
-              onClick={handleCopyBoardLink}
-              className="rounded-sm p-1.5 transition-all hover:bg-light-200 focus:outline-hidden dark:hover:bg-dark-100"
-              aria-label="Copy board URL"
-            >
-              <HiLink className="h-4 w-4 text-light-900 dark:text-dark-900" />
-            </button>
-          </div>
+        <div className={background ? "board-chrome dark relative" : "contents"}>
+          <div className="flex h-[54px] items-center justify-center">
+            <div className="absolute left-4">
+              <ThemeToggle />
+              <button
+                type="button"
+                onClick={handleCopyBoardLink}
+                className="rounded-sm p-1.5 transition-all hover:bg-light-200 focus:outline-hidden dark:hover:bg-dark-100"
+                aria-label="Copy board URL"
+              >
+                <HiLink className="h-4 w-4 text-light-900 dark:text-dark-900" />
+              </button>
+            </div>
 
-          {!HIDE_POWERED_BY && (
-            <a
-              href="https://kan.bn"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="mr-1.5 ml-auto text-xs text-light-900 transition-colors hover:text-light-1000 dark:text-dark-900 dark:hover:text-dark-1000"
-            >
-              Powered by <span className="font-semibold">Kan</span>
-            </a>
-          )}
+            {!HIDE_POWERED_BY && (
+              <a
+                href="https://kan.bn"
+                target="_blank"
+                rel="noreferrer noopener"
+                className="mr-1.5 ml-auto text-xs text-light-900 transition-colors hover:text-light-1000 dark:text-dark-900 dark:hover:text-dark-1000"
+              >
+                Powered by <span className="font-semibold">Kan</span>
+              </a>
+            )}
+          </div>
         </div>
       </div>
       <Popup />

@@ -344,6 +344,13 @@
       "when": 1798683020896,
       "tag": "20261231021020_AddListColourAndShowCardId",
       "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1798720547113,
+      "tag": "20261231123547_AddBoardBackground",
+      "breakpoints": true
     }
   ]
 }
