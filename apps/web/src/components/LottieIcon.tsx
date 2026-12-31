@@ -15,7 +15,9 @@ const Icon: React.FC<IconProps> = ({ isPlaying, index, json }) => {
       animationData={json}
       play={isPlaying}
       loop={false}
-      style={{ width: 18, height: 18, fill: "white" }}
+      // Rebuilt on every hover (the key above). If a press landed on the icon
+      // itself, it could be gone by release and the click would be lost.
+      style={{ width: 18, height: 18, fill: "white", pointerEvents: "none" }}
       rendererSettings={{ preserveAspectRatio: "xMidYMid slice" }}
     />
   );
