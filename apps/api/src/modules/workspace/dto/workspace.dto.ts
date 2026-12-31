@@ -71,6 +71,11 @@ export const WorkspaceMemberDetailSchema = z.object({
   publicId: z.string(),
   email: z.string().optional(),
   role: z.string(),
+  isOwner: z
+    .boolean()
+    .describe(
+      "Whether this person created the workspace. Other admins can't remove, demote or restrict them.",
+    ),
   status: z.enum(memberStatuses),
   createdAt: z.iso.datetime(),
   user: z

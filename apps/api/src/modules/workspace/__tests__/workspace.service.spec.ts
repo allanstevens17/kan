@@ -1,3 +1,4 @@
+import { ForbiddenException } from "@nestjs/common";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as boardRepo from "@kan/db/repository/board.repo";
@@ -34,6 +35,9 @@ beforeEach(() => {
   vi.restoreAllMocks();
   delete process.env.NEXT_PUBLIC_KAN_ENV;
   vi.spyOn(permissions, "assertPermission").mockResolvedValue(undefined);
+  vi.spyOn(permissions, "assertCanDeleteWorkspace").mockResolvedValue(
+    undefined,
+  );
   service = new WorkspaceService();
 });
 
@@ -408,6 +412,24 @@ describe("WorkspaceService.update", () => {
 });
 
 describe("WorkspaceService.delete", () => {
+  it("deletes nothing when someone other than the owner asks", async () => {
+    vi.spyOn(workspaceRepo, "getByPublicId").mockResolvedValue(
+      workspace as never,
+    );
+    vi.spyOn(permissions, "assertCanDeleteWorkspace").mockRejectedValue(
+      new ForbiddenException(),
+    );
+    const hardDelete = vi.spyOn(workspaceRepo, "hardDelete");
+
+    await expect(
+      service.delete({
+        workspacePublicId: "workspace_12345",
+        userId: "user_1",
+      }),
+    ).rejects.toMatchObject({ status: 403 });
+    expect(hardDelete).not.toHaveBeenCalled();
+  });
+
   it("unlinks partner subscriptions in cloud before hard deleting", async () => {
     process.env.NEXT_PUBLIC_KAN_ENV = "cloud";
     vi.spyOn(workspaceRepo, "getByPublicId").mockResolvedValue(

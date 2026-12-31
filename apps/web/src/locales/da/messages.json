@@ -309,11 +309,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        172
+        177
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        184
+        189
       ]
     ],
     "translation": "$10/måned"
@@ -325,7 +325,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        184
+        189
       ]
     ],
     "translation": "$8/måned"
@@ -822,7 +822,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        240
+        245
       ]
     ],
     "translation": "Tilføj medlem"
@@ -1032,7 +1032,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        312
+        317
       ]
     ],
     "translation": "Tilføjelse af et nyt medlem koster yderligere {price} ({billingType}) pr. plads."
@@ -1064,7 +1064,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        233
+        241
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -1237,7 +1237,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        69
+        74
       ]
     ],
     "translation": "Tillad medlemmer af arbejdsområdet at se hinandens e-mailadresser"
@@ -1333,7 +1333,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        287
+        292
       ]
     ],
     "translation": "Alle med dette link kan deltage i dit arbejdsområde"
@@ -1916,7 +1916,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        185
+        190
       ]
     ],
     "translation": "faktureres årligt"
@@ -1928,7 +1928,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        185
+        190
       ]
     ],
     "translation": "faktureres månedligt"
@@ -2217,7 +2217,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        51
+        52
       ]
     ],
     "translation": "Tavlens URL må kun indeholde bogstaver, tal og bindestreger"
@@ -2229,7 +2229,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        49
+        50
       ]
     ],
     "translation": "Tavlens URL må højst være 60 tegn"
@@ -2257,7 +2257,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        47
+        48
       ]
     ],
     "translation": ""
@@ -3312,7 +3312,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        349
+        354
       ],
       [
         "src/views/settings/BillingSettings.tsx",
@@ -3896,7 +3896,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        283
+        288
       ]
     ],
     "translation": ""
@@ -3908,7 +3908,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        283
+        288
       ]
     ],
     "translation": ""
@@ -4112,7 +4112,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        333
+        338
       ]
     ],
     "translation": "Opret invitationslink"
@@ -4545,7 +4545,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        333
+        338
       ]
     ],
     "translation": "Deaktivér invitationslink"
@@ -4742,11 +4742,11 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        82
+        87
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        91
+        100
       ]
     ],
     "translation": "Slet arbejdsområde"
@@ -5236,7 +5236,7 @@
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        121
+        122
       ]
     ],
     "translation": "Rediger tavlens URL"
@@ -5280,7 +5280,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        256
+        264
       ]
     ],
     "translation": "Rediger rettigheder"
@@ -5304,7 +5304,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        169
+        170
       ]
     ],
     "translation": "Rediger URL til arbejdsområde"
@@ -5352,7 +5352,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        255
+        260
       ],
       [
         "src/views/settings/AccountSettings.tsx",
@@ -5396,7 +5396,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        68
+        73
       ]
     ],
     "translation": "E-mailsynlighed"
@@ -5585,7 +5585,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        219
+        224
       ]
     ],
     "translation": "Fejl"
@@ -5621,7 +5621,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        139
+        144
       ]
     ],
     "translation": "Fejl ved oprettelse af invitationslink"
@@ -5633,7 +5633,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        155
+        160
       ]
     ],
     "translation": "Fejl ved deaktivering af invitationslink"
@@ -5705,11 +5705,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        104
+        109
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        116
+        121
       ]
     ],
     "translation": "Fejl ved invitation af medlem"
@@ -5769,7 +5769,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        84
+        85
       ]
     ],
     "translation": "Fejl ved opdatering af URL til arbejdsområde"
@@ -5900,7 +5900,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        220
+        225
       ]
     ],
     "translation": "Invitationslinket kunne ikke kopieres"
@@ -6331,11 +6331,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        318
+        323
       ],
       [
         "src/views/members/index.tsx",
-        325
+        333
       ]
     ],
     "translation": "Gratis abonnement"
@@ -6756,7 +6756,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        235
+        243
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -7254,7 +7254,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        57
+        62
       ]
     ],
     "translation": "Ugyldig e-mailadresse"
@@ -7278,7 +7278,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        345
+        353
       ]
     ],
     "translation": "Invitér"
@@ -7290,7 +7290,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        273
+        278
       ]
     ],
     "translation": ""
@@ -7302,7 +7302,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        213
+        218
       ]
     ],
     "translation": "Invitationslink kopieret"
@@ -7314,7 +7314,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        214
+        219
       ]
     ],
     "translation": "Invitationslink kopieret til udklipsholderen"
@@ -7342,7 +7342,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        134
+        139
       ]
     ],
     "translation": "Invitationslinks kræver et Team- eller Pro-abonnement. Opgrader dit arbejdsområde."
@@ -7358,7 +7358,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        358
+        363
       ]
     ],
     "translation": "Invitér medlem"
@@ -7383,7 +7383,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        321
+        326
       ]
     ],
     "translation": ""
@@ -8230,7 +8230,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        234
+        242
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -8246,7 +8246,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        274
+        282
       ]
     ],
     "translation": ""
@@ -8298,7 +8298,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        297
+        305
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -8318,7 +8318,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        292
+        300
       ]
     ],
     "translation": "Medlemmer | {0}"
@@ -8382,7 +8382,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        173
+        178
       ]
     ],
     "translation": "månedlig fakturering"
@@ -9222,7 +9222,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        83
+        91
       ]
     ],
     "translation": "Når du sletter dit arbejdsområde, kan du ikke gå tilbage. Denne handling kan ikke fortrydes."
@@ -9238,6 +9238,18 @@
       ]
     ],
     "translation": ""
+  },
+  "1LuqJC": {
+    "message": "Only the workspace's owner can delete it.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/WorkspaceSettings.tsx",
+        90
+      ]
+    ],
+    "translation": "Kun ejeren af arbejdsområdet kan slette det."
   },
   "69b7aE": {
     "message": "Open command menu",
@@ -9430,6 +9442,18 @@
     "translation": "Ej dine data",
     "obsolete": true
   },
+  "LtI9AS": {
+    "message": "Owner",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/members/index.tsx",
+        221
+      ]
+    ],
+    "translation": "Ejer"
+  },
   "8F1i42": {
     "message": "Page not found",
     "placeholders": {},
@@ -9573,7 +9597,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        242
+        250
       ]
     ],
     "translation": "Sat på pause"
@@ -9609,7 +9633,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        242
+        250
       ]
     ],
     "translation": "Afventer"
@@ -10037,7 +10061,7 @@
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        79
+        80
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -10169,7 +10193,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        117
+        122
       ],
       [
         "src/views/members/index.tsx",
@@ -10209,7 +10233,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        85
+        86
       ],
       [
         "src/views/settings/PermissionsSettings.tsx",
@@ -10233,11 +10257,11 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        140
+        145
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        156
+        161
       ]
     ],
     "translation": "Prøv igen senere."
@@ -10395,11 +10419,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        297
+        302
       ],
       [
         "src/views/members/index.tsx",
-        322
+        330
       ]
     ],
     "translation": "Pro-abonnement"
@@ -10411,7 +10435,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        309
+        314
       ]
     ],
     "translation": "Pro-abonnement ∞"
@@ -10720,7 +10744,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        265
+        273
       ]
     ],
     "translation": "Fjern medlem"
@@ -11036,7 +11060,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        367
+        375
       ]
     ],
     "translation": "Rolle"
@@ -11242,7 +11266,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        110
+        115
       ]
     ],
     "translation": "Grænsen for pladser er nået"
@@ -11254,11 +11278,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        300
+        305
       ],
       [
         "src/views/members/index.tsx",
-        333
+        341
       ]
     ],
     "translation": "pladser"
@@ -11738,7 +11762,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        34
+        39
       ]
     ],
     "translation": "Indstillinger | Arbejdsområde"
@@ -12299,7 +12323,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        133
+        138
       ]
     ],
     "translation": "Abonnement påkrævet"
@@ -12421,15 +12445,15 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        297
+        302
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        309
+        314
       ],
       [
         "src/views/members/index.tsx",
-        324
+        332
       ]
     ],
     "translation": "Team-abonnement"
@@ -12964,7 +12988,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        141
+        142
       ]
     ],
     "translation": "Denne tavle-URL er allerede taget"
@@ -13124,7 +13148,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        132
+        133
       ]
     ],
     "translation": "Dette brugernavn til arbejdsområdet er allerede taget"
@@ -13847,7 +13871,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        78
+        79
       ]
     ],
     "translation": "Kunne ikke opdatere tavlens URL"
@@ -14288,7 +14312,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        332
+        340
       ]
     ],
     "translation": "Ubegrænset antal pladser"
@@ -14313,7 +14337,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        183
+        184
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -14329,7 +14353,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        161
+        160
       ]
     ],
     "translation": "Opdater"
@@ -14421,7 +14445,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        309
+        317
       ],
       [
         "src/views/onboarding/select-plan/index.tsx",
@@ -14551,7 +14575,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        44
+        45
       ]
     ],
     "translation": "URL må kun indeholde bogstaver, tal og bindestreger"
@@ -14579,7 +14603,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        42
+        43
       ]
     ],
     "translation": "URL må højst være 64 tegn"
@@ -14595,7 +14619,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        40
+        41
       ]
     ],
     "translation": "URL skal være mindst 3 tegn lang"
@@ -14635,7 +14659,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        361
+        369
       ]
     ],
     "translation": "Bruger"
@@ -14647,7 +14671,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        105
+        110
       ]
     ],
     "translation": "Brugeren er allerede medlem af dette arbejdsområde"
@@ -14996,7 +15020,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        60
+        65
       ]
     ],
     "translation": "Ugens startdag"
@@ -15171,7 +15195,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        53
+        58
       ]
     ],
     "translation": "Beskrivelse af arbejdsområde"
@@ -15259,7 +15283,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        38
+        43
       ]
     ],
     "translation": "Navn på arbejdsområde"
@@ -15335,7 +15359,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        69
+        70
       ]
     ],
     "translation": "Arbejdsområdets slug er opdateret"
@@ -15347,11 +15371,11 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        127
+        128
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        45
+        50
       ]
     ],
     "translation": "URL til arbejdsområde"
@@ -15686,7 +15710,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        111
+        116
       ]
     ],
     "translation": "Du har nået grænsen på {0} pladser. Opgrader dit abonnement for at tilføje flere medlemmer."
@@ -15988,7 +16012,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        70
+        71
       ]
     ],
     "translation": "Dit arbejdsområdes slug er blevet opdateret."

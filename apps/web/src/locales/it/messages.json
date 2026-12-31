@@ -309,11 +309,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        172
+        177
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        184
+        189
       ]
     ],
     "translation": "$10/mese"
@@ -325,7 +325,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        184
+        189
       ]
     ],
     "translation": "$8/mese"
@@ -822,7 +822,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        240
+        245
       ]
     ],
     "translation": "Aggiungi membro"
@@ -1032,7 +1032,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        312
+        317
       ]
     ],
     "translation": "L'aggiunta di un nuovo membro costerà {price} aggiuntivi ({billingType}) per postazione."
@@ -1064,7 +1064,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        233
+        241
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -1237,7 +1237,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        69
+        74
       ]
     ],
     "translation": "Consenti ai membri del workspace di vedere gli indirizzi email degli altri"
@@ -1333,7 +1333,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        287
+        292
       ]
     ],
     "translation": "Chiunque abbia questo link può unirsi al tuo workspace"
@@ -1916,7 +1916,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        185
+        190
       ]
     ],
     "translation": "fatturato annualmente"
@@ -1928,7 +1928,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        185
+        190
       ]
     ],
     "translation": "fatturato mensilmente"
@@ -2217,7 +2217,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        51
+        52
       ]
     ],
     "translation": "L'URL della board può contenere solo lettere, numeri e trattini"
@@ -2229,7 +2229,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        49
+        50
       ]
     ],
     "translation": "L'URL della board non può superare i 60 caratteri"
@@ -2257,7 +2257,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        47
+        48
       ]
     ],
     "translation": "L'URL della bacheca è obbligatorio"
@@ -3312,7 +3312,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        349
+        354
       ],
       [
         "src/views/settings/BillingSettings.tsx",
@@ -3909,7 +3909,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        283
+        288
       ]
     ],
     "translation": "Copiato"
@@ -3921,7 +3921,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        283
+        288
       ]
     ],
     "translation": "Copia"
@@ -4125,7 +4125,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        333
+        338
       ]
     ],
     "translation": "Crea link di invito"
@@ -4571,7 +4571,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        333
+        338
       ]
     ],
     "translation": "Disattiva link di invito"
@@ -4768,11 +4768,11 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        82
+        87
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        91
+        100
       ]
     ],
     "translation": "Elimina workspace"
@@ -5275,7 +5275,7 @@
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        121
+        122
       ]
     ],
     "translation": "Modifica URL bacheca"
@@ -5319,7 +5319,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        256
+        264
       ]
     ],
     "translation": "Modifica permessi"
@@ -5343,7 +5343,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        169
+        170
       ]
     ],
     "translation": "Modifica URL workspace"
@@ -5391,7 +5391,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        255
+        260
       ],
       [
         "src/views/settings/AccountSettings.tsx",
@@ -5435,7 +5435,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        68
+        73
       ]
     ],
     "translation": "Visibilità email"
@@ -5624,7 +5624,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        219
+        224
       ]
     ],
     "translation": "Errore"
@@ -5660,7 +5660,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        139
+        144
       ]
     ],
     "translation": "Errore durante la creazione del link di invito"
@@ -5672,7 +5672,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        155
+        160
       ]
     ],
     "translation": "Errore durante la disattivazione del link di invito"
@@ -5744,11 +5744,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        104
+        109
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        116
+        121
       ]
     ],
     "translation": "Errore durante l'invito del membro"
@@ -5808,7 +5808,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        84
+        85
       ]
     ],
     "translation": "Errore durante l'aggiornamento dell'URL dello workspace"
@@ -5952,7 +5952,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        220
+        225
       ]
     ],
     "translation": "Impossibile copiare il link di invito"
@@ -6383,11 +6383,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        318
+        323
       ],
       [
         "src/views/members/index.tsx",
-        325
+        333
       ]
     ],
     "translation": "Piano gratuito"
@@ -6808,7 +6808,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        235
+        243
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -7306,7 +7306,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        57
+        62
       ]
     ],
     "translation": "Indirizzo email non valido"
@@ -7330,7 +7330,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        345
+        353
       ]
     ],
     "translation": "Invita"
@@ -7342,7 +7342,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        273
+        278
       ]
     ],
     "translation": "Link di invito"
@@ -7354,7 +7354,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        213
+        218
       ]
     ],
     "translation": "Link di invito copiato"
@@ -7366,7 +7366,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        214
+        219
       ]
     ],
     "translation": "Link di invito copiato negli appunti"
@@ -7394,7 +7394,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        134
+        139
       ]
     ],
     "translation": "I link di invito richiedono un abbonamento Team o Pro. Aggiorna il tuo workspace."
@@ -7410,7 +7410,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        358
+        363
       ]
     ],
     "translation": "Invita membro"
@@ -7435,7 +7435,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        321
+        326
       ]
     ],
     "translation": "Invitare membri richiede un piano Team. Verrai reindirizzato per aggiornare il tuo workspace."
@@ -8308,7 +8308,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        234
+        242
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -8324,7 +8324,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        274
+        282
       ]
     ],
     "translation": "Opzioni membro"
@@ -8376,7 +8376,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        297
+        305
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -8396,7 +8396,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        292
+        300
       ]
     ],
     "translation": "Membri | {0}"
@@ -8460,7 +8460,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        173
+        178
       ]
     ],
     "translation": "fatturazione mensile"
@@ -9300,7 +9300,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        83
+        91
       ]
     ],
     "translation": "Una volta eliminato il tuo workspace, non si può tornare indietro. Questa azione non può essere annullata."
@@ -9316,6 +9316,18 @@
       ]
     ],
     "translation": "Una delle tue bacheche"
+  },
+  "1LuqJC": {
+    "message": "Only the workspace's owner can delete it.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/WorkspaceSettings.tsx",
+        90
+      ]
+    ],
+    "translation": "Solo il proprietario del workspace può eliminarlo."
   },
   "69b7aE": {
     "message": "Open command menu",
@@ -9508,6 +9520,18 @@
     "translation": "Possiedi i tuoi dati",
     "obsolete": true
   },
+  "LtI9AS": {
+    "message": "Owner",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/members/index.tsx",
+        221
+      ]
+    ],
+    "translation": "Proprietario"
+  },
   "8F1i42": {
     "message": "Page not found",
     "placeholders": {},
@@ -9651,7 +9675,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        242
+        250
       ]
     ],
     "translation": "In pausa"
@@ -9687,7 +9711,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        242
+        250
       ]
     ],
     "translation": "In attesa"
@@ -10115,7 +10139,7 @@
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        79
+        80
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -10247,7 +10271,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        117
+        122
       ],
       [
         "src/views/members/index.tsx",
@@ -10287,7 +10311,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        85
+        86
       ],
       [
         "src/views/settings/PermissionsSettings.tsx",
@@ -10311,11 +10335,11 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        140
+        145
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        156
+        161
       ]
     ],
     "translation": "Riprova più tardi."
@@ -10473,11 +10497,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        297
+        302
       ],
       [
         "src/views/members/index.tsx",
-        322
+        330
       ]
     ],
     "translation": "Piano Pro"
@@ -10489,7 +10513,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        309
+        314
       ]
     ],
     "translation": "Piano Pro ∞"
@@ -10798,7 +10822,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        265
+        273
       ]
     ],
     "translation": "Rimuovi membro"
@@ -11114,7 +11138,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        367
+        375
       ]
     ],
     "translation": "Ruolo"
@@ -11320,7 +11344,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        110
+        115
       ]
     ],
     "translation": "Limite di posti raggiunto"
@@ -11332,11 +11356,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        300
+        305
       ],
       [
         "src/views/members/index.tsx",
-        333
+        341
       ]
     ],
     "translation": "posti"
@@ -11816,7 +11840,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        34
+        39
       ]
     ],
     "translation": "Impostazioni | Workspace"
@@ -12377,7 +12401,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        133
+        138
       ]
     ],
     "translation": "Abbonamento richiesto"
@@ -12499,15 +12523,15 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        297
+        302
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        309
+        314
       ],
       [
         "src/views/members/index.tsx",
-        324
+        332
       ]
     ],
     "translation": "Piano team"
@@ -13042,7 +13066,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        141
+        142
       ]
     ],
     "translation": "Questo URL della bacheca è già stato utilizzato"
@@ -13202,7 +13226,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        132
+        133
       ]
     ],
     "translation": "Questo nome utente dello workspace è già stato utilizzato"
@@ -13925,7 +13949,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        78
+        79
       ]
     ],
     "translation": "Impossibile aggiornare l'URL della board"
@@ -14366,7 +14390,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        332
+        340
       ]
     ],
     "translation": "Posti illimitati"
@@ -14408,7 +14432,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        183
+        184
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -14424,7 +14448,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        161
+        160
       ]
     ],
     "translation": "Aggiorna"
@@ -14516,7 +14540,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        309
+        317
       ],
       [
         "src/views/onboarding/select-plan/index.tsx",
@@ -14646,7 +14670,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        44
+        45
       ]
     ],
     "translation": "L'URL può contenere solo lettere, numeri e trattini"
@@ -14674,7 +14698,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        42
+        43
       ]
     ],
     "translation": "L'URL non può superare i 64 caratteri"
@@ -14690,7 +14714,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        40
+        41
       ]
     ],
     "translation": "L'URL deve contenere almeno 3 caratteri"
@@ -14730,7 +14754,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        361
+        369
       ]
     ],
     "translation": "Utente"
@@ -14742,7 +14766,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        105
+        110
       ]
     ],
     "translation": "L'utente è già membro di questo workspace"
@@ -15104,7 +15128,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        60
+        65
       ]
     ],
     "translation": "Giorno di inizio settimana"
@@ -15292,7 +15316,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        53
+        58
       ]
     ],
     "translation": "Descrizione workspace"
@@ -15380,7 +15404,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        38
+        43
       ]
     ],
     "translation": "Nome workspace"
@@ -15456,7 +15480,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        69
+        70
       ]
     ],
     "translation": "Slug del workspace aggiornato"
@@ -15468,11 +15492,11 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        127
+        128
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        45
+        50
       ]
     ],
     "translation": "URL del workspace"
@@ -15833,7 +15857,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        111
+        116
       ]
     ],
     "translation": "Hai raggiunto il limite di {0} posti. Aggiorna il tuo piano per aggiungere altri membri."
@@ -16148,7 +16172,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        70
+        71
       ]
     ],
     "translation": "Lo slug del tuo workspace è stato aggiornato."

@@ -309,11 +309,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        172
+        177
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        184
+        189
       ]
     ],
     "translation": "$10/месяц"
@@ -325,7 +325,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        184
+        189
       ]
     ],
     "translation": "$8/месяц"
@@ -822,7 +822,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        240
+        245
       ]
     ],
     "translation": "Добавить участника"
@@ -1032,7 +1032,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        312
+        317
       ]
     ],
     "translation": "Добавление нового участника будет стоить дополнительно {price} ({billingType}) за место."
@@ -1064,7 +1064,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        233
+        241
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -1237,7 +1237,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        69
+        74
       ]
     ],
     "translation": "Разрешить участникам рабочего пространства видеть электронные адреса друг друга"
@@ -1333,7 +1333,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        287
+        292
       ]
     ],
     "translation": "Любой, у кого есть эта ссылка, может присоединиться к вашему рабочему пространству"
@@ -1916,7 +1916,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        185
+        190
       ]
     ],
     "translation": "оплата ежегодно"
@@ -1928,7 +1928,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        185
+        190
       ]
     ],
     "translation": "оплата ежемесячно"
@@ -2217,7 +2217,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        51
+        52
       ]
     ],
     "translation": "URL доски может содержать только буквы, цифры и дефисы"
@@ -2229,7 +2229,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        49
+        50
       ]
     ],
     "translation": "URL доски не может превышать 60 символов"
@@ -2257,7 +2257,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        47
+        48
       ]
     ],
     "translation": "Необходимо указать URL доски"
@@ -3312,7 +3312,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        349
+        354
       ],
       [
         "src/views/settings/BillingSettings.tsx",
@@ -3909,7 +3909,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        283
+        288
       ]
     ],
     "translation": "Скопировано"
@@ -3921,7 +3921,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        283
+        288
       ]
     ],
     "translation": "Копировать"
@@ -4125,7 +4125,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        333
+        338
       ]
     ],
     "translation": "Создать пригласительную ссылку"
@@ -4571,7 +4571,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        333
+        338
       ]
     ],
     "translation": "Деактивировать ссылку-приглашение"
@@ -4768,11 +4768,11 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        82
+        87
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        91
+        100
       ]
     ],
     "translation": "Удалить рабочее пространство"
@@ -5275,7 +5275,7 @@
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        121
+        122
       ]
     ],
     "translation": "Изменить URL доски"
@@ -5319,7 +5319,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        256
+        264
       ]
     ],
     "translation": "Изменить права доступа"
@@ -5343,7 +5343,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        169
+        170
       ]
     ],
     "translation": "Изменить URL рабочего пространства"
@@ -5391,7 +5391,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        255
+        260
       ],
       [
         "src/views/settings/AccountSettings.tsx",
@@ -5435,7 +5435,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        68
+        73
       ]
     ],
     "translation": "Видимость email"
@@ -5624,7 +5624,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        219
+        224
       ]
     ],
     "translation": "Ошибка"
@@ -5660,7 +5660,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        139
+        144
       ]
     ],
     "translation": "Ошибка при создании ссылки-приглашения"
@@ -5672,7 +5672,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        155
+        160
       ]
     ],
     "translation": "Ошибка при деактивации ссылки-приглашения"
@@ -5744,11 +5744,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        104
+        109
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        116
+        121
       ]
     ],
     "translation": "Ошибка при приглашении участника"
@@ -5808,7 +5808,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        84
+        85
       ]
     ],
     "translation": "Ошибка при обновлении URL рабочего пространства"
@@ -5952,7 +5952,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        220
+        225
       ]
     ],
     "translation": "Не удалось скопировать ссылку-приглашение"
@@ -6383,11 +6383,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        318
+        323
       ],
       [
         "src/views/members/index.tsx",
-        325
+        333
       ]
     ],
     "translation": "Бесплатный тариф"
@@ -6808,7 +6808,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        235
+        243
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -7306,7 +7306,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        57
+        62
       ]
     ],
     "translation": "Недействительный адрес электронной почты"
@@ -7330,7 +7330,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        345
+        353
       ]
     ],
     "translation": "Пригласить"
@@ -7342,7 +7342,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        273
+        278
       ]
     ],
     "translation": "Ссылка-приглашение"
@@ -7354,7 +7354,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        213
+        218
       ]
     ],
     "translation": "Ссылка-приглашение скопирована"
@@ -7366,7 +7366,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        214
+        219
       ]
     ],
     "translation": "Ссылка-приглашение скопирована в буфер обмена"
@@ -7394,7 +7394,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        134
+        139
       ]
     ],
     "translation": "Ссылки-приглашения доступны только с подпиской Team или Pro. Пожалуйста, обновите тариф вашего рабочего пространства."
@@ -7410,7 +7410,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        358
+        363
       ]
     ],
     "translation": "Пригласить участника"
@@ -7435,7 +7435,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        321
+        326
       ]
     ],
     "translation": "Приглашение участников требует тарифного плана Team. Вы будете перенаправлены для обновления вашего рабочего пространства."
@@ -8308,7 +8308,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        234
+        242
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -8324,7 +8324,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        274
+        282
       ]
     ],
     "translation": "Параметры участника"
@@ -8376,7 +8376,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        297
+        305
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -8396,7 +8396,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        292
+        300
       ]
     ],
     "translation": "Участники | {0}"
@@ -8460,7 +8460,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        173
+        178
       ]
     ],
     "translation": "ежемесячная оплата"
@@ -9300,7 +9300,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        83
+        91
       ]
     ],
     "translation": "После удаления рабочего пространства возврата не будет. Это действие необратимо."
@@ -9316,6 +9316,18 @@
       ]
     ],
     "translation": "Одна из ваших досок"
+  },
+  "1LuqJC": {
+    "message": "Only the workspace's owner can delete it.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/WorkspaceSettings.tsx",
+        90
+      ]
+    ],
+    "translation": "Удалить рабочее пространство может только его владелец."
   },
   "69b7aE": {
     "message": "Open command menu",
@@ -9508,6 +9520,18 @@
     "translation": "Владейте своими данными",
     "obsolete": true
   },
+  "LtI9AS": {
+    "message": "Owner",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/members/index.tsx",
+        221
+      ]
+    ],
+    "translation": "Владелец"
+  },
   "8F1i42": {
     "message": "Page not found",
     "placeholders": {},
@@ -9651,7 +9675,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        242
+        250
       ]
     ],
     "translation": "Приостановлено"
@@ -9687,7 +9711,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        242
+        250
       ]
     ],
     "translation": "В ожидании"
@@ -10115,7 +10139,7 @@
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        79
+        80
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -10247,7 +10271,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        117
+        122
       ],
       [
         "src/views/members/index.tsx",
@@ -10287,7 +10311,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        85
+        86
       ],
       [
         "src/views/settings/PermissionsSettings.tsx",
@@ -10311,11 +10335,11 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        140
+        145
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        156
+        161
       ]
     ],
     "translation": "Пожалуйста, попробуйте позже."
@@ -10473,11 +10497,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        297
+        302
       ],
       [
         "src/views/members/index.tsx",
-        322
+        330
       ]
     ],
     "translation": "Тариф Pro"
@@ -10489,7 +10513,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        309
+        314
       ]
     ],
     "translation": "Тариф Pro ∞"
@@ -10798,7 +10822,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        265
+        273
       ]
     ],
     "translation": "Удалить участника"
@@ -11114,7 +11138,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        367
+        375
       ]
     ],
     "translation": "Роль"
@@ -11320,7 +11344,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        110
+        115
       ]
     ],
     "translation": "Достигнут лимит мест"
@@ -11332,11 +11356,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        300
+        305
       ],
       [
         "src/views/members/index.tsx",
-        333
+        341
       ]
     ],
     "translation": "мест"
@@ -11816,7 +11840,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        34
+        39
       ]
     ],
     "translation": "Настройки | Рабочее пространство"
@@ -12377,7 +12401,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        133
+        138
       ]
     ],
     "translation": "Требуется подписка"
@@ -12499,15 +12523,15 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        297
+        302
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        309
+        314
       ],
       [
         "src/views/members/index.tsx",
-        324
+        332
       ]
     ],
     "translation": "Тариф для команды"
@@ -13042,7 +13066,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        141
+        142
       ]
     ],
     "translation": "Этот URL доски уже занят"
@@ -13202,7 +13226,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        132
+        133
       ]
     ],
     "translation": "Это имя пользователя рабочей области уже занято"
@@ -13925,7 +13949,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        78
+        79
       ]
     ],
     "translation": "Не удалось обновить URL доски"
@@ -14366,7 +14390,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        332
+        340
       ]
     ],
     "translation": "Неограниченное количество мест"
@@ -14408,7 +14432,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        183
+        184
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -14424,7 +14448,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        161
+        160
       ]
     ],
     "translation": "Обновить"
@@ -14516,7 +14540,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        309
+        317
       ],
       [
         "src/views/onboarding/select-plan/index.tsx",
@@ -14646,7 +14670,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        44
+        45
       ]
     ],
     "translation": "URL может содержать только буквы, цифры и дефисы"
@@ -14674,7 +14698,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        42
+        43
       ]
     ],
     "translation": "URL не может превышать 64 символа"
@@ -14690,7 +14714,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        40
+        41
       ]
     ],
     "translation": "URL должен содержать не менее 3 символов"
@@ -14730,7 +14754,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        361
+        369
       ]
     ],
     "translation": "Пользователь"
@@ -14742,7 +14766,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        105
+        110
       ]
     ],
     "translation": "Пользователь уже является участником этого рабочего пространства"
@@ -15104,7 +15128,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        60
+        65
       ]
     ],
     "translation": "День начала недели"
@@ -15292,7 +15316,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        53
+        58
       ]
     ],
     "translation": "Описание рабочего пространства"
@@ -15380,7 +15404,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        38
+        43
       ]
     ],
     "translation": "Название рабочего пространства"
@@ -15456,7 +15480,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        69
+        70
       ]
     ],
     "translation": "Слаг рабочего пространства обновлён"
@@ -15468,11 +15492,11 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        127
+        128
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        45
+        50
       ]
     ],
     "translation": "URL рабочего пространства"
@@ -15833,7 +15857,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        111
+        116
       ]
     ],
     "translation": "Вы достигли лимита в {0} мест. Пожалуйста, обновите тарифный план, чтобы добавить больше участников."
@@ -16148,7 +16172,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        70
+        71
       ]
     ],
     "translation": "Слаг вашего рабочего пространства был обновлён."

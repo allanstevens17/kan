@@ -10,6 +10,7 @@ import * as permissionRepo from "@kan/db/repository/permission.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 import {
   assertCanManageMember,
+  assertNotOwner,
   assertPermission,
   getMemberEffectivePermissions,
   getUserPermissions,
@@ -138,6 +139,7 @@ export class PermissionService {
     );
 
     await assertCanManageMember(db, input.userId, workspace.id, member.id);
+    assertNotOwner(workspace, member, input.userId);
 
     await permissionRepo.revokePermission(db, member.id, input.permission);
 

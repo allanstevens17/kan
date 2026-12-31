@@ -658,7 +658,7 @@ describe("MemberService.updateRole", () => {
       userId: "user_1",
     });
 
-    expect(result).toEqual(presented);
+    expect(result).toEqual({ ...presented, isOwner: false });
     expect(updateRole).toHaveBeenCalledWith(
       expect.anything(),
       expect.objectContaining({ memberId: 5, role: "admin", roleId: 3 }),
@@ -719,5 +719,47 @@ describe("MemberService.updateRole", () => {
       1,
       "guest",
     );
+  });
+});
+
+describe("MemberService and the workspace's owner", () => {
+  beforeEach(() => {
+    vi.spyOn(workspaceRepo, "getByPublicId").mockResolvedValue({
+      ...workspace,
+      createdBy: "user_owner",
+    } as never);
+    vi.spyOn(memberRepo, "getByPublicId").mockResolvedValue({
+      id: 5,
+      workspaceId: 1,
+      userId: "user_owner",
+      status: "active",
+    } as never);
+  });
+
+  it("won't let another admin remove them", async () => {
+    const softDelete = vi.spyOn(memberRepo, "softDelete");
+
+    await expect(
+      service.delete({
+        workspacePublicId: "workspace_12345",
+        memberPublicId: "member_12345",
+        userId: "user_1",
+      }),
+    ).rejects.toMatchObject({ status: 403 });
+    expect(softDelete).not.toHaveBeenCalled();
+  });
+
+  it("won't let another admin change their role", async () => {
+    const updateRole = vi.spyOn(memberRepo, "updateRole");
+
+    await expect(
+      service.updateRole({
+        workspacePublicId: "workspace_12345",
+        memberPublicId: "member_12345",
+        role: "guest",
+        userId: "user_1",
+      }),
+    ).rejects.toMatchObject({ status: 403 });
+    expect(updateRole).not.toHaveBeenCalled();
   });
 });

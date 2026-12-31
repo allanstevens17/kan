@@ -5,8 +5,10 @@ import * as permissionRepo from "@kan/db/repository/permission.repo";
 
 import {
   assertCanDelete,
+  assertCanDeleteWorkspace,
   assertCanEdit,
   assertContainedDeletesNotRevoked,
+  assertNotOwner,
   filterBoardAssignable,
 } from "./permissions";
 
@@ -62,14 +64,12 @@ describe("creator rule for delete and edit", () => {
       publicId: "member_42",
       role,
       roleId: null,
-    } as never);
+    });
 
   const withOverride = (granted: boolean | null) =>
     vi
       .mocked(permissionRepo.getMemberPermissionOverride)
-      .mockResolvedValue(
-        (granted === null ? undefined : { granted }) as never,
-      );
+      .mockResolvedValue((granted === null ? undefined : { granted }) as never);
 
   beforeEach(() => vi.clearAllMocks());
 
@@ -137,9 +137,7 @@ describe("creator rule for delete and edit", () => {
   });
 
   it("gives a creator nothing once they are no longer an active member", async () => {
-    vi.mocked(permissionRepo.getMemberWithRole).mockResolvedValue(
-      undefined as never,
-    );
+    vi.mocked(permissionRepo.getMemberWithRole).mockResolvedValue(undefined);
     withOverride(null);
 
     await expect(
@@ -156,18 +154,25 @@ describe("creator rule for delete and edit", () => {
 describe("assertContainedDeletesNotRevoked", () => {
   beforeEach(() => vi.clearAllMocks());
 
-  const member = { id: 42, publicId: "member_42", role: "member", roleId: null };
+  const member = {
+    id: 42,
+    publicId: "member_42",
+    role: "member",
+    roleId: null,
+  };
 
   it("refuses when one of the contained deletes was revoked by name", async () => {
     vi.mocked(permissionRepo.getMemberWithRole).mockResolvedValue(
       member as never,
     );
-    vi.mocked(permissionRepo.getMemberPermissionOverride).mockImplementation(
-      ((_db: unknown, _memberId: number, permission: string) =>
-        Promise.resolve(
-          permission === "card:delete" ? { granted: false } : undefined,
-        )) as never,
-    );
+    vi.mocked(permissionRepo.getMemberPermissionOverride).mockImplementation(((
+      _db: unknown,
+      _memberId: number,
+      permission: string,
+    ) =>
+      Promise.resolve(
+        permission === "card:delete" ? { granted: false } : undefined,
+      )) as never);
 
     await expect(
       assertContainedDeletesNotRevoked(db, "user_me", 7, [
@@ -182,7 +187,7 @@ describe("assertContainedDeletesNotRevoked", () => {
       member as never,
     );
     vi.mocked(permissionRepo.getMemberPermissionOverride).mockResolvedValue(
-      undefined as never,
+      undefined,
     );
 
     await expect(
@@ -191,5 +196,72 @@ describe("assertContainedDeletesNotRevoked", () => {
         "card:delete",
       ]),
     ).resolves.toBeUndefined();
+  });
+});
+
+// Fork behaviour: the person who created a workspace is its owner.
+describe("workspace owner", () => {
+  const workspace = { id: 7, createdBy: "user_owner" };
+
+  const activeMembers = (...userIds: string[]) =>
+    vi
+      .mocked(permissionRepo.getMemberWithRole)
+      .mockImplementation(
+        (_db, userId) =>
+          Promise.resolve(
+            userIds.includes(userId)
+              ? { id: 1, publicId: "member_1", role: "admin", roleId: null }
+              : undefined,
+          ) as never,
+      );
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(permissionRepo.getMemberPermissionOverride).mockResolvedValue(
+      undefined,
+    );
+  });
+
+  it("can't be changed by another admin", () => {
+    expect(() =>
+      assertNotOwner(workspace, { userId: "user_owner" }, "user_admin"),
+    ).toThrow("You can't change the workspace's owner");
+  });
+
+  it("can still change their own membership", () => {
+    expect(() =>
+      assertNotOwner(workspace, { userId: "user_owner" }, "user_owner"),
+    ).not.toThrow();
+  });
+
+  it("doesn't protect anyone else, or pending invites", () => {
+    expect(() =>
+      assertNotOwner(workspace, { userId: "user_admin" }, "user_owner"),
+    ).not.toThrow();
+    expect(() =>
+      assertNotOwner({ createdBy: null }, { userId: null }, "user_admin"),
+    ).not.toThrow();
+  });
+
+  it("is the only one who can delete the workspace", async () => {
+    activeMembers("user_owner", "user_admin");
+
+    await expect(
+      assertCanDeleteWorkspace(db, "user_owner", workspace),
+    ).resolves.toBeUndefined();
+    await expect(
+      assertCanDeleteWorkspace(db, "user_admin", workspace),
+    ).rejects.toMatchObject({ status: 403 });
+  });
+
+  it("gives that up by leaving", async () => {
+    activeMembers("user_admin");
+
+    await expect(
+      assertCanDeleteWorkspace(db, "user_admin", workspace),
+    ).resolves.toBeUndefined();
+    await expect(
+      assertCanDeleteWorkspace(db, "user_owner", workspace),
+    ).rejects.toMatchObject({ status: 403 });
   });
 });

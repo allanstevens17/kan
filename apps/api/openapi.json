@@ -9092,6 +9092,10 @@
           "role": {
             "type": "string"
           },
+          "isOwner": {
+            "type": "boolean",
+            "description": "Whether this person created the workspace. Other admins can't remove, demote or restrict them."
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -9136,6 +9140,7 @@
         "required": [
           "publicId",
           "role",
+          "isOwner",
           "status",
           "createdAt",
           "user"
@@ -9878,6 +9883,10 @@
                 "role": {
                   "type": "string"
                 },
+                "isOwner": {
+                  "type": "boolean",
+                  "description": "Whether this person created the workspace. Other admins can't remove, demote or restrict them."
+                },
                 "status": {
                   "type": "string",
                   "enum": [
@@ -9922,6 +9931,7 @@
               "required": [
                 "publicId",
                 "role",
+                "isOwner",
                 "status",
                 "createdAt",
                 "user"
@@ -10010,6 +10020,10 @@
                 "role": {
                   "type": "string"
                 },
+                "isOwner": {
+                  "type": "boolean",
+                  "description": "Whether this person created the workspace. Other admins can't remove, demote or restrict them."
+                },
                 "status": {
                   "type": "string",
                   "enum": [
@@ -10054,6 +10068,7 @@
               "required": [
                 "publicId",
                 "role",
+                "isOwner",
                 "status",
                 "createdAt",
                 "user"

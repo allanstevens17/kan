@@ -1595,6 +1595,8 @@ export interface WorkspaceMemberDetailDtoOutput {
   publicId: string;
   email?: string;
   role: string;
+  /** Whether this person created the workspace. Other admins can't remove, demote or restrict them. */
+  isOwner: boolean;
   status: WorkspaceMemberDetailDtoOutputStatus;
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
   createdAt: string;
@@ -1972,6 +1974,8 @@ export type WorkspaceDetailResponseDtoOutputMembersItem = {
   publicId: string;
   email?: string;
   role: string;
+  /** Whether this person created the workspace. Other admins can't remove, demote or restrict them. */
+  isOwner: boolean;
   status: WorkspaceDetailResponseDtoOutputMembersItemStatus;
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
   createdAt: string;
@@ -2042,6 +2046,8 @@ export type WorkspaceMemberListResponseDtoOutputResultsItem = {
   publicId: string;
   email?: string;
   role: string;
+  /** Whether this person created the workspace. Other admins can't remove, demote or restrict them. */
+  isOwner: boolean;
   status: WorkspaceMemberListResponseDtoOutputResultsItemStatus;
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
   createdAt: string;

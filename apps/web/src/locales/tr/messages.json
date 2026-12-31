@@ -367,11 +367,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        172
+        177
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        184
+        189
       ]
     ],
     "translation": "$10/ay"
@@ -383,7 +383,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        184
+        189
       ]
     ],
     "translation": "$8/ay"
@@ -949,7 +949,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        240
+        245
       ]
     ],
     "translation": "Üye ekle"
@@ -1159,7 +1159,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        312
+        317
       ]
     ],
     "translation": "Yeni bir üye eklemek, kullanıcı başına ek {price} ({billingType}) ücrete tabidir."
@@ -1191,7 +1191,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        233
+        241
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -1351,7 +1351,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        69
+        74
       ]
     ],
     "translation": "Çalışma alanı üyelerinin birbirlerinin e-posta adreslerini görmesine izin ver"
@@ -1447,7 +1447,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        287
+        292
       ]
     ],
     "translation": "Bu bağlantıya sahip herkes çalışma alanınıza katılabilir"
@@ -1991,7 +1991,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        185
+        190
       ]
     ],
     "translation": "yıllık faturalandırılır"
@@ -2003,7 +2003,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        185
+        190
       ]
     ],
     "translation": "aylık faturalandırılır"
@@ -2292,7 +2292,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        51
+        52
       ]
     ],
     "translation": "Pano URL'si yalnızca harf, rakam ve tire içerebilir"
@@ -2304,7 +2304,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        49
+        50
       ]
     ],
     "translation": "Pano URL'si 60 karakteri aşamaz"
@@ -2332,7 +2332,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        47
+        48
       ]
     ],
     "translation": "Pano URL'si gereklidir"
@@ -3439,7 +3439,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        349
+        354
       ],
       [
         "src/views/settings/BillingSettings.tsx",
@@ -3997,7 +3997,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        283
+        288
       ]
     ],
     "translation": "Kopyalandı"
@@ -4009,7 +4009,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        283
+        288
       ]
     ],
     "translation": "Kopyala"
@@ -4213,7 +4213,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        333
+        338
       ]
     ],
     "translation": "Davet bağlantısı oluştur"
@@ -4603,7 +4603,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        333
+        338
       ]
     ],
     "translation": "Davet bağlantısını devre dışı bırak"
@@ -4800,11 +4800,11 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        82
+        87
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        91
+        100
       ]
     ],
     "translation": "Çalışma alanını sil"
@@ -5320,7 +5320,7 @@
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        121
+        122
       ]
     ],
     "translation": "Pano URL'sini düzenle"
@@ -5364,7 +5364,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        256
+        264
       ]
     ],
     "translation": "İzinleri düzenle"
@@ -5388,7 +5388,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        169
+        170
       ]
     ],
     "translation": "Çalışma alanı URL'sini düzenle"
@@ -5436,7 +5436,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        255
+        260
       ],
       [
         "src/views/settings/AccountSettings.tsx",
@@ -5480,7 +5480,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        68
+        73
       ]
     ],
     "translation": "E-posta görünürlüğü"
@@ -5669,7 +5669,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        219
+        224
       ]
     ],
     "translation": "Hata"
@@ -5705,7 +5705,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        139
+        144
       ]
     ],
     "translation": "Davet bağlantısı oluşturulurken hata oluştu"
@@ -5717,7 +5717,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        155
+        160
       ]
     ],
     "translation": "Davet bağlantısı devre dışı bırakılırken hata oluştu"
@@ -5789,11 +5789,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        104
+        109
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        116
+        121
       ]
     ],
     "translation": "Üye davet edilirken hata oluştu"
@@ -5853,7 +5853,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        84
+        85
       ]
     ],
     "translation": "Çalışma alanı URL'si güncellenirken hata oluştu"
@@ -5958,7 +5958,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        220
+        225
       ]
     ],
     "translation": "Davet bağlantısı kopyalanamadı"
@@ -6389,11 +6389,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        318
+        323
       ],
       [
         "src/views/members/index.tsx",
-        325
+        333
       ]
     ],
     "translation": "Ücretsiz Plan"
@@ -6771,7 +6771,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        235
+        243
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -7273,7 +7273,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        57
+        62
       ]
     ],
     "translation": "Geçersiz e-posta adresi"
@@ -7297,7 +7297,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        345
+        353
       ]
     ],
     "translation": "Davet et"
@@ -7309,7 +7309,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        273
+        278
       ]
     ],
     "translation": "Davet bağlantısı"
@@ -7321,7 +7321,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        213
+        218
       ]
     ],
     "translation": "Davet bağlantısı kopyalandı"
@@ -7333,7 +7333,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        214
+        219
       ]
     ],
     "translation": "Davet bağlantısı kopyalandı"
@@ -7361,7 +7361,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        134
+        139
       ]
     ],
     "translation": "Davet bağlantıları için Team veya Pro aboneliği gerekir. Lütfen çalışma alanınızı yükseltin."
@@ -7377,7 +7377,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        358
+        363
       ]
     ],
     "translation": "Üye davet et"
@@ -7389,7 +7389,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        321
+        326
       ]
     ],
     "translation": "Üye davet etmek için Team planı gerekir. Çalışma alanınızı yükseltmek üzere yönlendirileceksiniz."
@@ -8392,7 +8392,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        234
+        242
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -8408,7 +8408,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        274
+        282
       ]
     ],
     "translation": "Üye seçenekleri"
@@ -8460,7 +8460,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        297
+        305
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -8480,7 +8480,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        292
+        300
       ]
     ],
     "translation": "Üyeler | {0}"
@@ -8544,7 +8544,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        173
+        178
       ]
     ],
     "translation": "aylık faturalandırma"
@@ -9371,7 +9371,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        83
+        91
       ]
     ],
     "translation": "Çalışma alanınızı sildiğinizde geri dönüş yoktur. Bu işlem geri alınamaz."
@@ -9387,6 +9387,18 @@
       ]
     ],
     "translation": "Panolarınızdan biri"
+  },
+  "1LuqJC": {
+    "message": "Only the workspace's owner can delete it.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/WorkspaceSettings.tsx",
+        90
+      ]
+    ],
+    "translation": "Çalışma alanını yalnızca sahibi silebilir."
   },
   "69b7aE": {
     "message": "Open command menu",
@@ -9565,6 +9577,18 @@
       ]
     ],
     "translation": "Geçersiz kılmalar temizlendi"
+  },
+  "LtI9AS": {
+    "message": "Owner",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/members/index.tsx",
+        221
+      ]
+    ],
+    "translation": "Sahip"
   },
   "GAD3Dx": {
     "message": "Özel alan adı",
@@ -9791,7 +9815,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        242
+        250
       ]
     ],
     "translation": "Duraklatıldı"
@@ -9827,7 +9851,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        242
+        250
       ]
     ],
     "translation": "Beklemede"
@@ -10255,7 +10279,7 @@
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        79
+        80
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -10387,7 +10411,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        117
+        122
       ],
       [
         "src/views/members/index.tsx",
@@ -10427,7 +10451,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        85
+        86
       ],
       [
         "src/views/settings/PermissionsSettings.tsx",
@@ -10451,11 +10475,11 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        140
+        145
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        156
+        161
       ]
     ],
     "translation": "Lütfen daha sonra tekrar deneyin."
@@ -10613,11 +10637,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        297
+        302
       ],
       [
         "src/views/members/index.tsx",
-        322
+        330
       ]
     ],
     "translation": "Pro Plan"
@@ -10629,7 +10653,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        309
+        314
       ]
     ],
     "translation": "Pro Plan ∞"
@@ -11003,7 +11027,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        265
+        273
       ]
     ],
     "translation": "Üyeyi kaldır"
@@ -11319,7 +11343,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        367
+        375
       ]
     ],
     "translation": "Rol"
@@ -11512,7 +11536,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        110
+        115
       ]
     ],
     "translation": "Kullanıcı sınırına ulaşıldı"
@@ -11524,11 +11548,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        300
+        305
       ],
       [
         "src/views/members/index.tsx",
-        333
+        341
       ]
     ],
     "translation": "kullanıcı"
@@ -11995,7 +12019,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        34
+        39
       ]
     ],
     "translation": "Ayarlar | Çalışma Alanı"
@@ -12552,7 +12576,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        133
+        138
       ]
     ],
     "translation": "Abonelik Gerekli"
@@ -12661,15 +12685,15 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        297
+        302
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        309
+        314
       ],
       [
         "src/views/members/index.tsx",
-        324
+        332
       ]
     ],
     "translation": "Team Planı"
@@ -13204,7 +13228,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        141
+        142
       ]
     ],
     "translation": "Bu pano URL'si zaten alınmış"
@@ -13364,7 +13388,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        132
+        133
       ]
     ],
     "translation": "Bu çalışma alanı kullanıcı adı zaten alınmış"
@@ -14113,7 +14137,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        78
+        79
       ]
     ],
     "translation": "Pano URL'si güncellenemedi"
@@ -14502,7 +14526,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        332
+        340
       ]
     ],
     "translation": "Sınırsız kullanıcı"
@@ -14514,7 +14538,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        183
+        184
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -14530,7 +14554,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        161
+        160
       ]
     ],
     "translation": "Güncelle"
@@ -14622,7 +14646,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        309
+        317
       ],
       [
         "src/views/onboarding/select-plan/index.tsx",
@@ -14726,7 +14750,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        44
+        45
       ]
     ],
     "translation": "URL yalnızca harf, rakam ve tire içerebilir"
@@ -14754,7 +14778,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        42
+        43
       ]
     ],
     "translation": "URL 64 karakteri aşamaz"
@@ -14770,7 +14794,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        40
+        41
       ]
     ],
     "translation": "URL en az 3 karakter uzunluğunda olmalıdır"
@@ -14810,7 +14834,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        361
+        369
       ]
     ],
     "translation": "Kullanıcı"
@@ -14822,7 +14846,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        105
+        110
       ]
     ],
     "translation": "Kullanıcı zaten bu çalışma alanının üyesi"
@@ -15180,7 +15204,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        60
+        65
       ]
     ],
     "translation": "Haftanın başlangıç günü"
@@ -15355,7 +15379,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        53
+        58
       ]
     ],
     "translation": "Çalışma alanı açıklaması"
@@ -15443,7 +15467,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        38
+        43
       ]
     ],
     "translation": "Çalışma alanı adı"
@@ -15519,7 +15543,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        69
+        70
       ]
     ],
     "translation": "Çalışma alanı slug'ı güncellendi"
@@ -15531,11 +15555,11 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        127
+        128
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        45
+        50
       ]
     ],
     "translation": "Çalışma alanı URL'si"
@@ -15870,7 +15894,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        111
+        116
       ]
     ],
     "translation": "{0} kullanıcı sınırınıza ulaştınız. Daha fazla üye eklemek için lütfen planınızı yükseltin."
@@ -16146,7 +16170,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        70
+        71
       ]
     ],
     "translation": "Çalışma alanı slug'ınız güncellendi."

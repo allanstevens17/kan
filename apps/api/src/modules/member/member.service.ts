@@ -17,6 +17,7 @@ import { createLogger } from "@kan/logger";
 import {
   assertCanManageMember,
   assertCanManageRole,
+  assertNotOwner,
   assertPermission,
 } from "@kan/server/utils/permissions";
 import {
@@ -169,6 +170,8 @@ export class MemberService {
         throw new NotFoundException(
           `Member with public ID ${input.memberPublicId} not found`,
         );
+      if (member.status === "active")
+        assertNotOwner(workspace, member, input.userId);
 
       // Older shared-link joins could leave a pending invitation for the same person.
       // Retire it when removing their active account so it cannot restore access.
@@ -443,6 +446,7 @@ export class MemberService {
 
     await assertCanManageMember(db, input.userId, workspace.id, member.id);
     await assertCanManageRole(db, input.userId, workspace.id, input.role);
+    assertNotOwner(workspace, member, input.userId);
 
     const workspaceRole = await permissionRepo.getRoleByWorkspaceIdAndName(
       db,

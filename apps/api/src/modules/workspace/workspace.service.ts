@@ -16,6 +16,7 @@ import * as workspaceSlugRepo from "@kan/db/repository/workspaceSlug.repo";
 import { createAvatarUrlResolver } from "@kan/server/utils/avatarUrls";
 import {
   assertBoardAccess,
+  assertCanDeleteWorkspace,
   assertPermission,
   filterBoardAssignable,
   isWorkspaceAdmin,
@@ -50,6 +51,7 @@ export async function presentMembers(
   const members = await Promise.all(
     workspace.members.map(async (member) => ({
       ...member,
+      isOwner: !!member.user && member.user.id === workspace.createdBy,
       createdAt: member.createdAt.toISOString(),
       user: member.user?.image
         ? { ...member.user, image: await resolveAvatarUrl(member.user.image) }
@@ -353,7 +355,7 @@ export class WorkspaceService {
       `Workspace not found`,
     );
 
-    await assertPermission(db, input.userId, workspace.id, "workspace:delete");
+    await assertCanDeleteWorkspace(db, input.userId, workspace);
 
     if (isCloudEnv()) {
       const subs = await subscriptionRepo.getByReferenceId(

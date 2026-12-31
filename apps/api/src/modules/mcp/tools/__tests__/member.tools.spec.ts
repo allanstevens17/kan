@@ -75,6 +75,7 @@ describe("MemberTools", () => {
     const updated = {
       publicId: "member_12345",
       role: "admin",
+      isOwner: false,
       status: "active",
       createdAt: "2026-01-01T00:00:00.000Z",
       user: null,

@@ -309,11 +309,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        172
+        177
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        184
+        189
       ]
     ],
     "translation": "€10/maand"
@@ -325,7 +325,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        184
+        189
       ]
     ],
     "translation": "€8/maand"
@@ -822,7 +822,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        240
+        245
       ]
     ],
     "translation": "Lid toevoegen"
@@ -1032,7 +1032,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        312
+        317
       ]
     ],
     "translation": "Het toevoegen van een nieuw lid kost {price} ({billingType}) extra per seat."
@@ -1064,7 +1064,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        233
+        241
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -1237,7 +1237,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        69
+        74
       ]
     ],
     "translation": "Sta werkruimteleden toe elkaars e-mailadressen te zien"
@@ -1333,7 +1333,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        287
+        292
       ]
     ],
     "translation": "Iedereen met deze link kan lid worden van je werkruimte"
@@ -1916,7 +1916,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        185
+        190
       ]
     ],
     "translation": "jaarlijks gefactureerd"
@@ -1928,7 +1928,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        185
+        190
       ]
     ],
     "translation": "maandelijks gefactureerd"
@@ -2217,7 +2217,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        51
+        52
       ]
     ],
     "translation": "Board-URL mag alleen letters, cijfers en koppeltekens bevatten"
@@ -2229,7 +2229,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        49
+        50
       ]
     ],
     "translation": "Board-URL mag niet langer zijn dan 60 tekens"
@@ -2257,7 +2257,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        47
+        48
       ]
     ],
     "translation": "Bord-URL is verplicht"
@@ -3312,7 +3312,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        349
+        354
       ],
       [
         "src/views/settings/BillingSettings.tsx",
@@ -3909,7 +3909,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        283
+        288
       ]
     ],
     "translation": "Gekopieerd"
@@ -3921,7 +3921,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        283
+        288
       ]
     ],
     "translation": "Kopiëren"
@@ -4125,7 +4125,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        333
+        338
       ]
     ],
     "translation": "Maak uitnodigingslink"
@@ -4571,7 +4571,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        333
+        338
       ]
     ],
     "translation": "Uitnodigingslink deactiveren"
@@ -4768,11 +4768,11 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        82
+        87
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        91
+        100
       ]
     ],
     "translation": "Workspace verwijderen"
@@ -5275,7 +5275,7 @@
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        121
+        122
       ]
     ],
     "translation": "Bord-URL bewerken"
@@ -5319,7 +5319,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        256
+        264
       ]
     ],
     "translation": "Rechten bewerken"
@@ -5343,7 +5343,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        169
+        170
       ]
     ],
     "translation": "Workspace-URL bewerken"
@@ -5391,7 +5391,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        255
+        260
       ],
       [
         "src/views/settings/AccountSettings.tsx",
@@ -5435,7 +5435,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        68
+        73
       ]
     ],
     "translation": "E-mailzichtbaarheid"
@@ -5624,7 +5624,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        219
+        224
       ]
     ],
     "translation": "Fout"
@@ -5660,7 +5660,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        139
+        144
       ]
     ],
     "translation": "Fout bij aanmaken uitnodigingslink"
@@ -5672,7 +5672,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        155
+        160
       ]
     ],
     "translation": "Fout bij deactiveren uitnodigingslink"
@@ -5744,11 +5744,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        104
+        109
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        116
+        121
       ]
     ],
     "translation": "Fout bij uitnodigen lid"
@@ -5808,7 +5808,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        84
+        85
       ]
     ],
     "translation": "Fout bij bijwerken van werkruimte-URL"
@@ -5952,7 +5952,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        220
+        225
       ]
     ],
     "translation": "Uitnodigingslink kopiëren mislukt"
@@ -6383,11 +6383,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        318
+        323
       ],
       [
         "src/views/members/index.tsx",
-        325
+        333
       ]
     ],
     "translation": "Gratis abonnement"
@@ -6808,7 +6808,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        235
+        243
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -7306,7 +7306,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        57
+        62
       ]
     ],
     "translation": "Ongeldig e-mailadres"
@@ -7330,7 +7330,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        345
+        353
       ]
     ],
     "translation": "Uitnodigen"
@@ -7342,7 +7342,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        273
+        278
       ]
     ],
     "translation": "Uitnodigingslink"
@@ -7354,7 +7354,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        213
+        218
       ]
     ],
     "translation": "Uitnodigingslink gekopieerd"
@@ -7366,7 +7366,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        214
+        219
       ]
     ],
     "translation": "Uitnodigingslink gekopieerd naar klembord"
@@ -7394,7 +7394,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        134
+        139
       ]
     ],
     "translation": "Uitnodigingslinks vereisen een Team- of Pro-abonnement. Upgrade je workspace."
@@ -7410,7 +7410,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        358
+        363
       ]
     ],
     "translation": "Lid uitnodigen"
@@ -7435,7 +7435,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        321
+        326
       ]
     ],
     "translation": "Het uitnodigen van leden vereist een Team-abonnement. Je wordt doorgestuurd om je workspace te upgraden."
@@ -8308,7 +8308,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        234
+        242
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -8324,7 +8324,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        274
+        282
       ]
     ],
     "translation": "Ledenopties"
@@ -8376,7 +8376,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        297
+        305
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -8396,7 +8396,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        292
+        300
       ]
     ],
     "translation": "Leden | {0}"
@@ -8460,7 +8460,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        173
+        178
       ]
     ],
     "translation": "maandelijkse facturering"
@@ -9300,7 +9300,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        83
+        91
       ]
     ],
     "translation": "Zodra je je workspace verwijdert, is er geen weg terug. Deze actie kan niet ongedaan worden gemaakt."
@@ -9316,6 +9316,18 @@
       ]
     ],
     "translation": "Een van je borden"
+  },
+  "1LuqJC": {
+    "message": "Only the workspace's owner can delete it.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/WorkspaceSettings.tsx",
+        90
+      ]
+    ],
+    "translation": "Alleen de eigenaar van de workspace kan deze verwijderen."
   },
   "69b7aE": {
     "message": "Open command menu",
@@ -9508,6 +9520,18 @@
     "translation": "Beheer je eigen data",
     "obsolete": true
   },
+  "LtI9AS": {
+    "message": "Owner",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/members/index.tsx",
+        221
+      ]
+    ],
+    "translation": "Eigenaar"
+  },
   "8F1i42": {
     "message": "Page not found",
     "placeholders": {},
@@ -9651,7 +9675,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        242
+        250
       ]
     ],
     "translation": "Gepauzeerd"
@@ -9687,7 +9711,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        242
+        250
       ]
     ],
     "translation": "In behandeling"
@@ -10115,7 +10139,7 @@
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        79
+        80
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -10247,7 +10271,7 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        117
+        122
       ],
       [
         "src/views/members/index.tsx",
@@ -10287,7 +10311,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        85
+        86
       ],
       [
         "src/views/settings/PermissionsSettings.tsx",
@@ -10311,11 +10335,11 @@
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        140
+        145
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        156
+        161
       ]
     ],
     "translation": "Probeer het later opnieuw."
@@ -10473,11 +10497,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        297
+        302
       ],
       [
         "src/views/members/index.tsx",
-        322
+        330
       ]
     ],
     "translation": "Pro-abonnement"
@@ -10489,7 +10513,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        309
+        314
       ]
     ],
     "translation": "Pro-abonnement ∞"
@@ -10798,7 +10822,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        265
+        273
       ]
     ],
     "translation": "Lid verwijderen"
@@ -11114,7 +11138,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        367
+        375
       ]
     ],
     "translation": "Rol"
@@ -11320,7 +11344,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        110
+        115
       ]
     ],
     "translation": "Plaatslimiet bereikt"
@@ -11332,11 +11356,11 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        300
+        305
       ],
       [
         "src/views/members/index.tsx",
-        333
+        341
       ]
     ],
     "translation": "plaatsen"
@@ -11816,7 +11840,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        34
+        39
       ]
     ],
     "translation": "Instellingen | Werkruimte"
@@ -12377,7 +12401,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        133
+        138
       ]
     ],
     "translation": "Abonnement vereist"
@@ -12499,15 +12523,15 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        297
+        302
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        309
+        314
       ],
       [
         "src/views/members/index.tsx",
-        324
+        332
       ]
     ],
     "translation": "Teamabonnement"
@@ -13042,7 +13066,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        141
+        142
       ]
     ],
     "translation": "Deze bord-URL is al in gebruik"
@@ -13202,7 +13226,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        132
+        133
       ]
     ],
     "translation": "Deze workspace-gebruikersnaam is al in gebruik"
@@ -13925,7 +13949,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        78
+        79
       ]
     ],
     "translation": "Kan bord-URL niet bijwerken"
@@ -14366,7 +14390,7 @@
     "origin": [
       [
         "src/views/members/index.tsx",
-        332
+        340
       ]
     ],
     "translation": "Onbeperkt aantal plaatsen"
@@ -14408,7 +14432,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        183
+        184
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -14424,7 +14448,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        161
+        160
       ]
     ],
     "translation": "Bijwerken"
@@ -14516,7 +14540,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        309
+        317
       ],
       [
         "src/views/onboarding/select-plan/index.tsx",
@@ -14646,7 +14670,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        44
+        45
       ]
     ],
     "translation": "URL mag alleen letters, cijfers en koppeltekens bevatten"
@@ -14674,7 +14698,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        42
+        43
       ]
     ],
     "translation": "URL mag niet langer zijn dan 64 tekens"
@@ -14690,7 +14714,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        40
+        41
       ]
     ],
     "translation": "URL moet minimaal 3 tekens lang zijn"
@@ -14730,7 +14754,7 @@
       ],
       [
         "src/views/members/index.tsx",
-        361
+        369
       ]
     ],
     "translation": "Gebruiker"
@@ -14742,7 +14766,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        105
+        110
       ]
     ],
     "translation": "Gebruiker is al lid van deze workspace"
@@ -15104,7 +15128,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        60
+        65
       ]
     ],
     "translation": "Eerste dag van de week"
@@ -15292,7 +15316,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        53
+        58
       ]
     ],
     "translation": "Workspace-beschrijving"
@@ -15380,7 +15404,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        38
+        43
       ]
     ],
     "translation": "Workspace-naam"
@@ -15456,7 +15480,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        69
+        70
       ]
     ],
     "translation": "Werkruimte-slug bijgewerkt"
@@ -15468,11 +15492,11 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        127
+        128
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        45
+        50
       ]
     ],
     "translation": "Werkruimte-URL"
@@ -15833,7 +15857,7 @@
     "origin": [
       [
         "src/views/members/components/InviteMemberForm.tsx",
-        111
+        116
       ]
     ],
     "translation": "Je hebt de limiet van {0} plaatsen bereikt. Upgrade je abonnement om meer leden toe te voegen."
@@ -16148,7 +16172,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        70
+        71
       ]
     ],
     "translation": "Je werkruimte-slug is bijgewerkt."

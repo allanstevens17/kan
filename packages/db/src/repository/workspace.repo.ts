@@ -214,6 +214,7 @@ export const getByPublicIdWithMembers = (
       slug: true,
       showEmailsToMembers: true,
       weekStartDay: true,
+      createdBy: true,
     },
     with: {
       members: {

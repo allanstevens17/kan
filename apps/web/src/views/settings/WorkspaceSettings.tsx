@@ -1,6 +1,7 @@
 import { t } from "@lingui/core/macro";
 
 import { useGetWorkspace } from "@kan/api-client/hooks";
+import { authClient } from "@kan/auth/client";
 
 import Button from "~/components/Button";
 import FeedbackModal from "~/components/FeedbackModal";
@@ -28,6 +29,10 @@ export default function WorkspaceSettings() {
       select: (res) => res.data,
     },
   });
+  const { data: session } = authClient.useSession();
+
+  const owner = workspaceData?.members.find((member) => member.isOwner);
+  const isOwnedByOther = !!owner && owner.user?.id !== session?.user.id;
 
   return (
     <>
@@ -80,13 +85,17 @@ export default function WorkspaceSettings() {
         <div className="py-3">
           <SettingsRow
             title={t`Delete workspace`}
-            description={t`Once you delete your workspace, there is no going back. This action cannot be undone.`}
+            description={
+              isOwnedByOther
+                ? t`Only the workspace's owner can delete it.`
+                : t`Once you delete your workspace, there is no going back. This action cannot be undone.`
+            }
           >
             <Button
               size="sm"
               variant="secondary"
               onClick={() => openModal("DELETE_WORKSPACE")}
-              disabled={workspace.role !== "admin"}
+              disabled={workspace.role !== "admin" || isOwnedByOther}
             >
               {t`Delete workspace`}
             </Button>

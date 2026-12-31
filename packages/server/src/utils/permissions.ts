@@ -207,6 +207,48 @@ export async function assertCanManageMember(
 }
 
 /**
+ * Fork change. All admins rank the same, so without this one admin could
+ * remove, demote or restrict the person who created the workspace.
+ */
+export function assertNotOwner(
+  workspace: { createdBy: string | null },
+  target: { userId: string | null },
+  actorUserId: string,
+): void {
+  if (
+    target.userId &&
+    target.userId === workspace.createdBy &&
+    target.userId !== actorUserId
+  )
+    throw new ForbiddenException("You can't change the workspace's owner");
+}
+
+/**
+ * Fork change. Only the owner can delete a workspace while they are still in
+ * it. Once they have left, any admin with the right can.
+ */
+export async function assertCanDeleteWorkspace(
+  db: dbClient,
+  userId: string,
+  workspace: { id: number; createdBy: string | null },
+): Promise<void> {
+  await assertPermission(db, userId, workspace.id, "workspace:delete");
+
+  if (!workspace.createdBy || workspace.createdBy === userId) return;
+
+  if (
+    await permissionRepo.getMemberWithRole(
+      db,
+      workspace.createdBy,
+      workspace.id,
+    )
+  )
+    throw new ForbiddenException(
+      "Only the workspace's owner can delete the workspace",
+    );
+}
+
+/**
  * Fork change. True when this member has been denied the permission by name
  * (a per-member override), as opposed to their role simply not including it.
  *

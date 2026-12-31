@@ -162,6 +162,28 @@ describe("PermissionService.grantPermission / revokePermission", () => {
     expect(result).toEqual({ success: true });
     expect(revoke).toHaveBeenCalledWith(expect.anything(), 5, "card:edit");
   });
+
+  it("won't revoke anything from the workspace's owner", async () => {
+    vi.spyOn(workspaceRepo, "getByPublicId").mockResolvedValue({
+      id: 1,
+      createdBy: "user_owner",
+    } as never);
+    vi.spyOn(memberRepo, "getByPublicId").mockResolvedValue({
+      ...activeMember,
+      userId: "user_owner",
+    } as never);
+    const revoke = vi.spyOn(permissionRepo, "revokePermission");
+
+    await expect(
+      service.revokePermission({
+        workspacePublicId: "workspace_12345",
+        memberPublicId: "member_12345",
+        permission: "card:edit",
+        userId: "user_1",
+      }),
+    ).rejects.toMatchObject({ status: 403 });
+    expect(revoke).not.toHaveBeenCalled();
+  });
 });
 
 describe("PermissionService.resetMemberPermissions", () => {

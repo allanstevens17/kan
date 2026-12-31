@@ -123,6 +123,7 @@ export default function MembersPage() {
     memberEmail,
     memberImage,
     memberRole,
+    isOwner,
     memberStatus,
     showSkeleton,
     showPendingIcon,
@@ -134,6 +135,7 @@ export default function MembersPage() {
     memberEmail?: string | null | undefined;
     memberImage?: string | null | undefined;
     memberRole?: string;
+    isOwner?: boolean;
     memberStatus?: string;
     showSkeleton?: boolean;
     showPendingIcon?: boolean;
@@ -147,6 +149,9 @@ export default function MembersPage() {
         data: { role: newRole },
       });
     };
+
+    // Nobody changes their own role, or the owner's.
+    const isEditable = session?.user.id !== memberId && !isOwner;
 
     const showEmail =
       workspace.role === "admin" || data?.showEmailsToMembers === true;
@@ -212,14 +217,17 @@ export default function MembersPage() {
               ) : (
                 <div className="relative inline-flex items-center rounded-md hover:text-light-1000 has-focus-visible:ring-2 has-focus-visible:ring-light-600 dark:has-focus-visible:ring-dark-600">
                   <span className="-ml-1.5 inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs text-light-950 dark:text-dark-950">
-                    {memberRole &&
-                      memberRole.charAt(0).toUpperCase() + memberRole.slice(1)}
-                    {canEditMember && session?.user.id !== memberId && (
+                    {isOwner
+                      ? t`Owner`
+                      : memberRole &&
+                        memberRole.charAt(0).toUpperCase() +
+                          memberRole.slice(1)}
+                    {canEditMember && isEditable && (
                       <HiChevronDown className="h-3 w-3" />
                     )}
                   </span>
 
-                  {canEditMember && session?.user.id !== memberId && (
+                  {canEditMember && isEditable && (
                     <select
                       value={memberRole}
                       onChange={(e) =>
@@ -249,7 +257,7 @@ export default function MembersPage() {
                 (workspace.role !== "admin" || showSkeleton) && "hidden",
               )}
             >
-              {session?.user.id !== memberId && (
+              {isEditable && (
                 <Dropdown
                   items={[
                     {
@@ -381,6 +389,7 @@ export default function MembersPage() {
                           memberEmail: member.user?.email ?? member.email,
                           memberImage: member.user?.image,
                           memberRole: member.role,
+                          isOwner: member.isOwner,
                           memberStatus: member.status,
                           showPendingIcon: isPendingInvite,
                         });
