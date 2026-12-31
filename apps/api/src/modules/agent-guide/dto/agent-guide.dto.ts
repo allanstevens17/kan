@@ -39,5 +39,30 @@ export class AgentOrientationQueryDto extends createZodDto(
 ) {}
 
 export class AgentOrientationResponseDto extends createZodDto(
-  z.object({ text: z.string().describe("Markdown for the agent to follow.") }),
+  z.object({
+    text: z.string().describe("Markdown for the agent to follow."),
+    workspace: z
+      .object({ publicId: z.string() })
+      .nullable()
+      .describe("The workspace whose guide is included."),
+  }),
+) {}
+
+export class AgentWorkspacesOfQueryDto extends createZodDto(
+  z.object({
+    ids: z
+      .string()
+      .regex(/^[a-z0-9]{12}(,[a-z0-9]{12}){0,49}$/)
+      .describe(
+        "Up to 50 public IDs with commas between them: of workspaces, boards, lists, cards, labels, checklists, checklist items or attachments.",
+      ),
+  }),
+) {}
+
+export class AgentWorkspacesOfResponseDto extends createZodDto(
+  z.object({
+    results: z.array(
+      z.object({ publicId: z.string(), name: z.string(), slug: z.string() }),
+    ),
+  }),
 ) {}

@@ -151,6 +151,55 @@
         "tags": ["Agents"]
       }
     },
+    "/agents/workspaces-of": {
+      "get": {
+        "operationId": "getWorkspacesOf",
+        "parameters": [
+          {
+            "name": "ids",
+            "required": true,
+            "in": "query",
+            "description": "Up to 50 public IDs with commas between them: of workspaces, boards, lists, cards, labels, checklists, checklist items or attachments.",
+            "schema": {
+              "pattern": "^[a-z0-9]{12}(,[a-z0-9]{12}){0,49}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentWorkspacesOfResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Which workspaces some cards, lists or boards are in",
+        "tags": ["Agents"]
+      }
+    },
     "/agents/instructions": {
       "get": {
         "operationId": "getMyAgentInstructions",
@@ -6728,9 +6777,44 @@
           "text": {
             "type": "string",
             "description": "Markdown for the agent to follow."
+          },
+          "workspace": {
+            "type": "object",
+            "properties": {
+              "publicId": {
+                "type": "string"
+              }
+            },
+            "required": ["publicId"],
+            "description": "The workspace whose guide is included.",
+            "nullable": true
           }
         },
-        "required": ["text"]
+        "required": ["text", "workspace"]
+      },
+      "AgentWorkspacesOfResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "slug": {
+                  "type": "string"
+                }
+              },
+              "required": ["publicId", "name", "slug"]
+            }
+          }
+        },
+        "required": ["results"]
       },
       "AgentResponseDto_Output": {
         "type": "object",

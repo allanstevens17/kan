@@ -136,6 +136,25 @@ export class AgentGuideService {
         personal: personal?.content ?? "",
         selected: match,
       }),
+      workspace: match ? { publicId: match.publicId } : null,
+    };
+  }
+
+  /** Only the ones this person may view, as if the others weren't there. */
+  async workspacesOf(input: { userId: string; publicIds: string[] }) {
+    const found = await agentGuideRepo.getWorkspacesHolding(
+      db,
+      input.publicIds,
+    );
+    const viewable = await Promise.all(
+      found.map(({ id }) =>
+        hasPermission(db, input.userId, id, "workspace:view"),
+      ),
+    );
+    return {
+      results: found
+        .filter((_, index) => viewable[index])
+        .map(({ publicId, name, slug }) => ({ publicId, name, slug })),
     };
   }
 }

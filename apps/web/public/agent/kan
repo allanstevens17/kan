@@ -2,9 +2,9 @@
 # kan: command-line client for Kan boards, made for agents.
 # kan-agent-command: this line marks a copy the installer may replace.
 #
-# The site serves this file at /agent/kan, and "kan start" replaces an older
-# copy with the site's newer one. Raise KAN_VERSION with every change, or
-# nobody gets it.
+# The site serves this file at /agent/kan, and any command replaces an older
+# copy with the site's newer one, looking at most once an hour. Raise
+# KAN_VERSION with every change, or nobody gets it.
 #
 # Each agent set up on this computer has one file, ~/.config/kan/agents/NAME.env
 # (KAN_BASE_URL, KAN_API_KEY, and KAN_TOOL for the tool it was set up for). The
@@ -15,9 +15,11 @@ set -u
 # So a refused request fails the command, even when jq reads its answer.
 set -o pipefail
 
-KAN_VERSION=2
+KAN_VERSION=3
 KAN_HOME="${KAN_HOME:-$HOME/.config/kan}"
 MAX_UPLOAD=52428800 # Kan's 50 MB cap per attachment
+UPDATE_EVERY=60     # minutes between looks for a newer version
+GUIDE_LASTS=240     # minutes until a guide has to be read again
 TAB="$(printf '\t')"
 NL='
 '
@@ -149,7 +151,7 @@ self_update() {
   _self="$0"
   [ -f "$_self" ] && [ ! -L "$_self" ] && [ -w "$_self" ] || return 1
   _new=$(mktemp "$_self.XXXXXX" 2>/dev/null) || return 1
-  if curl -fsS --max-time 20 -o "$_new" "$SITE/agent/kan" 2>/dev/null &&
+  if curl -fsS --max-time 10 -o "$_new" "$SITE/agent/kan" 2>/dev/null &&
     grep -q '^# kan-agent-command:' "$_new" &&
     _v=$(sed -n 's/^KAN_VERSION=\([0-9][0-9]*\)$/\1/p' "$_new") &&
     [ -n "$_v" ] && [ "$_v" -gt "$KAN_VERSION" ] 2>/dev/null &&
@@ -170,6 +172,75 @@ self_update() {
   return 1
 }
 
+# is_recent FILE MINUTES: written within that time
+is_recent() {
+  [ -n "$(find "$1" -prune -mmin "-$2" 2>/dev/null)" ]
+}
+
+# Whether to look for a newer version now. "kan start" always looks.
+update_due() {
+  [ -z "${KAN_JUST_UPDATED:-}" ] || return 1
+  [ "$1" != start ] || return 0
+  [ -d "$KAN_HOME" ] || return 1
+  ! is_recent "$KAN_HOME/looked-for-update" "$UPDATE_EVERY" || return 1
+  # Noted first, so a site that does not answer slows one command, not all.
+  { : >"$KAN_HOME/looked-for-update"; } 2>/dev/null
+}
+
+# An agent reads a workspace's guide before its first change there, once in each
+# session. Where sessions can't be told apart, GUIDE_LASTS stands in for one.
+# This is a reminder, not a lock: what an agent may do is up to the site.
+guide_mark() {
+  _session=$(printf '%s' "${CLAUDE_CODE_SESSION_ID:-${CODEX_THREAD_ID:-any}}" | tr -cd 'A-Za-z0-9-')
+  printf '%s' "$KAN_HOME/read/${AGENT:-env}.$_session.$1"
+}
+
+note_guide_read() {
+  mkdir -p "$KAN_HOME/read" 2>/dev/null
+  find "$KAN_HOME/read" -type f -mmin "+$GUIDE_LASTS" -exec rm -f {} + 2>/dev/null
+  { : >"$(guide_mark "$1")"; } 2>/dev/null ||
+    echo "kan: could not note in $KAN_HOME that you read this guide" >&2
+}
+
+# The public ids a request names, in its path and in its body.
+ids_in() {
+  printf '%s\n' "${1%%\?*}" | tr '/' '\n'
+  _refs='.. | objects | to_entries[] | select(.key | test("PublicIds?$"))
+    | .value | if type == "array" then .[] else . end | strings'
+  case "${2:-}" in
+    "") ;;
+    @*) jq -r "$_refs" "${2#@}" ;;
+    *) printf '%s' "$2" | jq -r "$_refs" ;;
+  esac
+}
+
+# Of the workspaces on stdin, how to read the ones this session has not.
+unread() {
+  while IFS="$TAB" read -r _id _slug; do
+    is_recent "$(guide_mark "$_id")" "$GUIDE_LASTS" ||
+      printf '  kan %sstart %s\n' "${KAN_AGENT:+--as $KAN_AGENT }" "$_slug"
+  done
+}
+
+# check_guides PATH [JSON | @file]: fails, before anything is sent, when the
+# change is in a workspace whose guide this session has not read.
+check_guides() {
+  case "$KAN_API_KEY" in kan_agent_*) ;; *) return 0 ;; esac
+  # Where a reading can't be noted, asking for one would never end.
+  mkdir -p "$KAN_HOME/read" 2>/dev/null && [ -w "$KAN_HOME/read" ] || return 0
+  _ids=$(ids_in "$1" "${2:-}" 2>/dev/null | grep -xE '[a-z0-9]{12}' | sort -u | head -50 | paste -sd, -)
+  [ -n "$_ids" ] || return 0
+  _in=$(req GET "/agents/workspaces-of?ids=$_ids" 2>/dev/null) || return 0
+  _todo=$(printf '%s' "$_in" | jq -r '.results[] | [.publicId, .slug] | @tsv' | unread)
+  [ -n "$_todo" ] || return 0
+  cat >&2 <<EOF
+kan: nothing was changed. First read what the boards and lists there are for:
+$_todo
+Then run your change again, if it still fits.
+EOF
+  return 1
+}
+
 # req METHOD PATH [JSON | @file]
 # Prints the response body. On HTTP 400 or above it prints the body to stderr
 # and returns 1.
@@ -180,6 +251,8 @@ req() {
   _m="$1"
   _p="$2"
   _b="${3:-}"
+  # In a subshell, because it makes a request of its own.
+  [ "$_m" = GET ] || (check_guides "$_p" "$_b") || return 1
   if [ -n "$_b" ]; then
     _resp=$(curl -sS --max-time 120 -w '\n%{http_code}' -X "$_m" \
       -H "Authorization: Bearer $KAN_API_KEY" \
@@ -242,8 +315,8 @@ Start here
   kan start                           who you act for, how to work, and the
                                       workspaces you can reach
   kan start WORKSPACE                 the same, plus what that workspace's
-                                      boards and lists mean. Read it before
-                                      creating or changing cards there.
+                                      boards and lists mean. Your first
+                                      change there waits until you read it.
 
 Look around
   kan me                              who the key acts as
@@ -338,17 +411,14 @@ cmd_mine() {
 }
 
 cmd_start() {
-  if [ -z "${KAN_JUST_UPDATED:-}" ] && self_update; then
-    echo "kan: updated to the site's newer version" >&2
-    if [ -n "$AGENT" ]; then export KAN_AGENT="$AGENT"; fi
-    KAN_JUST_UPDATED=1 exec bash "$0" start "$@"
-  fi
   _q=""
   if [ $# -ge 1 ]; then
     _q="?workspace=$(printf '%s' "$1" | jq -sRr @uri)"
   fi
   _text=$(req GET "/agents/orientation$_q") || return 1
-  printf '%s' "$_text" | jq -r .text
+  printf '%s' "$_text" | jq -r .text || return 1
+  _read=$(printf '%s' "$_text" | jq -r '.workspace.publicId // empty')
+  [ -z "$_read" ] || note_guide_read "$_read"
 }
 
 cmd_agents() {
@@ -431,6 +501,7 @@ cmd_upload() {
   _type=$(file -b --mime-type "$_file" 2>/dev/null)
   [ -n "$_type" ] || _type=application/octet-stream
   _enc=$(printf '%s' "$_name" | jq -sRr @uri)
+  (check_guides "/cards/$_card/attachments") || exit 1
   _resp=$(curl -sS --max-time 600 -w '\n%{http_code}' -X POST \
     -H "Authorization: Bearer $KAN_API_KEY" \
     -H 'content-type: application/octet-stream' \
@@ -586,6 +657,8 @@ cmd_api() {
   if [ "$_method" = "DELETE" ] && [ "$_yes" != "yes" ]; then
     die "DELETE needs --yes. Deletes cannot be undone, so only when you were asked for this one."
   fi
+  # Read here, because it is looked at before it is sent.
+  [ "$_data" != "@-" ] || _data=$(cat)
   req "$_method" "$_path" "$_data"
   _rc=$?
   echo
@@ -621,6 +694,12 @@ main() {
   need curl
   need jq
   load_env
+  [ "$_cmd" != rules ] || _cmd=start
+  if update_due "$_cmd" && self_update; then
+    echo "kan: updated to the site's newer version" >&2
+    if [ -n "$AGENT" ]; then export KAN_AGENT="$AGENT"; fi
+    KAN_JUST_UPDATED=1 exec bash "$0" "$_cmd" "$@"
+  fi
   case "$_cmd" in
     me) cmd_me "$@" ;;
     workspaces | ws) cmd_workspaces "$@" ;;
@@ -628,7 +707,7 @@ main() {
     board) cmd_board "$@" ;;
     card) cmd_card "$@" ;;
     mine) cmd_mine "$@" ;;
-    start | rules) cmd_start "$@" ;;
+    start) cmd_start "$@" ;;
     add-card) cmd_add_card "$@" ;;
     upload) cmd_upload "$@" ;;
     attachments) cmd_attachments "$@" ;;

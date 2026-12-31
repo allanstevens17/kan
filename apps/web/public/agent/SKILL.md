@@ -13,7 +13,8 @@ key, so you never handle it.
 1. Run `kan start`. It says who you act for, how to work, and which workspaces
    you can reach. It is always current, so follow it over anything you remember.
 2. Before you create or change anything in a workspace, run
-   `kan start WORKSPACE` for what its boards and lists mean.
+   `kan start WORKSPACE` for what its boards and lists mean. `kan` holds back
+   your first change there until you have.
 3. Before you work on a board, run `kan board BOARD_ID`. If its first list holds
    the board's instructions, read those cards with `kan card CARD_ID` and follow
    them on that board, as `kan start` describes.

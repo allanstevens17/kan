@@ -16,6 +16,7 @@ export const AgentsSortedByTool = () => SetMetadata(SORTS_ITS_OWN, true);
  */
 export const FOR_AGENTS: ReadonlySet<string> = new Set([
   "getAgentOrientation",
+  "getWorkspacesOf",
   "getAssignedCards",
   "getUser",
   // Workspaces

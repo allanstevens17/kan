@@ -2,6 +2,14 @@ import { ForbiddenException, NotFoundException } from "@nestjs/common";
 import { beforeAll, describe, expect, it } from "vitest";
 
 import {
+  boardLabels,
+  boards,
+  cardAttachments,
+  cards,
+  checklistItems,
+  checklists,
+  labels,
+  lists,
   users,
   workspaceMemberPermissions,
   workspaceMembers,
@@ -56,6 +64,69 @@ const join = (workspaceId: number, userId: string, role: "admin" | "member") =>
     role,
     status: "active",
   });
+
+const first = <T>(rows: T[]) => {
+  if (!rows[0]) throw new Error("Expected a row");
+  return rows[0];
+};
+
+/** One of everything a workspace can hold, as public IDs. */
+async function fill(workspaceId: number, createdBy: string) {
+  const row = () => ({ publicId: generateUID(), createdBy });
+  const board = first(
+    await db
+      .insert(boards)
+      .values({ ...row(), name: "Board", slug: generateUID(), workspaceId })
+      .returning(),
+  );
+  const list = first(
+    await db
+      .insert(lists)
+      .values({ ...row(), name: "List", index: 0, boardId: board.id })
+      .returning(),
+  );
+  const card = first(
+    await db
+      .insert(cards)
+      .values({ ...row(), title: "Card", index: 0, listId: list.id })
+      .returning(),
+  );
+  const checklist = first(
+    await db
+      .insert(checklists)
+      .values({ ...row(), name: "Checklist", cardId: card.id })
+      .returning(),
+  );
+  const rest = await Promise.all([
+    db
+      .insert(checklistItems)
+      .values({ ...row(), title: "Item", checklistId: checklist.id })
+      .returning(),
+    db
+      .insert(labels)
+      .values({ ...row(), name: "Label", boardId: board.id })
+      .returning(),
+    db
+      .insert(boardLabels)
+      .values({ ...row(), name: "Kind", workspaceId })
+      .returning(),
+    db
+      .insert(cardAttachments)
+      .values({
+        ...row(),
+        cardId: card.id,
+        filename: "a.txt",
+        originalFilename: "a.txt",
+        contentType: "text/plain",
+        size: 1,
+        s3Key: generateUID(),
+      })
+      .returning(),
+  ]);
+  return [board, list, card, checklist, ...rest.flat()].map(
+    ({ publicId }) => publicId,
+  );
+}
 
 let admin: string;
 let member: string;
@@ -178,5 +249,35 @@ describe("AgentGuideService (database)", () => {
       await expect(
         service.orientation({ userId: member, workspace }),
       ).rejects.toThrow(new NotFoundException("Workspace not found"));
+  });
+
+  it("says which workspace's guide it included, if any", async () => {
+    const included = async (workspace?: string) =>
+      (await service.orientation({ userId: member, workspace })).workspace;
+    expect(await included()).toBeNull();
+    expect(await included(shared.slug)).toEqual({ publicId: shared.publicId });
+  });
+
+  it("finds the workspace that anything is in", async () => {
+    const { publicId, slug } = shared;
+    for (const id of [publicId, ...(await fill(shared.id, admin))])
+      expect(
+        await service.workspacesOf({ userId: member, publicIds: [id] }),
+      ).toEqual({ results: [{ publicId, slug, name: "Shared" }] });
+  });
+
+  it("finds each workspace once, and only those someone may view", async () => {
+    const publicIds = [
+      ...(await fill(shared.id, admin)),
+      ...(await fill(hidden.id, admin)),
+      "nosuchthing1",
+    ];
+    const found = async (userId: string) =>
+      (await service.workspacesOf({ userId, publicIds })).results
+        .map(({ name }) => name)
+        .sort();
+    expect(await found(admin)).toEqual(["Hidden", "Shared"]);
+    expect(await found(member)).toEqual(["Shared"]);
+    expect(await found(stranger)).toEqual([]);
   });
 });

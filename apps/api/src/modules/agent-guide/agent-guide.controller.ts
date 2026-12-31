@@ -10,6 +10,8 @@ import {
   AgentGuideResponseDto,
   AgentOrientationQueryDto,
   AgentOrientationResponseDto,
+  AgentWorkspacesOfQueryDto,
+  AgentWorkspacesOfResponseDto,
   SaveAgentGuideDto,
 } from "./dto/agent-guide.dto.js";
 
@@ -70,6 +72,22 @@ export class AgentGuideController {
     return this.agentGuideService.orientation({
       userId: user.id,
       workspace: query.workspace,
+    });
+  }
+
+  @Get("workspaces-of")
+  @ApiOperation({
+    operationId: "getWorkspacesOf",
+    summary: "Which workspaces some cards, lists or boards are in",
+  })
+  @ZodResponse({ status: 200, type: AgentWorkspacesOfResponseDto })
+  async workspacesOf(
+    @CurrentUser() user: User,
+    @Query() query: AgentWorkspacesOfQueryDto,
+  ) {
+    return this.agentGuideService.workspacesOf({
+      userId: user.id,
+      publicIds: query.ids.split(","),
     });
   }
 

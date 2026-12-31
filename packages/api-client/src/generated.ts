@@ -48,9 +48,32 @@ export interface SaveAgentGuideDto {
   content: string;
 }
 
+/**
+ * The workspace whose guide is included.
+ * @nullable
+ */
+export type AgentOrientationResponseDtoOutputWorkspace = {
+  publicId: string;
+} | null;
+
 export interface AgentOrientationResponseDtoOutput {
   /** Markdown for the agent to follow. */
   text: string;
+  /**
+     * The workspace whose guide is included.
+     * @nullable
+     */
+  workspace: AgentOrientationResponseDtoOutputWorkspace;
+}
+
+export type AgentWorkspacesOfResponseDtoOutputResultsItem = {
+  publicId: string;
+  name: string;
+  slug: string;
+};
+
+export interface AgentWorkspacesOfResponseDtoOutput {
+  results: AgentWorkspacesOfResponseDtoOutputResultsItem[];
 }
 
 export type AgentResponseDtoOutputOtherWorkspaces = typeof AgentResponseDtoOutputOtherWorkspaces[keyof typeof AgentResponseDtoOutputOtherWorkspaces];
@@ -2738,6 +2761,14 @@ export type GetAgentOrientationParams = {
   workspace?: string;
 };
 
+export type GetWorkspacesOfParams = {
+  /**
+   * Up to 50 public IDs with commas between them: of workspaces, boards, lists, cards, labels, checklists, checklist items or attachments.
+   * @pattern ^[a-z0-9]{12}(,[a-z0-9]{12}){0,49}$
+   */
+  ids: string;
+};
+
 export type GetBoardsParams = {
   type?: GetBoardsType;
   archived?: GetBoardsArchived;
@@ -3319,6 +3350,132 @@ export function useGetAgentOrientation<TData = Awaited<ReturnType<typeof getAgen
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetAgentOrientationQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getWorkspacesOfResponse200 = {
+  data: AgentWorkspacesOfResponseDtoOutput
+  status: 200
+}
+
+export type getWorkspacesOfResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getWorkspacesOfResponseSuccess = (getWorkspacesOfResponse200) & {
+  headers: Headers;
+};
+export type getWorkspacesOfResponseError = (getWorkspacesOfResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetWorkspacesOfUrl = (params: GetWorkspacesOfParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/agents/workspaces-of?${stringifiedParams}` : `/agents/workspaces-of`
+}
+
+/**
+ * @summary Which workspaces some cards, lists or boards are in
+ */
+export const getWorkspacesOf = async (params: GetWorkspacesOfParams, options?: Parameters<typeof customFetch>[1]): Promise<getWorkspacesOfResponseSuccess> => {
+
+  return customFetch<getWorkspacesOfResponseSuccess>(getGetWorkspacesOfUrl(params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetWorkspacesOfQueryKey = (params?: GetWorkspacesOfParams,) => {
+    return [
+    `/agents/workspaces-of`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetWorkspacesOfQueryOptions = <TData = Awaited<ReturnType<typeof getWorkspacesOf>>, TError = ApiError>(params: GetWorkspacesOfParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkspacesOf>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetWorkspacesOfQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getWorkspacesOf>>> = ({ signal }) => getWorkspacesOf(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWorkspacesOf>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetWorkspacesOfQueryResult = NonNullable<Awaited<ReturnType<typeof getWorkspacesOf>>>
+export type GetWorkspacesOfQueryError = ApiError
+
+
+/** @summary Which workspaces some cards, lists or boards are in */
+export function useGetWorkspacesOf<TData = Awaited<ReturnType<typeof getWorkspacesOf>>, TError = ApiError>(
+ params: GetWorkspacesOfParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkspacesOf>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getWorkspacesOf>>,
+          TError,
+          Awaited<ReturnType<typeof getWorkspacesOf>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Which workspaces some cards, lists or boards are in */
+export function useGetWorkspacesOf<TData = Awaited<ReturnType<typeof getWorkspacesOf>>, TError = ApiError>(
+ params: GetWorkspacesOfParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkspacesOf>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getWorkspacesOf>>,
+          TError,
+          Awaited<ReturnType<typeof getWorkspacesOf>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Which workspaces some cards, lists or boards are in */
+export function useGetWorkspacesOf<TData = Awaited<ReturnType<typeof getWorkspacesOf>>, TError = ApiError>(
+ params: GetWorkspacesOfParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkspacesOf>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Which workspaces some cards, lists or boards are in */
+export function useGetWorkspacesOf<TData = Awaited<ReturnType<typeof getWorkspacesOf>>, TError = ApiError>(
+ params: GetWorkspacesOfParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkspacesOf>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetWorkspacesOfQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
