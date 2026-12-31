@@ -15,6 +15,9 @@ const PatternedBackground = () => (
           cy="0.45072574484339184"
           r="0.45072574484339184"
           fill="#3e3e3e"
+          // Fork change: a third of the original strength, so the dots sit
+          // quietly behind the lists.
+          fillOpacity="0.33"
         ></circle>
       </pattern>
       <rect x="0" y="0" width="100%" height="100%" fill="url(#pattern)"></rect>

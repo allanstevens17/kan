@@ -36,6 +36,8 @@ const colourName = (colour: ListColour) => {
       return t`Purple`;
     case "blue":
       return t`Blue`;
+    case "teal":
+      return t`Teal`;
     case "green":
       return t`Green`;
     case "brown":

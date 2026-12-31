@@ -14,7 +14,7 @@ export function AuthLayout({
       <div className="w-full max-w-[320px]">
         <Link
           href="/"
-          className="mb-8 block text-center text-sm font-bold tracking-tight text-light-1000 dark:text-dark-1000"
+          className="mb-8 block text-center text-sm font-bold tracking-tight text-[#cecece]"
         >
           kan
         </Link>

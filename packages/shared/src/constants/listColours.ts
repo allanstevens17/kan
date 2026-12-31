@@ -8,6 +8,7 @@ export const listColours = [
   "pink",
   "purple",
   "blue",
+  "teal",
   "green",
   "brown",
 ] as const;

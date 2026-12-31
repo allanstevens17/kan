@@ -41,8 +41,8 @@ interface FormValues {
 
 type PublicListId = string;
 
-// The list name is set like the board name, so the two read as one family.
-const listNameClass = "px-3 py-1 text-base font-bold tracking-tight";
+// 14px at every screen size, as Allan asked.
+const listNameClass = "px-3 py-1 text-[14px] font-bold tracking-tight";
 
 export default function List({
   children,
@@ -147,7 +147,7 @@ export default function List({
       {...attributes}
       {...listeners}
       className={twMerge(
-        "group/list mr-5 h-fit max-w-[18rem] min-w-[18rem] snap-start rounded-lg border-t-4 bg-light-200 pt-1 pr-1 pb-2 pl-2 text-neutral-900 md:snap-align-none dark:bg-dark-100 dark:text-dark-1000",
+        "group/list mr-2.5 h-fit max-w-[18rem] min-w-[18rem] snap-start rounded-lg border-t-4 bg-light-200 pt-1 pr-1 pb-2 pl-2 text-neutral-900 md:snap-align-none dark:bg-dark-100 dark:text-dark-1000",
         listColumnClass(list.colour),
         canDrag ? (isDragging ? "cursor-grabbing" : "cursor-grab") : "",
       )}

@@ -860,12 +860,12 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                 {...register("name")}
                 onBlur={canEditBoard ? handleSubmit(onSubmit) : undefined}
                 readOnly={!canEditBoard}
-                className="block border-0 bg-transparent p-0 py-0 leading-[2.3rem] font-bold tracking-tight text-neutral-900 focus:ring-0 focus-visible:outline-hidden disabled:cursor-not-allowed sm:text-base dark:text-dark-1000"
+                className="block border-0 bg-transparent p-0 py-0 text-[21px] leading-[2.3rem] font-black tracking-tight text-neutral-900 focus:ring-0 focus-visible:outline-hidden disabled:cursor-not-allowed md:text-[24px] dark:text-dark-1000"
               />
             </form>
           )}
           {!boardData && !isLoading && (
-            <p className="order-2 block p-0 py-0 leading-[2.3rem] font-bold tracking-tight text-neutral-900 sm:text-base md:order-1 dark:text-dark-1000">
+            <p className="order-2 block p-0 py-0 text-[21px] leading-[2.3rem] font-black tracking-tight text-neutral-900 md:order-1 md:text-[24px] dark:text-dark-1000">
               {t`${isTemplate ? "Template" : "Board"} not found`}
             </p>
           )}
@@ -987,9 +987,9 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
             >
               {isLoading ? (
                 <div className="ml-8 flex">
-                  <div className="0 mr-5 h-[500px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
-                  <div className="0 mr-5 h-[275px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
-                  <div className="0 mr-5 h-[375px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
+                  <div className="0 mr-2.5 h-[500px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
+                  <div className="0 mr-2.5 h-[275px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
+                  <div className="0 mr-2.5 h-[375px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
                 </div>
               ) : boardData ? (
                 <>

@@ -6175,11 +6175,12 @@
                     "pink",
                     "purple",
                     "blue",
+                    "teal",
                     "green",
                     "brown",
                     null
                   ],
-                  "description": "List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.",
+                  "description": "List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.",
                   "nullable": true
                 },
                 "showCardId": {
@@ -6653,11 +6654,12 @@
                     "pink",
                     "purple",
                     "blue",
+                    "teal",
                     "green",
                     "brown",
                     null
                   ],
-                  "description": "List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.",
+                  "description": "List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.",
                   "nullable": true
                 },
                 "showCardId": {
@@ -8289,11 +8291,12 @@
               "pink",
               "purple",
               "blue",
+              "teal",
               "green",
               "brown",
               null
             ],
-            "description": "List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.",
+            "description": "List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.",
             "nullable": true
           },
           "showCardId": {
@@ -8329,11 +8332,12 @@
               "pink",
               "purple",
               "blue",
+              "teal",
               "green",
               "brown",
               null
             ],
-            "description": "List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.",
+            "description": "List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.",
             "nullable": true
           },
           "showCardId": {

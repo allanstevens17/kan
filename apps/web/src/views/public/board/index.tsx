@@ -139,7 +139,7 @@ export default function PublicBoardView() {
                 <div className="h-4 w-32 animate-pulse rounded bg-light-300 dark:bg-dark-300" />
               </div>
             ) : (
-              <h1 className="leading-[2.3rem] font-bold tracking-tight text-neutral-900 focus:ring-0 focus-visible:outline-hidden sm:text-base dark:text-dark-1000">
+              <h1 className="text-[21px] leading-[2.3rem] font-black tracking-tight text-neutral-900 focus:ring-0 focus-visible:outline-hidden md:text-[24px] dark:text-dark-1000">
                 {data?.name}
               </h1>
             )}
@@ -168,9 +168,9 @@ export default function PublicBoardView() {
           >
             {isLoading || !router.isReady ? (
               <div className="ml-8 flex">
-                <div className="0 mr-5 h-[500px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
-                <div className="0 mr-5 h-[275px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
-                <div className="0 mr-5 h-[375px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
+                <div className="0 mr-2.5 h-[500px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
+                <div className="0 mr-2.5 h-[275px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
+                <div className="0 mr-2.5 h-[375px] w-[18rem] animate-pulse rounded-md bg-light-200 dark:bg-dark-100" />
               </div>
             ) : !data && !!boardSlug ? (
               <div className="z-10 flex h-full w-full flex-col items-center justify-center space-y-8 pb-[150px]">
@@ -192,12 +192,12 @@ export default function PublicBoardView() {
                   <div
                     key={list.publicId}
                     className={twMerge(
-                      "mr-5 h-fit max-w-[18rem] min-w-[18rem] snap-start rounded-lg border-t-4 bg-light-200 pt-1 pr-1 pb-2 pl-2 text-neutral-900 md:snap-align-none dark:bg-dark-100 dark:text-dark-1000",
+                      "mr-2.5 h-fit max-w-[18rem] min-w-[18rem] snap-start rounded-lg border-t-4 bg-light-200 pt-1 pr-1 pb-2 pl-2 text-neutral-900 md:snap-align-none dark:bg-dark-100 dark:text-dark-1000",
                       listColumnClass(list.colour),
                     )}
                   >
                     <div className="flex justify-between">
-                      <span className="mb-1 block px-3 py-1 text-base font-bold tracking-tight text-neutral-900 dark:text-dark-1000">
+                      <span className="mb-1 block px-3 py-1 text-[14px] font-bold tracking-tight text-neutral-900 dark:text-dark-1000">
                         {list.name}
                       </span>
                       <span className="px-2 py-1 text-[11px] text-light-800 tabular-nums dark:text-dark-800">

@@ -624,7 +624,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        141
+        143
       ]
     ],
     "translation": "Tilføj et kort"
@@ -2354,7 +2354,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        42
+        44
       ]
     ],
     "translation": "Brun"
@@ -4606,7 +4606,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        171
+        173
       ]
     ],
     "translation": "Slet liste"
@@ -6608,7 +6608,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        40
+        42
       ]
     ],
     "translation": "Grøn"
@@ -7726,11 +7726,11 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        88
+        90
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        91
+        93
       ]
     ],
     "translation": "Listefarve"
@@ -7775,7 +7775,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        72
+        74
       ]
     ],
     "translation": ""
@@ -8767,7 +8767,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        95
+        97
       ]
     ],
     "translation": "Ingen farve"
@@ -11394,7 +11394,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        153
+        155
       ]
     ],
     "translation": "Vis kort-ID"
@@ -11973,6 +11973,18 @@
       ]
     ],
     "translation": "System"
+  },
+  "WFIEi5": {
+    "message": "Teal",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        40
+      ]
+    ],
+    "translation": "Blågrøn"
   },
   "KM6m8p": {
     "message": "Team",

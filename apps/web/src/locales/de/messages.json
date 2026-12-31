@@ -624,7 +624,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        141
+        143
       ]
     ],
     "translation": "Karte hinzufügen"
@@ -2354,7 +2354,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        42
+        44
       ]
     ],
     "translation": "Braun"
@@ -4632,7 +4632,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        171
+        173
       ]
     ],
     "translation": "Liste löschen"
@@ -6660,7 +6660,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        40
+        42
       ]
     ],
     "translation": "Grün"
@@ -7804,11 +7804,11 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        88
+        90
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        91
+        93
       ]
     ],
     "translation": "Listenfarbe"
@@ -7853,7 +7853,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        72
+        74
       ]
     ],
     "translation": "Listen-Optionen"
@@ -8845,7 +8845,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        95
+        97
       ]
     ],
     "translation": "Keine Farbe"
@@ -11472,7 +11472,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        153
+        155
       ]
     ],
     "translation": "Karten-ID anzeigen"
@@ -12051,6 +12051,18 @@
       ]
     ],
     "translation": "System"
+  },
+  "WFIEi5": {
+    "message": "Teal",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        40
+      ]
+    ],
+    "translation": "Petrol"
   },
   "KM6m8p": {
     "message": "Team",

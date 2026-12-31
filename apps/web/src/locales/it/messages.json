@@ -624,7 +624,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        141
+        143
       ]
     ],
     "translation": "Aggiungi una card"
@@ -2354,7 +2354,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        42
+        44
       ]
     ],
     "translation": "Marrone"
@@ -4632,7 +4632,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        171
+        173
       ]
     ],
     "translation": "Elimina lista"
@@ -6660,7 +6660,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        40
+        42
       ]
     ],
     "translation": "Verde"
@@ -7804,11 +7804,11 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        88
+        90
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        91
+        93
       ]
     ],
     "translation": "Colore della lista"
@@ -7853,7 +7853,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        72
+        74
       ]
     ],
     "translation": "Opzioni elenco"
@@ -8845,7 +8845,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        95
+        97
       ]
     ],
     "translation": "Nessun colore"
@@ -11472,7 +11472,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        153
+        155
       ]
     ],
     "translation": "Mostra ID scheda"
@@ -12051,6 +12051,18 @@
       ]
     ],
     "translation": "Sistema"
+  },
+  "WFIEi5": {
+    "message": "Teal",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        40
+      ]
+    ],
+    "translation": "Verde acqua"
   },
   "KM6m8p": {
     "message": "Team",

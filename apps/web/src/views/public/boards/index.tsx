@@ -98,7 +98,7 @@ export default function PublicBoardsView() {
           )}
         </div>
         <Link
-          className="text-lg font-bold tracking-tight text-neutral-900 dark:text-dark-1000"
+          className="text-lg font-bold tracking-tight text-[#cecece]"
           href="/"
         >
           kan

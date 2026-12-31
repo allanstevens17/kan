@@ -237,7 +237,7 @@ export type BoardDetailDtoOutputMembersItem = {
 };
 
 /**
- * List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.
+ * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
  * @nullable
  */
 export type BoardDetailDtoOutputListsItemColour = typeof BoardDetailDtoOutputListsItemColour[keyof typeof BoardDetailDtoOutputListsItemColour] | null;
@@ -250,6 +250,7 @@ export const BoardDetailDtoOutputListsItemColour = {
   pink: 'pink',
   purple: 'purple',
   blue: 'blue',
+  teal: 'teal',
   green: 'green',
   brown: 'brown',
 } as const;
@@ -324,7 +325,7 @@ export type BoardDetailDtoOutputListsItem = {
   name: string;
   index: number;
   /**
-     * List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.
+     * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
      * @nullable
      */
   colour: BoardDetailDtoOutputListsItemColour;
@@ -473,7 +474,7 @@ export type BoardBySlugDtoOutputLabelsItem = {
 };
 
 /**
- * List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.
+ * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
  * @nullable
  */
 export type BoardBySlugDtoOutputListsItemColour = typeof BoardBySlugDtoOutputListsItemColour[keyof typeof BoardBySlugDtoOutputListsItemColour] | null;
@@ -486,6 +487,7 @@ export const BoardBySlugDtoOutputListsItemColour = {
   pink: 'pink',
   purple: 'purple',
   blue: 'blue',
+  teal: 'teal',
   green: 'green',
   brown: 'brown',
 } as const;
@@ -535,7 +537,7 @@ export type BoardBySlugDtoOutputListsItem = {
   name: string;
   index: number;
   /**
-     * List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.
+     * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
      * @nullable
      */
   colour: BoardBySlugDtoOutputListsItemColour;
@@ -1335,7 +1337,7 @@ export interface CreateListDto {
 }
 
 /**
- * List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.
+ * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
  * @nullable
  */
 export type ListDetailResponseDtoOutputColour = typeof ListDetailResponseDtoOutputColour[keyof typeof ListDetailResponseDtoOutputColour] | null;
@@ -1348,6 +1350,7 @@ export const ListDetailResponseDtoOutputColour = {
   pink: 'pink',
   purple: 'purple',
   blue: 'blue',
+  teal: 'teal',
   green: 'green',
   brown: 'brown',
 } as const;
@@ -1356,7 +1359,7 @@ export interface ListDetailResponseDtoOutput {
   publicId: string;
   name: string;
   /**
-     * List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.
+     * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
      * @nullable
      */
   colour: ListDetailResponseDtoOutputColour;
@@ -1366,7 +1369,7 @@ export interface ListDetailResponseDtoOutput {
 }
 
 /**
- * List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.
+ * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
  * @nullable
  */
 export type UpdateListDtoColour = typeof UpdateListDtoColour[keyof typeof UpdateListDtoColour] | null;
@@ -1379,6 +1382,7 @@ export const UpdateListDtoColour = {
   pink: 'pink',
   purple: 'purple',
   blue: 'blue',
+  teal: 'teal',
   green: 'green',
   brown: 'brown',
 } as const;
@@ -1390,7 +1394,7 @@ export interface UpdateListDto {
      */
   name?: string;
   /**
-     * List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.
+     * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
      * @nullable
      */
   colour?: UpdateListDtoColour;

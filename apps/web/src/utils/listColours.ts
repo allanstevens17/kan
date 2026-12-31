@@ -5,52 +5,58 @@ import type { ListColour } from "@kan/shared/constants";
 //
 // column: the list itself, a coloured cap on top and a light tint behind it.
 // swatch: the dot in the list menu's colour picker.
+//
+// The caps follow the card table palette Allan uses in Basecamp, read from its
+// stylesheet on 2026-12-31. Teal is his own addition (#008B95). Basecamp draws
+// each column's tint at about half strength over the page, so the light tints
+// here are that palette's pale shade mixed 60/40 with white. In dark mode the
+// cap keeps its colour and the tint is the same colour at low strength over
+// the dark surface.
 export const listColourStyles: Record<
   ListColour,
   { column: string; swatch: string }
 > = {
   yellow: {
-    column:
-      "border-yellow-400 bg-yellow-50 dark:border-yellow-500/80 dark:bg-yellow-400/10",
-    swatch: "bg-yellow-400",
+    column: "border-[#e9b60f] bg-[#fef7dc] dark:bg-[#e9b60f]/12",
+    swatch: "bg-[#e9b60f]",
   },
   orange: {
-    column:
-      "border-orange-400 bg-orange-50 dark:border-orange-500/80 dark:bg-orange-400/10",
-    swatch: "bg-orange-400",
+    column: "border-[#f58e02] bg-[#fff5e3] dark:bg-[#f58e02]/12",
+    swatch: "bg-[#f58e02]",
   },
   red: {
-    column:
-      "border-red-400 bg-red-50 dark:border-red-500/80 dark:bg-red-400/10",
-    swatch: "bg-red-400",
+    column: "border-[#fd6c44] bg-[#fff4f2] dark:bg-[#fd6c44]/12",
+    swatch: "bg-[#fd6c44]",
   },
   pink: {
-    column:
-      "border-pink-400 bg-pink-50 dark:border-pink-500/80 dark:bg-pink-400/10",
-    swatch: "bg-pink-400",
+    column: "border-[#ef63b8] bg-[#fdf4fb] dark:bg-[#ef63b8]/12",
+    swatch: "bg-[#ef63b8]",
   },
   purple: {
-    column:
-      "border-violet-400 bg-violet-50 dark:border-violet-500/80 dark:bg-violet-400/10",
-    swatch: "bg-violet-400",
+    column: "border-[#ae80ff] bg-[#f7f5fe] dark:bg-[#ae80ff]/12",
+    swatch: "bg-[#ae80ff]",
   },
   blue: {
-    column:
-      "border-blue-400 bg-blue-50 dark:border-blue-500/80 dark:bg-blue-400/10",
-    swatch: "bg-blue-400",
+    column: "border-[#42a3ff] bg-[#f0f8fe] dark:bg-[#42a3ff]/12",
+    swatch: "bg-[#42a3ff]",
+  },
+  teal: {
+    column: "border-[#008b95] bg-[#ecf7f8] dark:bg-[#008b95]/20",
+    swatch: "bg-[#008b95]",
   },
   green: {
-    column:
-      "border-green-500 bg-green-50 dark:border-green-500/80 dark:bg-green-400/10",
-    swatch: "bg-green-500",
+    column: "border-[#56b66f] bg-[#f1faee] dark:bg-[#56b66f]/12",
+    swatch: "bg-[#56b66f]",
   },
   brown: {
-    column:
-      "border-[#b5957b] bg-[#f7f1ec] dark:border-[#b5957b]/80 dark:bg-[#b5957b]/10",
-    swatch: "bg-[#b5957b]",
+    column: "border-[#b59977] bg-[#faf7f2] dark:bg-[#b59977]/12",
+    swatch: "bg-[#b59977]",
   },
 };
 
-// Every list has the same cap height, so coloured and plain lists line up.
+// A list with no colour keeps its gray body and gets a dark gray cap, so every
+// list on a board has the same outline.
+const plainListColumnClass = "border-[#9a9fa2] dark:border-[#677074]";
+
 export const listColumnClass = (colour: ListColour | null | undefined) =>
-  colour ? listColourStyles[colour].column : "border-transparent";
+  colour ? listColourStyles[colour].column : plainListColumnClass;
