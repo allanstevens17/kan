@@ -25,6 +25,7 @@ import {
 import Modal from "~/components/modal";
 import { useIsMobile } from "~/hooks/useMediaQuery";
 import { usePermissions } from "~/hooks/usePermissions";
+import { useSidebarBoardsOpen } from "~/hooks/useSidebarBoardsOpen";
 import { useKeyboardShortcut } from "~/providers/keyboard-shortcuts";
 import { useModal } from "~/providers/modal";
 import { useWorkspace } from "~/providers/workspace";
@@ -33,8 +34,14 @@ import { NewBoardForm } from "~/views/boards/components/NewBoardForm";
 // Not "NEW_BOARD": the boards and templates pages show their own form for that.
 const NEW_BOARD_MODAL = "NEW_BOARD_FROM_MENU";
 
-// Fork addition: the navigation's Boards entry, opening straight onto a board
-// the way the workspace menu switches workspace.
+const listItemClass =
+  "flex h-8 w-full items-center gap-2 rounded-md pr-2 pl-[38px] text-left text-[13px] text-neutral-600 hover:bg-light-200 hover:text-light-1000 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-light-800 focus-visible:ring-inset dark:text-dark-900 dark:hover:bg-dark-200 dark:hover:text-dark-1000 dark:focus-visible:ring-dark-900";
+const currentItemClass =
+  "bg-light-200 text-light-1000 dark:bg-dark-200 dark:text-dark-1000";
+
+// Fork addition: the navigation's Boards entry, opening straight onto a board.
+// Where there is room the boards are listed below it and stay there until they
+// are folded away again; in the narrow navigation they are a menu.
 export default function BoardMenu({
   json,
   isCollapsed = false,
@@ -72,130 +79,217 @@ export default function BoardMenu({
     ? [router.query.boardId].flat()[0]
     : undefined;
 
+  const [isListOpen, setIsListOpen] = useSidebarBoardsOpen();
+  const isList = !isCollapsed || isMobile;
+  // An open list marks the board itself.
+  const isButtonCurrent = isCurrent && !(isList && isListOpen);
+
   const closeSideNav = () => {
     if (isMobile) onCloseSideNav?.();
   };
 
+  const onMouseEnter = () => {
+    setIsHovered(true);
+    setIndex((index) => index + 1);
+  };
+  const buttonClass = twMerge(
+    "group flex h-[34px] w-full items-center justify-between rounded-md p-1.5 text-sm leading-6 font-normal hover:bg-light-200 hover:text-light-1000 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-light-800 dark:hover:bg-dark-200 dark:hover:text-dark-1000 dark:focus-visible:ring-dark-900",
+    isCollapsed && "md:justify-center",
+    isButtonCurrent
+      ? "bg-light-200 text-light-1000 dark:bg-dark-200 dark:text-dark-1000"
+      : "text-neutral-600 dark:bg-dark-100 dark:text-dark-900",
+  );
+  const buttonContent = (
+    <>
+      <span
+        className={twMerge(
+          "flex items-center gap-x-3",
+          isCollapsed && "md:gap-x-0",
+        )}
+      >
+        <LottieIcon index={index} json={json} isPlaying={isHovered} />
+        <span className={twMerge(isCollapsed && "md:hidden")}>{t`Boards`}</span>
+      </span>
+      <HiChevronDown
+        className={twMerge(
+          "mr-1 h-3.5 w-3.5 shrink-0 transition-transform group-aria-expanded:rotate-180",
+          isCollapsed && "md:hidden",
+        )}
+        aria-hidden="true"
+      />
+    </>
+  );
+  const newBoard = () => {
+    closeSideNav();
+    openModal(NEW_BOARD_MODAL);
+  };
+
   return (
     <>
-      <Menu as="div" className="relative">
-        <Menu.Button
-          onMouseEnter={() => {
-            setIsHovered(true);
-            setIndex((index) => index + 1);
-          }}
-          className={twMerge(
-            "group flex h-[34px] w-full items-center justify-between rounded-md p-1.5 text-sm leading-6 font-normal hover:bg-light-200 hover:text-light-1000 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-light-800 dark:hover:bg-dark-200 dark:hover:text-dark-1000 dark:focus-visible:ring-dark-900",
-            isCollapsed && "md:justify-center",
-            isCurrent
-              ? "bg-light-200 text-light-1000 dark:bg-dark-200 dark:text-dark-1000"
-              : "text-neutral-600 dark:bg-dark-100 dark:text-dark-900",
-          )}
-          aria-label={t`Boards`}
-          title={isCollapsed ? t`Boards` : undefined}
-        >
-          <span
-            className={twMerge(
-              "flex items-center gap-x-3",
-              isCollapsed && "md:gap-x-0",
-            )}
+      {isList ? (
+        <div>
+          <button
+            type="button"
+            onMouseEnter={onMouseEnter}
+            onClick={() => setIsListOpen(!isListOpen)}
+            className={buttonClass}
+            aria-expanded={isListOpen}
+            aria-controls="sidebar-boards"
           >
-            <LottieIcon index={index} json={json} isPlaying={isHovered} />
-            <span className={twMerge(isCollapsed && "md:hidden")}>
-              {t`Boards`}
-            </span>
-          </span>
-          <HiChevronDown
-            className={twMerge(
-              "mr-1 h-3.5 w-3.5 shrink-0 transition-transform group-data-open:rotate-180",
-              isCollapsed && "md:hidden",
-            )}
-            aria-hidden="true"
-          />
-        </Menu.Button>
-
-        <Transition
-          as={Fragment}
-          enter="transition ease-out duration-100"
-          enterFrom="transform opacity-0 scale-95"
-          enterTo="transform opacity-100 scale-100"
-          leave="transition ease-in duration-75"
-          leaveFrom="transform opacity-100 scale-100"
-          leaveTo="transform opacity-0 scale-95"
-        >
-          <Menu.Items
-            className={twMerge(
-              menuContentClass,
-              "absolute left-0 mt-1 w-full origin-top-left",
-              isCollapsed && "md:w-56",
-            )}
-          >
-            {!!boards?.length && (
-              <>
-                <div className="max-h-[min(50vh,24rem)] overflow-y-auto">
+            {buttonContent}
+          </button>
+          {isListOpen && (
+            <div id="sidebar-boards" className="mt-1 space-y-px">
+              {!!boards?.length && (
+                <ul className="max-h-[min(50dvh,24rem)] space-y-px overflow-y-auto">
                   {boards.map((board) => (
-                    <Menu.Item key={board.publicId}>
+                    <li key={board.publicId}>
                       <Link
                         href={`/boards/${board.publicId}`}
                         onClick={closeSideNav}
-                        className={menuItemClass}
+                        className={twMerge(
+                          listItemClass,
+                          board.publicId === currentBoardId && currentItemClass,
+                        )}
                         aria-current={
                           board.publicId === currentBoardId ? "page" : undefined
                         }
                       >
                         <span className="truncate">{board.name}</span>
-                        <span className="ml-auto flex shrink-0 items-center gap-1.5">
-                          {board.favorite && (
-                            <HiStar
-                              className={menuIconClass}
-                              aria-hidden="true"
-                            />
-                          )}
-                          {board.publicId === currentBoardId && (
-                            <HiCheck
-                              className="h-3.5 w-3.5"
-                              aria-hidden="true"
-                            />
-                          )}
-                        </span>
+                        {board.favorite && (
+                          <HiStar
+                            className={twMerge(menuIconClass, "ml-auto")}
+                            aria-hidden="true"
+                          />
+                        )}
                       </Link>
-                    </Menu.Item>
+                    </li>
                   ))}
-                </div>
-                <div className={menuSeparatorClass} />
-              </>
-            )}
-            <Menu.Item>
+                </ul>
+              )}
               <Link
                 href="/boards"
                 onClick={closeSideNav}
-                className={menuItemClass}
+                className={twMerge(
+                  listItemClass,
+                  "group",
+                  router.pathname === "/boards" && currentItemClass,
+                )}
+                aria-current={
+                  router.pathname === "/boards" ? "page" : undefined
+                }
               >
                 <HiOutlineSquares2X2 className={menuIconClass} />
                 {t`View all boards`}
-                <span className="ml-auto hidden md:inline-flex">
+                <span className="ml-auto hidden md:group-hover:inline-flex">
                   {shortcutKeys}
                 </span>
               </Link>
-            </Menu.Item>
-            {canCreateBoard && (
-              <Menu.Item>
+              {canCreateBoard && (
                 <button
                   type="button"
-                  onClick={() => {
-                    closeSideNav();
-                    openModal(NEW_BOARD_MODAL);
-                  }}
-                  className={menuItemClass}
+                  onClick={newBoard}
+                  className={listItemClass}
                 >
                   <HiPlus className={menuIconClass} />
                   {t`New board`}
                 </button>
+              )}
+            </div>
+          )}
+        </div>
+      ) : (
+        <Menu as="div" className="relative">
+          <Menu.Button
+            onMouseEnter={onMouseEnter}
+            className={buttonClass}
+            aria-label={t`Boards`}
+            title={t`Boards`}
+          >
+            {buttonContent}
+          </Menu.Button>
+
+          <Transition
+            as={Fragment}
+            enter="transition ease-out duration-100"
+            enterFrom="transform opacity-0 scale-95"
+            enterTo="transform opacity-100 scale-100"
+            leave="transition ease-in duration-75"
+            leaveFrom="transform opacity-100 scale-100"
+            leaveTo="transform opacity-0 scale-95"
+          >
+            <Menu.Items
+              className={twMerge(
+                menuContentClass,
+                "absolute left-0 mt-1 origin-top-left",
+              )}
+            >
+              {!!boards?.length && (
+                <>
+                  <div className="max-h-[min(50vh,24rem)] overflow-y-auto">
+                    {boards.map((board) => (
+                      <Menu.Item key={board.publicId}>
+                        <Link
+                          href={`/boards/${board.publicId}`}
+                          onClick={closeSideNav}
+                          className={menuItemClass}
+                          aria-current={
+                            board.publicId === currentBoardId
+                              ? "page"
+                              : undefined
+                          }
+                        >
+                          <span className="truncate">{board.name}</span>
+                          <span className="ml-auto flex shrink-0 items-center gap-1.5">
+                            {board.favorite && (
+                              <HiStar
+                                className={menuIconClass}
+                                aria-hidden="true"
+                              />
+                            )}
+                            {board.publicId === currentBoardId && (
+                              <HiCheck
+                                className="h-3.5 w-3.5"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </span>
+                        </Link>
+                      </Menu.Item>
+                    ))}
+                  </div>
+                  <div className={menuSeparatorClass} />
+                </>
+              )}
+              <Menu.Item>
+                <Link
+                  href="/boards"
+                  onClick={closeSideNav}
+                  className={menuItemClass}
+                >
+                  <HiOutlineSquares2X2 className={menuIconClass} />
+                  {t`View all boards`}
+                  <span className="ml-auto hidden md:inline-flex">
+                    {shortcutKeys}
+                  </span>
+                </Link>
               </Menu.Item>
-            )}
-          </Menu.Items>
-        </Transition>
-      </Menu>
+              {canCreateBoard && (
+                <Menu.Item>
+                  <button
+                    type="button"
+                    onClick={newBoard}
+                    className={menuItemClass}
+                  >
+                    <HiPlus className={menuIconClass} />
+                    {t`New board`}
+                  </button>
+                </Menu.Item>
+              )}
+            </Menu.Items>
+          </Transition>
+        </Menu>
+      )}
 
       <Modal
         modalSize="sm"

@@ -2437,15 +2437,15 @@
     "origin": [
       [
         "src/components/BoardMenu.tsx",
-        94
+        111
       ],
       [
         "src/components/BoardMenu.tsx",
-        95
+        206
       ],
       [
         "src/components/BoardMenu.tsx",
-        105
+        207
       ],
       [
         "src/components/SideNavigation.tsx",
@@ -9434,7 +9434,11 @@
     "origin": [
       [
         "src/components/BoardMenu.tsx",
-        192
+        195
+      ],
+      [
+        "src/components/BoardMenu.tsx",
+        285
       ]
     ],
     "translation": "Ny tavle"
@@ -15955,7 +15959,11 @@
     "origin": [
       [
         "src/components/BoardMenu.tsx",
-        175
+        183
+      ],
+      [
+        "src/components/BoardMenu.tsx",
+        271
       ]
     ],
     "translation": "Vis alle tavler"
