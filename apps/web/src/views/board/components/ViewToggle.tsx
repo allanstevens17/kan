@@ -28,7 +28,7 @@ const ViewToggle = ({ view, onChange }: ViewToggleProps) => {
         )}
       >
         <HiOutlineViewColumns className="h-4 w-4" />
-        <span className="hidden sm:inline">{t`Lists`}</span>
+        <span className="hidden sm:inline @max-[800px]/board-header:sr-only">{t`Lists`}</span>
       </button>
       <button
         type="button"
@@ -39,7 +39,7 @@ const ViewToggle = ({ view, onChange }: ViewToggleProps) => {
         )}
       >
         <HiCalendarDays className="h-4 w-4" />
-        <span className="hidden sm:inline">{t`Calendar`}</span>
+        <span className="hidden sm:inline @max-[800px]/board-header:sr-only">{t`Calendar`}</span>
       </button>
     </div>
   );

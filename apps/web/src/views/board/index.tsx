@@ -856,10 +856,17 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
             onClose={() => setIsBackgroundPickerOpen(false)}
           />
         )}
-        <div className={background ? "board-chrome dark z-10" : "contents"}>
+        {/* Button labels hide by this container's width, not the window's,
+            since the side nav takes a varying share of the window. */}
+        <div
+          className={twMerge(
+            "@container/board-header z-10",
+            background && "board-chrome dark",
+          )}
+        >
           <div
             className={twMerge(
-              "z-10 flex w-full flex-col justify-between p-6 md:flex-row md:p-8",
+              "flex w-full flex-col justify-between p-6 md:flex-row md:gap-4 md:p-8",
               background &&
                 "mb-4 bg-black/40 px-6 py-4 backdrop-blur-sm md:px-8 md:py-4",
             )}
@@ -872,7 +879,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
             {boardData && (
               <form
                 onSubmit={handleSubmit(onSubmit)}
-                className="order-2 focus-visible:outline-hidden md:order-1"
+                className="order-2 min-w-0 focus-visible:outline-hidden md:order-1 md:flex-1"
               >
                 <input
                   id="name"
@@ -881,7 +888,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                   {...register("name")}
                   onBlur={canEditBoard ? handleSubmit(onSubmit) : undefined}
                   readOnly={!canEditBoard}
-                  className="block border-0 bg-transparent p-0 py-0 text-[21px] leading-[2.3rem] font-black tracking-tight text-neutral-900 focus:ring-0 focus-visible:outline-hidden disabled:cursor-not-allowed md:text-[24px] dark:text-dark-1000"
+                  className="block w-full truncate border-0 bg-transparent p-0 py-0 text-[21px] leading-[2.3rem] font-black tracking-tight text-neutral-900 focus:ring-0 focus-visible:outline-hidden disabled:cursor-not-allowed md:text-[24px] dark:text-dark-1000"
                 />
               </form>
             )}
@@ -890,7 +897,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                 {t`${isTemplate ? "Template" : "Board"} not found`}
               </p>
             )}
-            <div className="order-1 mb-4 flex items-center justify-end space-x-1.5 sm:space-x-2 md:order-2 md:mb-0">
+            <div className="order-1 mb-4 flex shrink-0 items-center justify-end space-x-1.5 sm:space-x-2 md:order-2 md:mb-0">
               {isTemplate && (
                 <div className="inline-flex cursor-default items-center justify-center rounded-md border border-light-300 bg-light-50 px-3 py-2 text-xs font-semibold whitespace-nowrap text-light-950 shadow-xs dark:border-dark-300 dark:bg-dark-50 dark:text-dark-950">
                   <span className="mr-2">
@@ -946,7 +953,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                       className="h-4 w-4"
                       aria-hidden="true"
                     />
-                    <span className="hidden sm:inline">{t`New list`}</span>
+                    <span className="hidden sm:inline @max-[800px]/board-header:sr-only">{t`New list`}</span>
                   </span>
                 </Button>
               </Tooltip>

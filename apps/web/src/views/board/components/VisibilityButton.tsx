@@ -105,7 +105,7 @@ const VisibilityButton = ({
           >
             <span className="flex items-center gap-2">
               {isPublic ? <HiOutlineEye /> : <HiOutlineEyeSlash />}
-              <span className="hidden sm:inline">{t`Visibility`}</span>
+              <span className="hidden sm:inline @max-[800px]/board-header:sr-only">{t`Visibility`}</span>
             </span>
           </Button>
         </CheckboxDropdown>
