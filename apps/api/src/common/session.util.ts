@@ -1,11 +1,19 @@
 import type { IncomingHttpHeaders } from "http";
-import { HttpException, HttpStatus } from "@nestjs/common";
+import {
+  ForbiddenException,
+  HttpException,
+  HttpStatus,
+  UnauthorizedException,
+} from "@nestjs/common";
 
+import type { CurrentAgent } from "@kan/db/agent-context";
 import { initAuth } from "@kan/auth/server";
 import { createDrizzleClient } from "@kan/db/client";
+import * as agentRepo from "@kan/db/repository/agent.repo";
 import { createLogger } from "@kan/logger";
 
 import type { User } from "./interfaces/user.interface.js";
+import { AGENT_KEY_PREFIX } from "./agent-context.js";
 
 const log = createLogger("auth");
 
@@ -35,10 +43,10 @@ const isRateLimitedApiKeyError = (
 // its rate limit is a 429.
 export async function resolveUserFromHeaders(
   headers: Headers,
-): Promise<{ user: User | null }> {
+): Promise<{ user: User | null; agent?: CurrentAgent }> {
+  let session: Awaited<ReturnType<typeof auth.api.getSession>>;
   try {
-    const session = await auth.api.getSession({ headers });
-    return { user: session?.user ?? null };
+    session = await auth.api.getSession({ headers });
   } catch (error) {
     if (isRateLimitedApiKeyError(error)) {
       const tryAgainIn = error.body.details?.tryAgainIn;
@@ -54,6 +62,30 @@ export async function resolveUserFromHeaders(
     );
     return { user: null };
   }
+  if (!session) return { user: null };
+
+  // Signed in with a key, the session's token is that key and its id the key's.
+  if (!session.session.token.startsWith(AGENT_KEY_PREFIX))
+    return { user: session.user };
+
+  // Fork addition. Without this the key would do whatever its owner can, so a
+  // key that no agent answers for is refused rather than let through.
+  const found = await agentRepo.getByApiKeyId(db, Number(session.session.id));
+  if (found?.agent.userId !== session.user.id)
+    throw new UnauthorizedException("This agent is no longer connected.");
+  if (found.paused)
+    throw new ForbiddenException(
+      "This agent is paused. The person you work for can resume it in Kan.",
+    );
+  return { user: session.user, agent: found.agent };
+}
+
+/** Makes a key for an agent. It is only readable here, once. */
+export async function createAgentKey(userId: string, name: string) {
+  const { id, key } = await auth.api.createApiKey({
+    body: { userId, name: name.slice(0, 32), prefix: AGENT_KEY_PREFIX },
+  });
+  return { id: Number(id), key };
 }
 
 export function sendMagicLinkInvite(

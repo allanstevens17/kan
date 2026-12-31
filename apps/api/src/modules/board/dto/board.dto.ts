@@ -4,6 +4,7 @@ import { z } from "zod";
 import { memberStatuses } from "@kan/db/schema";
 
 import { nextCursor, paginationQuery } from "../../../common/pagination.js";
+import { boardAgentSchema } from "../../agent/dto/agent.dto.js";
 import {
   boardBackgroundInputSchema,
   boardBackgroundSchema,
@@ -101,6 +102,7 @@ export class BoardListResponseDto extends createZodDto(
 
 export const BoardDetailQuerySchema = z.object({
   ...boardFilterQuery,
+  agents: queryArray(z.string().min(12)),
   type: z.enum(["regular", "template"]).optional(),
   cardView: z.enum(["full", "summary"]).default("summary"),
 });
@@ -120,6 +122,9 @@ const boardDetailCardSchema = z.object({
   memberPublicIds: z
     .array(z.string())
     .describe("The card's members, found in the board's members."),
+  agentPublicIds: z
+    .array(z.string())
+    .describe("The agents it is assigned to, found in the board's agents."),
   attachments: z.array(z.object({ publicId: z.string() })),
   checklists: z.array(checklistSchema),
   comments: z.array(z.object({ publicId: z.string() })),
@@ -181,6 +186,11 @@ export const BoardDetailSchema = z.object({
       }),
     )
     .describe("Everyone assigned to a card in this response."),
+  agents: z
+    .array(boardAgentSchema)
+    .describe(
+      "The agents you can see on this board: your own, those others let you assign, and any assigned to its cards.",
+    ),
   lists: z.array(
     z.object({
       publicId: z.string(),

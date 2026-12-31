@@ -16,6 +16,7 @@ import { generateUID } from "@kan/shared/utils";
 import type { WorkspaceMember } from "~/components/Editor";
 import type { BoardDetail } from "~/utils/boardCache";
 import type { CreateCardInput } from "~/utils/cardMutations";
+import AgentAvatar from "~/components/AgentAvatar";
 import Avatar from "~/components/Avatar";
 import Button from "~/components/Button";
 import CheckboxDropdown from "~/components/CheckboxDropdown";
@@ -33,6 +34,7 @@ import { useBoardCache } from "~/utils/boardCache";
 import { createCardFromInput } from "~/utils/cardMutations";
 import { formatMemberDisplayName, getAvatarUrl } from "~/utils/helpers";
 import { uploadFile } from "~/utils/uploadFile";
+import { getCardAgentOptions } from "~/views/card/components/agentOptions";
 
 type NewCardFormInput = CreateCardInput & {
   isCreateAnotherEnabled: boolean;
@@ -76,6 +78,7 @@ export function NewCardForm({
       listPublicId,
       labelPublicIds: [],
       memberPublicIds: [],
+      agentPublicIds: [],
       isCreateAnotherEnabled: false,
       position: "start",
       dueDate: initialDueDate,
@@ -90,6 +93,7 @@ export function NewCardForm({
 
   const labelPublicIds = watch("labelPublicIds");
   const memberPublicIds = watch("memberPublicIds");
+  const agentPublicIds = watch("agentPublicIds") ?? [];
   const isCreateAnotherEnabled = watch("isCreateAnotherEnabled");
   const position = watch("position");
   const title = watch("title");
@@ -173,6 +177,7 @@ export function NewCardForm({
               },
               labelPublicIds: args.labelPublicIds,
               memberPublicIds: args.memberPublicIds,
+              agentPublicIds: args.agentPublicIds ?? [],
               _filteredLabels: labelPublicIds.map((id) => ({ publicId: id })),
               _filteredMembers: memberPublicIds.map((id) => ({ publicId: id })),
               index: position === "start" ? 0 : list.cards.length,
@@ -213,6 +218,7 @@ export function NewCardForm({
           listPublicId: watch("listPublicId"),
           labelPublicIds: [],
           memberPublicIds: [],
+          agentPublicIds: [],
           isCreateAnotherEnabled,
           position,
           dueDate: null,
@@ -270,6 +276,11 @@ export function NewCardForm({
     ),
   }));
 
+  const agentOptions = getCardAgentOptions(
+    boardData?.agents ?? [],
+    agentPublicIds,
+  );
+
   const addFiles = (files: File[]) => {
     if (files.length === 0) return;
     setPendingFiles((prev) => [...prev, ...files]);
@@ -310,6 +321,7 @@ export function NewCardForm({
         listPublicId: data.listPublicId,
         labelPublicIds: data.labelPublicIds,
         memberPublicIds: data.memberPublicIds,
+        agentPublicIds: data.agentPublicIds,
         position: data.position,
         dueDate: data.dueDate ?? null,
       });
@@ -500,6 +512,35 @@ export function NewCardForm({
                           </span>
                         );
                       })}
+                    </div>
+                  )}
+                </div>
+              </CheckboxDropdown>
+            </div>
+          )}
+          {!isTemplate && agentOptions.length > 0 && (
+            <div className="w-fit">
+              <CheckboxDropdown
+                items={agentOptions}
+                handleSelect={(_groupKey, { key }) =>
+                  setValue(
+                    "agentPublicIds",
+                    agentPublicIds.includes(key)
+                      ? agentPublicIds.filter((id) => id !== key)
+                      : [...agentPublicIds, key],
+                  )
+                }
+              >
+                <div className="flex h-full w-full items-center rounded-md px-2 py-1 text-left text-xs text-light-900 ring-1 ring-light-500 ring-inset hover:bg-light-200 hover:text-light-1000 dark:text-dark-950 dark:ring-dark-600 dark:hover:bg-dark-300">
+                  {!agentPublicIds.length ? (
+                    t`Agents`
+                  ) : (
+                    <div className="flex -space-x-1">
+                      {agentOptions
+                        .filter(({ selected }) => selected)
+                        .map(({ key, agent }) => (
+                          <AgentAvatar key={key} size="2xs" agent={agent} />
+                        ))}
                     </div>
                   )}
                 </div>

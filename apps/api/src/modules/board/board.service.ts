@@ -13,6 +13,7 @@ import * as activityRepo from "@kan/db/repository/cardActivity.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
 import * as listRepo from "@kan/db/repository/list.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
+import { getBoardAgents } from "@kan/server/utils/agents";
 import { createAvatarUrlResolver } from "@kan/server/utils/avatarUrls";
 import {
   assertBoardAccess,
@@ -108,6 +109,7 @@ export class BoardService {
   async byId(input: {
     boardPublicId: string;
     members?: string[];
+    agents?: string[];
     labels?: string[];
     lists?: string[];
     dueDateFilters?: (
@@ -146,6 +148,7 @@ export class BoardService {
       userId,
       {
         members: input.members ?? [],
+        agents: input.agents ?? [],
         labels: input.labels ?? [],
         lists: input.lists ?? [],
         dueDate: dueDateFilters,
@@ -162,6 +165,7 @@ export class BoardService {
 
     const resolveAvatarUrl = createAvatarUrlResolver();
     const background = await toBackgroundResponse(result.background);
+    const agents = await getBoardAgents(db, userId, board);
 
     const workspaceWithAvatarUrls = {
       ...result.workspace,
@@ -204,6 +208,7 @@ export class BoardService {
       return withIsoDueDates({
         ...result,
         background,
+        agents,
         members: members.map(withoutEmails),
         workspace: {
           ...workspaceWithAvatarUrls,
@@ -214,6 +219,7 @@ export class BoardService {
     return withIsoDueDates({
       ...result,
       background,
+      agents,
       members,
       workspace: workspaceWithAvatarUrls,
     });

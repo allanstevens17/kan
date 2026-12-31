@@ -17,7 +17,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        161
+        164
       ]
     ],
     "translation": " (düzenlendi)"
@@ -103,7 +103,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        389
       ]
     ],
     "translation": "{0} | {1}"
@@ -183,7 +183,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        555
+        596
       ]
     ],
     "translation": "{0} etiket"
@@ -199,7 +199,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        899
+        898
       ]
     ],
     "translation": "{0} bulunamadı"
@@ -268,6 +268,25 @@
     ],
     "translation": "{magicLinkRecipient} adresine bir bağlantı gönderdik",
     "obsolete": true
+  },
+  "LOB_Pk": {
+    "message": "{name}, for {person}",
+    "placeholders": {
+      "name": [
+        "name"
+      ],
+      "person": [
+        "person"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        44
+      ]
+    ],
+    "translation": "{name}, {person} adına"
   },
   "jbGGzf": {
     "message": "{partnerName} lisansınızı etkinleştirmek için giriş yapın veya hesap oluşturun",
@@ -604,7 +623,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        46
+        47
       ]
     ],
     "translation": "Hesap"
@@ -698,7 +717,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        538
+        573
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -755,6 +774,18 @@
       ]
     ],
     "translation": "Kart ekle"
+  },
+  "eFX17T": {
+    "message": "Add agent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AgentSelector.tsx",
+        95
+      ]
+    ],
+    "translation": "Ajan ekle"
   },
   "qtE5nt": {
     "message": "Add an item...",
@@ -851,7 +882,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        193
+        196
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
@@ -992,7 +1023,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        101
+        102
       ]
     ],
     "translation": "{0} etiket ekledi: <0>{labelList}</0>"
@@ -1016,7 +1047,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        131
+        132
       ]
     ],
     "translation": "bir kontrol listesi ekledi"
@@ -1028,7 +1059,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        134
+        135
       ]
     ],
     "translation": "bir kontrol listesi öğesi ekledi"
@@ -1040,7 +1071,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        127
+        128
       ]
     ],
     "translation": "karta bir etiket ekledi"
@@ -1052,7 +1083,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        129
+        130
       ]
     ],
     "translation": "karta bir üye ekledi"
@@ -1064,7 +1095,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        139
+        140
       ]
     ],
     "translation": "bir ek ekledi"
@@ -1080,7 +1111,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        279
+        280
       ]
     ],
     "translation": "<0>{0}</0> ekini ekledi"
@@ -1096,7 +1127,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        209
+        210
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesini ekledi"
@@ -1112,7 +1143,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        233
+        234
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesi öğesini ekledi"
@@ -1128,7 +1159,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        193
+        194
       ]
     ],
     "translation": "<0>{0}</0> etiketini ekledi"
@@ -1171,7 +1202,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        243
+        262
       ]
     ],
     "translation": "Kare kırpmayı avatarınıza uyacak şekilde ayarlayın."
@@ -1256,6 +1287,74 @@
     ],
     "translation": "Büyük kuruluşlar için gelişmiş güvenlik, uyumluluk ve özel destek."
   },
+  "x61QEu": {
+    "message": "Agent options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        276
+      ]
+    ],
+    "translation": "Ajan seçenekleri"
+  },
+  "5_M6LS": {
+    "message": "Agent without a name",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        35
+      ]
+    ],
+    "translation": "Adsız ajan"
+  },
+  "8Uv5e6": {
+    "message": "Agents",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SettingsLayout.tsx",
+        71
+      ],
+      [
+        "src/views/board/components/CardContextMenu.tsx",
+        302
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        191
+      ],
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        536
+      ],
+      [
+        "src/views/card/components/AgentSelector.tsx",
+        74
+      ],
+      [
+        "src/views/card/index.tsx",
+        173
+      ]
+    ],
+    "translation": "Ajanlar"
+  },
+  "WQmxFq": {
+    "message": "Agents make mistakes, and these can do damage you can't undo. Leave them off unless this agent needs them.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        64
+      ]
+    ],
+    "translation": "Ajanlar hata yapar ve bunlar geri alınamayacak zararlar verebilir. Bu ajanın ihtiyacı yoksa kapalı bırakın."
+  },
   "HbXHSp": {
     "message": "AI agents",
     "placeholders": {},
@@ -1283,6 +1382,18 @@
       ]
     ],
     "translation": "MCP üzerinden yapay zeka ajanları"
+  },
+  "me3LEG": {
+    "message": "All boards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        83
+      ]
+    ],
+    "translation": "Tüm panolar"
   },
   "h2ztFt": {
     "message": "All Free features +",
@@ -1440,6 +1551,18 @@
     ],
     "translation": "Yıllık"
   },
+  "gK_WX0": {
+    "message": "Anyone on those boards could ask it for something, and it works with the access you gave it. It might copy a thing they can't open themselves onto a card they can.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        363
+      ]
+    ],
+    "translation": "O panolardaki herkes ondan bir şey isteyebilir ve o, sizin verdiğiniz erişimle çalışır. Kişinin kendi açamadığı bir şeyi, açabildiği bir karta kopyalayabilir."
+  },
   "3bqt9U": {
     "message": "Anyone with this link can join your workspace",
     "placeholders": {},
@@ -1459,7 +1582,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        70
+        77
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -1583,7 +1706,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        436
+        463
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -1659,7 +1782,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        144
+        145
       ]
     ],
     "translation": "kartı arşivledi"
@@ -1827,7 +1950,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        173
+        174
       ]
     ],
     "translation": "<0>{0}</0> adlı üyeyi karta atadı"
@@ -1851,11 +1974,11 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        618
+        659
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        619
+        660
       ]
     ],
     "translation": "Dosya ekle"
@@ -2015,7 +2138,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        63
+        64
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -2104,7 +2227,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        848
+        849
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2112,7 +2235,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        389
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2208,7 +2331,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        889
+        888
       ]
     ],
     "translation": "Pano adı"
@@ -2420,6 +2543,18 @@
       ]
     ],
     "translation": "Arşivlediğiniz panolar burada görünecek."
+  },
+  "UAd4Df": {
+    "message": "Boards, lists, cards and comments, for good.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        31
+      ]
+    ],
+    "translation": "Panolar, listeler, kartlar ve yorumlar, kalıcı olarak."
   },
   "ZDo4HN": {
     "message": "Brainstorming",
@@ -2993,7 +3128,7 @@
       ],
       [
         "src/views/card/components/Comment.tsx",
-        203
+        206
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -3016,8 +3151,16 @@
         261
       ],
       [
+        "src/views/settings/components/AgentGuideEditor.tsx",
+        89
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        79
+      ],
+      [
         "src/views/settings/components/Avatar.tsx",
-        275
+        294
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -3077,7 +3220,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        389
       ]
     ],
     "translation": "Kart"
@@ -3101,7 +3244,7 @@
     "origin": [
       [
         "src/views/board/useCardQuickActions.ts",
-        141
+        159
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -3117,7 +3260,7 @@
     "origin": [
       [
         "src/views/board/useCardQuickActions.ts",
-        142
+        160
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -3157,11 +3300,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        417
+        452
       ],
       [
         "src/views/card/index.tsx",
-        479
+        514
       ]
     ],
     "translation": "Kart bulunamadı"
@@ -3193,7 +3336,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        412
+        424
       ]
     ],
     "translation": "Kart başlığı"
@@ -3217,7 +3360,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        388
+        415
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -3298,6 +3441,18 @@
     ],
     "translation": "Parolayı Değiştir"
   },
+  "kKIiKD": {
+    "message": "Change settings",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        46
+      ]
+    ],
+    "translation": "Ayarları değiştirme"
+  },
   "fzGyWs": {
     "message": "Change the application font size.",
     "placeholders": {},
@@ -3333,11 +3488,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        304
+        305
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        318
+        319
       ]
     ],
     "translation": "son tarihi <0>{formattedDate}</0> olarak değiştirdi"
@@ -3354,6 +3509,18 @@
     ],
     "translation": "Değişiklik günlüğü",
     "obsolete": true
+  },
+  "bNSAmZ": {
+    "message": "changing settings",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        98
+      ]
+    ],
+    "translation": "ayarları değiştirme"
   },
   "pFGfsR": {
     "message": "Check out some of our favorite open source projects.",
@@ -3439,6 +3606,18 @@
       ]
     ],
     "translation": "Bir plan seçin"
+  },
+  "NueCAq": {
+    "message": "Choose at least one board.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        384
+      ]
+    ],
+    "translation": "En az bir pano seçin."
   },
   "5EMoSo": {
     "message": "Choose plan",
@@ -3551,7 +3730,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        423
+        435
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -3559,7 +3738,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        408
+        443
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -3568,6 +3747,10 @@
       [
         "src/views/public/board/CardModal.tsx",
         135
+      ],
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        32
       ],
       [
         "src/views/settings/components/NewApiKeyModal.tsx",
@@ -3660,7 +3843,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        169
+        172
       ]
     ],
     "translation": "Yorum seçenekleri"
@@ -3716,7 +3899,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        136
+        137
       ]
     ],
     "translation": "bir kontrol listesi öğesini tamamladı"
@@ -3732,7 +3915,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        250
+        251
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesi öğesini tamamladı"
@@ -3793,9 +3976,29 @@
       [
         "src/views/boards/components/ImportBoardsForm.tsx",
         193
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        106
       ]
     ],
     "translation": "Bağlan"
+  },
+  "y8TWHM": {
+    "message": "Connect another tool",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        99
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        279
+      ]
+    ],
+    "translation": "Başka bir araç bağla"
   },
   "bYkn5m": {
     "message": "Connect Claude, Cursor and other agents to your boards with the Kan MCP server.",
@@ -4006,6 +4209,10 @@
       [
         "src/views/members/components/InviteMemberForm.tsx",
         288
+      ],
+      [
+        "src/views/settings/components/AgentSetupMessage.tsx",
+        45
       ]
     ],
     "translation": "Kopyalandı"
@@ -4041,7 +4248,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        395
+        422
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -4102,6 +4309,18 @@
     "translation": "Üyeleri kopyala",
     "obsolete": true
   },
+  "kPOw9O": {
+    "message": "Copy message",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentSetupMessage.tsx",
+        45
+      ]
+    ],
+    "translation": "Mesajı kopyala"
+  },
   "FO91Ip": {
     "message": "Copy public link",
     "placeholders": {},
@@ -4121,7 +4340,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        412
+        439
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -4142,6 +4361,50 @@
     ],
     "translation": "Temel özellikler"
   },
+  "EY_Pi2": {
+    "message": "Could not load the boards. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        127
+      ]
+    ],
+    "translation": "Panolar yüklenemedi. Lütfen tekrar deneyin."
+  },
+  "F0O0ce": {
+    "message": "Could not load this. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        45
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        215
+      ]
+    ],
+    "translation": "Bu yüklenemedi. Lütfen tekrar deneyin."
+  },
+  "nx4kaN": {
+    "message": "Could not save",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        70
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        144
+      ]
+    ],
+    "translation": "Kaydedilemedi"
+  },
   "b9XOHo": {
     "message": "Create {0}",
     "placeholders": {
@@ -4158,6 +4421,18 @@
     ],
     "translation": "{0} oluştur"
   },
+  "-D_mAn": {
+    "message": "Create agent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        392
+      ]
+    ],
+    "translation": "Ajan oluştur"
+  },
   "vgdzLf": {
     "message": "Create another",
     "placeholders": {},
@@ -4169,7 +4444,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        650
+        691
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -4197,7 +4472,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        661
+        702
       ]
     ],
     "translation": "Kart oluştur"
@@ -4309,11 +4584,11 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        265
+        270
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        517
+        558
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -4397,7 +4672,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        123
+        124
       ]
     ],
     "translation": "kartı oluşturdu"
@@ -4429,7 +4704,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        240
+        259
       ]
     ],
     "translation": "Avatarınızı kırpın"
@@ -4675,6 +4950,10 @@
         69
       ],
       [
+        "src/views/settings/components/AgentRights.tsx",
+        30
+      ],
+      [
         "src/views/settings/components/DeleteWebhookConfirmation.tsx",
         93
       ],
@@ -4728,7 +5007,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        445
+        472
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -4756,7 +5035,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        122
+        125
       ]
     ],
     "translation": "Yorumu sil"
@@ -4824,7 +5103,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        133
+        134
       ]
     ],
     "translation": "bir kontrol listesini sildi"
@@ -4836,7 +5115,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        138
+        139
       ]
     ],
     "translation": "bir kontrol listesi öğesini sildi"
@@ -4852,7 +5131,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        225
+        226
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesini sildi"
@@ -4868,10 +5147,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        268
+        269
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesi öğesini sildi"
+  },
+  "ScmzrR": {
+    "message": "deleting",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        96
+      ]
+    ],
+    "translation": "silme"
   },
   "f8fH8W": {
     "message": "Design",
@@ -4896,6 +5187,38 @@
       ]
     ],
     "translation": "Hedef çalışma alanı"
+  },
+  "-K0AvT": {
+    "message": "Disconnect",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        336
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        398
+      ]
+    ],
+    "translation": "Bağlantıyı kes"
+  },
+  "cv8PvE": {
+    "message": "Disconnect {label}?",
+    "placeholders": {
+      "label": [
+        "label"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        396
+      ]
+    ],
+    "translation": "{label} bağlantısı kesilsin mi?"
   },
   "Odv3J6": {
     "message": "Disconnect GitHub",
@@ -5130,6 +5453,10 @@
       [
         "src/views/boards/components/TemplateBoards.tsx",
         68
+      ],
+      [
+        "src/views/settings/components/AgentSetupMessage.tsx",
+        42
       ]
     ],
     "translation": "Bitti"
@@ -5153,19 +5480,19 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        296
+        323
       ],
       [
         "src/views/board/components/Filters.tsx",
-        190
+        218
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        572
+        613
       ],
       [
         "src/views/card/index.tsx",
-        147
+        182
       ]
     ],
     "translation": "Son tarih"
@@ -5177,7 +5504,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        141
+        157
       ]
     ],
     "translation": "Gelecek ay bitiyor"
@@ -5189,7 +5516,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        136
+        152
       ]
     ],
     "translation": "Gelecek hafta bitiyor"
@@ -5201,7 +5528,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        126
+        142
       ]
     ],
     "translation": "Bugün bitiyor"
@@ -5213,7 +5540,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        131
+        147
       ]
     ],
     "translation": "Yarın bitiyor"
@@ -5238,7 +5565,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        427
+        454
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -5273,6 +5600,46 @@
     "translation": "E-posta tercihlerinizi onaylayın:",
     "obsolete": true
   },
+  "KjnOOm": {
+    "message": "Each one works your boards for you, with its own access and limits. Others see its name and photo once it has a card on their board, or if you let them assign it one.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        203
+      ]
+    ],
+    "translation": "Her biri panolarınızda sizin için, kendi erişimi ve sınırlarıyla çalışır. Başkaları adını ve fotoğrafını, panolarında bir kartı olduğunda veya ona kart atamalarına izin verirseniz görür."
+  },
+  "kXRIJp": {
+    "message": "Each tool gets a key of its own. You can connect more to the same agent later.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        263
+      ]
+    ],
+    "translation": "Her araç kendi anahtarını alır. Aynı ajana daha sonra başkalarını da bağlayabilirsiniz."
+  },
+  "-_DUES": {
+    "message": "Earlier versions",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentGuideEditor.tsx",
+        67
+      ],
+      [
+        "src/views/settings/components/AgentGuideEditor.tsx",
+        80
+      ]
+    ],
+    "translation": "Önceki sürümler"
+  },
   "SKHs-D": {
     "message": "Earth",
     "placeholders": {},
@@ -5293,6 +5660,10 @@
       [
         "src/components/YouTubeEmbed/YouTubeDropdown.tsx",
         42
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        273
       ],
       [
         "src/views/settings/components/WebhookList.tsx",
@@ -5317,6 +5688,18 @@
     ],
     "translation": "{0} öğesini düzenle"
   },
+  "SCJcEL": {
+    "message": "Edit agent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        243
+      ]
+    ],
+    "translation": "Ajanı düzenle"
+  },
   "tIdipJ": {
     "message": "Edit board URL",
     "placeholders": {},
@@ -5340,7 +5723,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        113
+        116
       ]
     ],
     "translation": "Yorumu düzenle"
@@ -5873,11 +6256,11 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        69
+        79
       ],
       [
         "src/views/settings/components/Avatar.tsx",
-        186
+        196
       ]
     ],
     "translation": "Profil resmi yüklenirken hata oluştu"
@@ -5922,6 +6305,58 @@
       ]
     ],
     "translation": "Çalışma alanındaki tüm aktif üyeler zaten bu panoda."
+  },
+  "ptDkHT": {
+    "message": "Every agent working for you reads these first, in every workspace. Only you can see them.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        115
+      ]
+    ],
+    "translation": "Sizin için çalışan her ajan, her çalışma alanında önce bunları okur. Yalnızca siz görebilirsiniz."
+  },
+  "cCwDtp": {
+    "message": "Every workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        83
+      ]
+    ],
+    "translation": "Tüm çalışma alanları"
+  },
+  "Q5Ixn5": {
+    "message": "Every workspace except {none}",
+    "placeholders": {
+      "none": [
+        "none"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        82
+      ]
+    ],
+    "translation": "{none} dışındaki tüm çalışma alanları"
+  },
+  "YkRdXs": {
+    "message": "Everywhere",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        278
+      ]
+    ],
+    "translation": "Her yerde"
   },
   "t-R8-P": {
     "message": "Execution",
@@ -6202,7 +6637,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        237
+        265
       ]
     ],
     "translation": "Filtre"
@@ -6279,6 +6714,30 @@
       ]
     ],
     "translation": "Yazı tipi boyutu"
+  },
+  "zcWaVx": {
+    "message": "For example: ask me before you move a card to Done.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        119
+      ]
+    ],
+    "translation": "Örneğin: bir kartı Bitti'ye taşımadan önce bana sor."
+  },
+  "K5m3zE": {
+    "message": "For example: new requests go in Inbox. Waiting means someone outside owes us an answer.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        139
+      ]
+    ],
+    "translation": "Örneğin: yeni istekler Gelen Kutusu'na gider. Bekliyor, dışarıdan birinin bize yanıt borçlu olduğu anlamına gelir."
   },
   "-3TYXa": {
     "message": "For long-term sustainability, we recognise all good open source projects need a source of revenue. Ours comes from the paid cloud offering for workspaces with multiple users and for custom workspace slugs. There's no obligation to use it, and you can self-host the software on your own infrastructure free of charge.",
@@ -6788,6 +7247,26 @@
     ],
     "translation": "Misafir"
   },
+  "2CYjih": {
+    "message": "Guide to {0}",
+    "placeholders": {
+      "0": [
+        "workspace.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        133
+      ],
+      [
+        "src/views/settings/AgentSettings.tsx",
+        138
+      ]
+    ],
+    "translation": "{0} rehberi"
+  },
   "yaJmBV": {
     "message": "Hand off work to your agents.",
     "placeholders": {},
@@ -6852,6 +7331,18 @@
     ],
     "translation": "Hemen Başlayın",
     "obsolete": true
+  },
+  "vLyv1R": {
+    "message": "Hide",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        160
+      ]
+    ],
+    "translation": "Gizle"
   },
   "CB_NpV": {
     "message": "High Priority",
@@ -7012,6 +7503,18 @@
     ],
     "translation": "Çalışma alanındaki tüm verilerin kalıcı olarak silineceğini kabul ediyor ve devam etmek istiyorum."
   },
+  "5GJW6w": {
+    "message": "I understand, allow it",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/WarningDialog.tsx",
+        58
+      ]
+    ],
+    "translation": "Anlıyorum, izin ver"
+  },
   "8t3k11": {
     "message": "I've fixed the duplicate emails bug. Update the card and let the team know.",
     "placeholders": {},
@@ -7031,7 +7534,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        404
+        431
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -7245,7 +7748,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        82
+        89
       ]
     ],
     "translation": "Entegrasyonlar"
@@ -7390,6 +7893,18 @@
     ],
     "translation": "Üye davet et"
   },
+  "H003G4": {
+    "message": "Invite or remove people, change their rights, make a board public or move it to another workspace.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        39
+      ]
+    ],
+    "translation": "Kişileri davet etme veya çıkarma, haklarını değiştirme, bir panoyu herkese açma veya başka bir çalışma alanına taşıma."
+  },
   "7tEnCk": {
     "message": "Inviting members requires a Team plan. You'll be redirected to upgrade your workspace.",
     "placeholders": {},
@@ -7439,6 +7954,90 @@
       ]
     ],
     "translation": "Kan açık kaynak mı?"
+  },
+  "LQvbg2": {
+    "message": "It can't add boards or manage people and settings here, whatever you allow below.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        318
+      ]
+    ],
+    "translation": "Aşağıda neye izin verirseniz verin, burada pano ekleyemez, kişileri ve ayarları yönetemez."
+  },
+  "DjfRP2": {
+    "message": "It could delete a whole board and every card on it, by mistake or because it misread you. You can't get them back. Without this, it can still archive.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        33
+      ]
+    ],
+    "translation": "Yanlışlıkla veya sizi yanlış anladığı için bir panoyu tüm kartlarıyla silebilir. Onları geri alamazsınız. Bu olmadan da arşivleyebilir."
+  },
+  "JXjRhc": {
+    "message": "It could let the wrong person in, lock someone out or show a private board to anyone with the link. What someone has already seen can't be taken back.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        41
+      ]
+    ],
+    "translation": "Yanlış kişiyi içeri alabilir, birinin erişimini kesebilir veya özel bir panoyu bağlantıya sahip herkese gösterebilir. Birinin gördüğü şey geri alınamaz."
+  },
+  "MILZee": {
+    "message": "It could send what happens on your boards to an outside address, or rewrite the guide that every agent in the workspace follows.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        49
+      ]
+    ],
+    "translation": "Panolarınızda olanları dışarıdaki bir adrese gönderebilir veya çalışma alanındaki tüm ajanların uyduğu rehberi yeniden yazabilir."
+  },
+  "6-VRbP": {
+    "message": "It gets the same access and limits, and a key of its own.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        101
+      ]
+    ],
+    "translation": "Aynı erişimi ve sınırları, bir de kendi anahtarını alır."
+  },
+  "9CEX-7": {
+    "message": "Its key stops working right away. The agent's other tools keep theirs.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        397
+      ]
+    ],
+    "translation": "Anahtarı hemen çalışmaz olur. Ajanın diğer araçları kendi anahtarlarını korur."
+  },
+  "Oa5ssH": {
+    "message": "Its keys stop working right away, on every tool. What it did on your boards stays, and it stays on its cards, greyed out, until someone takes it off.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        388
+      ]
+    ],
+    "translation": "Anahtarları her araçta hemen çalışmaz olur. Panolarınızda yaptıkları kalır, kendisi de biri çıkarana kadar kartlarında soluk olarak kalır."
   },
   "c9AJhn": {
     "message": "Join workspace",
@@ -7624,6 +8223,18 @@
     ],
     "translation": "Bu işlemin geri alınamaz olduğunu unutmayın."
   },
+  "d-3BRd": {
+    "message": "Keep it off",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/WarningDialog.tsx",
+        50
+      ]
+    ],
+    "translation": "Kapalı bırak"
+  },
   "vAR_I8": {
     "message": "Kendi altyapınızda çalıştırın",
     "placeholders": {},
@@ -7686,15 +8297,15 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        239
+        244
       ],
       [
         "src/views/board/components/Filters.tsx",
-        172
+        200
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        521
+        562
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -7710,7 +8321,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        127
+        152
       ]
     ],
     "translation": "Etiketler"
@@ -7802,6 +8413,22 @@
     ],
     "translation": "Büyük"
   },
+  "vyJGGc": {
+    "message": "Last active {ago}",
+    "placeholders": {
+      "ago": [
+        "ago"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        192
+      ]
+    ],
+    "translation": "Son etkinlik {ago}"
+  },
   "zwWKhA": {
     "message": "Learn more",
     "placeholders": {},
@@ -7849,6 +8476,70 @@
       ]
     ],
     "translation": "Daha az karmaşa, daha çok sevgi."
+  },
+  "mUxyqy": {
+    "message": "Let others assign cards to this agent?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        362
+      ]
+    ],
+    "translation": "Başkaları bu ajana kart atayabilsin mi?"
+  },
+  "nhDrfq": {
+    "message": "Let others on those boards assign it cards too",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        347
+      ],
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        350
+      ]
+    ],
+    "translation": "O panolardaki başkaları da ona kart atayabilsin"
+  },
+  "tantAJ": {
+    "message": "Let this agent change settings?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        48
+      ]
+    ],
+    "translation": "Bu ajan ayarları değiştirebilsin mi?"
+  },
+  "xvdXsw": {
+    "message": "Let this agent delete?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        32
+      ]
+    ],
+    "translation": "Bu ajan silebilsin mi?"
+  },
+  "9F2BtH": {
+    "message": "Let this agent manage people?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        40
+      ]
+    ],
+    "translation": "Bu ajan kişileri yönetebilsin mi?"
   },
   "iQmbPb": {
     "message": "License",
@@ -7913,7 +8604,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        387
+        414
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -8032,7 +8723,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        118
+        143
       ]
     ],
     "translation": "Liste"
@@ -8113,7 +8804,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        181
+        209
       ],
       [
         "src/views/board/components/ViewToggle.tsx",
@@ -8141,7 +8832,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        662
+        668
       ]
     ],
     "translation": "Daha fazla etkinlik yükle"
@@ -8165,7 +8856,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        662
+        668
       ]
     ],
     "translation": "Yükleniyor..."
@@ -8309,6 +9000,30 @@
     "translation": "Üyeleri yönet",
     "obsolete": true
   },
+  "eSyKYd": {
+    "message": "Manage people",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        38
+      ]
+    ],
+    "translation": "Kişileri yönetme"
+  },
+  "LGZGkJ": {
+    "message": "managing people",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        97
+      ]
+    ],
+    "translation": "kişileri yönetme"
+  },
   "IDvohQ": {
     "message": "marked a checklist item as incomplete",
     "placeholders": {},
@@ -8316,7 +9031,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        137
+        138
       ]
     ],
     "translation": "bir kontrol listesi öğesini tamamlanmadı olarak işaretledi"
@@ -8332,7 +9047,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        259
+        260
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesi öğesini tamamlanmadı olarak işaretledi"
@@ -8348,6 +9063,18 @@
       ]
     ],
     "translation": "Pazarlama"
+  },
+  "Dfn2pK": {
+    "message": "May do anything you can",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        102
+      ]
+    ],
+    "translation": "Sizin yapabildiğiniz her şeyi yapabilir"
   },
   "Zw-Zv-": {
     "message": "MCP server",
@@ -8420,11 +9147,11 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        54
+        55
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        87
+        88
       ],
       [
         "src/views/members/index.tsx",
@@ -8476,15 +9203,15 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        272
+        277
       ],
       [
         "src/views/board/components/Filters.tsx",
-        163
+        180
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        479
+        491
       ],
       [
         "src/views/card/components/MemberSelector.tsx",
@@ -8492,7 +9219,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        137
+        162
       ],
       [
         "src/views/members/index.tsx",
@@ -8616,7 +9343,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        344
+        371
       ]
     ],
     "translation": "Şuraya taşı"
@@ -8685,7 +9412,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        161
+        162
       ]
     ],
     "translation": "kartı <0>{0}</0> listesinden <1>{1}</1> listesine taşıdı"
@@ -8697,7 +9424,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        126
+        127
       ]
     ],
     "translation": "kartı başka bir listeye taşıdı"
@@ -8742,6 +9469,18 @@
     ],
     "translation": "Ad"
   },
+  "wJAhPZ": {
+    "message": "Name (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        245
+      ]
+    ],
+    "translation": "Ad (isteğe bağlı)"
+  },
   "UxKoFf": {
     "message": "Navigation",
     "placeholders": {},
@@ -8778,6 +9517,18 @@
     ],
     "translation": "Son tarihi yaklaşan işleri asla gözden kaçırmayın"
   },
+  "0spkbU": {
+    "message": "Never more than you can open yourself. It isn't told about the rest.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        290
+      ]
+    ],
+    "translation": "Asla sizin açabildiğinizden fazlası değil. Gerisi ona bildirilmez."
+  },
   "isRobC": {
     "message": "New",
     "placeholders": {},
@@ -8810,6 +9561,22 @@
     ],
     "translation": "Yeni {0}"
   },
+  "PlBr35": {
+    "message": "New agent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        243
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        207
+      ]
+    ],
+    "translation": "Yeni ajan"
+  },
   "TjREUS": {
     "message": "New API key",
     "placeholders": {},
@@ -8841,7 +9608,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        407
+        419
       ]
     ],
     "translation": "Yeni kart"
@@ -8933,6 +9700,18 @@
       ]
     ],
     "translation": "Yeni parola mevcut paroladan farklı olmalıdır"
+  },
+  "bWLFIP": {
+    "message": "New setup message",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        329
+      ]
+    ],
+    "translation": "Yeni kurulum mesajı"
   },
   "G1Gw0v": {
     "message": "New template",
@@ -9037,7 +9816,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        190
+        195
       ]
     ],
     "translation": "Gelecek hafta"
@@ -9057,6 +9836,30 @@
       ]
     ],
     "translation": "{0} yok"
+  },
+  "oPoLg-": {
+    "message": "No access",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        85
+      ]
+    ],
+    "translation": "Erişim yok"
+  },
+  "W8OLwP": {
+    "message": "No agents yet. Add one for Claude Code, Codex or anything else that can run a command.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        218
+      ]
+    ],
+    "translation": "Henüz ajan yok. Claude Code, Codex veya komut çalıştırabilen herhangi bir şey için bir tane ekleyin."
   },
   "tlhgDC": {
     "message": "No archived boards",
@@ -9175,7 +9978,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        146
+        162
       ]
     ],
     "translation": "Tarih yok"
@@ -9239,6 +10042,18 @@
       ]
     ],
     "translation": "Henüz hiç liste oluşturulmadı"
+  },
+  "N0UkbH": {
+    "message": "No longer here",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/AgentAvatar.tsx",
+        42
+      ]
+    ],
+    "translation": "Artık burada değil"
   },
   "qRyiNn": {
     "message": "No matching cards",
@@ -9316,6 +10131,58 @@
     ],
     "translation": "Yapılandırılmış webhook yok. Bildirim almak için bir webhook ekleyin."
   },
+  "vMWpxh": {
+    "message": "No workspace yet",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        84
+      ]
+    ],
+    "translation": "Henüz çalışma alanı yok"
+  },
+  "A7ym6y": {
+    "message": "Not allowed: {kept}",
+    "placeholders": {
+      "kept": [
+        "kept"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        102
+      ]
+    ],
+    "translation": "İzin verilmeyen: {kept}"
+  },
+  "JZKT9y": {
+    "message": "Nothing written yet. This workspace's admins can add it.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentGuideEditor.tsx",
+        46
+      ]
+    ],
+    "translation": "Henüz bir şey yazılmamış. Bu çalışma alanının yöneticileri ekleyebilir."
+  },
+  "pnKdXp": {
+    "message": "Nowhere",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        285
+      ]
+    ],
+    "translation": "Hiçbir yerde"
+  },
   "dX_n9x": {
     "message": "Ocean",
     "placeholders": {},
@@ -9351,6 +10218,18 @@
       ]
     ],
     "translation": "Daha eski"
+  },
+  "lN5L63": {
+    "message": "On those boards it can always create, edit, move, comment and archive. Anything it archives can be brought back.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        376
+      ]
+    ],
+    "translation": "Bu panolarda her zaman oluşturabilir, düzenleyebilir, taşıyabilir, yorum yapabilir ve arşivleyebilir. Arşivlediği her şey geri getirilebilir."
   },
   "QnzD50": {
     "message": "On-premise",
@@ -9424,6 +10303,34 @@
     ],
     "translation": "Panolarınızdan biri"
   },
+  "cTYsqW": {
+    "message": "Only some boards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        84
+      ]
+    ],
+    "translation": "Yalnızca bazı panolar"
+  },
+  "fEl1eA": {
+    "message": "Only some boards in {some}",
+    "placeholders": {
+      "some": [
+        "some"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        85
+      ]
+    ],
+    "translation": "Yalnızca bazı panolar: {some}"
+  },
   "1LuqJC": {
     "message": "Only the workspace's owner can delete it.",
     "placeholders": {},
@@ -9455,7 +10362,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        231
+        236
       ]
     ],
     "translation": "Yeni sekmede aç"
@@ -9590,6 +10497,30 @@
     "translation": "OSS Dostları",
     "obsolete": true
   },
+  "Egj7xV": {
+    "message": "Other agent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        27
+      ]
+    ],
+    "translation": "Diğer ajan"
+  },
+  "1KNaZ8": {
+    "message": "Others on its boards can assign it cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        263
+      ]
+    ],
+    "translation": "Panolarındaki başkaları ona kart atayabilir"
+  },
   "ddrz1m": {
     "message": "Overdue",
     "placeholders": {},
@@ -9597,7 +10528,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        121
+        137
       ]
     ],
     "translation": "Gecikmiş"
@@ -9824,26 +10755,50 @@
     ],
     "translation": "Parolalar eşleşmiyor"
   },
+  "jsl5EQ": {
+    "message": "Paste it as a message. It holds a one-time code, not a key, so it is worth nothing once used. It works on Mac and Linux.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentSetupMessage.tsx",
+        35
+      ]
+    ],
+    "translation": "Mesaj olarak yapıştırın. İçinde anahtar değil, tek kullanımlık bir kod var, bu yüzden kullanıldıktan sonra değersizdir. Mac ve Linux'ta çalışır."
+  },
+  "IgrLD_": {
+    "message": "Pause",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        283
+      ]
+    ],
+    "translation": "Duraklat"
+  },
   "URAE3q": {
     "message": "Paused",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/components/Avatar.tsx",
-        42
+        "src/components/AgentAvatar.tsx",
+        41
       ],
       [
         "src/components/Avatar.tsx",
-        49
+        23
       ],
       [
         "src/views/board/components/Filters.tsx",
-        90
+        96
       ],
       [
         "src/views/card/components/Comment.tsx",
-        150
+        153
       ],
       [
         "src/views/card/components/memberOptions.tsx",
@@ -9852,6 +10807,10 @@
       [
         "src/views/members/index.tsx",
         250
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        253
       ]
     ],
     "translation": "Duraklatıldı"
@@ -9951,7 +10910,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        58
+        59
       ]
     ],
     "translation": "İzinler"
@@ -10083,7 +11042,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        323
+        350
       ]
     ],
     "translation": "Bir tarih seçin..."
@@ -10271,7 +11230,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        70
+        80
       ]
     ],
     "translation": "Lütfen yüklemek için bir dosya seçin."
@@ -10303,7 +11262,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        201
+        206
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -10323,11 +11282,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        319
+        320
       ],
       [
         "src/views/board/index.tsx",
-        384
+        385
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -10343,7 +11302,7 @@
       ],
       [
         "src/views/board/useCardQuickActions.ts",
-        49
+        51
       ],
       [
         "src/views/boards/components/ImportBoardsForm.tsx",
@@ -10355,7 +11314,11 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        488
+        494
+      ],
+      [
+        "src/views/card/components/AgentSelector.tsx",
+        53
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
@@ -10379,7 +11342,7 @@
       ],
       [
         "src/views/card/components/Comment.tsx",
-        92
+        95
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -10423,11 +11386,11 @@
       ],
       [
         "src/views/card/index.tsx",
-        238
+        273
       ],
       [
         "src/views/card/index.tsx",
-        252
+        287
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -10463,7 +11426,7 @@
       ],
       [
         "src/views/settings/components/Avatar.tsx",
-        187
+        197
       ],
       [
         "src/views/settings/components/DeleteAccountConfirmation.tsx",
@@ -10531,7 +11494,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        179
+        184
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -10552,6 +11515,10 @@
       [
         "src/views/public/board/index.tsx",
         109
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        146
       ]
     ],
     "translation": "Lütfen tekrar deneyin."
@@ -10568,6 +11535,18 @@
     ],
     "translation": "Listedeki konum (0 = ilk, sona eklemek için boş bırakın)",
     "obsolete": true
+  },
+  "iC6dg_": {
+    "message": "Potentially dangerous",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        61
+      ]
+    ],
+    "translation": "Potansiyel olarak tehlikeli"
   },
   "1xwZj_": {
     "message": "Previous month",
@@ -10753,7 +11732,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        176
+        186
       ]
     ],
     "translation": "Profil resmi güncellendi"
@@ -10980,6 +11959,38 @@
     ],
     "translation": "Kaldır"
   },
+  "ci0yi3": {
+    "message": "Remove {label}?",
+    "placeholders": {
+      "label": [
+        "label"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        387
+      ]
+    ],
+    "translation": "{label} kaldırılsın mı?"
+  },
+  "wByNc9": {
+    "message": "Remove agent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        302
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        389
+      ]
+    ],
+    "translation": "Ajanı kaldır"
+  },
   "ylbfBl": {
     "message": "Remove background",
     "placeholders": {},
@@ -10999,7 +12010,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        337
+        364
       ]
     ],
     "translation": "Son tarihi kaldır"
@@ -11011,7 +12022,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        637
+        678
       ]
     ],
     "translation": "Dosyayı kaldır"
@@ -11068,6 +12079,18 @@
     ],
     "translation": "Üyeyi kaldır"
   },
+  "k8od7T": {
+    "message": "Remove photo",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        293
+      ]
+    ],
+    "translation": "Fotoğrafı kaldır"
+  },
   "BZkYSt": {
     "message": "removed {0} labels: <0>{labelList}</0>",
     "placeholders": {
@@ -11082,7 +12105,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        115
+        116
       ]
     ],
     "translation": "{0} etiketi kaldırdı: <0>{labelList}</0>"
@@ -11094,7 +12117,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        128
+        129
       ]
     ],
     "translation": "karttan bir etiketi kaldırdı"
@@ -11106,7 +12129,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        130
+        131
       ]
     ],
     "translation": "karttan bir üyeyi kaldırdı"
@@ -11118,7 +12141,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        140
+        141
       ]
     ],
     "translation": "bir ek kaldırdı"
@@ -11134,7 +12157,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        289
+        290
       ]
     ],
     "translation": "<0>{0}</0> ekini kaldırdı"
@@ -11162,7 +12185,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        201
+        202
       ]
     ],
     "translation": "<0>{0}</0> etiketini kaldırdı"
@@ -11174,11 +12197,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        143
+        144
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        325
+        326
       ]
     ],
     "translation": "son tarihi kaldırdı"
@@ -11190,7 +12213,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        132
+        133
       ]
     ],
     "translation": "bir kontrol listesini yeniden adlandırdı"
@@ -11206,7 +12229,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        217
+        218
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesini yeniden adlandırdı"
@@ -11222,7 +12245,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        241
+        242
       ]
     ],
     "translation": "kontrol listesi öğesini <0>{0}</0> olarak yeniden adlandırdı"
@@ -11327,6 +12350,18 @@
       ]
     ],
     "translation": "Kaynaklar"
+  },
+  "v39wLo": {
+    "message": "Resume",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        283
+      ]
+    ],
+    "translation": "Sürdür"
   },
   "5k0NLb": {
     "message": "Review",
@@ -11444,11 +12479,15 @@
       ],
       [
         "src/views/card/components/Comment.tsx",
-        210
+        213
+      ],
+      [
+        "src/views/settings/components/AgentGuideEditor.tsx",
+        101
       ],
       [
         "src/views/settings/components/Avatar.tsx",
-        278
+        297
       ]
     ],
     "translation": "Kaydet"
@@ -11470,6 +12509,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        392
+      ],
       [
         "src/views/settings/components/NewWebhookModal.tsx",
         372
@@ -11779,7 +12822,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        170
+        171
       ]
     ],
     "translation": "kartı kendine atadı"
@@ -11859,6 +12902,22 @@
       ]
     ],
     "translation": "Test gönder"
+  },
+  "GraoY8": {
+    "message": "Send this to {toolName}",
+    "placeholders": {
+      "toolName": [
+        "toolName"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentSetupMessage.tsx",
+        33
+      ]
+    ],
+    "translation": "Bunu {toolName} aracına gönderin"
   },
   "v3YoMA": {
     "message": "Senior",
@@ -11943,7 +13002,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        141
+        142
       ]
     ],
     "translation": "son tarihi belirledi"
@@ -11960,6 +13019,30 @@
     ],
     "translation": "Çalışma alanınızı kurun"
   },
+  "m8rADS": {
+    "message": "Set up, not used yet",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        187
+      ]
+    ],
+    "translation": "Kuruldu, henüz kullanılmadı"
+  },
+  "zyNGGB": {
+    "message": "Set yourself up to work my Kan boards. This is my own Kan site. Run this on the computer you work on:",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentSetupMessage.tsx",
+        25
+      ]
+    ],
+    "translation": "Kan panolarımda çalışmak için kendini kur. Bu benim kendi Kan sitem. Çalıştığın bilgisayarda bunu çalıştır:"
+  },
   "Tz0i8g": {
     "message": "Settings",
     "placeholders": {},
@@ -11967,7 +13050,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        106
+        113
       ],
       [
         "src/components/SideNavigation.tsx",
@@ -11987,6 +13070,18 @@
       ]
     ],
     "translation": "Ayarlar | Hesap"
+  },
+  "If-lRl": {
+    "message": "Settings | Agents",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        104
+      ]
+    ],
+    "translation": "Ayarlar | Ajanlar"
   },
   "iy1wb-": {
     "message": "Settings | API",
@@ -12072,6 +13167,18 @@
     ],
     "translation": "Kısayollar"
   },
+  "8vETh9": {
+    "message": "Show",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        160
+      ]
+    ],
+    "translation": "Göster"
+  },
   "WxWdoH": {
     "message": "Show card ID",
     "placeholders": {},
@@ -12119,6 +13226,18 @@
       ]
     ],
     "translation": "En eski etkinliği önce göster"
+  },
+  "di12tF": {
+    "message": "Shown on its work, with your name. Without one, the tool's name is shown.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        248
+      ]
+    ],
+    "translation": "Yaptığı işlerde sizin adınızla birlikte görünür. Ad yoksa aracın adı görünür."
   },
   "5lWFkC": {
     "message": "Sign in",
@@ -12433,7 +13552,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        329
+        341
       ]
     ],
     "translation": "Bazı ekler yüklenemedi"
@@ -12461,6 +13580,18 @@
       ]
     ],
     "translation": "En sevdiğimiz açık kaynak projelerinden bazıları."
+  },
+  "aQyGJc": {
+    "message": "Something else",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        64
+      ]
+    ],
+    "translation": "Başka bir şey"
   },
   "kf83Ld": {
     "message": "Something went wrong.",
@@ -12769,11 +13900,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        848
+        849
       ],
       [
         "src/views/board/index.tsx",
-        908
+        907
       ]
     ],
     "translation": "Şablon"
@@ -13070,10 +14201,22 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        330
+        342
       ]
     ],
     "translation": "Kart oluşturuldu, ancak {0} ekten {failedCount} tanesi yüklenemedi."
+  },
+  "sfpJf4": {
+    "message": "The code works once, within an hour. When it is done, run \"kan start\" and follow what it says.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentSetupMessage.tsx",
+        27
+      ]
+    ],
+    "translation": "Kod bir kez, bir saat içinde çalışır. Bitince \"kan start\" komutunu çalıştır ve söylediklerine uy."
   },
   "jlB2RY": {
     "message": "The current password you entered is incorrect.",
@@ -13086,6 +14229,18 @@
       ]
     ],
     "translation": "Girdiğiniz mevcut parola yanlış."
+  },
+  "GShzX6": {
+    "message": "The general rules, your instructions and this guide, exactly as an agent gets them.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        152
+      ]
+    ],
+    "translation": "Genel kurallar, talimatlarınız ve bu rehber, tam olarak bir ajanın aldığı şekilde."
   },
   "lkz85l": {
     "message": "The main difference between Kan and Trello is that Kan is open source, allowing anyone to view, modify, and contribute to our code. Our cloud offering also offers no restrictions on features for individual use, whereas Trello locks basic features such as the number of boards you can create behind a paywall.",
@@ -13281,7 +14436,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        423
+        458
       ]
     ],
     "translation": "Bu kart arşivlendi."
@@ -13386,6 +14541,18 @@
     ],
     "translation": "Bu işlem, hesabınızla ilişkili tüm verilerin kalıcı olarak silinmesine neden olacaktır."
   },
+  "919ad5": {
+    "message": "This workspace has no boards yet.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        129
+      ]
+    ],
+    "translation": "Bu çalışma alanında henüz pano yok."
+  },
   "PV7XRK": {
     "message": "This workspace has reached its member limit. The workspace owner will need to upgrade their plan.",
     "placeholders": {},
@@ -13441,7 +14608,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        405
+        432
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -13461,7 +14628,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        200
+        205
       ]
     ],
     "translation": "Başlık"
@@ -13506,7 +14673,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        187
+        192
       ]
     ],
     "translation": "Bugün"
@@ -13542,10 +14709,34 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        188
+        193
       ]
     ],
     "translation": "Yarın"
+  },
+  "LYzbQ2": {
+    "message": "Tool",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        261
+      ]
+    ],
+    "translation": "Araç"
+  },
+  "AhpoOW": {
+    "message": "Tool options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        326
+      ]
+    ],
+    "translation": "Araç seçenekleri"
   },
   "eEQyz-": {
     "message": "Track all card changes with detailed activity history.",
@@ -13773,7 +14964,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        251
+        286
       ]
     ],
     "translation": "Etiket eklenemiyor"
@@ -13821,7 +15012,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        407
+        434
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -13841,7 +15032,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        390
+        417
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -13865,7 +15056,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        198
+        203
       ]
     ],
     "translation": "Kart oluşturulamıyor"
@@ -14025,7 +15216,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        487
+        493
       ]
     ],
     "translation": "Etkinlikler yüklenemedi"
@@ -14159,6 +15350,18 @@
     ],
     "translation": "Webhook test edilemedi"
   },
+  "Q0hBh-": {
+    "message": "Unable to update agents",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AgentSelector.tsx",
+        52
+      ]
+    ],
+    "translation": "Ajanlar güncellenemedi"
+  },
   "T7Mywq": {
     "message": "Unable to update board",
     "placeholders": {},
@@ -14206,15 +15409,15 @@
       ],
       [
         "src/views/board/index.tsx",
-        383
+        384
       ],
       [
         "src/views/board/useCardQuickActions.ts",
-        48
+        50
       ],
       [
         "src/views/card/index.tsx",
-        237
+        272
       ]
     ],
     "translation": "Kart güncellenemedi"
@@ -14250,7 +15453,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        91
+        94
       ]
     ],
     "translation": "Yorum güncellenemedi"
@@ -14286,7 +15489,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        318
+        319
       ],
       [
         "src/views/card/components/ListSelector.tsx",
@@ -14370,7 +15573,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        431
+        466
       ]
     ],
     "translation": "Arşivden çıkar"
@@ -14410,7 +15613,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        145
+        146
       ]
     ],
     "translation": "kartı arşivden çıkardı"
@@ -14426,7 +15629,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        184
+        185
       ]
     ],
     "translation": "<0>{0}</0> adlı üyenin karttaki atamasını kaldırdı"
@@ -14438,7 +15641,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        181
+        182
       ]
     ],
     "translation": "kendi atamasını karttan kaldırdı"
@@ -14619,7 +15822,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        135
+        136
       ]
     ],
     "translation": "bir kontrol listesi öğesini güncelledi"
@@ -14631,7 +15834,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        125
+        126
       ]
     ],
     "translation": "açıklamayı güncelledi"
@@ -14643,7 +15846,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        142
+        143
       ]
     ],
     "translation": "son tarihi güncelledi"
@@ -14655,7 +15858,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        124
+        125
       ]
     ],
     "translation": "başlığı güncelledi"
@@ -14671,7 +15874,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        153
+        154
       ]
     ],
     "translation": "başlığı <0>{0}</0> olarak güncelledi"
@@ -14707,6 +15910,22 @@
       ]
     ],
     "translation": "Planınızı yükseltin"
+  },
+  "WnfuZ0": {
+    "message": "Upload a photo",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/Avatar.tsx",
+        220
+      ],
+      [
+        "src/views/settings/components/Avatar.tsx",
+        221
+      ]
+    ],
+    "translation": "Fotoğraf yükle"
   },
   "ISKWIA": {
     "message": "Upload an image",
@@ -15040,6 +16259,18 @@
     ],
     "translation": "Yanardağ"
   },
+  "9LRqdV": {
+    "message": "Waiting to be set up",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        186
+      ]
+    ],
+    "translation": "Kurulum bekliyor"
+  },
   "BJbLe4": {
     "message": "We are using the <0>AGPL-3.0 license</0>.",
     "placeholders": {},
@@ -15225,7 +16456,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        76
+        83
       ],
       [
         "src/views/settings/WebhookSettings.tsx",
@@ -15262,6 +16493,30 @@
     ],
     "translation": "Tekrar hoş geldiniz"
   },
+  "ohlsRO": {
+    "message": "What an agent reads",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        151
+      ]
+    ],
+    "translation": "Bir ajanın okudukları"
+  },
+  "4w8OWp": {
+    "message": "What it may do",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        374
+      ]
+    ],
+    "translation": "Neler yapabilir"
+  },
   "xEbBrW": {
     "message": "What license are you using?",
     "placeholders": {},
@@ -15274,6 +16529,18 @@
     ],
     "translation": "Hangi lisansı kullanıyorsunuz?",
     "obsolete": true
+  },
+  "ZBwV6N": {
+    "message": "What the boards and lists here mean. Agents read it before they change anything. Everyone in this workspace can read it, so keep private things out.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        134
+      ]
+    ],
+    "translation": "Buradaki panoların ve listelerin anlamı. Ajanlar bir şeyi değiştirmeden önce bunu okur. Bu çalışma alanındaki herkes okuyabilir, bu yüzden özel şeyleri yazmayın."
   },
   "1p_Gki": {
     "message": "What's holding up the launch?",
@@ -15344,6 +16611,30 @@
     "translation": "Trello 2011'de piyasaya çıktığında, özenle tasarlanmış sadeliğiyle herkesi büyüledi; ancak yıllar içinde büyüsünü kaybetti ve daha çok \"Jira Lite\" gibi bir şeye dönüştü. Bu proje, Trello'nun sadeliğindeki o özgün büyüyü açık kaynakta yeniden yakalama girişimimizdir.",
     "obsolete": true
   },
+  "e8bANO": {
+    "message": "Where it works",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        271
+      ]
+    ],
+    "translation": "Nerede çalışır"
+  },
+  "01zB39": {
+    "message": "Who can assign it cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        341
+      ]
+    ],
+    "translation": "Ona kimler kart atayabilir"
+  },
   "SFnH1j": {
     "message": "Why make an open source Trello?",
     "placeholders": {},
@@ -15356,6 +16647,18 @@
     ],
     "translation": "Neden açık kaynaklı bir Trello yapalım?",
     "obsolete": true
+  },
+  "T-NyjP": {
+    "message": "With both Delete and Change settings on, it can also delete a whole workspace.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        25
+      ]
+    ],
+    "translation": "\"Sil\" ve \"Ayarları değiştirme\" birlikte açıkken bir çalışma alanının tamamını da silebilir."
   },
   "msdGrv": {
     "message": "Works with any MCP client",
@@ -15376,7 +16679,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        52
+        53
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -15577,6 +16880,18 @@
     ],
     "translation": "Çalışma alanı izinleri"
   },
+  "TkSTzt": {
+    "message": "Workspace settings, webhooks and the guide that agents follow.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        47
+      ]
+    ],
+    "translation": "Çalışma alanı ayarları, webhook'lar ve ajanların uyduğu rehber."
+  },
   "MN6YzG": {
     "message": "Workspace slug updated",
     "placeholders": {},
@@ -15629,6 +16944,22 @@
       ]
     ],
     "translation": "workspace-url"
+  },
+  "fZyny5": {
+    "message": "Workspaces you join later",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        326
+      ],
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        329
+      ]
+    ],
+    "translation": "Daha sonra katılacağınız çalışma alanları"
   },
   "4kJRen": {
     "message": "Writing",
@@ -15715,6 +17046,18 @@
     ],
     "translation": "Evet, bireysel kullanım için sonsuza dek ücretsiz bir plan sunuyoruz. Kısıtlama yok, ücretli duvar yok, sınır yok.",
     "obsolete": true
+  },
+  "os37xy": {
+    "message": "You always can, on any board it works on. An assigned card is a request to do what it says.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        343
+      ]
+    ],
+    "translation": "Siz, çalıştığı her panoda her zaman atayabilirsiniz. Atanan kart, üzerinde yazanı yapması için bir istektir."
   },
   "RtlIYB": {
     "message": "You are about to change your password.",
@@ -15964,6 +17307,18 @@
     ],
     "translation": "Hesabınız silindi."
   },
+  "yMa4Ng": {
+    "message": "Your agents",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        200
+      ]
+    ],
+    "translation": "Ajanlarınız"
+  },
   "c4nMcR": {
     "message": "Your avatar",
     "placeholders": {},
@@ -16048,6 +17403,22 @@
     ],
     "translation": "GitHub hesabınız bağlı."
   },
+  "V8XrRW": {
+    "message": "Your instructions",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        114
+      ],
+      [
+        "src/views/settings/AgentSettings.tsx",
+        118
+      ]
+    ],
+    "translation": "Talimatlarınız"
+  },
   "Ozt2vv": {
     "message": "Your password has been changed.",
     "placeholders": {},
@@ -16091,7 +17462,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        177
+        187
       ]
     ],
     "translation": "Profil resminiz güncellendi."
@@ -16119,6 +17490,18 @@
       ]
     ],
     "translation": "Ekibiniz işi planlar, ajanlarınız tamamlamaya yardım eder."
+  },
+  "Z0By7y": {
+    "message": "Your text is still here. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        71
+      ]
+    ],
+    "translation": "Metniniz hâlâ burada. Lütfen tekrar deneyin."
   },
   "CJWDTP": {
     "message": "Your Trello account has been disconnected.",

@@ -1,5 +1,7 @@
 import { Module } from "@nestjs/common";
 
+import { AgentGuideModule } from "../agent-guide/agent-guide.module.js";
+import { AgentModule } from "../agent/agent.module.js";
 import { AttachmentModule } from "../attachment/attachment.module.js";
 import { BoardMemberModule } from "../board-member/board-member.module.js";
 import { BoardModule } from "../board/board.module.js";
@@ -14,6 +16,7 @@ import { UserModule } from "../user/user.module.js";
 import { WebhookModule } from "../webhook/webhook.module.js";
 import { WorkspaceModule } from "../workspace/workspace.module.js";
 import { McpHttpController } from "./mcp.controller.js";
+import { AgentGuideTools } from "./tools/agent-guide.tools.js";
 import { AttachmentTools } from "./tools/attachment.tools.js";
 import { BoardMemberTools } from "./tools/board-member.tools.js";
 import { BoardTools } from "./tools/board.tools.js";
@@ -30,6 +33,8 @@ import { WorkspaceTools } from "./tools/workspace.tools.js";
 
 @Module({
   imports: [
+    AgentGuideModule,
+    AgentModule,
     AttachmentModule,
     BoardModule,
     BoardMemberModule,
@@ -46,6 +51,7 @@ import { WorkspaceTools } from "./tools/workspace.tools.js";
   ],
   controllers: [
     McpHttpController,
+    AgentGuideTools,
     AttachmentTools,
     BoardTools,
     BoardMemberTools,

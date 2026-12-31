@@ -10,6 +10,7 @@ import {
   vi,
 } from "vitest";
 
+import * as agentRepo from "@kan/db/repository/agent.repo";
 import * as cardAttachmentRepo from "@kan/db/repository/cardAttachment.repo";
 import {
   boards,
@@ -65,12 +66,26 @@ const PRIVATE = [
   "editableCard",
   "cardAndLabel",
   "cardAndMember",
+  "assignableAgentIds",
+  "agentsOnCard",
   "sendCardWebhook",
   "assertCanEditCard",
   "keyPrefix",
   "bucket",
   "saveAttachment",
 ];
+
+const newAgent = () =>
+  agentRepo.create(db, userId, {
+    name: null,
+    otherWorkspaces: "all",
+    canDelete: false,
+    canManagePeople: false,
+    canManageSettings: false,
+    othersCanAssign: false,
+    workspaces: [],
+    boardIds: [],
+  });
 
 const uid = () => crypto.randomUUID().replaceAll("-", "").slice(0, 12);
 const must = <T>(value: T | undefined | null): T => {
@@ -312,6 +327,15 @@ const WRITES: Record<
           workspaceMemberPublicId: memberPublicId,
           ...byCard(),
         });
+    },
+    addAgent: async () => {
+      const { publicId } = await newAgent();
+      return () => card.addAgent({ agentPublicId: publicId, ...byCard() });
+    },
+    removeAgent: async () => {
+      const { publicId } = await newAgent();
+      await card.addAgent({ agentPublicId: publicId, ...byCard() });
+      return () => card.removeAgent({ agentPublicId: publicId, ...byCard() });
     },
   },
   label: {

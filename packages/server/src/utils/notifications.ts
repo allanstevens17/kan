@@ -1,4 +1,5 @@
 import type { dbClient } from "@kan/db/client";
+import { currentAgent } from "@kan/db/agent-context";
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
 import * as memberRepo from "@kan/db/repository/member.repo";
@@ -72,13 +73,16 @@ export async function sendMentionEmails({
     );
     if (!boardAccess) return;
 
+    // Fork addition: an agent may well want its own person's attention.
+    const byAgent = !!currentAgent();
+
     // Filter out the commenter and anyone who can't see this board, so a
     // private board's name and card title aren't emailed to non-members.
     const membersToNotify = (
       await Promise.all(
         membersWithDetails.map(async (member) =>
           member.user?.id &&
-          member.user.id !== commenterUserId &&
+          (byAgent || member.user.id !== commenterUserId) &&
           (await hasBoardAccess(db, member.user.id, boardAccess))
             ? member
             : null,

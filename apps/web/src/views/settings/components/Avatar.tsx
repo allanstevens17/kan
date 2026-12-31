@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { t } from "@lingui/core/macro";
 import { useQueryClient } from "@tanstack/react-query";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useId, useRef, useState } from "react";
 import ReactCrop from "react-image-crop";
 
 import "react-image-crop/dist/ReactCrop.css";
@@ -44,10 +44,20 @@ const AnyReactCrop = ReactCrop as unknown as React.FC<ReactCropProps>;
 export default function Avatar({
   userId,
   userImage,
+  uploadPath = "/users/me/avatar",
+  queryKey = getGetUserQueryKey(),
+  size = 48,
+  placeholder,
 }: {
   userId: string | undefined;
   userImage: string | null | undefined;
+  // Fork addition: also used for agents, which have a picture of their own.
+  uploadPath?: string;
+  queryKey?: readonly unknown[];
+  size?: number;
+  placeholder?: React.ReactNode;
 }) {
+  const inputId = useId();
   const queryClient = useQueryClient();
   const { showPopup } = usePopup();
   const [uploading, setUploading] = useState(false);
@@ -164,13 +174,13 @@ export default function Avatar({
       const originalExt = selectedFile.name.split(".").pop() ?? "jpg";
       const fileName = `${userId}/avatar-${generateUID()}.${originalExt}`;
 
-      const response = await uploadFile("/users/me/avatar", blob, fileName);
+      const response = await uploadFile(uploadPath, blob, fileName);
 
       if (!response.ok) {
         throw new Error("Failed to upload profile image");
       }
 
-      await queryClient.refetchQueries({ queryKey: getGetUserQueryKey() });
+      await queryClient.refetchQueries({ queryKey });
 
       showPopup({
         header: t`Profile image updated`,
@@ -196,6 +206,8 @@ export default function Avatar({
     selectedFile,
     showPopup,
     queryClient,
+    queryKey,
+    uploadPath,
     userId,
   ]);
 
@@ -203,9 +215,12 @@ export default function Avatar({
     <div>
       <div className="relative">
         <input
-          className="absolute z-10 h-12 w-12 cursor-pointer rounded-full opacity-0"
+          className="peer absolute z-10 cursor-pointer rounded-full opacity-0"
+          style={{ width: size, height: size }}
+          aria-label={t`Upload a photo`}
+          title={t`Upload a photo`}
           type="file"
-          id="single"
+          id={inputId}
           accept="image/*"
           onChange={onFileChange}
           disabled={uploading}
@@ -214,10 +229,14 @@ export default function Avatar({
           <Image
             src={avatarUrl}
             alt="Avatar"
-            width={48}
-            height={48}
-            className="rounded-full"
+            width={size}
+            height={size}
+            className="rounded-full peer-hover:opacity-80"
           />
+        ) : placeholder ? (
+          <span className="block rounded-full peer-hover:opacity-80">
+            {placeholder}
+          </span>
         ) : (
           <span className="inline-block h-12 w-12 overflow-hidden rounded-full bg-light-400 dark:bg-dark-400">
             <svg

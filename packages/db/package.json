@@ -16,6 +16,10 @@
       "types": "./src/schema/index.ts",
       "default": "./src/schema/index.ts"
     },
+    "./agent-context": {
+      "types": "./src/agent-context.ts",
+      "default": "./src/agent-context.ts"
+    },
     "./types/*": {
       "types": "./src/types/*",
       "default": "./src/types/*"

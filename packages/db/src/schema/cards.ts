@@ -14,6 +14,8 @@ import {
   varchar,
 } from "drizzle-orm/pg-core";
 
+import { currentAgent } from "../agent-context";
+import { agentConnections, agents } from "./agents";
 import { boards } from "./boards";
 import { checklists } from "./checklists";
 import { imports } from "./imports";
@@ -130,6 +132,7 @@ export const cardsRelations = relations(cards, ({ one, many }) => ({
   }),
   labels: many(cardsToLabels),
   members: many(cardToWorkspaceMembers),
+  agents: many(cardToAgents),
   import: one(imports, {
     fields: [cards.importId],
     references: [imports.id],
@@ -192,6 +195,17 @@ export const cardActivities = pgTable(
       () => cardAttachments.id,
       { onDelete: "cascade" },
     ),
+    // Fork addition: set when an agent did this for `createdBy`. Filled in here
+    // so that no way of recording an activity can leave it out.
+    agentConnectionId: bigint("agentConnectionId", { mode: "number" })
+      .references(() => agentConnections.id, { onDelete: "set null" })
+      .$defaultFn(() => currentAgent()?.connectionId ?? sql`null`),
+    // Fork addition: set in place of workspaceMemberId when the member added to
+    // or removed from the card is an agent.
+    assignedAgentId: bigint("assignedAgentId", { mode: "number" }).references(
+      () => agents.id,
+      { onDelete: "set null" },
+    ),
   },
   (table) => [
     index("card_activity_card_created_at_idx").on(
@@ -231,6 +245,16 @@ export const cardActivitiesRelations = relations(cardActivities, ({ one }) => ({
     fields: [cardActivities.createdBy],
     references: [users.id],
     relationName: "cardActivitiesUser",
+  }),
+  agentConnection: one(agentConnections, {
+    fields: [cardActivities.agentConnectionId],
+    references: [agentConnections.id],
+    relationName: "cardActivitiesAgentConnection",
+  }),
+  assignedAgent: one(agents, {
+    fields: [cardActivities.assignedAgentId],
+    references: [agents.id],
+    relationName: "cardActivitiesAssignedAgent",
   }),
   member: one(workspaceMembers, {
     fields: [cardActivities.workspaceMemberId],
@@ -303,6 +327,38 @@ export const cardToWorkspaceMembersRelations = relations(
     }),
   }),
 );
+
+/** Fork addition: agents assigned to a card, next to its members. */
+export const cardToAgents = pgTable(
+  "_card_agents",
+  {
+    cardId: bigint("cardId", { mode: "number" })
+      .notNull()
+      .references(() => cards.id, { onDelete: "cascade" }),
+    agentId: bigint("agentId", { mode: "number" })
+      .notNull()
+      .references(() => agents.id, { onDelete: "cascade" }),
+    assignedBy: uuid("assignedBy").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.cardId, table.agentId] }),
+    index("card_agent_agent_idx").on(table.agentId),
+  ],
+).enableRLS();
+
+export const cardToAgentsRelations = relations(cardToAgents, ({ one }) => ({
+  card: one(cards, {
+    fields: [cardToAgents.cardId],
+    references: [cards.id],
+  }),
+  agent: one(agents, {
+    fields: [cardToAgents.agentId],
+    references: [agents.id],
+  }),
+}));
 
 export const comments = pgTable(
   "card_comments",

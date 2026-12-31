@@ -24,6 +24,7 @@ import {
 import { McpResponse } from "../mcp-response.js";
 import { requireMcpUser } from "../mcp-user.util.js";
 import {
+  agentPublicId,
   cardPublicId,
   commentPublicId,
   labelPublicId,
@@ -53,6 +54,7 @@ const CardLabelSchema = CardIdSchema.extend({
 const CardMemberSchema = CardIdSchema.extend({
   workspaceMemberPublicId,
 });
+const CardAgentSchema = CardIdSchema.extend({ agentPublicId });
 
 type McpRequest = { user?: unknown } | undefined;
 
@@ -270,6 +272,38 @@ export class CardTools {
   ) {
     const user = requireMcpUser(rawRequest);
     return this.cardService.removeMember({ ...args, userId: user.id });
+  }
+
+  @Tool({
+    name: "add_card_agent",
+    description:
+      "Assign a card to an agent. Does nothing if it's already assigned. list_board_agents says which ones you may assign.",
+    parameters: CardAgentSchema,
+  })
+  @McpResponse(SuccessResponseDto)
+  async addCardAgent(
+    @Payload() args: z.infer<typeof CardAgentSchema>,
+    @Ctx() _context: unknown,
+    @McpRawRequest() rawRequest: McpRequest,
+  ) {
+    const user = requireMcpUser(rawRequest);
+    return this.cardService.addAgent({ ...args, userId: user.id });
+  }
+
+  @Tool({
+    name: "remove_card_agent",
+    description:
+      "Take an agent off a card. Does nothing if it isn't assigned to it.",
+    parameters: CardAgentSchema,
+  })
+  @McpResponse(SuccessResponseDto)
+  async removeCardAgent(
+    @Payload() args: z.infer<typeof CardAgentSchema>,
+    @Ctx() _context: unknown,
+    @McpRawRequest() rawRequest: McpRequest,
+  ) {
+    const user = requireMcpUser(rawRequest);
+    return this.cardService.removeAgent({ ...args, userId: user.id });
   }
 
   @Tool({

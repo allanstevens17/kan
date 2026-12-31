@@ -22,7 +22,10 @@ beforeEach(() => {
 
 describe("resolveUserFromHeaders", () => {
   it("returns the session user", async () => {
-    getSession.mockResolvedValue({ user: { id: "user_1" } });
+    getSession.mockResolvedValue({
+      user: { id: "user_1" },
+      session: { id: "1", token: "kan_of_a_person" },
+    });
 
     expect(await resolveUserFromHeaders(new Headers())).toEqual({
       user: { id: "user_1" },

@@ -19,6 +19,7 @@ import {
   HiOutlineTrash,
   HiOutlineUserGroup,
 } from "react-icons/hi2";
+import { TbRobot } from "react-icons/tb";
 import { twMerge } from "tailwind-merge";
 
 import type { CardInList } from "../boardUpdates";
@@ -37,6 +38,7 @@ import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
 import { isPlaceholderPublicId } from "~/utils/helpers";
+import { getCardAgentOptions } from "~/views/card/components/agentOptions";
 import { getCardMemberOptions } from "~/views/card/components/memberOptions";
 import { findCardInList } from "../boardUpdates";
 
@@ -159,6 +161,9 @@ export function CardContextMenu({
     board && card?.cardNumber != null && board.workspace.cardPrefix
       ? `${board.workspace.cardPrefix}-${card.cardNumber}`
       : null;
+
+  const agentOptions =
+    board && card ? getCardAgentOptions(board.agents, card.agentPublicIds) : [];
 
   const openCardModal = (type: string) => {
     opensModal.current = true;
@@ -284,6 +289,28 @@ export function CardContextMenu({
                           actions.setMember.mutate({
                             cardPublicId,
                             memberPublicId: option.key,
+                            on: !option.selected,
+                          })
+                        }
+                      />
+                    ))}
+                  </Submenu>
+                )}
+                {!isTemplate && agentOptions.length > 0 && (
+                  <Submenu
+                    icon={<TbRobot className={iconClass} />}
+                    label={t`Agents`}
+                  >
+                    {agentOptions.map((option) => (
+                      <CheckItem
+                        key={option.key}
+                        icon={option.leftIcon}
+                        label={option.value}
+                        checked={option.selected}
+                        onToggle={() =>
+                          actions.setAgent.mutate({
+                            cardPublicId,
+                            agentPublicId: option.key,
                             on: !option.selected,
                           })
                         }

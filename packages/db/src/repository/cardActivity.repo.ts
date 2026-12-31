@@ -2,7 +2,7 @@ import { and, asc, count, desc, eq, inArray, isNull, or } from "drizzle-orm";
 
 import type { dbClient } from "@kan/db/client";
 import type { ActivityType } from "@kan/db/schema";
-import { cardActivities, comments } from "@kan/db/schema";
+import { agentConnections, cardActivities, comments } from "@kan/db/schema";
 import { generateUID } from "@kan/shared/utils";
 
 import { listIndex } from "./list.repo";
@@ -198,6 +198,20 @@ export const getPaginatedActivities = async (
           name: true,
           email: true,
           image: true,
+        },
+      },
+      agentConnection: {
+        columns: { tool: true },
+        with: { agent: { columns: { publicId: true, name: true } } },
+      },
+      assignedAgent: {
+        columns: { publicId: true, name: true, userId: true },
+        with: {
+          user: { columns: { name: true } },
+          connections: {
+            columns: { tool: true },
+            orderBy: [asc(agentConnections.id)],
+          },
         },
       },
       comment: {

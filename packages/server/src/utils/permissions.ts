@@ -2,11 +2,81 @@ import { ForbiddenException, NotFoundException } from "@nestjs/common";
 
 import type { dbClient } from "@kan/db/client";
 import type { Permission, Role } from "@kan/shared";
+import {
+  agentActingAs,
+  agentBoardIds,
+  agentWorkspaceAccess,
+} from "@kan/db/agent-context";
 import * as boardMemberRepo from "@kan/db/repository/boardMember.repo";
 import * as memberRepo from "@kan/db/repository/member.repo";
 import * as permissionRepo from "@kan/db/repository/permission.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 import { canManageRole, getDefaultPermissions } from "@kan/shared";
+
+const DELETES: readonly Permission[] = [
+  "board:delete",
+  "list:delete",
+  "card:delete",
+  "comment:delete",
+];
+const PEOPLE: readonly Permission[] = [
+  "member:invite",
+  "member:edit",
+  "member:remove",
+];
+const SETTINGS: readonly Permission[] = [
+  "workspace:edit",
+  "workspace:manage",
+  "workspace:delete",
+];
+
+/**
+ * Fork addition. Everyone's membership is looked up here. An agent that can't
+ * reach a workspace gets the same answer as someone who isn't in it.
+ */
+async function getMember(db: dbClient, userId: string, workspaceId: number) {
+  const agent = agentActingAs(userId);
+  if (agent && agentWorkspaceAccess(agent, workspaceId) === "none")
+    return undefined;
+
+  return permissionRepo.getMemberWithRole(db, userId, workspaceId);
+}
+
+/**
+ * Fork addition. True when this request comes from the user's agent and its
+ * limits leave the permission out. It counts as denied by name, so having
+ * created something, or a wider right, doesn't get around it.
+ *
+ * With only some of a workspace's boards, it can't touch what is wider than a
+ * board either: a webhook, a new member or a new board would reach past them.
+ */
+function agentIsDenied(
+  userId: string,
+  workspaceId: number,
+  permission: Permission,
+): boolean {
+  const agent = agentActingAs(userId);
+  if (!agent) return false;
+
+  const access = agentWorkspaceAccess(agent, workspaceId);
+  if (access === "none") return true;
+  if (DELETES.includes(permission)) return !agent.canDelete;
+  if (permission === "workspace:delete" && !agent.canDelete) return true;
+  if (PEOPLE.includes(permission))
+    return !agent.canManagePeople || access === "boards";
+  if (SETTINGS.includes(permission))
+    return !agent.canManageSettings || access === "boards";
+  return permission === "board:create" && access === "boards";
+}
+
+/** Fork addition. For what every board shares, such as the board labels. */
+export function assertAgentHasWholeWorkspace(
+  userId: string,
+  workspaceId: number,
+): void {
+  if (agentBoardIds(userId, workspaceId))
+    throw new ForbiddenException("This agent only has some of the boards here");
+}
 
 export async function getMemberEffectivePermissions(
   db: dbClient,
@@ -82,11 +152,9 @@ export async function hasPermission(
   workspaceId: number,
   permission: Permission,
 ): Promise<boolean> {
-  const member = await permissionRepo.getMemberWithRole(
-    db,
-    userId,
-    workspaceId,
-  );
+  if (agentIsDenied(userId, workspaceId, permission)) return false;
+
+  const member = await getMember(db, userId, workspaceId);
 
   if (!member) {
     return false;
@@ -110,11 +178,7 @@ export async function getUserPermissions(
   role: string;
   roleId: number | null;
 } | null> {
-  const member = await permissionRepo.getMemberWithRole(
-    db,
-    userId,
-    workspaceId,
-  );
+  const member = await getMember(db, userId, workspaceId);
 
   if (!member) {
     return null;
@@ -128,7 +192,9 @@ export async function getUserPermissions(
   );
 
   return {
-    permissions,
+    permissions: permissions.filter(
+      (permission) => !agentIsDenied(userId, workspaceId, permission),
+    ),
     role: member.role,
     roleId: member.roleId,
   };
@@ -155,11 +221,7 @@ export async function assertCanManageRole(
   workspaceId: number,
   targetRoleName: string,
 ): Promise<void> {
-  const managerMember = await permissionRepo.getMemberWithRole(
-    db,
-    managerUserId,
-    workspaceId,
-  );
+  const managerMember = await getMember(db, managerUserId, workspaceId);
 
   if (!managerMember) {
     throw new ForbiddenException("You are not a member of this workspace");
@@ -180,11 +242,7 @@ export async function assertCanManageMember(
   workspaceId: number,
   targetMemberId: number,
 ): Promise<void> {
-  const managerMember = await permissionRepo.getMemberWithRole(
-    db,
-    managerUserId,
-    workspaceId,
-  );
+  const managerMember = await getMember(db, managerUserId, workspaceId);
 
   if (!managerMember) {
     throw new ForbiddenException("You are not a member of this workspace");
@@ -236,13 +294,7 @@ export async function assertCanDeleteWorkspace(
 
   if (!workspace.createdBy || workspace.createdBy === userId) return;
 
-  if (
-    await permissionRepo.getMemberWithRole(
-      db,
-      workspace.createdBy,
-      workspace.id,
-    )
-  )
+  if (await getMember(db, workspace.createdBy, workspace.id))
     throw new ForbiddenException(
       "Only the workspace's owner can delete the workspace",
     );
@@ -263,11 +315,9 @@ export async function isExplicitlyRevoked(
   workspaceId: number,
   permission: Permission,
 ): Promise<boolean> {
-  const member = await permissionRepo.getMemberWithRole(
-    db,
-    userId,
-    workspaceId,
-  );
+  if (agentIsDenied(userId, workspaceId, permission)) return true;
+
+  const member = await getMember(db, userId, workspaceId);
 
   if (!member) return false;
 
@@ -291,11 +341,9 @@ async function creatorRuleApplies(
   workspaceId: number,
   permission: Permission,
 ): Promise<boolean> {
-  const member = await permissionRepo.getMemberWithRole(
-    db,
-    userId,
-    workspaceId,
-  );
+  if (agentIsDenied(userId, workspaceId, permission)) return false;
+
+  const member = await getMember(db, userId, workspaceId);
 
   if (!member) return false;
 
@@ -418,11 +466,7 @@ export async function isWorkspaceAdmin(
   userId: string,
   workspaceId: number,
 ): Promise<boolean> {
-  const member = await permissionRepo.getMemberWithRole(
-    db,
-    userId,
-    workspaceId,
-  );
+  const member = await getMember(db, userId, workspaceId);
 
   return member?.role === "admin";
 }
@@ -437,13 +481,13 @@ export async function hasBoardAccess(
   userId: string,
   board: { id: number; workspaceId: number; type: string },
 ): Promise<boolean> {
+  // Fork addition: comes first, since it also covers templates.
+  const onlyBoardIds = agentBoardIds(userId, board.workspaceId);
+  if (onlyBoardIds && !onlyBoardIds.includes(board.id)) return false;
+
   if (board.type !== "regular") return true;
 
-  const member = await permissionRepo.getMemberWithRole(
-    db,
-    userId,
-    board.workspaceId,
-  );
+  const member = await getMember(db, userId, board.workspaceId);
 
   if (!member) return false;
   if (member.role === "admin") return true;
@@ -504,11 +548,7 @@ export async function assertCanManageBoardMembers(
   userId: string,
   board: { id: number; workspaceId: number },
 ): Promise<void> {
-  const member = await permissionRepo.getMemberWithRole(
-    db,
-    userId,
-    board.workspaceId,
-  );
+  const member = await getMember(db, userId, board.workspaceId);
 
   if (!member) {
     throw new ForbiddenException("You are not a member of this workspace");

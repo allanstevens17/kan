@@ -17,7 +17,9 @@ import { generateKeyBetween } from "fractional-indexing";
 import type { dbClient } from "@kan/db/client";
 import type { BoardVisibilityStatus } from "@kan/db/schema";
 import type { BoardBackground, ListColour } from "@kan/shared/constants";
+import { agentBoardIds } from "@kan/db/agent-context";
 import {
+  agents,
   boardMembers,
   boards,
   boardsToBoardLabels,
@@ -25,6 +27,7 @@ import {
   cardAttachments,
   cards,
   cardsToLabels,
+  cardToAgents,
   cardToWorkspaceMembers,
   checklistItems,
   checklists,
@@ -64,6 +67,9 @@ export const getAllByWorkspaceId = async (
   const memberBoardIds = opts?.isWorkspaceAdmin
     ? undefined
     : await boardMemberRepo.getMemberBoardIds(db, { workspaceId, userId });
+
+  // Fork addition: set when an agent may only open some of them.
+  const onlyBoardIds = agentBoardIds(userId, workspaceId);
 
   const boardsData = await db.query.boards.findMany({
     columns: {
@@ -112,6 +118,7 @@ export const getAllByWorkspaceId = async (
       memberBoardIds
         ? or(eq(boards.type, "template"), inArray(boards.id, memberBoardIds))
         : undefined,
+      onlyBoardIds ? inArray(boards.id, onlyBoardIds) : undefined,
     ),
   });
 
@@ -182,9 +189,14 @@ const buildDueDateWhere = (filters: DueDateFilter[]) => {
 // filter was set but no card matches, so the board must show no cards.
 async function cardPublicIdsMatchingLabelsOrMembers(
   db: dbClient,
-  filters: { labels: string[]; members: string[] },
+  filters: { labels: string[]; members: string[]; agents?: string[] },
 ): Promise<string[] | undefined> {
-  if (!filters.labels.length && !filters.members.length) return undefined;
+  if (
+    !filters.labels.length &&
+    !filters.members.length &&
+    !filters.agents?.length
+  )
+    return undefined;
 
   const filteredCards = await db
     .selectDistinct({ publicId: cards.publicId })
@@ -209,6 +221,16 @@ async function cardPublicIdsMatchingLabelsOrMembers(
           filters.members.length > 0
             ? inArray(workspaceMembers.publicId, filters.members)
             : undefined,
+          filters.agents?.length
+            ? inArray(
+                cards.id,
+                db
+                  .select({ id: cardToAgents.cardId })
+                  .from(cardToAgents)
+                  .innerJoin(agents, eq(agents.id, cardToAgents.agentId))
+                  .where(inArray(agents.publicId, filters.agents)),
+              )
+            : undefined,
         ),
       ),
     );
@@ -228,14 +250,24 @@ const withIndex = <T extends object>(rows: T[]) =>
 async function listIndexes(
   db: dbClient,
   boardLists: { cards: { listId: number }[] }[],
-  filters: { labels: string[]; members: string[]; dueDate: unknown[] },
+  filters: {
+    labels: string[];
+    members: string[];
+    agents?: string[];
+    dueDate: unknown[];
+  },
 ) {
   const listIds = [
     ...new Set(boardLists.flatMap((list) => list.cards.map((c) => c.listId))),
   ];
   if (
     !listIds.length ||
-    !(filters.labels.length || filters.members.length || filters.dueDate.length)
+    !(
+      filters.labels.length ||
+      filters.members.length ||
+      filters.agents?.length ||
+      filters.dueDate.length
+    )
   )
     return new Map<string, number>();
 
@@ -255,6 +287,7 @@ export const getByPublicId = async (
   userId: string,
   filters: {
     members: string[];
+    agents?: string[];
     labels: string[];
     lists: string[];
     dueDate: DueDateFilter[];
@@ -382,6 +415,11 @@ export const getByPublicId = async (
                     },
                   },
                 },
+              },
+              agents: {
+                columns: {},
+                orderBy: [asc(cardToAgents.createdAt)],
+                with: { agent: { columns: { publicId: true } } },
               },
               ...(includeCardDetails && {
                 attachments: {
@@ -583,6 +621,7 @@ export const getByPublicId = async (
           id: _id,
           labels: cardLabels,
           members: cardMembersOnCard,
+          agents: agentsOnCard,
           ...cardWithoutId
         } = card;
         return {
@@ -606,6 +645,7 @@ export const getByPublicId = async (
           memberPublicIds: cardMembersOnCard
             .filter(({ member }) => member.deletedAt === null)
             .map(({ member }) => member.publicId),
+          agentPublicIds: agentsOnCard.map(({ agent }) => agent.publicId),
         };
       }),
     })),
@@ -1268,6 +1308,9 @@ export const moveToWorkspace = async (
         await tx
           .delete(cardToWorkspaceMembers)
           .where(inArray(cardToWorkspaceMembers.cardId, cardIds));
+        await tx
+          .delete(cardToAgents)
+          .where(inArray(cardToAgents.cardId, cardIds));
       }
     }
 

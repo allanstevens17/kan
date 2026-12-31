@@ -3,9 +3,11 @@ import { useMutation } from "@tanstack/react-query";
 import { useRef } from "react";
 
 import {
+  addCardAgent,
   addCardLabel,
   addCardMember,
   duplicateCard,
+  removeCardAgent,
   removeCardLabel,
   removeCardMember,
 } from "@kan/api-client/hooks";
@@ -96,6 +98,22 @@ export function useCardQuickActions(queryParams: BoardQueryParams) {
     ),
   });
 
+  const setAgent = useMutation({
+    mutationFn: ({
+      cardPublicId,
+      agentPublicId,
+      on,
+    }: CardInput & { agentPublicId: string; on: boolean }) =>
+      (on ? addCardAgent : removeCardAgent)(cardPublicId, agentPublicId),
+    ...options<CardInput & { agentPublicId: string; on: boolean }>(
+      (board, { cardPublicId, agentPublicId, on }) =>
+        updateCardOnBoard(board, cardPublicId, (card) => ({
+          ...card,
+          agentPublicIds: setId(card.agentPublicIds, agentPublicId, on),
+        })),
+    ),
+  });
+
   const setDueDate = useMutation({
     mutationFn: (input: CardInput & { dueDate: Date | null }) =>
       updateCardFromInput(input),
@@ -144,5 +162,5 @@ export function useCardQuickActions(queryParams: BoardQueryParams) {
       }),
   });
 
-  return { setLabel, setMember, setDueDate, moveToList, duplicate };
+  return { setLabel, setMember, setAgent, setDueDate, moveToList, duplicate };
 }

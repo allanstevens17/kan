@@ -5,7 +5,7 @@ import type { BoardDetail } from "~/utils/boardCache";
 const pick = <T>(byId: Map<string, T>, ids: string[]) =>
   ids.flatMap((id) => byId.get(id) ?? []);
 
-// Cards only carry label and member IDs; this puts the objects back for rendering.
+// Cards only carry label, member and agent IDs; this puts the objects back for rendering.
 export const resolveBoard = (board: BoardDetail) => {
   const labels = new Map(board.labels.map((label) => [label.publicId, label]));
   const members = new Map(
@@ -14,6 +14,7 @@ export const resolveBoard = (board: BoardDetail) => {
       member,
     ]),
   );
+  const agents = new Map(board.agents.map((agent) => [agent.publicId, agent]));
   return {
     ...board,
     lists: board.lists.map((list) => ({
@@ -22,6 +23,7 @@ export const resolveBoard = (board: BoardDetail) => {
         ...card,
         labels: pick(labels, card.labelPublicIds),
         members: pick(members, card.memberPublicIds),
+        agents: pick(agents, card.agentPublicIds),
       })),
     })),
   };

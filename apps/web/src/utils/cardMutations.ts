@@ -30,6 +30,7 @@ export interface CreateCardInput {
   listPublicId: string;
   labelPublicIds: string[];
   memberPublicIds: string[];
+  agentPublicIds?: string[];
   position: "start" | "end";
   dueDate?: Date | null;
 }

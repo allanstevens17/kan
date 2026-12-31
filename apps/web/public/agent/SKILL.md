@@ -1,0 +1,31 @@
+---
+name: kan
+description: Read and write Kanban boards in Kan with the `kan` command - list boards and cards, add or move cards, comment, archive, attach and download files, and see which cards are assigned to you. Use for "/kan", "what's assigned to you", "check your cards", "add a card", "put this on the board", "what's on the board", "kanban", "attach this to the card", or when a board or card is named.
+---
+
+<!-- kan-agent-skill: installed and kept current by the kan command -->
+
+# kan
+
+Everything goes through one command, `kan`, at `~/.local/bin/kan`. It holds the
+key, so you never handle it.
+
+1. Run `kan start`. It says who you act for, how to work, and which workspaces
+   you can reach. It is always current, so follow it over anything you remember.
+2. Before you create or change anything in a workspace, run
+   `kan start WORKSPACE` for what its boards and lists mean.
+3. Before you work on a board, run `kan board BOARD_ID`. If its first list holds
+   the board's instructions, read those cards with `kan card CARD_ID` and follow
+   them on that board, as `kan start` describes.
+4. Run `kan mine` for the cards assigned to you.
+5. Run `kan help` for the commands, and `kan spec WORD` to look up anything that
+   has no command of its own.
+
+If more than one agent is set up on this computer, `kan agents` shows which one
+this folder uses. Do not switch to another one unless you were asked to.
+
+Never read, print or copy the files in `~/.config/kan`. If a sandbox blocks the
+network, say so and ask for the site to be allowed.
+
+When you report back, say what changed in plain words, with the card's title and
+board.

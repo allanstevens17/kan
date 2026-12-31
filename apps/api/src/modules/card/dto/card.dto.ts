@@ -1,9 +1,10 @@
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 
-import { memberStatuses } from "@kan/db/schema";
+import { agentTools, memberStatuses } from "@kan/db/schema";
 
 import { nextCursor, paginationQuery } from "../../../common/pagination.js";
+import { boardAgentSchema } from "../../agent/dto/agent.dto.js";
 
 const isoDate = z.iso.datetime();
 // Request due dates arrive as ISO strings; the service works with Dates.
@@ -68,6 +69,10 @@ export const CreateCardSchema = z.object({
   memberPublicIds: z
     .array(z.string().min(12))
     .describe("Public IDs of workspace members (not user IDs) to assign."),
+  agentPublicIds: z
+    .array(z.string().min(12))
+    .optional()
+    .describe("Public IDs of agents to assign, from the board's agents."),
   position: z
     .enum(["start", "end"])
     .describe("Add the card at the start or end of the list."),
@@ -247,6 +252,9 @@ export const CardDetailSchema = z.object({
         .nullable(),
     }),
   ),
+  agents: z
+    .array(boardAgentSchema.extend({ assignedBy: z.string().nullable() }))
+    .describe("The agents this card is assigned to, next to its members."),
 });
 
 export class CardDetailDto extends createZodDto(CardDetailSchema) {}
@@ -282,6 +290,22 @@ export const ActivitiesResponseSchema = z.object({
         .object({ publicId: z.string(), user: activityUserSchema })
         .nullable(),
       user: activityUserSchema,
+      agent: z
+        .object({ name: z.string().nullable(), tool: z.enum(agentTools) })
+        .nullable()
+        .describe("The agent that did this for the user, if one did."),
+      assignedAgent: z
+        .object({
+          publicId: z.string(),
+          name: z.string().nullable(),
+          tools: z.array(z.enum(agentTools)),
+          ownerName: z.string().nullable(),
+          isOwn: z.boolean(),
+        })
+        .nullable()
+        .describe(
+          "Set when the member added to or removed from the card was an agent.",
+        ),
       attachment: z
         .object({
           publicId: z.string(),

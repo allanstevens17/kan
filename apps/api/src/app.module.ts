@@ -3,6 +3,7 @@ import { Module } from "@nestjs/common";
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from "@nestjs/core";
 import { ZodSerializerInterceptor } from "nestjs-zod";
 
+import { AgentContextMiddleware } from "./common/agent-context.js";
 import { AnalyticsInterceptor } from "./common/analytics.interceptor.js";
 import { RateLimitGuard } from "./common/guards/rate-limit.guard.js";
 import { ErrorCaptureFilter } from "./common/logging/error-capture.filter.js";
@@ -10,6 +11,8 @@ import { RequestLoggingMiddleware } from "./common/logging/request-logging.middl
 import { createRateLimiter, RATE_LIMITER } from "./common/rate-limiter.js";
 import { TabIdMiddleware } from "./common/realtime.js";
 import { HealthController } from "./health.controller.js";
+import { AgentGuideModule } from "./modules/agent-guide/agent-guide.module.js";
+import { AgentModule } from "./modules/agent/agent.module.js";
 import { AttachmentModule } from "./modules/attachment/attachment.module.js";
 import { AuthModule } from "./modules/auth/auth.module.js";
 import { BillingModule } from "./modules/billing/billing.module.js";
@@ -36,6 +39,8 @@ import { WorkspaceModule } from "./modules/workspace/workspace.module.js";
 
 @Module({
   imports: [
+    AgentGuideModule,
+    AgentModule,
     AttachmentModule,
     AuthModule,
     BoardModule,
@@ -72,7 +77,7 @@ import { WorkspaceModule } from "./modules/workspace/workspace.module.js";
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     consumer
-      .apply(RequestLoggingMiddleware, TabIdMiddleware)
+      .apply(RequestLoggingMiddleware, TabIdMiddleware, AgentContextMiddleware)
       .forRoutes("*path");
   }
 }

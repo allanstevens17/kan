@@ -3,6 +3,7 @@ import { Injectable, InternalServerErrorException } from "@nestjs/common";
 import * as boardLabelRepo from "@kan/db/repository/boardLabel.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 import {
+  assertAgentHasWholeWorkspace,
   assertNotRevoked,
   assertPermission,
 } from "@kan/server/utils/permissions";
@@ -41,6 +42,7 @@ export class BoardLabelService {
   }) {
     const workspaceId = await this.workspaceId(input.workspacePublicId);
     await assertPermission(db, input.userId, workspaceId, "board:edit");
+    assertAgentHasWholeWorkspace(input.userId, workspaceId);
     const result = await boardLabelRepo.create(db, {
       name: input.name,
       colourCode: input.colourCode,
@@ -60,6 +62,7 @@ export class BoardLabelService {
   }) {
     const label = await this.label(input.boardLabelPublicId);
     await assertPermission(db, input.userId, label.workspaceId, "board:edit");
+    assertAgentHasWholeWorkspace(input.userId, label.workspaceId);
     const result = await boardLabelRepo.update(db, label.id, {
       name: input.name,
       colourCode: input.colourCode,
@@ -72,6 +75,7 @@ export class BoardLabelService {
   async delete(input: { boardLabelPublicId: string; userId: string }) {
     const label = await this.label(input.boardLabelPublicId);
     await assertPermission(db, input.userId, label.workspaceId, "board:edit");
+    assertAgentHasWholeWorkspace(input.userId, label.workspaceId);
     await assertNotRevoked(db, input.userId, label.workspaceId, "board:delete");
     await boardLabelRepo.softDelete(db, label.id, input.userId);
     return { success: true };

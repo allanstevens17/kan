@@ -281,6 +281,48 @@ export class CardController {
       userId: user.id,
     });
   }
+
+  @Put(":cardPublicId/agents/:agentPublicId")
+  @ApiOperation({
+    operationId: "addCardAgent",
+    summary: "Assign a card to an agent",
+    description: "Does nothing if the agent is already on the card.",
+  })
+  @ApiParam({ name: "cardPublicId" })
+  @ApiParam({ name: "agentPublicId" })
+  @NoContent()
+  async addAgent(
+    @CurrentUser() user: User,
+    @Param("cardPublicId") cardPublicId: string,
+    @Param("agentPublicId") agentPublicId: string,
+  ) {
+    await this.cardService.addAgent({
+      cardPublicId,
+      agentPublicId,
+      userId: user.id,
+    });
+  }
+
+  @Delete(":cardPublicId/agents/:agentPublicId")
+  @ApiOperation({
+    operationId: "removeCardAgent",
+    summary: "Remove an agent from a card",
+    description: "Does nothing if the agent isn't on the card.",
+  })
+  @ApiParam({ name: "cardPublicId" })
+  @ApiParam({ name: "agentPublicId" })
+  @NoContent()
+  async removeAgent(
+    @CurrentUser() user: User,
+    @Param("cardPublicId") cardPublicId: string,
+    @Param("agentPublicId") agentPublicId: string,
+  ) {
+    await this.cardService.removeAgent({
+      cardPublicId,
+      agentPublicId,
+      userId: user.id,
+    });
+  }
 }
 
 // Cards on public boards are readable anonymously; for private boards the

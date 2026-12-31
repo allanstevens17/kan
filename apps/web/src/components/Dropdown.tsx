@@ -13,6 +13,7 @@ export default function Dropdown({
   disabled,
   ariaLabel,
   menuGap = "sm",
+  align = "end",
   buttonClassName,
 }: {
   items: {
@@ -26,6 +27,7 @@ export default function Dropdown({
   disabled?: boolean;
   ariaLabel?: string;
   menuGap?: "sm" | "md";
+  align?: "start" | "end";
   buttonClassName?: string;
 }) {
   return (
@@ -43,7 +45,7 @@ export default function Dropdown({
           {children}
         </DropdownMenu.Trigger>
         <DropdownMenu.Content
-          align="end"
+          align={align}
           sideOffset={menuGap === "sm" ? 4 : 8}
           collisionPadding={8}
           className={menuContentClass}

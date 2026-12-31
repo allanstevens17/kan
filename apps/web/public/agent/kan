@@ -1,0 +1,638 @@
+#!/bin/bash
+# kan: command-line client for Kan boards, made for agents.
+# kan-agent-command: this line marks a copy the installer may replace.
+#
+# The site serves this file at /agent/kan, and "kan start" replaces an older
+# copy with the site's newer one. Raise KAN_VERSION with every change, or
+# nobody gets it.
+#
+# Each agent set up on this computer has one file, ~/.config/kan/agents/NAME.env
+# (KAN_BASE_URL, KAN_API_KEY, and KAN_TOOL for the tool it was set up for). The
+# key is never printed.
+# Needs curl and jq. Written for the stock macOS bash (3.2).
+
+set -u
+# So a refused request fails the command, even when jq reads its answer.
+set -o pipefail
+
+KAN_VERSION=1
+KAN_HOME="${KAN_HOME:-$HOME/.config/kan}"
+MAX_UPLOAD=52428800 # Kan's 50 MB cap per attachment
+TAB="$(printf '\t')"
+NL='
+'
+
+die() {
+  echo "kan: $*" >&2
+  exit 1
+}
+
+need() {
+  command -v "$1" >/dev/null 2>&1 || die "missing dependency: $1"
+}
+
+valid_name() {
+  case "$1" in
+    "" | .* | *[!A-Za-z0-9._-]*) return 1 ;;
+  esac
+}
+
+# Which tool is running this command, where that can be told.
+this_tool() {
+  if [ -n "${CLAUDECODE:-}" ]; then
+    printf claude-code
+  elif [ -n "${CODEX_THREAD_ID:-}${CODEX_SANDBOX:-}" ]; then
+    printf codex
+  fi
+}
+
+tool_of() {
+  sed -n 's/^KAN_TOOL=//p' "$KAN_HOME/agents/$1.env" 2>/dev/null
+}
+
+# From agent names on stdin, the one set up for this tool, or else the first.
+# If one of them is missing it could have been this tool's, so that one is the
+# answer, and using it is an error.
+pick() {
+  _tool=$(this_tool)
+  _first=""
+  _missing=""
+  while IFS= read -r _name; do
+    valid_name "$_name" || continue
+    [ -n "$_first" ] || _first="$_name"
+    [ -r "$KAN_HOME/agents/$_name.env" ] || _missing="$_name"
+    if [ -n "$_tool" ] && [ "$(tool_of "$_name")" = "$_tool" ]; then
+      _first="$_name"
+      _missing=""
+      break
+    fi
+  done
+  printf '%s' "${_missing:-$_first}"
+}
+
+# The agent for this directory: the closest folder's, or else the default.
+here_agent() {
+  _found=$(folder_agents | pick)
+  if [ -z "$_found" ] && [ -r "$KAN_HOME/default" ]; then
+    _found=$(pick <"$KAN_HOME/default")
+  fi
+  printf '%s' "$_found"
+}
+
+# The agents of the closest folder above this directory, one for each tool.
+folder_agents() {
+  [ -r "$KAN_HOME/folders" ] || return 0
+  _here="$(pwd -P)/"
+  _best=""
+  _len=0
+  while IFS="$TAB" read -r _name _dir; do
+    [ -n "$_dir" ] || continue
+    case "$_here" in
+      "${_dir%/}/"*)
+        if [ "${#_dir}" -gt "$_len" ]; then
+          _best="$_name"
+          _len="${#_dir}"
+        elif [ "${#_dir}" -eq "$_len" ]; then
+          _best="$_best$NL$_name"
+        fi
+        ;;
+    esac
+  done <"$KAN_HOME/folders"
+  [ -z "$_best" ] || printf '%s\n' "$_best"
+}
+
+# Which agent to be: --as or KAN_AGENT, then KAN_ENV_FILE, then this folder's,
+# then the default. A named agent that is missing is an error. Falling back to
+# another one could reach boards this one must not.
+load_env() {
+  AGENT="${KAN_AGENT:-}"
+  if [ -z "$AGENT" ] && [ -n "${KAN_ENV_FILE:-}" ]; then
+    ENV_FILE="$KAN_ENV_FILE"
+  else
+    [ -n "$AGENT" ] || AGENT=$(here_agent)
+    [ -n "$AGENT" ] || die "no agent is set up here. Run the installer from Settings, Agents in Kan."
+    valid_name "$AGENT" || die "not an agent name: $AGENT"
+    ENV_FILE="$KAN_HOME/agents/$AGENT.env"
+  fi
+  [ -r "$ENV_FILE" ] || die "cannot read $ENV_FILE (run: kan agents)"
+  unset KAN_BASE_URL KAN_API_KEY KAN_TOOL
+  # shellcheck disable=SC1090
+  . "$ENV_FILE"
+  [ -n "${KAN_BASE_URL:-}" ] || die "KAN_BASE_URL is not set in $ENV_FILE"
+  [ -n "${KAN_API_KEY:-}" ] || die "KAN_API_KEY is not set in $ENV_FILE"
+  SITE="${KAN_BASE_URL%/}"
+  API="$SITE/api/v1"
+}
+
+# Only a secure site, or this computer, may hand out code to run.
+trusted_site() {
+  case "$1" in
+    https://*) return 0 ;;
+    http://*) ;;
+    *) return 1 ;;
+  esac
+  # The host alone, so a path or a sign-in name cannot pass for this computer.
+  _host="${1#http://}"
+  _host="${_host%%/*}"
+  case "$_host" in *[!A-Za-z0-9.:-]*) return 1 ;; esac
+  case "${_host%%:*}" in
+    localhost | *.localhost | 127.0.0.1) return 0 ;;
+  esac
+  return 1
+}
+
+# Replace this copy, and the skill files that came with it, when the site has a
+# newer version. Never stops the work: any trouble leaves the old copy in place.
+self_update() {
+  [ -z "${KAN_NO_UPDATE:-}" ] || return 1
+  trusted_site "$SITE" || return 1
+  _self="$0"
+  [ -f "$_self" ] && [ ! -L "$_self" ] && [ -w "$_self" ] || return 1
+  _new=$(mktemp "$_self.XXXXXX" 2>/dev/null) || return 1
+  if curl -fsS --max-time 20 -o "$_new" "$SITE/agent/kan" 2>/dev/null &&
+    grep -q '^# kan-agent-command:' "$_new" &&
+    _v=$(sed -n 's/^KAN_VERSION=\([0-9][0-9]*\)$/\1/p' "$_new") &&
+    [ -n "$_v" ] && [ "$_v" -gt "$KAN_VERSION" ] 2>/dev/null &&
+    bash -n "$_new" 2>/dev/null &&
+    chmod 755 "$_new" && mv -f "$_new" "$_self"; then
+    for _skill in "$HOME/.claude/skills/kan/SKILL.md" "$HOME/.codex/skills/kan/SKILL.md"; do
+      grep -q 'kan-agent-skill' "$_skill" 2>/dev/null || continue
+      if curl -fsS --max-time 20 -o "$_skill.new" "$SITE/agent/SKILL.md" 2>/dev/null &&
+        grep -q 'kan-agent-skill' "$_skill.new"; then
+        mv -f "$_skill.new" "$_skill"
+      else
+        rm -f "$_skill.new"
+      fi
+    done
+    return 0
+  fi
+  rm -f "$_new"
+  return 1
+}
+
+# req METHOD PATH [JSON | @file]
+# Prints the response body. On HTTP 400 or above it prints the body to stderr
+# and returns 1.
+#
+# The body and status are split in memory, with no temp file, so this also
+# works inside a read-only sandbox (Codex runs commands in one by default).
+req() {
+  _m="$1"
+  _p="$2"
+  _b="${3:-}"
+  if [ -n "$_b" ]; then
+    _resp=$(curl -sS --max-time 120 -w '\n%{http_code}' -X "$_m" \
+      -H "Authorization: Bearer $KAN_API_KEY" \
+      -H 'content-type: application/json' \
+      --data-binary "$_b" "$API$_p")
+  else
+    _resp=$(curl -sS --max-time 120 -w '\n%{http_code}' -X "$_m" \
+      -H "Authorization: Bearer $KAN_API_KEY" "$API$_p")
+  fi
+  _rc=$?
+  if [ "$_rc" -ne 0 ]; then
+    echo "kan: request failed (curl exit $_rc) for $_m $_p. If this is a sandbox, it may be blocking network access." >&2
+    return 1
+  fi
+  _code="${_resp##*$NL}"
+  _body="${_resp%$NL*}"
+  if [ "$_code" -ge 400 ] 2>/dev/null; then
+    echo "kan: HTTP $_code for $_m $_p" >&2
+    printf '%s\n' "$_body" >&2
+    return 1
+  fi
+  printf '%s' "$_body"
+  return 0
+}
+
+# Boards come back as a bare array or wrapped in "results", depending on route.
+JQ_ROWS='(if type=="array" then . else (.results // .boards // []) end)'
+
+# resolve_ws NAME|SLUG|ID -> workspace publicId
+resolve_ws() {
+  _q="$1"
+  _all=$(req GET /workspaces) || return 1
+  _id=$(printf '%s' "$_all" | jq -r --arg q "$_q" '
+    [.results[].workspace
+      | select(.publicId == $q
+          or (.slug | ascii_downcase) == ($q | ascii_downcase)
+          or (.name | ascii_downcase) == ($q | ascii_downcase))
+    ][0].publicId // empty')
+  if [ -z "$_id" ]; then
+    echo "kan: no workspace matches \"$_q\" (run: kan workspaces)" >&2
+    return 1
+  fi
+  printf '%s' "$_id"
+}
+
+# get_board ID -> board JSON, trying a regular board first, then a template
+get_board() {
+  _out=$(req GET "/boards/$1?cardView=summary" 2>/dev/null) && {
+    printf '%s' "$_out"
+    return 0
+  }
+  req GET "/boards/$1?type=template&cardView=summary"
+}
+
+cmd_help() {
+  cat <<'EOF'
+kan: command-line client for Kan boards
+
+Start here
+  kan start                           who you act for, how to work, and the
+                                      workspaces you can reach
+  kan start WORKSPACE                 the same, plus what that workspace's
+                                      boards and lists mean. Read it before
+                                      creating or changing cards there.
+
+Look around
+  kan me                              who the key acts as
+  kan workspaces                      id, slug, card prefix, role, name
+  kan boards WORKSPACE [--templates]  boards (or templates) in a workspace
+  kan board BOARD_ID                  lists and cards on a board or template
+  kan card CARD_ID                    one card as JSON, attachments included
+  kan mine                            the cards assigned to you, newest first,
+                                      with who assigned each
+
+Change things
+  kan add-card LIST_ID "Title" [TEXT | @file | -]
+                                      new card at the end of a list; the
+                                      description is plain text, markdown or
+                                      HTML ("-" reads it from stdin)
+  kan upload CARD_ID FILE [NAME]      attach a file (50 MB cap)
+  kan attachments CARD_ID             id, size, type, name of each attachment
+  kan download CARD_ID ATTACHMENT [DEST]
+                                      ATTACHMENT is an id or exact filename;
+                                      DEST is a file or folder (default: .)
+  kan copy-template TEMPLATE_ID       copy a template to every workspace that
+                                      does not have one with the same name
+
+More than one agent on this computer
+  kan agents                          the agents set up here, and which is used
+  kan use NAME [FOLDER]               use NAME in FOLDER and below; without
+                                      FOLDER, use it everywhere else
+  kan --as NAME COMMAND ...           run one command as NAME
+
+Everything else
+  kan spec [WORD]                     list API operations, filtered by WORD
+  kan spec OPERATION_ID               show one operation's parameters and body
+  kan api METHOD PATH [JSON | @file]  raw call, prints JSON
+  kan api DELETE PATH --yes           deletes need --yes
+
+WORKSPACE is a name, slug or id. Other ids are the 12-character publicId
+values that every command prints. Templates and boards share one id space;
+raw calls for a template need ?type=template or they return 404.
+EOF
+}
+
+cmd_me() {
+  req GET /users/me | jq -r '"\(.name) <\(.email)>"'
+}
+
+cmd_workspaces() {
+  printf 'ID\tSLUG\tPREFIX\tROLE\tNAME\n'
+  req GET /workspaces | jq -r '.results[]
+    | [.workspace.publicId, .workspace.slug, (.workspace.cardPrefix // "-"), .role, .workspace.name]
+    | @tsv'
+}
+
+cmd_boards() {
+  [ $# -ge 1 ] || die "usage: kan boards WORKSPACE [--templates]"
+  _ws=$(resolve_ws "$1") || exit 1
+  _type=regular
+  [ "${2:-}" = "--templates" ] && _type=template
+  printf 'ID\tTYPE\tNAME\n'
+  req GET "/workspaces/$_ws/boards?type=$_type" \
+    | jq -r --arg t "$_type" "$JQ_ROWS"'[] | [.publicId, $t, .name] | @tsv'
+}
+
+cmd_board() {
+  [ $# -ge 1 ] || die "usage: kan board BOARD_ID"
+  get_board "$1" | jq -r '
+    "BOARD\t\(.publicId)\t\(.name)",
+    (.lists[]
+      | "LIST\t\(.publicId)\t\(.name)\t\((.cards // []) | length) cards",
+        ((.cards // [])[]
+          | "  CARD\t\(.publicId)\t#\(.cardNumber // "-")\t\(.title)")),
+    ((.labels // [])[] | "LABEL\t\(.publicId)\t\(.name)")'
+}
+
+cmd_card() {
+  [ $# -ge 1 ] || die "usage: kan card CARD_ID"
+  req GET "/cards/$1" | jq .
+}
+
+cmd_mine() {
+  _mine=$(req GET /agents/assigned-cards) || return 1
+  printf 'ID\tCARD\tWORKSPACE\tBOARD\tLIST\tDUE\tASSIGNED BY\tTITLE\n'
+  printf '%s' "$_mine" | jq -r '.results[]
+    | [.publicId, "\(.workspace.cardPrefix)-\(.cardNumber // "")",
+        .workspace.name, .board.name, .list.name, (.dueDate // "-")[0:10],
+        (.assignedBy // "-"), .title]
+    | @tsv'
+}
+
+cmd_start() {
+  if [ -z "${KAN_JUST_UPDATED:-}" ] && self_update; then
+    echo "kan: updated to the site's newer version" >&2
+    if [ -n "$AGENT" ]; then export KAN_AGENT="$AGENT"; fi
+    KAN_JUST_UPDATED=1 exec bash "$0" start "$@"
+  fi
+  _q=""
+  if [ $# -ge 1 ]; then
+    _q="?workspace=$(printf '%s' "$1" | jq -sRr @uri)"
+  fi
+  _text=$(req GET "/agents/orientation$_q") || return 1
+  printf '%s' "$_text" | jq -r .text
+}
+
+cmd_agents() {
+  [ -d "$KAN_HOME/agents" ] || die "no agent is set up here"
+  _current="${KAN_AGENT:-$(here_agent)}"
+  printf 'NAME\tSITE\tUSED FOR\n'
+  for _f in "$KAN_HOME"/agents/*.env; do
+    [ -r "$_f" ] || continue
+    _n=$(basename "$_f" .env)
+    _for=""
+    grep -qxF -- "$_n" "$KAN_HOME/default" 2>/dev/null && _for="everywhere else"
+    if [ -r "$KAN_HOME/folders" ]; then
+      while IFS="$TAB" read -r _name _dir; do
+        [ "$_name" = "$_n" ] && _for="${_for:+$_for, }$_dir"
+      done <"$KAN_HOME/folders"
+    fi
+    [ "$_n" = "$_current" ] && _for="${_for:+$_for }(in use here)"
+    printf '%s\t%s\t%s\n' "$_n" "$(sed -n 's/^KAN_BASE_URL=//p' "$_f")" "$_for"
+  done
+}
+
+cmd_use() {
+  [ $# -ge 1 ] || die "usage: kan use NAME [FOLDER]"
+  valid_name "$1" && [ -r "$KAN_HOME/agents/$1.env" ] || die "no agent named \"$1\" (run: kan agents)"
+  # It takes the place of the one its own tool had there. Other tools' stay.
+  _mine=$(tool_of "$1")
+  if [ $# -lt 2 ]; then
+    touch "$KAN_HOME/default" || die "could not save"
+    {
+      printf '%s\n' "$1"
+      while IFS= read -r _name; do
+        [ "$_name" = "$1" ] || [ "$(tool_of "$_name")" = "$_mine" ] || printf '%s\n' "$_name"
+      done <"$KAN_HOME/default"
+    } >"$KAN_HOME/default.new"
+    mv -f "$KAN_HOME/default.new" "$KAN_HOME/default" || die "could not save"
+    echo "$1 is used wherever no other agent is set."
+    return 0
+  fi
+  _dir=$(cd "$2" 2>/dev/null && pwd -P) || die "not a folder: $2"
+  case "$_dir" in *"$TAB"* | *"$NL"*) die "that folder's name has a tab or line break" ;; esac
+  touch "$KAN_HOME/folders" || die "could not save"
+  # The folder is compared as text, so its name cannot act as a pattern.
+  while IFS="$TAB" read -r _name _old; do
+    if [ "$_old" != "$_dir" ] || { [ "$_name" != "$1" ] && [ "$(tool_of "$_name")" != "$_mine" ]; }; then
+      printf '%s\t%s\n' "$_name" "$_old"
+    fi
+  done <"$KAN_HOME/folders" >"$KAN_HOME/folders.new"
+  printf '%s\t%s\n' "$1" "$_dir" >>"$KAN_HOME/folders.new"
+  mv -f "$KAN_HOME/folders.new" "$KAN_HOME/folders" || die "could not save"
+  echo "$1 is used in $_dir and below."
+}
+
+cmd_add_card() {
+  [ $# -ge 2 ] || die "usage: kan add-card LIST_ID \"Title\" [TEXT | @file | -]"
+  _list="$1"
+  _title="$2"
+  _desc="${3:-}"
+  case "$_desc" in
+    -) _desc=$(cat) ;;
+    @*)
+      [ -r "${_desc#@}" ] || die "cannot read ${_desc#@}"
+      _desc=$(cat "${_desc#@}")
+      ;;
+  esac
+  _body=$(jq -nc --arg l "$_list" --arg t "$_title" --arg d "$_desc" \
+    '{listPublicId: $l, title: $t, description: $d, position: "end",
+      labelPublicIds: [], memberPublicIds: []}')
+  req POST /cards "$_body" | jq -r '"CARD\t\(.publicId)\t#\(.cardNumber // "-")\t\(.title)"'
+}
+
+cmd_upload() {
+  [ $# -ge 2 ] || die "usage: kan upload CARD_ID FILE [NAME]"
+  _card="$1"
+  _file="$2"
+  [ -f "$_file" ] || die "not a file: $_file"
+  _name="${3:-$(basename "$_file")}"
+  _size=$(wc -c <"$_file" | tr -d ' ')
+  [ "$_size" -gt 0 ] || die "file is empty: $_file"
+  [ "$_size" -le "$MAX_UPLOAD" ] || die "file is $_size bytes; Kan's cap is $MAX_UPLOAD (50 MB)"
+  _type=$(file -b --mime-type "$_file" 2>/dev/null)
+  [ -n "$_type" ] || _type=application/octet-stream
+  _enc=$(printf '%s' "$_name" | jq -sRr @uri)
+  _resp=$(curl -sS --max-time 600 -w '\n%{http_code}' -X POST \
+    -H "Authorization: Bearer $KAN_API_KEY" \
+    -H 'content-type: application/octet-stream' \
+    -H "x-file-content-type: $_type" \
+    -H "x-original-filename: $_enc" \
+    --data-binary "@$_file" "$API/cards/$_card/attachments")
+  _rc=$?
+  _code="${_resp##*$NL}"
+  _body="${_resp%$NL*}"
+  if [ "$_rc" -ne 0 ] || [ "$_code" -ge 400 ] 2>/dev/null; then
+    echo "kan: upload failed (curl exit $_rc, HTTP $_code)" >&2
+    printf '%s\n' "$_body" >&2
+    exit 1
+  fi
+  printf '%s' "$_body" |
+    jq -r '"ATTACHMENT\t\(.publicId)\t\(.size) bytes\t\(.contentType)\t\(.originalFilename)"'
+}
+
+cmd_attachments() {
+  [ $# -ge 1 ] || die "usage: kan attachments CARD_ID"
+  printf 'ID\tBYTES\tTYPE\tNAME\n'
+  req GET "/cards/$1" | jq -r '(.attachments // [])[]
+    | [.publicId, .size, .contentType, .originalFilename] | @tsv'
+}
+
+cmd_download() {
+  [ $# -ge 2 ] || die "usage: kan download CARD_ID ATTACHMENT [DEST]"
+  _card="$1"
+  _which="$2"
+  _dest="${3:-.}"
+  _json=$(req GET "/cards/$_card") || exit 1
+  _row=$(printf '%s' "$_json" | jq -r --arg w "$_which" '
+    [(.attachments // [])[] | select(.publicId == $w or .originalFilename == $w)][0]
+    | if . == null then empty else "\(.downloadUrl)\t\(.originalFilename)" end')
+  [ -n "$_row" ] || die "no attachment \"$_which\" on card $_card (run: kan attachments $_card)"
+  _url="${_row%%$TAB*}"
+  _name="${_row#*$TAB}"
+  _name="${_name##*/}"
+  [ -n "$_url" ] && [ "$_url" != "null" ] || die "Kan returned no download link (is storage configured?)"
+  _named=no
+  if [ -d "$_dest" ]; then
+    # Whoever attached the file chose this name, so it may not become a hidden
+    # file or replace one that is already here.
+    case "$_name" in
+      "" | .*) die "that attachment's name is not safe to save as it is; give a file name as DEST" ;;
+    esac
+    _out="${_dest%/}/$_name"
+    if [ -e "$_out" ] || [ -L "$_out" ]; then
+      die "$_out already exists; give a file name as DEST"
+    fi
+  else
+    _out="$_dest"
+    _named=yes
+  fi
+  _tmp=$(mktemp "$(dirname -- "$_out")/kan-download.XXXXXX") || die "cannot write to $(dirname -- "$_out")"
+  _code=$(curl -sS --max-time 600 -o "$_tmp" -w '%{http_code}' "$_url")
+  _rc=$?
+  if [ "$_rc" -ne 0 ] || [ "$_code" -ge 400 ] 2>/dev/null; then
+    rm -f "$_tmp"
+    die "download failed (curl exit $_rc, HTTP $_code)"
+  fi
+  if [ "$_named" = yes ]; then
+    mv -f -- "$_tmp" "$_out"
+  else
+    mv -n -- "$_tmp" "$_out"
+  fi
+  if [ -e "$_tmp" ]; then
+    rm -f "$_tmp"
+    die "could not save $_out"
+  fi
+  printf 'SAVED\t%s\t%s bytes\n' "$_out" "$(wc -c <"$_out" | tr -d ' ')"
+}
+
+cmd_copy_template() {
+  [ $# -ge 1 ] || die "usage: kan copy-template TEMPLATE_ID"
+  _src=$(req GET "/boards/$1?type=template&cardView=summary") || exit 1
+  _name=$(printf '%s' "$_src" | jq -r '.name')
+  _src_ws=$(printf '%s' "$_src" | jq -r '.workspace.publicId')
+  _cards=$(printf '%s' "$_src" | jq '[.lists[] | (.cards // []) | length] | add // 0')
+  [ "$_cards" = "0" ] || die "\"$_name\" has $_cards cards; copy-template only copies lists and label names"
+  _tpl_body=$(printf '%s' "$_src" | jq -c \
+    '{name: .name, lists: [.lists[].name], labels: [(.labels // [])[].name], type: "template"}')
+  _wss=$(req GET /workspaces) || exit 1
+  printf '%s' "$_wss" | jq -r '.results[].workspace | "\(.publicId)\t\(.name)"' |
+    while IFS="$TAB" read -r _ws _wname; do
+      [ "$_ws" = "$_src_ws" ] && continue
+      _have=$(req GET "/workspaces/$_ws/boards?type=template" |
+        jq --arg n "$_name" "[$JQ_ROWS"'[] | select(.name == $n)] | length') || exit 1
+      if [ "$_have" != "0" ]; then
+        printf 'SKIP\t%s\talready has "%s"\n' "$_wname" "$_name"
+        continue
+      fi
+      if req POST "/workspaces/$_ws/boards" "$_tpl_body" >/dev/null; then
+        printf 'CREATED\t%s\t"%s"\n' "$_wname" "$_name"
+      else
+        printf 'FAILED\t%s\t"%s"\n' "$_wname" "$_name"
+      fi
+    done
+}
+
+cmd_spec() {
+  _spec=$(curl -sS --max-time 60 "$API/openapi.json") || die "cannot fetch the API spec"
+  _q="${1:-}"
+  _hit=$(printf '%s' "$_spec" | jq -r --arg q "$_q" '
+    [.paths | to_entries[] | .key as $p | .value | to_entries[]
+      | select(.value.operationId == $q)
+      | {method: (.key | ascii_upcase), path: $p, op: .value}][0] // empty | tojson')
+  if [ -n "$_q" ] && [ -n "$_hit" ]; then
+    printf '%s' "$_spec" | jq -r --arg q "$_q" '
+      . as $root
+      | [.paths | to_entries[] | .key as $p | .value | to_entries[]
+          | select(.value.operationId == $q)
+          | {method: (.key | ascii_upcase), path: $p, op: .value}][0]
+      | "\(.method) \(.path)  (\(.op.operationId))",
+        "  \(.op.summary // "")",
+        ((.op.parameters // [])[]
+          | "  param \(.name) in \(.in)\(if .required then " (required)" else "" end)\(if .schema.enum then " one of: " + (.schema.enum | join(", ")) else "" end)"),
+        ((.op.requestBody.content // {}) | to_entries[]
+          | .key as $ct
+          | (.value.schema["$ref"] // "" | split("/") | last) as $ref
+          | if $ref != "" then
+              "  body \($ct): \($ref)",
+              ($root.components.schemas[$ref] as $s
+                | ($s.properties // {}) | to_entries[]
+                | .key as $k | .value as $v
+                | "    \($k): \($v.type // "object")\(if (($s.required // []) | index($k)) != null then " (required)" else "" end)  \($v.description // "")")
+            else "  body \($ct)" end)'
+  else
+    printf '%s' "$_spec" | jq -r --arg q "$_q" '
+      .paths | to_entries[] | .key as $p | .value | to_entries[]
+      | "\(.key | ascii_upcase)\t\($p)\t\(.value.operationId // "-")\t\(.value.summary // "")"
+      | select($q == "" or (ascii_downcase | contains($q | ascii_downcase)))' | sort -k2
+  fi
+}
+
+cmd_api() {
+  [ $# -ge 2 ] || die "usage: kan api METHOD PATH [JSON | @file] [--yes]"
+  _method=$(printf '%s' "$1" | tr '[:lower:]' '[:upper:]')
+  _path="$2"
+  shift 2
+  _data=""
+  _yes=no
+  for _a in "$@"; do
+    case "$_a" in
+      --yes) _yes=yes ;;
+      *) _data="$_a" ;;
+    esac
+  done
+  case "$_path" in
+    /*) ;;
+    *) die "PATH must start with / (for example /workspaces)" ;;
+  esac
+  if [ "$_method" = "DELETE" ] && [ "$_yes" != "yes" ]; then
+    die "DELETE needs --yes. Deletes cannot be undone, so only when you were asked for this one."
+  fi
+  req "$_method" "$_path" "$_data"
+  _rc=$?
+  echo
+  return $_rc
+}
+
+main() {
+  if [ "${1:-}" = "--as" ]; then
+    valid_name "${2:-}" || die "usage: kan --as NAME COMMAND"
+    KAN_AGENT="$2"
+    shift 2
+  fi
+  _cmd="${1:-help}"
+  [ $# -gt 0 ] && shift
+  case "$_cmd" in
+    help | -h | --help)
+      cmd_help
+      return 0
+      ;;
+    version | --version)
+      echo "$KAN_VERSION"
+      return 0
+      ;;
+    agents)
+      cmd_agents
+      return 0
+      ;;
+    use)
+      cmd_use "$@"
+      return 0
+      ;;
+  esac
+  need curl
+  need jq
+  load_env
+  case "$_cmd" in
+    me) cmd_me "$@" ;;
+    workspaces | ws) cmd_workspaces "$@" ;;
+    boards) cmd_boards "$@" ;;
+    board) cmd_board "$@" ;;
+    card) cmd_card "$@" ;;
+    mine) cmd_mine "$@" ;;
+    start | rules) cmd_start "$@" ;;
+    add-card) cmd_add_card "$@" ;;
+    upload) cmd_upload "$@" ;;
+    attachments) cmd_attachments "$@" ;;
+    download) cmd_download "$@" ;;
+    copy-template) cmd_copy_template "$@" ;;
+    spec) cmd_spec "$@" ;;
+    api) cmd_api "$@" ;;
+    *) die "unknown command \"$_cmd\" (run: kan help)" ;;
+  esac
+}
+
+main "$@"

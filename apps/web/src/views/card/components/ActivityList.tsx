@@ -26,6 +26,7 @@ import type { CardActivities } from "~/utils/cardCache";
 import Avatar from "~/components/Avatar";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { usePopup } from "~/providers/popup";
+import { actorName, boardAgentName } from "~/utils/agents";
 import { useCardCache } from "~/utils/cardCache";
 import { getAvatarUrl } from "~/utils/helpers";
 import Comment from "./Comment";
@@ -391,9 +392,13 @@ const ActivityItems = ({
       toTitle: activity.toTitle,
       fromList: activity.fromList?.name ?? null,
       toList: activity.toList?.name ?? null,
-      memberName: activity.member?.user?.name ?? null,
+      memberName: activity.assignedAgent
+        ? boardAgentName(activity.assignedAgent)
+        : (activity.member?.user?.name ?? null),
       memberEmail: activity.member?.user?.email ?? null,
-      isSelf: activity.member?.user?.id === sessionData?.user.id,
+      isSelf:
+        !activity.assignedAgent &&
+        activity.member?.user?.id === sessionData?.user.id,
       label: activity.label?.name ?? null,
       fromTitle: activity.fromTitle ?? null,
       fromDueDate: activity.fromDueDate ? new Date(activity.fromDueDate) : null,
@@ -415,6 +420,7 @@ const ActivityItems = ({
           name={activity.user?.name ?? ""}
           email={activity.user?.email ?? ""}
           image={activity.user?.image ?? null}
+          agent={activity.agent}
           isLoading={isLoading}
           createdAt={activity.createdAt}
           comment={activity.comment?.comment}
@@ -449,7 +455,7 @@ const ActivityItems = ({
           )}
         </div>
         <p className="text-sm">
-          <span className="font-medium dark:text-dark-1000">{`${getUserDisplayName(activity.user)} `}</span>
+          <span className="font-medium dark:text-dark-1000">{`${actorName(getUserDisplayName(activity.user), activity.agent)} `}</span>
           <span className="space-x-1 text-light-900 dark:text-dark-800">
             {activityText}
           </span>

@@ -1,6 +1,884 @@
 {
   "openapi": "3.0.0",
   "paths": {
+    "/workspaces/{workspacePublicId}/agent-guide": {
+      "get": {
+        "operationId": "getWorkspaceAgentGuide",
+        "parameters": [
+          {
+            "name": "workspacePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentGuideResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Get a workspace's guide for agents",
+        "tags": ["Agents"]
+      },
+      "put": {
+        "operationId": "saveWorkspaceAgentGuide",
+        "parameters": [
+          {
+            "name": "workspacePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAgentGuideDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentGuideResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Save a workspace's guide for agents",
+        "tags": ["Agents"]
+      }
+    },
+    "/agents/orientation": {
+      "get": {
+        "operationId": "getAgentOrientation",
+        "parameters": [
+          {
+            "name": "workspace",
+            "required": false,
+            "in": "query",
+            "description": "A workspace's public ID, slug or name, to include its guide.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentOrientationResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "What an agent should read before working a board",
+        "tags": ["Agents"]
+      }
+    },
+    "/agents/instructions": {
+      "get": {
+        "operationId": "getMyAgentInstructions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentGuideResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Get your own instructions for your agents",
+        "tags": ["Agents"]
+      },
+      "put": {
+        "operationId": "saveMyAgentInstructions",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAgentGuideDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentGuideResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Save your own instructions for your agents",
+        "tags": ["Agents"]
+      }
+    },
+    "/agents": {
+      "get": {
+        "operationId": "getAgents",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AgentResponseDto_Output"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Get your agents",
+        "tags": ["Agents"]
+      },
+      "post": {
+        "operationId": "createAgent",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAgentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentSetupResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Add an agent, with a setup code for its first tool",
+        "tags": ["Agents"]
+      }
+    },
+    "/agents/assigned-cards": {
+      "get": {
+        "operationId": "getAssignedCards",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignedCardsResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Get the cards assigned to the agent whose key this is",
+        "tags": ["Agents"]
+      }
+    },
+    "/agents/{agentPublicId}": {
+      "put": {
+        "operationId": "updateAgent",
+        "parameters": [
+          {
+            "name": "agentPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAgentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Change what an agent can reach and do",
+        "tags": ["Agents"]
+      },
+      "delete": {
+        "operationId": "deleteAgent",
+        "parameters": [
+          {
+            "name": "agentPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Remove an agent and end its keys",
+        "tags": ["Agents"]
+      }
+    },
+    "/agents/{agentPublicId}/pause": {
+      "post": {
+        "operationId": "pauseAgent",
+        "parameters": [
+          {
+            "name": "agentPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PauseAgentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Pause or resume an agent",
+        "tags": ["Agents"]
+      }
+    },
+    "/agents/{agentPublicId}/photo": {
+      "post": {
+        "operationId": "uploadAgentPhoto",
+        "parameters": [
+          {
+            "name": "agentPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-file-content-type",
+            "in": "header",
+            "description": "The file's MIME type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-original-filename",
+            "in": "header",
+            "description": "The URI-encoded original filename",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Upload an agent's photo",
+        "tags": ["Agents"]
+      },
+      "delete": {
+        "operationId": "removeAgentPhoto",
+        "parameters": [
+          {
+            "name": "agentPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Remove an agent's photo",
+        "tags": ["Agents"]
+      }
+    },
+    "/agents/{agentPublicId}/connections": {
+      "post": {
+        "operationId": "connectAgentTool",
+        "parameters": [
+          {
+            "name": "agentPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectAgentToolDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentSetupResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Connect another tool to an agent",
+        "tags": ["Agents"]
+      }
+    },
+    "/agent-connections/{connectionPublicId}/setup": {
+      "post": {
+        "operationId": "renewAgentSetup",
+        "parameters": [
+          {
+            "name": "connectionPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentSetupResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Get a new setup code for a connected tool",
+        "tags": ["Agents"]
+      }
+    },
+    "/agent-connections/{connectionPublicId}": {
+      "delete": {
+        "operationId": "disconnectAgentTool",
+        "parameters": [
+          {
+            "name": "connectionPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Disconnect one tool and end its key",
+        "tags": ["Agents"]
+      }
+    },
+    "/agent-setup": {
+      "post": {
+        "operationId": "finishAgentSetup",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FinishAgentSetupDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinishAgentSetupResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Swap a one-time setup code for an agent's key",
+        "tags": ["Agents"]
+      }
+    },
+    "/boards/{boardPublicId}/agents": {
+      "get": {
+        "description": "Your own, those others let you assign, and any already assigned to a card on the board.",
+        "operationId": "getBoardAgents",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardAgentsResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Get the agents you can see on a board",
+        "tags": ["Agents"]
+      }
+    },
     "/cards/{cardPublicId}/attachments": {
       "post": {
         "operationId": "uploadAttachment",
@@ -74,9 +952,7 @@
           }
         ],
         "summary": "Upload a file and attach it to a card",
-        "tags": [
-          "Attachments"
-        ]
+        "tags": ["Attachments"]
       }
     },
     "/cards/{cardPublicId}/attachments/upload-url": {
@@ -133,9 +1009,7 @@
           }
         ],
         "summary": "Generate a presigned URL for uploading an attachment",
-        "tags": [
-          "Attachments"
-        ]
+        "tags": ["Attachments"]
       }
     },
     "/cards/{cardPublicId}/attachments/confirm": {
@@ -192,9 +1066,7 @@
           }
         ],
         "summary": "Confirm an attachment upload and save it to the card",
-        "tags": [
-          "Attachments"
-        ]
+        "tags": ["Attachments"]
       }
     },
     "/attachments/{attachmentPublicId}": {
@@ -234,9 +1106,7 @@
           }
         ],
         "summary": "Delete an attachment",
-        "tags": [
-          "Attachments"
-        ]
+        "tags": ["Attachments"]
       }
     },
     "/workspaces/{workspacePublicId}/boards": {
@@ -257,10 +1127,7 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "enum": [
-                "regular",
-                "template"
-              ]
+              "enum": ["regular", "template"]
             }
           },
           {
@@ -269,10 +1136,7 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           }
         ],
@@ -307,9 +1171,7 @@
           }
         ],
         "summary": "List a workspace's boards",
-        "tags": [
-          "Boards"
-        ]
+        "tags": ["Boards"]
       },
       "post": {
         "operationId": "createBoard",
@@ -364,9 +1226,7 @@
           }
         ],
         "summary": "Create a board",
-        "tags": [
-          "Boards"
-        ]
+        "tags": ["Boards"]
       }
     },
     "/boards/{boardPublicId}": {
@@ -437,15 +1297,24 @@
             }
           },
           {
+            "name": "agents",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 12
+              }
+            }
+          },
+          {
             "name": "type",
             "required": false,
             "in": "query",
             "schema": {
               "type": "string",
-              "enum": [
-                "regular",
-                "template"
-              ]
+              "enum": ["regular", "template"]
             }
           },
           {
@@ -455,10 +1324,7 @@
             "schema": {
               "default": "summary",
               "type": "string",
-              "enum": [
-                "full",
-                "summary"
-              ]
+              "enum": ["full", "summary"]
             }
           }
         ],
@@ -493,9 +1359,7 @@
           }
         ],
         "summary": "Get a board by public ID",
-        "tags": [
-          "Boards"
-        ]
+        "tags": ["Boards"]
       },
       "patch": {
         "operationId": "updateBoard",
@@ -550,9 +1414,7 @@
           }
         ],
         "summary": "Update a board",
-        "tags": [
-          "Boards"
-        ]
+        "tags": ["Boards"]
       },
       "delete": {
         "operationId": "deleteBoard",
@@ -590,9 +1452,7 @@
           }
         ],
         "summary": "Delete a board",
-        "tags": [
-          "Boards"
-        ]
+        "tags": ["Boards"]
       }
     },
     "/boards/{boardPublicId}/archived-cards": {
@@ -672,9 +1532,7 @@
           }
         ],
         "summary": "List a board's archived cards",
-        "tags": [
-          "Boards"
-        ]
+        "tags": ["Boards"]
       }
     },
     "/boards/{boardPublicId}/move": {
@@ -724,9 +1582,7 @@
           }
         ],
         "summary": "Move a board to another workspace",
-        "tags": [
-          "Boards"
-        ]
+        "tags": ["Boards"]
       }
     },
     "/boards/{boardPublicId}/check-slug-availability": {
@@ -784,9 +1640,7 @@
           }
         ],
         "summary": "Check if a board slug is available",
-        "tags": [
-          "Boards"
-        ]
+        "tags": ["Boards"]
       }
     },
     "/workspaces/{workspaceSlug}/boards/{boardSlug}": {
@@ -888,9 +1742,7 @@
           }
         },
         "summary": "Get a public board by workspace and board slug",
-        "tags": [
-          "Boards"
-        ]
+        "tags": ["Boards"]
       }
     },
     "/boards/{boardPublicId}/backgrounds": {
@@ -937,9 +1789,7 @@
           }
         ],
         "summary": "List the background images uploaded to a board's workspace",
-        "tags": [
-          "Boards"
-        ]
+        "tags": ["Boards"]
       },
       "post": {
         "operationId": "uploadBackgroundImage",
@@ -1013,9 +1863,7 @@
           }
         ],
         "summary": "Upload a background image to a board's workspace",
-        "tags": [
-          "Boards"
-        ]
+        "tags": ["Boards"]
       }
     },
     "/boards/{boardPublicId}/backgrounds/{imagePublicId}": {
@@ -1063,9 +1911,7 @@
           }
         ],
         "summary": "Take a background image out of a board's workspace",
-        "tags": [
-          "Boards"
-        ]
+        "tags": ["Boards"]
       }
     },
     "/background-photos": {
@@ -1125,9 +1971,7 @@
           }
         ],
         "summary": "Find Unsplash photos to use behind a board",
-        "tags": [
-          "Boards"
-        ]
+        "tags": ["Boards"]
       }
     },
     "/boards/{boardPublicId}/members": {
@@ -1174,9 +2018,7 @@
           }
         ],
         "summary": "List a board's members",
-        "tags": [
-          "Board Members"
-        ]
+        "tags": ["Board Members"]
       },
       "post": {
         "operationId": "addBoardMember",
@@ -1231,9 +2073,7 @@
           }
         ],
         "summary": "Add a workspace member to a board",
-        "tags": [
-          "Board Members"
-        ]
+        "tags": ["Board Members"]
       }
     },
     "/boards/{boardPublicId}/members/{workspaceMemberPublicId}": {
@@ -1298,9 +2138,7 @@
           }
         ],
         "summary": "Update a board member's role",
-        "tags": [
-          "Board Members"
-        ]
+        "tags": ["Board Members"]
       },
       "delete": {
         "operationId": "removeBoardMember",
@@ -1346,9 +2184,7 @@
           }
         ],
         "summary": "Remove a member from a board",
-        "tags": [
-          "Board Members"
-        ]
+        "tags": ["Board Members"]
       }
     },
     "/cards": {
@@ -1396,9 +2232,7 @@
           }
         ],
         "summary": "Create a card",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       }
     },
     "/cards/{cardPublicId}": {
@@ -1455,9 +2289,7 @@
           }
         ],
         "summary": "Update a card",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       },
       "delete": {
         "operationId": "deleteCard",
@@ -1495,9 +2327,7 @@
           }
         ],
         "summary": "Delete a card",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       },
       "get": {
         "operationId": "getCard",
@@ -1534,9 +2364,7 @@
           }
         },
         "summary": "Get a card by public ID",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       }
     },
     "/cards/{cardPublicId}/archive": {
@@ -1583,9 +2411,7 @@
           }
         ],
         "summary": "Archive a card",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       }
     },
     "/cards/{cardPublicId}/unarchive": {
@@ -1632,9 +2458,7 @@
           }
         ],
         "summary": "Unarchive a card",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       }
     },
     "/cards/{cardPublicId}/duplicate": {
@@ -1691,9 +2515,7 @@
           }
         ],
         "summary": "Duplicate a card",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       }
     },
     "/cards/{cardPublicId}/comments": {
@@ -1750,9 +2572,7 @@
           }
         ],
         "summary": "Add a comment",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       }
     },
     "/cards/{cardPublicId}/comments/{commentPublicId}": {
@@ -1807,9 +2627,7 @@
           }
         ],
         "summary": "Get a comment",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       },
       "patch": {
         "operationId": "updateCardComment",
@@ -1872,9 +2690,7 @@
           }
         ],
         "summary": "Update a comment",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       },
       "delete": {
         "operationId": "deleteCardComment",
@@ -1920,9 +2736,7 @@
           }
         ],
         "summary": "Delete a comment",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       }
     },
     "/cards/{cardPublicId}/labels/{labelPublicId}": {
@@ -1971,9 +2785,7 @@
           }
         ],
         "summary": "Add a label to a card",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       },
       "delete": {
         "description": "Does nothing if the card doesn't have the label.",
@@ -2020,9 +2832,7 @@
           }
         ],
         "summary": "Remove a label from a card",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       }
     },
     "/cards/{cardPublicId}/members/{workspaceMemberPublicId}": {
@@ -2071,9 +2881,7 @@
           }
         ],
         "summary": "Add a member to a card",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       },
       "delete": {
         "description": "Does nothing if the member isn't on the card.",
@@ -2120,9 +2928,103 @@
           }
         ],
         "summary": "Remove a member from a card",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
+      }
+    },
+    "/cards/{cardPublicId}/agents/{agentPublicId}": {
+      "put": {
+        "description": "Does nothing if the agent is already on the card.",
+        "operationId": "addCardAgent",
+        "parameters": [
+          {
+            "name": "cardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agentPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Assign a card to an agent",
+        "tags": ["Cards"]
+      },
+      "delete": {
+        "description": "Does nothing if the agent isn't on the card.",
+        "operationId": "removeCardAgent",
+        "parameters": [
+          {
+            "name": "cardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agentPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Remove an agent from a card",
+        "tags": ["Cards"]
       }
     },
     "/cards/{cardPublicId}/activities": {
@@ -2168,10 +3070,7 @@
             "schema": {
               "default": "oldest",
               "type": "string",
-              "enum": [
-                "oldest",
-                "newest"
-              ]
+              "enum": ["oldest", "newest"]
             }
           }
         ],
@@ -2198,9 +3097,7 @@
           }
         },
         "summary": "Get a card's activities, paginated",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       }
     },
     "/checklists/{checklistPublicId}": {
@@ -2247,9 +3144,7 @@
           }
         ],
         "summary": "Get a checklist with its items",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       },
       "patch": {
         "operationId": "updateChecklist",
@@ -2304,9 +3199,7 @@
           }
         ],
         "summary": "Update a checklist",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       },
       "delete": {
         "operationId": "deleteChecklist",
@@ -2344,9 +3237,7 @@
           }
         ],
         "summary": "Delete a checklist",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       }
     },
     "/checklists/{checklistPublicId}/items": {
@@ -2403,9 +3294,7 @@
           }
         ],
         "summary": "Add an item to a checklist",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       }
     },
     "/checklist-items/{checklistItemPublicId}": {
@@ -2462,9 +3351,7 @@
           }
         ],
         "summary": "Update a checklist item",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       },
       "delete": {
         "operationId": "deleteChecklistItem",
@@ -2502,9 +3389,7 @@
           }
         ],
         "summary": "Delete a checklist item",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       }
     },
     "/cards/{cardPublicId}/checklists": {
@@ -2561,9 +3446,7 @@
           }
         ],
         "summary": "Add a checklist to a card",
-        "tags": [
-          "Cards"
-        ]
+        "tags": ["Cards"]
       }
     },
     "/feedback": {
@@ -2608,9 +3491,7 @@
           }
         ],
         "summary": "Submit feedback",
-        "tags": [
-          "Feedback"
-        ],
+        "tags": ["Feedback"],
         "x-internal": true
       }
     },
@@ -2652,9 +3533,7 @@
           }
         ],
         "summary": "List the current user's Trello boards",
-        "tags": [
-          "Integrations"
-        ],
+        "tags": ["Integrations"],
         "x-internal": true
       }
     },
@@ -2696,9 +3575,7 @@
           }
         ],
         "summary": "List the current user's GitHub projects",
-        "tags": [
-          "Integrations"
-        ],
+        "tags": ["Integrations"],
         "x-internal": true
       }
     },
@@ -2747,9 +3624,7 @@
           }
         ],
         "summary": "Import boards from Trello into a workspace",
-        "tags": [
-          "Imports"
-        ],
+        "tags": ["Imports"],
         "x-internal": true
       }
     },
@@ -2798,9 +3673,7 @@
           }
         ],
         "summary": "Import projects from GitHub into a workspace",
-        "tags": [
-          "Imports"
-        ],
+        "tags": ["Imports"],
         "x-internal": true
       }
     },
@@ -2842,9 +3715,7 @@
           }
         ],
         "summary": "Get the current user's integration providers",
-        "tags": [
-          "Integration"
-        ],
+        "tags": ["Integration"],
         "x-internal": true
       }
     },
@@ -2886,9 +3757,7 @@
           }
         ],
         "summary": "Disconnect an integration",
-        "tags": [
-          "Integration"
-        ],
+        "tags": ["Integration"],
         "x-internal": true
       }
     },
@@ -2902,9 +3771,7 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "enum": [
-                "trello"
-              ]
+              "enum": ["trello"]
             }
           }
         ],
@@ -2939,9 +3806,7 @@
           }
         ],
         "summary": "Get the authorization URL for an integration",
-        "tags": [
-          "Integration"
-        ],
+        "tags": ["Integration"],
         "x-internal": true
       }
     },
@@ -2983,9 +3848,7 @@
           }
         ],
         "summary": "Save a GitHub access token for the current user",
-        "tags": [
-          "Integration"
-        ],
+        "tags": ["Integration"],
         "x-internal": true
       }
     },
@@ -3027,9 +3890,7 @@
           }
         ],
         "summary": "Save a Trello access token for the current user",
-        "tags": [
-          "Integration"
-        ],
+        "tags": ["Integration"],
         "x-internal": true
       }
     },
@@ -3061,9 +3922,7 @@
           }
         ],
         "summary": "Disconnect the current user's GitHub integration",
-        "tags": [
-          "Integration"
-        ],
+        "tags": ["Integration"],
         "x-internal": true
       }
     },
@@ -3102,9 +3961,7 @@
           }
         ],
         "summary": "Check whether the current user has connected GitHub",
-        "tags": [
-          "Integration"
-        ],
+        "tags": ["Integration"],
         "x-internal": true
       }
     },
@@ -3152,9 +4009,7 @@
           }
         ],
         "summary": "List a workspace's board labels",
-        "tags": [
-          "Board labels"
-        ]
+        "tags": ["Board labels"]
       },
       "post": {
         "operationId": "createBoardLabel",
@@ -3209,9 +4064,7 @@
           }
         ],
         "summary": "Create a board label",
-        "tags": [
-          "Board labels"
-        ]
+        "tags": ["Board labels"]
       }
     },
     "/board-labels/{boardLabelPublicId}": {
@@ -3268,9 +4121,7 @@
           }
         ],
         "summary": "Update a board label",
-        "tags": [
-          "Board labels"
-        ]
+        "tags": ["Board labels"]
       },
       "delete": {
         "operationId": "deleteBoardLabel",
@@ -3308,9 +4159,7 @@
           }
         ],
         "summary": "Delete a board label",
-        "tags": [
-          "Board labels"
-        ]
+        "tags": ["Board labels"]
       }
     },
     "/labels/{labelPublicId}": {
@@ -3357,9 +4206,7 @@
           }
         ],
         "summary": "Get a label by public ID",
-        "tags": [
-          "Labels"
-        ]
+        "tags": ["Labels"]
       },
       "patch": {
         "operationId": "updateLabel",
@@ -3414,9 +4261,7 @@
           }
         ],
         "summary": "Update a label",
-        "tags": [
-          "Labels"
-        ]
+        "tags": ["Labels"]
       },
       "delete": {
         "operationId": "deleteLabel",
@@ -3454,9 +4299,7 @@
           }
         ],
         "summary": "Delete a label",
-        "tags": [
-          "Labels"
-        ]
+        "tags": ["Labels"]
       }
     },
     "/labels": {
@@ -3504,9 +4347,7 @@
           }
         ],
         "summary": "Create a label",
-        "tags": [
-          "Labels"
-        ]
+        "tags": ["Labels"]
       }
     },
     "/lists": {
@@ -3554,9 +4395,7 @@
           }
         ],
         "summary": "Create a list",
-        "tags": [
-          "Lists"
-        ]
+        "tags": ["Lists"]
       }
     },
     "/lists/{listPublicId}": {
@@ -3603,9 +4442,7 @@
           }
         ],
         "summary": "Get a list",
-        "tags": [
-          "Lists"
-        ]
+        "tags": ["Lists"]
       },
       "delete": {
         "operationId": "deleteList",
@@ -3643,9 +4480,7 @@
           }
         ],
         "summary": "Delete a list",
-        "tags": [
-          "Lists"
-        ]
+        "tags": ["Lists"]
       },
       "patch": {
         "operationId": "updateList",
@@ -3700,9 +4535,7 @@
           }
         ],
         "summary": "Update a list",
-        "tags": [
-          "Lists"
-        ]
+        "tags": ["Lists"]
       }
     },
     "/workspaces/{workspacePublicId}/members/invite": {
@@ -3759,9 +4592,7 @@
           }
         ],
         "summary": "Invite a member to a workspace",
-        "tags": [
-          "Workspaces"
-        ]
+        "tags": ["Workspaces"]
       }
     },
     "/workspaces/{workspacePublicId}/members/{memberPublicId}": {
@@ -3809,9 +4640,7 @@
           }
         ],
         "summary": "Delete a member from a workspace",
-        "tags": [
-          "Workspaces"
-        ]
+        "tags": ["Workspaces"]
       }
     },
     "/workspaces/{workspacePublicId}/members/{memberPublicId}/role": {
@@ -3876,9 +4705,7 @@
           }
         ],
         "summary": "Update member role",
-        "tags": [
-          "Workspaces"
-        ]
+        "tags": ["Workspaces"]
       }
     },
     "/workspaces/{workspacePublicId}/invites": {
@@ -3925,9 +4752,7 @@
           }
         ],
         "summary": "Get active invite link for workspace",
-        "tags": [
-          "Workspaces"
-        ]
+        "tags": ["Workspaces"]
       },
       "post": {
         "operationId": "createInviteLink",
@@ -3972,9 +4797,7 @@
           }
         ],
         "summary": "Create invite link for workspace",
-        "tags": [
-          "Workspaces"
-        ]
+        "tags": ["Workspaces"]
       },
       "delete": {
         "operationId": "deactivateInviteLink",
@@ -4012,9 +4835,7 @@
           }
         ],
         "summary": "Deactivate invite link for workspace",
-        "tags": [
-          "Workspaces"
-        ]
+        "tags": ["Workspaces"]
       }
     },
     "/invites/{inviteCode}": {
@@ -4053,9 +4874,7 @@
           }
         },
         "summary": "Get invite information by code",
-        "tags": [
-          "Invite"
-        ],
+        "tags": ["Invite"],
         "x-internal": true
       }
     },
@@ -4104,9 +4923,7 @@
           }
         ],
         "summary": "Accept an invite link",
-        "tags": [
-          "Invites"
-        ],
+        "tags": ["Invites"],
         "x-internal": true
       }
     },
@@ -4154,9 +4971,7 @@
           }
         ],
         "summary": "Get my permissions",
-        "tags": [
-          "Permissions"
-        ]
+        "tags": ["Permissions"]
       }
     },
     "/workspaces/{workspacePublicId}/members/{memberPublicId}/permissions": {
@@ -4211,9 +5026,7 @@
           }
         ],
         "summary": "Get member permissions",
-        "tags": [
-          "Permissions"
-        ]
+        "tags": ["Permissions"]
       }
     },
     "/workspaces/{workspacePublicId}/members/{memberPublicId}/permissions/grant": {
@@ -4271,9 +5084,7 @@
           }
         ],
         "summary": "Grant permission to member",
-        "tags": [
-          "Permissions"
-        ]
+        "tags": ["Permissions"]
       }
     },
     "/workspaces/{workspacePublicId}/members/{memberPublicId}/permissions/revoke": {
@@ -4331,9 +5142,7 @@
           }
         ],
         "summary": "Revoke permission from member",
-        "tags": [
-          "Permissions"
-        ]
+        "tags": ["Permissions"]
       }
     },
     "/workspaces/{workspacePublicId}/members/{memberPublicId}/permissions/reset": {
@@ -4381,9 +5190,7 @@
           }
         ],
         "summary": "Reset member permissions to role defaults",
-        "tags": [
-          "Permissions"
-        ]
+        "tags": ["Permissions"]
       }
     },
     "/workspaces/{workspacePublicId}/members/permissions/reset": {
@@ -4423,9 +5230,7 @@
           }
         ],
         "summary": "Reset all member permission overrides in a workspace",
-        "tags": [
-          "Permissions"
-        ]
+        "tags": ["Permissions"]
       }
     },
     "/workspaces/{workspacePublicId}/roles": {
@@ -4472,9 +5277,7 @@
           }
         ],
         "summary": "Get workspace roles",
-        "tags": [
-          "Permissions"
-        ]
+        "tags": ["Permissions"]
       }
     },
     "/workspaces/{workspacePublicId}/roles/permissions": {
@@ -4521,9 +5324,7 @@
           }
         ],
         "summary": "Get workspace role permissions",
-        "tags": [
-          "Permissions"
-        ]
+        "tags": ["Permissions"]
       }
     },
     "/workspaces/{workspacePublicId}/roles/{rolePublicId}/permissions": {
@@ -4578,9 +5379,7 @@
           }
         ],
         "summary": "Get role permissions",
-        "tags": [
-          "Permissions"
-        ]
+        "tags": ["Permissions"]
       }
     },
     "/workspaces/{workspacePublicId}/roles/{rolePublicId}/permissions/grant": {
@@ -4638,9 +5437,7 @@
           }
         ],
         "summary": "Grant permission to role",
-        "tags": [
-          "Permissions"
-        ]
+        "tags": ["Permissions"]
       }
     },
     "/workspaces/{workspacePublicId}/roles/{rolePublicId}/permissions/revoke": {
@@ -4698,9 +5495,7 @@
           }
         ],
         "summary": "Revoke permission from role",
-        "tags": [
-          "Permissions"
-        ]
+        "tags": ["Permissions"]
       }
     },
     "/users/me": {
@@ -4738,9 +5533,7 @@
           }
         ],
         "summary": "Get the current user",
-        "tags": [
-          "Users"
-        ]
+        "tags": ["Users"]
       },
       "patch": {
         "operationId": "updateUser",
@@ -4786,9 +5579,7 @@
           }
         ],
         "summary": "Update the current user",
-        "tags": [
-          "Users"
-        ]
+        "tags": ["Users"]
       }
     },
     "/users/me/password": {
@@ -4829,9 +5620,7 @@
           }
         ],
         "summary": "Set a password for a user who has none yet",
-        "tags": [
-          "Users"
-        ],
+        "tags": ["Users"],
         "x-internal": true
       }
     },
@@ -4893,9 +5682,7 @@
           }
         ],
         "summary": "Upload a new profile image for the current user",
-        "tags": [
-          "Users"
-        ],
+        "tags": ["Users"],
         "x-internal": true
       }
     },
@@ -4943,9 +5730,7 @@
           }
         ],
         "summary": "List a workspace's webhooks",
-        "tags": [
-          "Webhooks"
-        ]
+        "tags": ["Webhooks"]
       },
       "post": {
         "operationId": "createWebhook",
@@ -5000,9 +5785,7 @@
           }
         ],
         "summary": "Create a webhook",
-        "tags": [
-          "Webhooks"
-        ]
+        "tags": ["Webhooks"]
       }
     },
     "/workspaces/{workspacePublicId}/webhooks/{webhookPublicId}": {
@@ -5057,9 +5840,7 @@
           }
         ],
         "summary": "Get a webhook",
-        "tags": [
-          "Webhooks"
-        ]
+        "tags": ["Webhooks"]
       },
       "patch": {
         "operationId": "updateWebhook",
@@ -5122,9 +5903,7 @@
           }
         ],
         "summary": "Update a webhook",
-        "tags": [
-          "Webhooks"
-        ]
+        "tags": ["Webhooks"]
       },
       "delete": {
         "operationId": "deleteWebhook",
@@ -5170,9 +5949,7 @@
           }
         ],
         "summary": "Delete a webhook",
-        "tags": [
-          "Webhooks"
-        ]
+        "tags": ["Webhooks"]
       }
     },
     "/workspaces/{workspacePublicId}/webhooks/{webhookPublicId}/test": {
@@ -5227,9 +6004,7 @@
           }
         ],
         "summary": "Send a test payload to a webhook",
-        "tags": [
-          "Webhooks"
-        ]
+        "tags": ["Webhooks"]
       }
     },
     "/workspaces": {
@@ -5267,9 +6042,7 @@
           }
         ],
         "summary": "Get all workspaces",
-        "tags": [
-          "Workspaces"
-        ]
+        "tags": ["Workspaces"]
       },
       "post": {
         "operationId": "createWorkspace",
@@ -5315,9 +6088,7 @@
           }
         ],
         "summary": "Create a workspace",
-        "tags": [
-          "Workspaces"
-        ]
+        "tags": ["Workspaces"]
       }
     },
     "/workspaces/check-slug-availability": {
@@ -5378,9 +6149,7 @@
           }
         ],
         "summary": "Check if a workspace slug is available",
-        "tags": [
-          "Workspaces"
-        ]
+        "tags": ["Workspaces"]
       }
     },
     "/workspaces/has-available-partner-slot": {
@@ -5418,9 +6187,7 @@
           }
         ],
         "summary": "Check if the user has an available partner license slot",
-        "tags": [
-          "Workspaces"
-        ],
+        "tags": ["Workspaces"],
         "x-internal": true
       }
     },
@@ -5468,9 +6235,7 @@
           }
         ],
         "summary": "Get a workspace by slug",
-        "tags": [
-          "Workspaces"
-        ]
+        "tags": ["Workspaces"]
       }
     },
     "/workspaces/{workspacePublicId}": {
@@ -5517,9 +6282,7 @@
           }
         ],
         "summary": "Get a workspace by public ID",
-        "tags": [
-          "Workspaces"
-        ]
+        "tags": ["Workspaces"]
       },
       "patch": {
         "operationId": "updateWorkspace",
@@ -5574,9 +6337,7 @@
           }
         ],
         "summary": "Update a workspace",
-        "tags": [
-          "Workspaces"
-        ]
+        "tags": ["Workspaces"]
       },
       "delete": {
         "operationId": "deleteWorkspace",
@@ -5614,9 +6375,7 @@
           }
         ],
         "summary": "Delete a workspace",
-        "tags": [
-          "Workspaces"
-        ]
+        "tags": ["Workspaces"]
       }
     },
     "/workspaces/{workspacePublicId}/subscriptions": {
@@ -5663,9 +6422,7 @@
           }
         ],
         "summary": "List a workspace's billing subscriptions",
-        "tags": [
-          "Workspaces"
-        ],
+        "tags": ["Workspaces"],
         "x-internal": true
       }
     },
@@ -5723,9 +6480,7 @@
           }
         ],
         "summary": "List a workspace's members",
-        "tags": [
-          "Workspaces"
-        ]
+        "tags": ["Workspaces"]
       }
     },
     "/workspaces/{workspacePublicId}/search": {
@@ -5758,10 +6513,7 @@
             "description": "Only return boards or only cards. Omit for both.",
             "schema": {
               "type": "string",
-              "enum": [
-                "board",
-                "card"
-              ]
+              "enum": ["board", "card"]
             }
           },
           {
@@ -5818,9 +6570,7 @@
           }
         ],
         "summary": "Search boards and cards in a workspace",
-        "tags": [
-          "Workspaces"
-        ]
+        "tags": ["Workspaces"]
       }
     },
     "/workspaces/{workspaceSlug}/exists": {
@@ -5859,9 +6609,7 @@
           }
         },
         "summary": "Check whether a workspace slug exists",
-        "tags": [
-          "Workspaces"
-        ],
+        "tags": ["Workspaces"],
         "x-internal": true
       }
     },
@@ -5901,9 +6649,7 @@
           }
         },
         "summary": "Instance-wide counts of users, workspaces, boards, cards, etc.",
-        "tags": [
-          "Health"
-        ]
+        "tags": ["Health"]
       }
     }
   },
@@ -5930,6 +6676,514 @@
       }
     },
     "schemas": {
+      "AgentGuideResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "canEdit": {
+            "type": "boolean"
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                },
+                "savedAt": {
+                  "type": "string"
+                },
+                "savedBy": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": ["publicId", "content", "savedAt", "savedBy"]
+            },
+            "description": "Saved versions, newest first. The first one is in use."
+          }
+        },
+        "required": ["content", "canEdit", "versions"]
+      },
+      "SaveAgentGuideDto": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "The whole guide as plain text or markdown. Replaces it."
+          }
+        },
+        "required": ["content"]
+      },
+      "AgentOrientationResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Markdown for the agent to follow."
+          }
+        },
+        "required": ["text"]
+      },
+      "AgentResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "publicId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "otherWorkspaces": {
+            "type": "string",
+            "enum": ["all", "none"]
+          },
+          "workspaces": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "access": {
+                  "type": "string",
+                  "enum": ["all", "boards", "none"]
+                },
+                "boardPublicIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": ["publicId", "access", "boardPublicIds"]
+            }
+          },
+          "canDelete": {
+            "type": "boolean"
+          },
+          "canManagePeople": {
+            "type": "boolean"
+          },
+          "canManageSettings": {
+            "type": "boolean"
+          },
+          "othersCanAssign": {
+            "type": "boolean"
+          },
+          "image": {
+            "type": "string",
+            "nullable": true
+          },
+          "paused": {
+            "type": "boolean"
+          },
+          "connections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "tool": {
+                  "type": "string",
+                  "enum": ["claude-code", "codex", "grokbot", "other"]
+                },
+                "connected": {
+                  "type": "boolean",
+                  "description": "False until it has been set up."
+                },
+                "lastActive": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": ["publicId", "tool", "connected", "lastActive"]
+            }
+          }
+        },
+        "required": [
+          "publicId",
+          "name",
+          "otherWorkspaces",
+          "workspaces",
+          "canDelete",
+          "canManagePeople",
+          "canManageSettings",
+          "othersCanAssign",
+          "image",
+          "paused",
+          "connections"
+        ]
+      },
+      "CreateAgentDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Optional. Without one, its work shows the tool's name.",
+            "nullable": true
+          },
+          "otherWorkspaces": {
+            "type": "string",
+            "enum": ["all", "none"],
+            "description": "Access to every workspace not listed, new ones included."
+          },
+          "workspaces": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "access": {
+                  "type": "string",
+                  "enum": ["all", "boards", "none"]
+                },
+                "boardPublicIds": {
+                  "maxItems": 500,
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The boards it may open, when access is \"boards\"."
+                }
+              },
+              "required": ["publicId", "access", "boardPublicIds"]
+            }
+          },
+          "canDelete": {
+            "type": "boolean"
+          },
+          "canManagePeople": {
+            "type": "boolean"
+          },
+          "canManageSettings": {
+            "type": "boolean"
+          },
+          "othersCanAssign": {
+            "type": "boolean",
+            "description": "Let other people on a board assign its cards to this agent."
+          },
+          "tool": {
+            "type": "string",
+            "enum": ["claude-code", "codex", "grokbot", "other"]
+          }
+        },
+        "required": [
+          "name",
+          "otherWorkspaces",
+          "workspaces",
+          "canDelete",
+          "canManagePeople",
+          "canManageSettings",
+          "othersCanAssign",
+          "tool"
+        ]
+      },
+      "AgentSetupResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Works once, for one hour."
+          },
+          "profile": {
+            "type": "string",
+            "description": "What the kan command calls this agent on a computer."
+          },
+          "tool": {
+            "type": "string",
+            "enum": ["claude-code", "codex", "grokbot", "other"]
+          }
+        },
+        "required": ["code", "profile", "tool"]
+      },
+      "AssignedCardsResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "cardNumber": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "dueDate": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "nullable": true
+                },
+                "assignedBy": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "assignedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "list": {
+                  "type": "object",
+                  "properties": {
+                    "publicId": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["publicId", "name"]
+                },
+                "board": {
+                  "type": "object",
+                  "properties": {
+                    "publicId": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["publicId", "name"]
+                },
+                "workspace": {
+                  "type": "object",
+                  "properties": {
+                    "publicId": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "cardPrefix": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["publicId", "name", "cardPrefix"]
+                }
+              },
+              "required": [
+                "publicId",
+                "title",
+                "cardNumber",
+                "dueDate",
+                "assignedBy",
+                "assignedAt",
+                "list",
+                "board",
+                "workspace"
+              ]
+            }
+          }
+        },
+        "required": ["results"]
+      },
+      "UpdateAgentDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Optional. Without one, its work shows the tool's name.",
+            "nullable": true
+          },
+          "otherWorkspaces": {
+            "type": "string",
+            "enum": ["all", "none"],
+            "description": "Access to every workspace not listed, new ones included."
+          },
+          "workspaces": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "access": {
+                  "type": "string",
+                  "enum": ["all", "boards", "none"]
+                },
+                "boardPublicIds": {
+                  "maxItems": 500,
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The boards it may open, when access is \"boards\"."
+                }
+              },
+              "required": ["publicId", "access", "boardPublicIds"]
+            }
+          },
+          "canDelete": {
+            "type": "boolean"
+          },
+          "canManagePeople": {
+            "type": "boolean"
+          },
+          "canManageSettings": {
+            "type": "boolean"
+          },
+          "othersCanAssign": {
+            "type": "boolean",
+            "description": "Let other people on a board assign its cards to this agent."
+          }
+        },
+        "required": [
+          "name",
+          "otherWorkspaces",
+          "workspaces",
+          "canDelete",
+          "canManagePeople",
+          "canManageSettings",
+          "othersCanAssign"
+        ]
+      },
+      "SuccessResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": ["success"]
+      },
+      "PauseAgentDto": {
+        "type": "object",
+        "properties": {
+          "paused": {
+            "type": "boolean"
+          }
+        },
+        "required": ["paused"]
+      },
+      "ConnectAgentToolDto": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": ["claude-code", "codex", "grokbot", "other"]
+          }
+        },
+        "required": ["tool"]
+      },
+      "FinishAgentSetupDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "required": ["code"]
+      },
+      "FinishAgentSetupResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "tool": {
+            "type": "string",
+            "enum": ["claude-code", "codex", "grokbot", "other"]
+          }
+        },
+        "required": ["key", "profile", "tool"]
+      },
+      "BoardAgentsResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "tools": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": ["claude-code", "codex", "grokbot", "other"]
+                  },
+                  "description": "What it goes by when it has no name."
+                },
+                "image": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "ownerName": {
+                  "description": "Whose agent it is.",
+                  "type": "string",
+                  "nullable": true
+                },
+                "isOwn": {
+                  "type": "boolean",
+                  "description": "Whether it is yours."
+                },
+                "status": {
+                  "type": "string",
+                  "enum": ["active", "paused", "gone"],
+                  "description": "\"gone\" was removed, or can no longer open this board."
+                },
+                "canAssign": {
+                  "type": "boolean",
+                  "description": "Whether you may assign cards to it."
+                },
+                "isAssigned": {
+                  "type": "boolean",
+                  "description": "Whether it has a card on this board."
+                }
+              },
+              "required": [
+                "publicId",
+                "name",
+                "tools",
+                "image",
+                "ownerName",
+                "isOwn",
+                "status",
+                "canAssign",
+                "isAssigned"
+              ]
+            }
+          }
+        },
+        "required": ["results"]
+      },
       "AttachmentResponseDto_Output": {
         "type": "object",
         "properties": {
@@ -5981,11 +7235,7 @@
             "minimum": 0
           }
         },
-        "required": [
-          "filename",
-          "contentType",
-          "size"
-        ]
+        "required": ["filename", "contentType", "size"]
       },
       "UploadUrlResponseDto_Output": {
         "type": "object",
@@ -5997,10 +7247,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "url",
-          "key"
-        ]
+        "required": ["url", "key"]
       },
       "ConfirmAttachmentDto": {
         "type": "object",
@@ -6064,11 +7311,7 @@
                         "type": "number"
                       }
                     },
-                    "required": [
-                      "publicId",
-                      "name",
-                      "index"
-                    ]
+                    "required": ["publicId", "name", "index"]
                   }
                 },
                 "labels": {
@@ -6087,11 +7330,7 @@
                         "nullable": true
                       }
                     },
-                    "required": [
-                      "publicId",
-                      "name",
-                      "colourCode"
-                    ]
+                    "required": ["publicId", "name", "colourCode"]
                   }
                 },
                 "boardLabels": {
@@ -6110,11 +7349,7 @@
                         "nullable": true
                       }
                     },
-                    "required": [
-                      "publicId",
-                      "name",
-                      "colourCode"
-                    ]
+                    "required": ["publicId", "name", "colourCode"]
                   }
                 }
               },
@@ -6130,9 +7365,7 @@
             "description": "The workspace's boards."
           }
         },
-        "required": [
-          "results"
-        ]
+        "required": ["results"]
       },
       "CreateBoardDto": {
         "type": "object",
@@ -6162,10 +7395,7 @@
           "type": {
             "description": "'regular' for a board (default), 'template' for a board template.",
             "type": "string",
-            "enum": [
-              "regular",
-              "template"
-            ]
+            "enum": ["regular", "template"]
           },
           "sourceBoardPublicId": {
             "description": "Public ID of a board or template to copy lists and labels from.",
@@ -6173,11 +7403,7 @@
             "minLength": 12
           }
         },
-        "required": [
-          "name",
-          "lists",
-          "labels"
-        ]
+        "required": ["name", "lists", "labels"]
       },
       "BoardSummaryDto_Output": {
         "type": "object",
@@ -6193,22 +7419,13 @@
           },
           "visibility": {
             "type": "string",
-            "enum": [
-              "private",
-              "public"
-            ]
+            "enum": ["private", "public"]
           },
           "isArchived": {
             "type": "boolean"
           }
         },
-        "required": [
-          "publicId",
-          "name",
-          "slug",
-          "visibility",
-          "isArchived"
-        ]
+        "required": ["publicId", "name", "slug", "visibility", "isArchived"]
       },
       "BoardDetailDto_Output": {
         "type": "object",
@@ -6224,10 +7441,7 @@
           },
           "visibility": {
             "type": "string",
-            "enum": [
-              "private",
-              "public"
-            ]
+            "enum": ["private", "public"]
           },
           "isArchived": {
             "type": "boolean"
@@ -6242,9 +7456,7 @@
                 "properties": {
                   "type": {
                     "type": "string",
-                    "enum": [
-                      "gradient"
-                    ]
+                    "enum": ["gradient"]
                   },
                   "key": {
                     "type": "string",
@@ -6262,19 +7474,14 @@
                     ]
                   }
                 },
-                "required": [
-                  "type",
-                  "key"
-                ]
+                "required": ["type", "key"]
               },
               {
                 "type": "object",
                 "properties": {
                   "type": {
                     "type": "string",
-                    "enum": [
-                      "colour"
-                    ]
+                    "enum": ["colour"]
                   },
                   "key": {
                     "type": "string",
@@ -6291,10 +7498,7 @@
                     ]
                   }
                 },
-                "required": [
-                  "type",
-                  "key"
-                ]
+                "required": ["type", "key"]
               },
               {
                 "type": "object",
@@ -6315,9 +7519,7 @@
                   },
                   "type": {
                     "type": "string",
-                    "enum": [
-                      "photo"
-                    ]
+                    "enum": ["photo"]
                   }
                 },
                 "required": [
@@ -6341,16 +7543,10 @@
                   },
                   "type": {
                     "type": "string",
-                    "enum": [
-                      "upload"
-                    ]
+                    "enum": ["upload"]
                   }
                 },
-                "required": [
-                  "imagePublicId",
-                  "url",
-                  "type"
-                ]
+                "required": ["imagePublicId", "url", "type"]
               }
             ],
             "description": "What the board is drawn on. Null is the plain page.",
@@ -6386,12 +7582,7 @@
                     },
                     "status": {
                       "type": "string",
-                      "enum": [
-                        "invited",
-                        "active",
-                        "removed",
-                        "paused"
-                      ]
+                      "enum": ["invited", "active", "removed", "paused"]
                     },
                     "user": {
                       "type": "object",
@@ -6413,27 +7604,15 @@
                           "nullable": true
                         }
                       },
-                      "required": [
-                        "id",
-                        "name",
-                        "image"
-                      ],
+                      "required": ["id", "name", "image"],
                       "nullable": true
                     }
                   },
-                  "required": [
-                    "publicId",
-                    "status",
-                    "user"
-                  ]
+                  "required": ["publicId", "status", "user"]
                 }
               }
             },
-            "required": [
-              "publicId",
-              "cardPrefix",
-              "members"
-            ]
+            "required": ["publicId", "cardPrefix", "members"]
           },
           "labels": {
             "type": "array",
@@ -6451,11 +7630,7 @@
                   "nullable": true
                 }
               },
-              "required": [
-                "publicId",
-                "name",
-                "colourCode"
-              ]
+              "required": ["publicId", "name", "colourCode"]
             }
           },
           "members": {
@@ -6472,12 +7647,7 @@
                 },
                 "status": {
                   "type": "string",
-                  "enum": [
-                    "invited",
-                    "active",
-                    "removed",
-                    "paused"
-                  ]
+                  "enum": ["invited", "active", "removed", "paused"]
                 },
                 "user": {
                   "type": "object",
@@ -6495,20 +7665,74 @@
                       "nullable": true
                     }
                   },
-                  "required": [
-                    "name",
-                    "image"
-                  ],
+                  "required": ["name", "image"],
                   "nullable": true
+                }
+              },
+              "required": ["publicId", "status", "user"]
+            },
+            "description": "Everyone assigned to a card in this response."
+          },
+          "agents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "tools": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": ["claude-code", "codex", "grokbot", "other"]
+                  },
+                  "description": "What it goes by when it has no name."
+                },
+                "image": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "ownerName": {
+                  "description": "Whose agent it is.",
+                  "type": "string",
+                  "nullable": true
+                },
+                "isOwn": {
+                  "type": "boolean",
+                  "description": "Whether it is yours."
+                },
+                "status": {
+                  "type": "string",
+                  "enum": ["active", "paused", "gone"],
+                  "description": "\"gone\" was removed, or can no longer open this board."
+                },
+                "canAssign": {
+                  "type": "boolean",
+                  "description": "Whether you may assign cards to it."
+                },
+                "isAssigned": {
+                  "type": "boolean",
+                  "description": "Whether it has a card on this board."
                 }
               },
               "required": [
                 "publicId",
+                "name",
+                "tools",
+                "image",
+                "ownerName",
+                "isOwn",
                 "status",
-                "user"
+                "canAssign",
+                "isAssigned"
               ]
             },
-            "description": "Everyone assigned to a card in this response."
+            "description": "The agents you can see on this board: your own, those others let you assign, and any assigned to its cards."
           },
           "lists": {
             "type": "array",
@@ -6587,6 +7811,13 @@
                         },
                         "description": "The card's members, found in the board's members."
                       },
+                      "agentPublicIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "The agents it is assigned to, found in the board's agents."
+                      },
                       "attachments": {
                         "type": "array",
                         "items": {
@@ -6596,9 +7827,7 @@
                               "type": "string"
                             }
                           },
-                          "required": [
-                            "publicId"
-                          ]
+                          "required": ["publicId"]
                         }
                       },
                       "checklists": {
@@ -6642,12 +7871,7 @@
                               }
                             }
                           },
-                          "required": [
-                            "publicId",
-                            "name",
-                            "index",
-                            "items"
-                          ]
+                          "required": ["publicId", "name", "index", "items"]
                         }
                       },
                       "comments": {
@@ -6659,9 +7883,7 @@
                               "type": "string"
                             }
                           },
-                          "required": [
-                            "publicId"
-                          ]
+                          "required": ["publicId"]
                         }
                       },
                       "summary": {
@@ -6707,6 +7929,7 @@
                       "dueDate",
                       "labelPublicIds",
                       "memberPublicIds",
+                      "agentPublicIds",
                       "attachments",
                       "checklists",
                       "comments"
@@ -6736,10 +7959,7 @@
                   "type": "string"
                 }
               },
-              "required": [
-                "publicId",
-                "name"
-              ]
+              "required": ["publicId", "name"]
             }
           }
         },
@@ -6755,6 +7975,7 @@
           "workspace",
           "labels",
           "members",
+          "agents",
           "lists",
           "allLists"
         ]
@@ -6794,9 +8015,7 @@
                       "nullable": true
                     }
                   },
-                  "required": [
-                    "name"
-                  ],
+                  "required": ["name"],
                   "nullable": true
                 },
                 "labels": {
@@ -6815,11 +8034,7 @@
                         "nullable": true
                       }
                     },
-                    "required": [
-                      "publicId",
-                      "name",
-                      "colourCode"
-                    ]
+                    "required": ["publicId", "name", "colourCode"]
                   }
                 },
                 "list": {
@@ -6832,10 +8047,7 @@
                       "type": "string"
                     }
                   },
-                  "required": [
-                    "publicId",
-                    "name"
-                  ]
+                  "required": ["publicId", "name"]
                 }
               },
               "required": [
@@ -6858,10 +8070,7 @@
             "nullable": true
           }
         },
-        "required": [
-          "results",
-          "nextCursor"
-        ]
+        "required": ["results", "nextCursor"]
       },
       "UpdateBoardDto": {
         "type": "object",
@@ -6881,10 +8090,7 @@
           "visibility": {
             "description": "'public' boards can be viewed by anyone with the link, 'private' only by members.",
             "type": "string",
-            "enum": [
-              "public",
-              "private"
-            ]
+            "enum": ["public", "private"]
           },
           "favorite": {
             "description": "Whether the board is in the current user's favourites.",
@@ -6901,9 +8107,7 @@
                 "properties": {
                   "type": {
                     "type": "string",
-                    "enum": [
-                      "gradient"
-                    ]
+                    "enum": ["gradient"]
                   },
                   "key": {
                     "type": "string",
@@ -6921,19 +8125,14 @@
                     ]
                   }
                 },
-                "required": [
-                  "type",
-                  "key"
-                ]
+                "required": ["type", "key"]
               },
               {
                 "type": "object",
                 "properties": {
                   "type": {
                     "type": "string",
-                    "enum": [
-                      "colour"
-                    ]
+                    "enum": ["colour"]
                   },
                   "key": {
                     "type": "string",
@@ -6950,19 +8149,14 @@
                     ]
                   }
                 },
-                "required": [
-                  "type",
-                  "key"
-                ]
+                "required": ["type", "key"]
               },
               {
                 "type": "object",
                 "properties": {
                   "type": {
                     "type": "string",
-                    "enum": [
-                      "photo"
-                    ]
+                    "enum": ["photo"]
                   },
                   "photoId": {
                     "type": "string",
@@ -6970,19 +8164,14 @@
                     "description": "An Unsplash photo ID."
                   }
                 },
-                "required": [
-                  "type",
-                  "photoId"
-                ]
+                "required": ["type", "photoId"]
               },
               {
                 "type": "object",
                 "properties": {
                   "type": {
                     "type": "string",
-                    "enum": [
-                      "upload"
-                    ]
+                    "enum": ["upload"]
                   },
                   "imagePublicId": {
                     "type": "string",
@@ -6991,10 +8180,7 @@
                     "description": "One of the workspace's uploaded background images."
                   }
                 },
-                "required": [
-                  "type",
-                  "imagePublicId"
-                ]
+                "required": ["type", "imagePublicId"]
               }
             ],
             "description": "What to draw the board on. Null goes back to the plain page.",
@@ -7020,9 +8206,7 @@
             "description": "Public ID of the workspace to move the board to."
           }
         },
-        "required": [
-          "targetWorkspacePublicId"
-        ]
+        "required": ["targetWorkspacePublicId"]
       },
       "BoardSlugAvailabilityDto_Output": {
         "type": "object",
@@ -7031,9 +8215,7 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "isAvailable"
-        ]
+        "required": ["isAvailable"]
       },
       "BoardBySlugDto_Output": {
         "type": "object",
@@ -7049,10 +8231,7 @@
           },
           "visibility": {
             "type": "string",
-            "enum": [
-              "private",
-              "public"
-            ]
+            "enum": ["private", "public"]
           },
           "background": {
             "oneOf": [
@@ -7061,9 +8240,7 @@
                 "properties": {
                   "type": {
                     "type": "string",
-                    "enum": [
-                      "gradient"
-                    ]
+                    "enum": ["gradient"]
                   },
                   "key": {
                     "type": "string",
@@ -7081,19 +8258,14 @@
                     ]
                   }
                 },
-                "required": [
-                  "type",
-                  "key"
-                ]
+                "required": ["type", "key"]
               },
               {
                 "type": "object",
                 "properties": {
                   "type": {
                     "type": "string",
-                    "enum": [
-                      "colour"
-                    ]
+                    "enum": ["colour"]
                   },
                   "key": {
                     "type": "string",
@@ -7110,10 +8282,7 @@
                     ]
                   }
                 },
-                "required": [
-                  "type",
-                  "key"
-                ]
+                "required": ["type", "key"]
               },
               {
                 "type": "object",
@@ -7134,9 +8303,7 @@
                   },
                   "type": {
                     "type": "string",
-                    "enum": [
-                      "photo"
-                    ]
+                    "enum": ["photo"]
                   }
                 },
                 "required": [
@@ -7160,16 +8327,10 @@
                   },
                   "type": {
                     "type": "string",
-                    "enum": [
-                      "upload"
-                    ]
+                    "enum": ["upload"]
                   }
                 },
-                "required": [
-                  "imagePublicId",
-                  "url",
-                  "type"
-                ]
+                "required": ["imagePublicId", "url", "type"]
               }
             ],
             "description": "What the board is drawn on. Null is the plain page.",
@@ -7188,11 +8349,7 @@
                 "type": "string"
               }
             },
-            "required": [
-              "publicId",
-              "name",
-              "slug"
-            ]
+            "required": ["publicId", "name", "slug"]
           },
           "labels": {
             "type": "array",
@@ -7210,11 +8367,7 @@
                   "nullable": true
                 }
               },
-              "required": [
-                "publicId",
-                "name",
-                "colourCode"
-              ]
+              "required": ["publicId", "name", "colourCode"]
             }
           },
           "lists": {
@@ -7292,9 +8445,7 @@
                               "type": "string"
                             }
                           },
-                          "required": [
-                            "publicId"
-                          ]
+                          "required": ["publicId"]
                         }
                       },
                       "checklists": {
@@ -7338,12 +8489,7 @@
                               }
                             }
                           },
-                          "required": [
-                            "publicId",
-                            "name",
-                            "index",
-                            "items"
-                          ]
+                          "required": ["publicId", "name", "index", "items"]
                         }
                       },
                       "comments": {
@@ -7355,9 +8501,7 @@
                               "type": "string"
                             }
                           },
-                          "required": [
-                            "publicId"
-                          ]
+                          "required": ["publicId"]
                         }
                       }
                     },
@@ -7397,10 +8541,7 @@
                   "type": "string"
                 }
               },
-              "required": [
-                "publicId",
-                "name"
-              ]
+              "required": ["publicId", "name"]
             }
           }
         },
@@ -7433,17 +8574,12 @@
                   "nullable": true
                 }
               },
-              "required": [
-                "imagePublicId",
-                "url"
-              ]
+              "required": ["imagePublicId", "url"]
             },
             "description": "Images uploaded to the board's workspace, newest first."
           }
         },
-        "required": [
-          "results"
-        ]
+        "required": ["results"]
       },
       "BackgroundImageDto_Output": {
         "type": "object",
@@ -7457,10 +8593,7 @@
             "nullable": true
           }
         },
-        "required": [
-          "imagePublicId",
-          "url"
-        ]
+        "required": ["imagePublicId", "url"]
       },
       "BackgroundPhotosDto_Output": {
         "type": "object",
@@ -7485,12 +8618,7 @@
                   "type": "string"
                 }
               },
-              "required": [
-                "photoId",
-                "url",
-                "authorName",
-                "authorUsername"
-              ]
+              "required": ["photoId", "url", "authorName", "authorUsername"]
             }
           },
           "hasMore": {
@@ -7501,11 +8629,7 @@
             "description": "Whether this server has an Unsplash key to search with."
           }
         },
-        "required": [
-          "results",
-          "hasMore",
-          "searchEnabled"
-        ]
+        "required": ["results", "hasMore", "searchEnabled"]
       },
       "BoardMemberListResponseDto_Output": {
         "type": "object",
@@ -7527,10 +8651,7 @@
                 },
                 "role": {
                   "type": "string",
-                  "enum": [
-                    "admin",
-                    "member"
-                  ]
+                  "enum": ["admin", "member"]
                 },
                 "workspaceRole": {
                   "type": "string"
@@ -7560,11 +8681,7 @@
                       "nullable": true
                     }
                   },
-                  "required": [
-                    "id",
-                    "name",
-                    "image"
-                  ],
+                  "required": ["id", "name", "image"],
                   "nullable": true
                 }
               },
@@ -7580,9 +8697,7 @@
             "description": "The board's members."
           }
         },
-        "required": [
-          "results"
-        ]
+        "required": ["results"]
       },
       "AddBoardMemberDto": {
         "type": "object",
@@ -7596,15 +8711,10 @@
             "default": "member",
             "description": "Board role: 'admin' or 'member' (default).",
             "type": "string",
-            "enum": [
-              "admin",
-              "member"
-            ]
+            "enum": ["admin", "member"]
           }
         },
-        "required": [
-          "workspaceMemberPublicId"
-        ]
+        "required": ["workspaceMemberPublicId"]
       },
       "BoardMemberDto_Output": {
         "type": "object",
@@ -7621,10 +8731,7 @@
           },
           "role": {
             "type": "string",
-            "enum": [
-              "admin",
-              "member"
-            ]
+            "enum": ["admin", "member"]
           },
           "workspaceRole": {
             "type": "string"
@@ -7654,11 +8761,7 @@
                 "nullable": true
               }
             },
-            "required": [
-              "id",
-              "name",
-              "image"
-            ],
+            "required": ["id", "name", "image"],
             "nullable": true
           }
         },
@@ -7676,16 +8779,11 @@
         "properties": {
           "role": {
             "type": "string",
-            "enum": [
-              "admin",
-              "member"
-            ],
+            "enum": ["admin", "member"],
             "description": "New board role: 'admin' or 'member'."
           }
         },
-        "required": [
-          "role"
-        ]
+        "required": ["role"]
       },
       "CreateCardDto": {
         "type": "object",
@@ -7722,12 +8820,17 @@
             },
             "description": "Public IDs of workspace members (not user IDs) to assign."
           },
+          "agentPublicIds": {
+            "description": "Public IDs of agents to assign, from the board's agents.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 12
+            }
+          },
           "position": {
             "type": "string",
-            "enum": [
-              "start",
-              "end"
-            ],
+            "enum": ["start", "end"],
             "description": "Add the card at the start or end of the list."
           },
           "dueDate": {
@@ -7799,11 +8902,7 @@
                   "nullable": true
                 }
               },
-              "required": [
-                "publicId",
-                "name",
-                "colourCode"
-              ]
+              "required": ["publicId", "name", "colourCode"]
             }
           },
           "attachments": {
@@ -7876,21 +8975,11 @@
                         "type": "number"
                       }
                     },
-                    "required": [
-                      "publicId",
-                      "title",
-                      "completed",
-                      "index"
-                    ]
+                    "required": ["publicId", "title", "completed", "index"]
                   }
                 }
               },
-              "required": [
-                "publicId",
-                "name",
-                "index",
-                "items"
-              ]
+              "required": ["publicId", "name", "index", "items"]
             }
           },
           "list": {
@@ -7927,11 +9016,7 @@
                           "nullable": true
                         }
                       },
-                      "required": [
-                        "publicId",
-                        "name",
-                        "colourCode"
-                      ]
+                      "required": ["publicId", "name", "colourCode"]
                     }
                   },
                   "lists": {
@@ -7946,10 +9031,7 @@
                           "type": "string"
                         }
                       },
-                      "required": [
-                        "publicId",
-                        "name"
-                      ]
+                      "required": ["publicId", "name"]
                     }
                   },
                   "workspace": {
@@ -7962,26 +9044,13 @@
                         "type": "string"
                       }
                     },
-                    "required": [
-                      "publicId",
-                      "cardPrefix"
-                    ]
+                    "required": ["publicId", "cardPrefix"]
                   }
                 },
-                "required": [
-                  "publicId",
-                  "name",
-                  "labels",
-                  "lists",
-                  "workspace"
-                ]
+                "required": ["publicId", "name", "labels", "lists", "workspace"]
               }
             },
-            "required": [
-              "publicId",
-              "name",
-              "board"
-            ]
+            "required": ["publicId", "name", "board"]
           },
           "members": {
             "type": "array",
@@ -7997,12 +9066,7 @@
                 },
                 "status": {
                   "type": "string",
-                  "enum": [
-                    "invited",
-                    "active",
-                    "removed",
-                    "paused"
-                  ]
+                  "enum": ["invited", "active", "removed", "paused"]
                 },
                 "user": {
                   "type": "object",
@@ -8016,19 +9080,78 @@
                       "nullable": true
                     }
                   },
-                  "required": [
-                    "id",
-                    "name"
-                  ],
+                  "required": ["id", "name"],
+                  "nullable": true
+                }
+              },
+              "required": ["publicId", "status", "user"]
+            }
+          },
+          "agents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "tools": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": ["claude-code", "codex", "grokbot", "other"]
+                  },
+                  "description": "What it goes by when it has no name."
+                },
+                "image": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "ownerName": {
+                  "description": "Whose agent it is.",
+                  "type": "string",
+                  "nullable": true
+                },
+                "isOwn": {
+                  "type": "boolean",
+                  "description": "Whether it is yours."
+                },
+                "status": {
+                  "type": "string",
+                  "enum": ["active", "paused", "gone"],
+                  "description": "\"gone\" was removed, or can no longer open this board."
+                },
+                "canAssign": {
+                  "type": "boolean",
+                  "description": "Whether you may assign cards to it."
+                },
+                "isAssigned": {
+                  "type": "boolean",
+                  "description": "Whether it has a card on this board."
+                },
+                "assignedBy": {
+                  "type": "string",
                   "nullable": true
                 }
               },
               "required": [
                 "publicId",
+                "name",
+                "tools",
+                "image",
+                "ownerName",
+                "isOwn",
                 "status",
-                "user"
+                "canAssign",
+                "isAssigned",
+                "assignedBy"
               ]
-            }
+            },
+            "description": "The agents this card is assigned to, next to its members."
           }
         },
         "required": [
@@ -8044,7 +9167,8 @@
           "attachments",
           "checklists",
           "list",
-          "members"
+          "members",
+          "agents"
         ]
       },
       "UpdateCardDto": {
@@ -8147,9 +9271,7 @@
             "description": "Comment text. Plain text, or markdown or HTML for formatting."
           }
         },
-        "required": [
-          "comment"
-        ]
+        "required": ["comment"]
       },
       "CommentDetailResponseDto_Output": {
         "type": "object",
@@ -8253,11 +9375,7 @@
                       "type": "number"
                     }
                   },
-                  "required": [
-                    "publicId",
-                    "name",
-                    "index"
-                  ],
+                  "required": ["publicId", "name", "index"],
                   "nullable": true
                 },
                 "toList": {
@@ -8273,11 +9391,7 @@
                       "type": "number"
                     }
                   },
-                  "required": [
-                    "publicId",
-                    "name",
-                    "index"
-                  ],
+                  "required": ["publicId", "name", "index"],
                   "nullable": true
                 },
                 "label": {
@@ -8290,10 +9404,7 @@
                       "type": "string"
                     }
                   },
-                  "required": [
-                    "publicId",
-                    "name"
-                  ],
+                  "required": ["publicId", "name"],
                   "nullable": true
                 },
                 "comment": {
@@ -8357,18 +9468,11 @@
                           "nullable": true
                         }
                       },
-                      "required": [
-                        "id",
-                        "name",
-                        "image"
-                      ],
+                      "required": ["id", "name", "image"],
                       "nullable": true
                     }
                   },
-                  "required": [
-                    "publicId",
-                    "user"
-                  ],
+                  "required": ["publicId", "user"],
                   "nullable": true
                 },
                 "user": {
@@ -8391,11 +9495,58 @@
                       "nullable": true
                     }
                   },
+                  "required": ["id", "name", "image"],
+                  "nullable": true
+                },
+                "agent": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "tool": {
+                      "type": "string",
+                      "enum": ["claude-code", "codex", "grokbot", "other"]
+                    }
+                  },
+                  "required": ["name", "tool"],
+                  "description": "The agent that did this for the user, if one did.",
+                  "nullable": true
+                },
+                "assignedAgent": {
+                  "type": "object",
+                  "properties": {
+                    "publicId": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "tools": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": ["claude-code", "codex", "grokbot", "other"]
+                      }
+                    },
+                    "ownerName": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "isOwn": {
+                      "type": "boolean"
+                    }
+                  },
                   "required": [
-                    "id",
+                    "publicId",
                     "name",
-                    "image"
+                    "tools",
+                    "ownerName",
+                    "isOwn"
                   ],
+                  "description": "Set when the member added to or removed from the card was an agent.",
                   "nullable": true
                 },
                 "attachment": {
@@ -8412,11 +9563,7 @@
                       "nullable": true
                     }
                   },
-                  "required": [
-                    "publicId",
-                    "filename",
-                    "originalFilename"
-                  ],
+                  "required": ["publicId", "filename", "originalFilename"],
                   "nullable": true
                 },
                 "mergedLabels": {
@@ -8444,6 +9591,8 @@
                 "comment",
                 "member",
                 "user",
+                "agent",
+                "assignedAgent",
                 "attachment"
               ]
             }
@@ -8456,10 +9605,7 @@
             "nullable": true
           }
         },
-        "required": [
-          "results",
-          "nextCursor"
-        ]
+        "required": ["results", "nextCursor"]
       },
       "ChecklistDetailResponseDto_Output": {
         "type": "object",
@@ -8492,21 +9638,11 @@
                   "description": "Zero-based position in the checklist."
                 }
               },
-              "required": [
-                "publicId",
-                "title",
-                "completed",
-                "index"
-              ]
+              "required": ["publicId", "title", "completed", "index"]
             }
           }
         },
-        "required": [
-          "publicId",
-          "name",
-          "cardPublicId",
-          "items"
-        ]
+        "required": ["publicId", "name", "cardPublicId", "items"]
       },
       "UpdateChecklistDto": {
         "type": "object",
@@ -8518,9 +9654,7 @@
             "description": "New checklist name."
           }
         },
-        "required": [
-          "name"
-        ]
+        "required": ["name"]
       },
       "CreateChecklistItemDto": {
         "type": "object",
@@ -8532,9 +9666,7 @@
             "maxLength": 500
           }
         },
-        "required": [
-          "title"
-        ]
+        "required": ["title"]
       },
       "ChecklistItemResponseDto_Output": {
         "type": "object",
@@ -8549,11 +9681,7 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "publicId",
-          "title",
-          "completed"
-        ]
+        "required": ["publicId", "title", "completed"]
       },
       "UpdateChecklistItemDto": {
         "type": "object",
@@ -8596,9 +9724,7 @@
             "description": "Checklist name."
           }
         },
-        "required": [
-          "name"
-        ]
+        "required": ["name"]
       },
       "CreateFeedbackDto": {
         "type": "object",
@@ -8614,10 +9740,7 @@
             "description": "The page the feedback is about."
           }
         },
-        "required": [
-          "feedback",
-          "url"
-        ]
+        "required": ["feedback", "url"]
       },
       "CreateFeedbackResponseDto_Output": {
         "type": "object",
@@ -8626,9 +9749,7 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "success"
-        ]
+        "required": ["success"]
       },
       "ExternalSourceItemDto_Output": {
         "type": "object",
@@ -8640,10 +9761,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "name"
-        ]
+        "required": ["id", "name"]
       },
       "ImportTrelloBoardsDto": {
         "type": "object",
@@ -8659,10 +9777,7 @@
             "minLength": 12
           }
         },
-        "required": [
-          "boardIds",
-          "workspacePublicId"
-        ]
+        "required": ["boardIds", "workspacePublicId"]
       },
       "ImportTrelloBoardsResponseDto_Output": {
         "type": "object",
@@ -8693,18 +9808,11 @@
                   ]
                 }
               },
-              "required": [
-                "boardId",
-                "boardName",
-                "code"
-              ]
+              "required": ["boardId", "boardName", "code"]
             }
           }
         },
-        "required": [
-          "boardsCreated",
-          "failures"
-        ]
+        "required": ["boardsCreated", "failures"]
       },
       "ImportGitHubProjectsDto": {
         "type": "object",
@@ -8720,10 +9828,7 @@
             "minLength": 12
           }
         },
-        "required": [
-          "projectIds",
-          "workspacePublicId"
-        ]
+        "required": ["projectIds", "workspacePublicId"]
       },
       "ImportGitHubProjectsResponseDto_Output": {
         "type": "object",
@@ -8732,9 +9837,7 @@
             "type": "number"
           }
         },
-        "required": [
-          "projectsImported"
-        ]
+        "required": ["projectsImported"]
       },
       "IntegrationProviderDto_Output": {
         "type": "object",
@@ -8775,15 +9878,10 @@
         "properties": {
           "provider": {
             "type": "string",
-            "enum": [
-              "trello",
-              "github"
-            ]
+            "enum": ["trello", "github"]
           }
         },
-        "required": [
-          "provider"
-        ]
+        "required": ["provider"]
       },
       "AuthorizationUrlResponseDto_Output": {
         "type": "object",
@@ -8794,9 +9892,7 @@
             "nullable": true
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "SaveGitHubTokenDto": {
         "type": "object",
@@ -8805,9 +9901,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "token"
-        ]
+        "required": ["token"]
       },
       "SaveTrelloTokenDto": {
         "type": "object",
@@ -8817,9 +9911,7 @@
             "minLength": 1
           }
         },
-        "required": [
-          "token"
-        ]
+        "required": ["token"]
       },
       "GitHubStatusResponseDto_Output": {
         "type": "object",
@@ -8828,9 +9920,7 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "connected"
-        ]
+        "required": ["connected"]
       },
       "LabelListResponseDto_Output": {
         "type": "object",
@@ -8851,18 +9941,12 @@
                   "nullable": true
                 }
               },
-              "required": [
-                "publicId",
-                "name",
-                "colourCode"
-              ]
+              "required": ["publicId", "name", "colourCode"]
             },
             "description": "The workspace's board labels."
           }
         },
-        "required": [
-          "results"
-        ]
+        "required": ["results"]
       },
       "UpdateLabelDto": {
         "type": "object",
@@ -8880,10 +9964,7 @@
             "description": "Label colour as a hex code, e.g. #0d9488."
           }
         },
-        "required": [
-          "name",
-          "colourCode"
-        ]
+        "required": ["name", "colourCode"]
       },
       "LabelResponseDto_Output": {
         "type": "object",
@@ -8899,11 +9980,7 @@
             "nullable": true
           }
         },
-        "required": [
-          "publicId",
-          "name",
-          "colourCode"
-        ]
+        "required": ["publicId", "name", "colourCode"]
       },
       "CreateLabelDto": {
         "type": "object",
@@ -8926,11 +10003,7 @@
             "description": "Label colour as a hex code, e.g. #0d9488."
           }
         },
-        "required": [
-          "name",
-          "boardPublicId",
-          "colourCode"
-        ]
+        "required": ["name", "boardPublicId", "colourCode"]
       },
       "CreateListDto": {
         "type": "object",
@@ -8946,10 +10019,7 @@
             "description": "Public ID of the board to add the list to."
           }
         },
-        "required": [
-          "name",
-          "boardPublicId"
-        ]
+        "required": ["name", "boardPublicId"]
       },
       "ListDetailResponseDto_Output": {
         "type": "object",
@@ -9048,9 +10118,7 @@
             "description": "Email address to invite."
           }
         },
-        "required": [
-          "email"
-        ]
+        "required": ["email"]
       },
       "MemberInviteResponseDto_Output": {
         "type": "object",
@@ -9059,26 +10127,18 @@
             "type": "string"
           }
         },
-        "required": [
-          "publicId"
-        ]
+        "required": ["publicId"]
       },
       "UpdateMemberRoleDto": {
         "type": "object",
         "properties": {
           "role": {
             "type": "string",
-            "enum": [
-              "admin",
-              "member",
-              "guest"
-            ],
+            "enum": ["admin", "member", "guest"],
             "description": "New workspace role: 'admin', 'member' or 'guest'."
           }
         },
-        "required": [
-          "role"
-        ]
+        "required": ["role"]
       },
       "WorkspaceMemberDetailDto_Output": {
         "type": "object",
@@ -9098,12 +10158,7 @@
           },
           "status": {
             "type": "string",
-            "enum": [
-              "invited",
-              "active",
-              "removed",
-              "paused"
-            ]
+            "enum": ["invited", "active", "removed", "paused"]
           },
           "createdAt": {
             "type": "string",
@@ -9129,11 +10184,7 @@
                 "nullable": true
               }
             },
-            "required": [
-              "id",
-              "name",
-              "image"
-            ],
+            "required": ["id", "name", "image"],
             "nullable": true
           }
         },
@@ -9164,9 +10215,7 @@
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
           }
         },
-        "required": [
-          "isActive"
-        ]
+        "required": ["isActive"]
       },
       "CreateInviteLinkResponseDto_Output": {
         "type": "object",
@@ -9187,12 +10236,7 @@
             "nullable": true
           }
         },
-        "required": [
-          "publicId",
-          "inviteCode",
-          "inviteLink",
-          "expiresAt"
-        ]
+        "required": ["publicId", "inviteCode", "inviteLink", "expiresAt"]
       },
       "InviteByCodeResponseDto_Output": {
         "type": "object",
@@ -9210,11 +10254,7 @@
             "nullable": true
           }
         },
-        "required": [
-          "publicId",
-          "status",
-          "expiresAt"
-        ]
+        "required": ["publicId", "status", "expiresAt"]
       },
       "AcceptInviteLinkDto": {
         "type": "object",
@@ -9224,9 +10264,7 @@
             "minLength": 12
           }
         },
-        "required": [
-          "inviteCode"
-        ]
+        "required": ["inviteCode"]
       },
       "AcceptInviteLinkResponseDto_Output": {
         "type": "object",
@@ -9238,10 +10276,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "workspacePublicId",
-          "workspaceSlug"
-        ]
+        "required": ["workspacePublicId", "workspaceSlug"]
       },
       "GetMyPermissionsResponseDto_Output": {
         "type": "object",
@@ -9256,10 +10291,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "permissions",
-          "role"
-        ]
+        "required": ["permissions", "role"]
       },
       "GetMemberPermissionsResponseDto_Output": {
         "type": "object",
@@ -9288,19 +10320,11 @@
                   "type": "boolean"
                 }
               },
-              "required": [
-                "permission",
-                "granted"
-              ]
+              "required": ["permission", "granted"]
             }
           }
         },
-        "required": [
-          "memberPublicId",
-          "role",
-          "permissions",
-          "overrides"
-        ]
+        "required": ["memberPublicId", "role", "permissions", "overrides"]
       },
       "PermissionActionDto": {
         "type": "object",
@@ -9336,9 +10360,7 @@
             "description": "The permission, as resource:action, e.g. board:edit."
           }
         },
-        "required": [
-          "permission"
-        ]
+        "required": ["permission"]
       },
       "GetWorkspaceRolesResponseDto_Output": {
         "type": "object",
@@ -9376,9 +10398,7 @@
             }
           }
         },
-        "required": [
-          "results"
-        ]
+        "required": ["results"]
       },
       "GetWorkspaceRolePermissionsResponseDto_Output": {
         "type": "object",
@@ -9402,17 +10422,11 @@
                   }
                 }
               },
-              "required": [
-                "publicId",
-                "name",
-                "permissions"
-              ]
+              "required": ["publicId", "name", "permissions"]
             }
           }
         },
-        "required": [
-          "results"
-        ]
+        "required": ["results"]
       },
       "GetRolePermissionsResponseDto_Output": {
         "type": "object",
@@ -9430,11 +10444,7 @@
             }
           }
         },
-        "required": [
-          "rolePublicId",
-          "name",
-          "permissions"
-        ]
+        "required": ["rolePublicId", "name", "permissions"]
       },
       "UserResponseDto_Output": {
         "type": "object",
@@ -9467,9 +10477,7 @@
                 "nullable": true
               }
             },
-            "required": [
-              "prefix"
-            ],
+            "required": ["prefix"],
             "nullable": true
           }
         },
@@ -9504,9 +10512,7 @@
             "minLength": 8
           }
         },
-        "required": [
-          "newPassword"
-        ]
+        "required": ["newPassword"]
       },
       "WebhookListResponseDto_Output": {
         "type": "object",
@@ -9567,9 +10573,7 @@
             "description": "The workspace's webhooks."
           }
         },
-        "required": [
-          "results"
-        ]
+        "required": ["results"]
       },
       "CreateWebhookDto": {
         "type": "object",
@@ -9606,11 +10610,7 @@
             "description": "Card events to send, e.g. ['card.created', 'card.moved']."
           }
         },
-        "required": [
-          "name",
-          "url",
-          "events"
-        ]
+        "required": ["name", "url", "events"]
       },
       "WebhookResponseDto_Output": {
         "type": "object",
@@ -9716,9 +10716,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "success"
-        ]
+        "required": ["success"]
       },
       "WorkspaceListResponseDto_Output": {
         "type": "object",
@@ -9749,12 +10747,7 @@
                     },
                     "plan": {
                       "type": "string",
-                      "enum": [
-                        "free",
-                        "team",
-                        "pro",
-                        "enterprise"
-                      ]
+                      "enum": ["free", "team", "pro", "enterprise"]
                     },
                     "weekStartDay": {
                       "type": "number",
@@ -9775,17 +10768,12 @@
                   ]
                 }
               },
-              "required": [
-                "role",
-                "workspace"
-              ]
+              "required": ["role", "workspace"]
             },
             "description": "Your workspaces."
           }
         },
-        "required": [
-          "results"
-        ]
+        "required": ["results"]
       },
       "CheckSlugAvailabilityResponseDto_Output": {
         "type": "object",
@@ -9797,10 +10785,7 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "isAvailable",
-          "isReserved"
-        ]
+        "required": ["isAvailable", "isReserved"]
       },
       "WorkspaceWithBoardsResponseDto_Output": {
         "type": "object",
@@ -9833,21 +10818,11 @@
                   "type": "string"
                 }
               },
-              "required": [
-                "publicId",
-                "slug",
-                "name"
-              ]
+              "required": ["publicId", "slug", "name"]
             }
           }
         },
-        "required": [
-          "publicId",
-          "name",
-          "description",
-          "slug",
-          "boards"
-        ]
+        "required": ["publicId", "name", "description", "slug", "boards"]
       },
       "WorkspaceDetailResponseDto_Output": {
         "type": "object",
@@ -9889,12 +10864,7 @@
                 },
                 "status": {
                   "type": "string",
-                  "enum": [
-                    "invited",
-                    "active",
-                    "removed",
-                    "paused"
-                  ]
+                  "enum": ["invited", "active", "removed", "paused"]
                 },
                 "createdAt": {
                   "type": "string",
@@ -9920,11 +10890,7 @@
                       "nullable": true
                     }
                   },
-                  "required": [
-                    "id",
-                    "name",
-                    "image"
-                  ],
+                  "required": ["id", "name", "image"],
                   "nullable": true
                 }
               },
@@ -9999,9 +10965,7 @@
             }
           }
         },
-        "required": [
-          "results"
-        ]
+        "required": ["results"]
       },
       "WorkspaceMemberListResponseDto_Output": {
         "type": "object",
@@ -10026,12 +10990,7 @@
                 },
                 "status": {
                   "type": "string",
-                  "enum": [
-                    "invited",
-                    "active",
-                    "removed",
-                    "paused"
-                  ]
+                  "enum": ["invited", "active", "removed", "paused"]
                 },
                 "createdAt": {
                   "type": "string",
@@ -10057,11 +11016,7 @@
                       "nullable": true
                     }
                   },
-                  "required": [
-                    "id",
-                    "name",
-                    "image"
-                  ],
+                  "required": ["id", "name", "image"],
                   "nullable": true
                 }
               },
@@ -10077,9 +11032,7 @@
             "description": "The workspace's members."
           }
         },
-        "required": [
-          "results"
-        ]
+        "required": ["results"]
       },
       "SearchResponseDto_Output": {
         "type": "object",
@@ -10093,9 +11046,7 @@
                   "properties": {
                     "type": {
                       "type": "string",
-                      "enum": [
-                        "board"
-                      ]
+                      "enum": ["board"]
                     },
                     "publicId": {
                       "type": "string"
@@ -10132,9 +11083,7 @@
                   "properties": {
                     "type": {
                       "type": "string",
-                      "enum": [
-                        "card"
-                      ]
+                      "enum": ["card"]
                     },
                     "publicId": {
                       "type": "string"
@@ -10189,10 +11138,7 @@
             "nullable": true
           }
         },
-        "required": [
-          "results",
-          "nextCursor"
-        ]
+        "required": ["results", "nextCursor"]
       },
       "CreateWorkspaceDto": {
         "type": "object",
@@ -10224,9 +11170,7 @@
             "description": "URL slug of letters, numbers and hyphens. Generated if omitted or empty."
           }
         },
-        "required": [
-          "name"
-        ]
+        "required": ["name"]
       },
       "WorkspaceSummaryDto_Output": {
         "type": "object",
@@ -10246,12 +11190,7 @@
           },
           "plan": {
             "type": "string",
-            "enum": [
-              "free",
-              "team",
-              "pro",
-              "enterprise"
-            ]
+            "enum": ["free", "team", "pro", "enterprise"]
           },
           "cardPrefix": {
             "type": "string"
@@ -10310,21 +11249,15 @@
             "anyOf": [
               {
                 "type": "number",
-                "enum": [
-                  0
-                ]
+                "enum": [0]
               },
               {
                 "type": "number",
-                "enum": [
-                  1
-                ]
+                "enum": [1]
               },
               {
                 "type": "number",
-                "enum": [
-                  6
-                ]
+                "enum": [6]
               }
             ]
           }
@@ -10337,9 +11270,7 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "exists"
-        ]
+        "required": ["exists"]
       },
       "StatsDto_Output": {
         "type": "object",
@@ -10406,11 +11337,7 @@
       },
       "ApiError": {
         "type": "object",
-        "required": [
-          "statusCode",
-          "code",
-          "message"
-        ],
+        "required": ["statusCode", "code", "message"],
         "properties": {
           "statusCode": {
             "type": "integer",

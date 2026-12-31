@@ -8,6 +8,10 @@
       "types": "./src/utils/rateLimit.ts",
       "default": "./src/utils/rateLimit.ts"
     },
+    "./utils/agents": {
+      "types": "./src/utils/agents.ts",
+      "default": "./src/utils/agents.ts"
+    },
     "./utils/activities": {
       "types": "./src/utils/activities.ts",
       "default": "./src/utils/activities.ts"

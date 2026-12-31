@@ -6,7 +6,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        161
+        164
       ]
     ],
     "translation": " (bewerkt)"
@@ -92,7 +92,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        389
       ]
     ],
     "translation": "{0} | {1}"
@@ -172,7 +172,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        555
+        596
       ]
     ],
     "translation": "{0} labels"
@@ -188,7 +188,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        899
+        898
       ]
     ],
     "translation": "{0} niet gevonden"
@@ -240,6 +240,25 @@
       ]
     ],
     "translation": "{boardCount, plural, one {Bord importeren (1)} other {Borden importeren ({boardCount})}}"
+  },
+  "LOB_Pk": {
+    "message": "{name}, for {person}",
+    "placeholders": {
+      "name": [
+        "name"
+      ],
+      "person": [
+        "person"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        44
+      ]
+    ],
+    "translation": "{name}, voor {person}"
   },
   "yndBF-": {
     "message": "{projectCount, plural, one {Import project (1)} other {Import projects ({projectCount})}}",
@@ -477,7 +496,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        46
+        47
       ]
     ],
     "translation": "Account"
@@ -571,7 +590,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        538
+        573
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -628,6 +647,18 @@
       ]
     ],
     "translation": "Kaart toevoegen"
+  },
+  "eFX17T": {
+    "message": "Add agent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AgentSelector.tsx",
+        95
+      ]
+    ],
+    "translation": "Agent toevoegen"
   },
   "qtE5nt": {
     "message": "Add an item...",
@@ -724,7 +755,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        193
+        196
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
@@ -865,7 +896,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        101
+        102
       ]
     ],
     "translation": "heeft {0} labels toegevoegd: <0>{labelList}</0>"
@@ -889,7 +920,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        131
+        132
       ]
     ],
     "translation": "heeft een checklist toegevoegd"
@@ -901,7 +932,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        134
+        135
       ]
     ],
     "translation": "heeft een checklist-item toegevoegd"
@@ -913,7 +944,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        127
+        128
       ]
     ],
     "translation": "heeft een label aan de kaart toegevoegd"
@@ -925,7 +956,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        129
+        130
       ]
     ],
     "translation": "heeft een lid aan de kaart toegevoegd"
@@ -937,7 +968,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        139
+        140
       ]
     ],
     "translation": "heeft een bijlage toegevoegd"
@@ -953,7 +984,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        279
+        280
       ]
     ],
     "translation": "heeft een bijlage toegevoegd <0>{0}</0>"
@@ -969,7 +1000,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        209
+        210
       ]
     ],
     "translation": "heeft checklist <0>{0}</0> toegevoegd"
@@ -985,7 +1016,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        233
+        234
       ]
     ],
     "translation": "heeft checklist-item <0>{0}</0> toegevoegd"
@@ -1001,7 +1032,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        193
+        194
       ]
     ],
     "translation": "heeft label <0>{0}</0> toegevoegd"
@@ -1044,7 +1075,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        243
+        262
       ]
     ],
     "translation": "Pas de vierkante uitsnede aan zodat deze bij je avatar past."
@@ -1129,6 +1160,74 @@
     ],
     "translation": "Geavanceerde beveiliging, compliance en toegewijde ondersteuning voor grote organisaties."
   },
+  "x61QEu": {
+    "message": "Agent options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        276
+      ]
+    ],
+    "translation": "Agentopties"
+  },
+  "5_M6LS": {
+    "message": "Agent without a name",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        35
+      ]
+    ],
+    "translation": "Agent zonder naam"
+  },
+  "8Uv5e6": {
+    "message": "Agents",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SettingsLayout.tsx",
+        71
+      ],
+      [
+        "src/views/board/components/CardContextMenu.tsx",
+        302
+      ],
+      [
+        "src/views/board/components/Filters.tsx",
+        191
+      ],
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        536
+      ],
+      [
+        "src/views/card/components/AgentSelector.tsx",
+        74
+      ],
+      [
+        "src/views/card/index.tsx",
+        173
+      ]
+    ],
+    "translation": "Agents"
+  },
+  "WQmxFq": {
+    "message": "Agents make mistakes, and these can do damage you can't undo. Leave them off unless this agent needs them.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        64
+      ]
+    ],
+    "translation": "Agents maken fouten, en dit kan schade aanrichten die je niet ongedaan kunt maken. Laat het uit, tenzij deze agent het nodig heeft."
+  },
   "HbXHSp": {
     "message": "AI agents",
     "placeholders": {},
@@ -1156,6 +1255,18 @@
       ]
     ],
     "translation": "AI-agents via MCP"
+  },
+  "me3LEG": {
+    "message": "All boards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        83
+      ]
+    ],
+    "translation": "Alle borden"
   },
   "h2ztFt": {
     "message": "All Free features +",
@@ -1326,6 +1437,18 @@
     ],
     "translation": "Jaarlijks"
   },
+  "gK_WX0": {
+    "message": "Anyone on those boards could ask it for something, and it works with the access you gave it. It might copy a thing they can't open themselves onto a card they can.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        363
+      ]
+    ],
+    "translation": "Iedereen op die borden kan hem iets vragen, en hij werkt met de toegang die jij hem gaf. Hij kan iets wat zij zelf niet kunnen openen, kopiëren naar een kaart die ze wel kunnen openen."
+  },
   "3bqt9U": {
     "message": "Anyone with this link can join your workspace",
     "placeholders": {},
@@ -1345,7 +1468,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        70
+        77
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -1469,7 +1592,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        436
+        463
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -1545,7 +1668,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        144
+        145
       ]
     ],
     "translation": "heeft de kaart gearchiveerd"
@@ -1713,7 +1836,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        173
+        174
       ]
     ],
     "translation": "heeft <0>{0}</0> aan de kaart toegewezen"
@@ -1737,11 +1860,11 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        618
+        659
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        619
+        660
       ]
     ],
     "translation": "Bestanden bijvoegen"
@@ -1940,7 +2063,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        63
+        64
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -2016,7 +2139,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        848
+        849
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2024,7 +2147,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        389
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2133,7 +2256,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        889
+        888
       ]
     ],
     "translation": "Bordnaam"
@@ -2358,6 +2481,18 @@
       ]
     ],
     "translation": "Boards die je archiveert verschijnen hier."
+  },
+  "UAd4Df": {
+    "message": "Boards, lists, cards and comments, for good.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        31
+      ]
+    ],
+    "translation": "Borden, lijsten, kaarten en reacties, voorgoed."
   },
   "ZDo4HN": {
     "message": "Brainstorming",
@@ -2866,7 +3001,7 @@
       ],
       [
         "src/views/card/components/Comment.tsx",
-        203
+        206
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -2889,8 +3024,16 @@
         261
       ],
       [
+        "src/views/settings/components/AgentGuideEditor.tsx",
+        89
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        79
+      ],
+      [
         "src/views/settings/components/Avatar.tsx",
-        275
+        294
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -2950,7 +3093,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        389
       ]
     ],
     "translation": "Kaart"
@@ -2974,7 +3117,7 @@
     "origin": [
       [
         "src/views/board/useCardQuickActions.ts",
-        141
+        159
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -2990,7 +3133,7 @@
     "origin": [
       [
         "src/views/board/useCardQuickActions.ts",
-        142
+        160
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -3030,11 +3173,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        417
+        452
       ],
       [
         "src/views/card/index.tsx",
-        479
+        514
       ]
     ],
     "translation": "Kaart niet gevonden"
@@ -3066,7 +3209,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        412
+        424
       ]
     ],
     "translation": "Kaarttitel"
@@ -3090,7 +3233,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        388
+        415
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -3171,6 +3314,18 @@
     ],
     "translation": "Wachtwoord wijzigen"
   },
+  "kKIiKD": {
+    "message": "Change settings",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        46
+      ]
+    ],
+    "translation": "Instellingen wijzigen"
+  },
   "fzGyWs": {
     "message": "Change the application font size.",
     "placeholders": {},
@@ -3206,11 +3361,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        304
+        305
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        318
+        319
       ]
     ],
     "translation": "heeft de vervaldatum gewijzigd naar <0>{formattedDate}</0>"
@@ -3227,6 +3382,18 @@
     ],
     "translation": "Wijzigingslogboek",
     "obsolete": true
+  },
+  "bNSAmZ": {
+    "message": "changing settings",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        98
+      ]
+    ],
+    "translation": "instellingen wijzigen"
   },
   "pFGfsR": {
     "message": "Check out some of our favorite open source projects.",
@@ -3312,6 +3479,18 @@
       ]
     ],
     "translation": "Kies een abonnement"
+  },
+  "NueCAq": {
+    "message": "Choose at least one board.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        384
+      ]
+    ],
+    "translation": "Kies minstens één bord."
   },
   "5EMoSo": {
     "message": "Choose plan",
@@ -3424,7 +3603,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        423
+        435
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -3432,7 +3611,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        408
+        443
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -3441,6 +3620,10 @@
       [
         "src/views/public/board/CardModal.tsx",
         135
+      ],
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        32
       ],
       [
         "src/views/settings/components/NewApiKeyModal.tsx",
@@ -3533,7 +3716,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        169
+        172
       ]
     ],
     "translation": "Reactieopties"
@@ -3602,7 +3785,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        136
+        137
       ]
     ],
     "translation": "heeft een checklistitem voltooid"
@@ -3618,7 +3801,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        250
+        251
       ]
     ],
     "translation": "heeft checklistitem <0>{0}</0> voltooid"
@@ -3705,9 +3888,29 @@
       [
         "src/views/boards/components/ImportBoardsForm.tsx",
         193
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        106
       ]
     ],
     "translation": "Verbinden"
+  },
+  "y8TWHM": {
+    "message": "Connect another tool",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        99
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        279
+      ]
+    ],
+    "translation": "Nog een tool verbinden"
   },
   "bYkn5m": {
     "message": "Connect Claude, Cursor and other agents to your boards with the Kan MCP server.",
@@ -3918,6 +4121,10 @@
       [
         "src/views/members/components/InviteMemberForm.tsx",
         288
+      ],
+      [
+        "src/views/settings/components/AgentSetupMessage.tsx",
+        45
       ]
     ],
     "translation": "Gekopieerd"
@@ -3953,7 +4160,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        395
+        422
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -4014,6 +4221,18 @@
     "translation": "Leden kopiëren",
     "obsolete": true
   },
+  "kPOw9O": {
+    "message": "Copy message",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentSetupMessage.tsx",
+        45
+      ]
+    ],
+    "translation": "Bericht kopiëren"
+  },
   "FO91Ip": {
     "message": "Copy public link",
     "placeholders": {},
@@ -4033,7 +4252,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        412
+        439
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -4054,6 +4273,50 @@
     ],
     "translation": "Kernfuncties"
   },
+  "EY_Pi2": {
+    "message": "Could not load the boards. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        127
+      ]
+    ],
+    "translation": "De borden konden niet worden geladen. Probeer het opnieuw."
+  },
+  "F0O0ce": {
+    "message": "Could not load this. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        45
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        215
+      ]
+    ],
+    "translation": "Dit kon niet worden geladen. Probeer het opnieuw."
+  },
+  "nx4kaN": {
+    "message": "Could not save",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        70
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        144
+      ]
+    ],
+    "translation": "Opslaan mislukt"
+  },
   "b9XOHo": {
     "message": "Create {0}",
     "placeholders": {
@@ -4070,6 +4333,18 @@
     ],
     "translation": "Maak {0}"
   },
+  "-D_mAn": {
+    "message": "Create agent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        392
+      ]
+    ],
+    "translation": "Agent maken"
+  },
   "vgdzLf": {
     "message": "Create another",
     "placeholders": {},
@@ -4081,7 +4356,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        650
+        691
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -4109,7 +4384,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        661
+        702
       ]
     ],
     "translation": "Maak kaart"
@@ -4221,11 +4496,11 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        265
+        270
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        517
+        558
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -4309,7 +4584,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        123
+        124
       ]
     ],
     "translation": "heeft de kaart gemaakt"
@@ -4341,7 +4616,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        240
+        259
       ]
     ],
     "translation": "Bijsnijden van je avatar"
@@ -4643,6 +4918,10 @@
         69
       ],
       [
+        "src/views/settings/components/AgentRights.tsx",
+        30
+      ],
+      [
         "src/views/settings/components/DeleteWebhookConfirmation.tsx",
         93
       ],
@@ -4696,7 +4975,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        445
+        472
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -4724,7 +5003,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        122
+        125
       ]
     ],
     "translation": "Reactie verwijderen"
@@ -4792,7 +5071,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        133
+        134
       ]
     ],
     "translation": "heeft een checklist verwijderd"
@@ -4804,7 +5083,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        138
+        139
       ]
     ],
     "translation": "heeft een checklistitem verwijderd"
@@ -4820,7 +5099,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        225
+        226
       ]
     ],
     "translation": "heeft checklist <0>{0}</0> verwijderd"
@@ -4836,10 +5115,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        268
+        269
       ]
     ],
     "translation": "heeft checklistitem <0>{0}</0> verwijderd"
+  },
+  "ScmzrR": {
+    "message": "deleting",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        96
+      ]
+    ],
+    "translation": "verwijderen"
   },
   "f8fH8W": {
     "message": "Design",
@@ -4864,6 +5155,38 @@
       ]
     ],
     "translation": "Bestemmingswerkruimte"
+  },
+  "-K0AvT": {
+    "message": "Disconnect",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        336
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        398
+      ]
+    ],
+    "translation": "Loskoppelen"
+  },
+  "cv8PvE": {
+    "message": "Disconnect {label}?",
+    "placeholders": {
+      "label": [
+        "label"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        396
+      ]
+    ],
+    "translation": "{label} loskoppelen?"
   },
   "Odv3J6": {
     "message": "Disconnect GitHub",
@@ -5098,6 +5421,10 @@
       [
         "src/views/boards/components/TemplateBoards.tsx",
         68
+      ],
+      [
+        "src/views/settings/components/AgentSetupMessage.tsx",
+        42
       ]
     ],
     "translation": "Klaar"
@@ -5121,19 +5448,19 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        296
+        323
       ],
       [
         "src/views/board/components/Filters.tsx",
-        190
+        218
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        572
+        613
       ],
       [
         "src/views/card/index.tsx",
-        147
+        182
       ]
     ],
     "translation": "Vervaldatum"
@@ -5145,7 +5472,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        141
+        157
       ]
     ],
     "translation": "Verloopt volgende maand"
@@ -5157,7 +5484,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        136
+        152
       ]
     ],
     "translation": "Verloopt volgende week"
@@ -5169,7 +5496,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        126
+        142
       ]
     ],
     "translation": "Verloopt vandaag"
@@ -5181,7 +5508,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        131
+        147
       ]
     ],
     "translation": "Verloopt morgen"
@@ -5206,7 +5533,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        427
+        454
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -5228,6 +5555,46 @@
     "translation": "Dupliceren…",
     "obsolete": true
   },
+  "KjnOOm": {
+    "message": "Each one works your boards for you, with its own access and limits. Others see its name and photo once it has a card on their board, or if you let them assign it one.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        203
+      ]
+    ],
+    "translation": "Elke agent werkt voor jou aan je borden, met eigen toegang en grenzen. Anderen zien zijn naam en foto zodra hij een kaart op hun bord heeft, of als je ze er een laat toewijzen."
+  },
+  "kXRIJp": {
+    "message": "Each tool gets a key of its own. You can connect more to the same agent later.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        263
+      ]
+    ],
+    "translation": "Elke tool krijgt een eigen sleutel. Je kunt er later meer aan dezelfde agent verbinden."
+  },
+  "-_DUES": {
+    "message": "Earlier versions",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentGuideEditor.tsx",
+        67
+      ],
+      [
+        "src/views/settings/components/AgentGuideEditor.tsx",
+        80
+      ]
+    ],
+    "translation": "Eerdere versies"
+  },
   "SKHs-D": {
     "message": "Earth",
     "placeholders": {},
@@ -5248,6 +5615,10 @@
       [
         "src/components/YouTubeEmbed/YouTubeDropdown.tsx",
         42
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        273
       ],
       [
         "src/views/settings/components/WebhookList.tsx",
@@ -5272,6 +5643,18 @@
     ],
     "translation": "{0} bewerken"
   },
+  "SCJcEL": {
+    "message": "Edit agent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        243
+      ]
+    ],
+    "translation": "Agent bewerken"
+  },
   "tIdipJ": {
     "message": "Edit board URL",
     "placeholders": {},
@@ -5295,7 +5678,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        113
+        116
       ]
     ],
     "translation": "Reactie bewerken"
@@ -5854,11 +6237,11 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        69
+        79
       ],
       [
         "src/views/settings/components/Avatar.tsx",
-        186
+        196
       ]
     ],
     "translation": "Fout bij uploaden van profielafbeelding"
@@ -5891,6 +6274,46 @@
     ],
     "translation": "Elk actief lid van de werkruimte staat al op dit bord."
   },
+  "ptDkHT": {
+    "message": "Every agent working for you reads these first, in every workspace. Only you can see them.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        115
+      ]
+    ],
+    "translation": "Elke agent die voor je werkt leest dit eerst, in elke werkruimte. Alleen jij kunt het zien."
+  },
+  "cCwDtp": {
+    "message": "Every workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        83
+      ]
+    ],
+    "translation": "Alle werkruimtes"
+  },
+  "Q5Ixn5": {
+    "message": "Every workspace except {none}",
+    "placeholders": {
+      "none": [
+        "none"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        82
+      ]
+    ],
+    "translation": "Alle werkruimtes behalve {none}"
+  },
   "8iP0S8": {
     "message": "Everything in the free plan, plus:",
     "placeholders": {},
@@ -5916,6 +6339,18 @@
     ],
     "translation": "Alles wat je nodig hebt, voor altijd gratis. Onbeperkt borden, onbeperkt lijsten, onbeperkt kaarten. Upgrade wanneer je maar wilt.",
     "obsolete": true
+  },
+  "YkRdXs": {
+    "message": "Everywhere",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        278
+      ]
+    ],
+    "translation": "Overal"
   },
   "t-R8-P": {
     "message": "Execution",
@@ -6196,7 +6631,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        237
+        265
       ]
     ],
     "translation": "Filter"
@@ -6273,6 +6708,30 @@
       ]
     ],
     "translation": "Lettergrootte"
+  },
+  "zcWaVx": {
+    "message": "For example: ask me before you move a card to Done.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        119
+      ]
+    ],
+    "translation": "Bijvoorbeeld: vraag het me voordat je een kaart naar Klaar verplaatst."
+  },
+  "K5m3zE": {
+    "message": "For example: new requests go in Inbox. Waiting means someone outside owes us an answer.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        139
+      ]
+    ],
+    "translation": "Bijvoorbeeld: nieuwe verzoeken gaan in Inbox. Wachten betekent dat iemand van buiten ons nog een antwoord schuldig is."
   },
   "-3TYXa": {
     "message": "For long-term sustainability, we recognise all good open source projects need a source of revenue. Ours comes from the paid cloud offering for workspaces with multiple users and for custom workspace slugs. There's no obligation to use it, and you can self-host the software on your own infrastructure free of charge.",
@@ -6825,6 +7284,26 @@
     ],
     "translation": "Gast"
   },
+  "2CYjih": {
+    "message": "Guide to {0}",
+    "placeholders": {
+      "0": [
+        "workspace.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        133
+      ],
+      [
+        "src/views/settings/AgentSettings.tsx",
+        138
+      ]
+    ],
+    "translation": "Gids voor {0}"
+  },
   "yaJmBV": {
     "message": "Hand off work to your agents.",
     "placeholders": {},
@@ -6872,6 +7351,18 @@
       ]
     ],
     "translation": "Kop 3"
+  },
+  "vLyv1R": {
+    "message": "Hide",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        160
+      ]
+    ],
+    "translation": "Verbergen"
   },
   "CB_NpV": {
     "message": "High Priority",
@@ -7045,6 +7536,18 @@
     ],
     "translation": "Ik bevestig dat alle werkruimtegegevens permanent worden verwijderd en wil doorgaan."
   },
+  "5GJW6w": {
+    "message": "I understand, allow it",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/WarningDialog.tsx",
+        58
+      ]
+    ],
+    "translation": "Ik begrijp het, toestaan"
+  },
   "8t3k11": {
     "message": "I've fixed the duplicate emails bug. Update the card and let the team know.",
     "placeholders": {},
@@ -7064,7 +7567,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        404
+        431
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -7278,7 +7781,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        82
+        89
       ]
     ],
     "translation": "Integraties"
@@ -7423,6 +7926,18 @@
     ],
     "translation": "Lid uitnodigen"
   },
+  "H003G4": {
+    "message": "Invite or remove people, change their rights, make a board public or move it to another workspace.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        39
+      ]
+    ],
+    "translation": "Mensen uitnodigen of verwijderen, hun rechten wijzigen, een bord openbaar maken of naar een andere werkruimte verplaatsen."
+  },
   "M2zwdn": {
     "message": "Inviting members requires a Team or Pro plan. You'll be redirected to upgrade your workspace.",
     "placeholders": {},
@@ -7472,6 +7987,90 @@
       ]
     ],
     "translation": "Is Kan open source?"
+  },
+  "LQvbg2": {
+    "message": "It can't add boards or manage people and settings here, whatever you allow below.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        318
+      ]
+    ],
+    "translation": "Hier kan hij geen borden toevoegen en geen mensen of instellingen beheren, wat je hieronder ook toestaat."
+  },
+  "DjfRP2": {
+    "message": "It could delete a whole board and every card on it, by mistake or because it misread you. You can't get them back. Without this, it can still archive.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        33
+      ]
+    ],
+    "translation": "Hij kan een heel bord met alle kaarten verwijderen, per ongeluk of omdat hij je verkeerd begreep. Je krijgt ze niet terug. Zonder dit kan hij nog steeds archiveren."
+  },
+  "JXjRhc": {
+    "message": "It could let the wrong person in, lock someone out or show a private board to anyone with the link. What someone has already seen can't be taken back.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        41
+      ]
+    ],
+    "translation": "Hij kan de verkeerde persoon binnenlaten, iemand buitensluiten of een privébord tonen aan iedereen met de link. Wat iemand al heeft gezien, kun je niet terugnemen."
+  },
+  "MILZee": {
+    "message": "It could send what happens on your boards to an outside address, or rewrite the guide that every agent in the workspace follows.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        49
+      ]
+    ],
+    "translation": "Hij kan wat er op je borden gebeurt naar een extern adres sturen, of de gids herschrijven die elke agent in de werkruimte volgt."
+  },
+  "6-VRbP": {
+    "message": "It gets the same access and limits, and a key of its own.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        101
+      ]
+    ],
+    "translation": "Deze krijgt dezelfde toegang en grenzen, en een eigen sleutel."
+  },
+  "9CEX-7": {
+    "message": "Its key stops working right away. The agent's other tools keep theirs.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        397
+      ]
+    ],
+    "translation": "De sleutel werkt meteen niet meer. De andere tools van de agent houden die van hen."
+  },
+  "Oa5ssH": {
+    "message": "Its keys stop working right away, on every tool. What it did on your boards stays, and it stays on its cards, greyed out, until someone takes it off.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        388
+      ]
+    ],
+    "translation": "De sleutels werken meteen niet meer, op geen enkele tool. Wat hij op je borden heeft gedaan, blijft, en hij blijft grijs op zijn kaarten staan tot iemand hem eraf haalt."
   },
   "c9AJhn": {
     "message": "Join workspace",
@@ -7644,6 +8243,18 @@
     ],
     "translation": "Houd er rekening mee dat deze actie onomkeerbaar is."
   },
+  "d-3BRd": {
+    "message": "Keep it off",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/WarningDialog.tsx",
+        50
+      ]
+    ],
+    "translation": "Uit laten"
+  },
   "h7MgpO": {
     "message": "Keyboard Shortcuts",
     "placeholders": {},
@@ -7667,15 +8278,15 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        239
+        244
       ],
       [
         "src/views/board/components/Filters.tsx",
-        172
+        200
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        521
+        562
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -7691,7 +8302,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        127
+        152
       ]
     ],
     "translation": "Labels"
@@ -7743,6 +8354,22 @@
       ]
     ],
     "translation": "Groot"
+  },
+  "vyJGGc": {
+    "message": "Last active {ago}",
+    "placeholders": {
+      "ago": [
+        "ago"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        192
+      ]
+    ],
+    "translation": "Laatst actief {ago}"
   },
   "8Is1ih": {
     "message": "Launch offer",
@@ -7830,6 +8457,70 @@
       ]
     ],
     "translation": "Minder rommel, meer liefde."
+  },
+  "mUxyqy": {
+    "message": "Let others assign cards to this agent?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        362
+      ]
+    ],
+    "translation": "Anderen kaarten laten toewijzen aan deze agent?"
+  },
+  "nhDrfq": {
+    "message": "Let others on those boards assign it cards too",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        347
+      ],
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        350
+      ]
+    ],
+    "translation": "Laat ook anderen op die borden hem kaarten toewijzen"
+  },
+  "tantAJ": {
+    "message": "Let this agent change settings?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        48
+      ]
+    ],
+    "translation": "Deze agent instellingen laten wijzigen?"
+  },
+  "xvdXsw": {
+    "message": "Let this agent delete?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        32
+      ]
+    ],
+    "translation": "Deze agent laten verwijderen?"
+  },
+  "9F2BtH": {
+    "message": "Let this agent manage people?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        40
+      ]
+    ],
+    "translation": "Deze agent mensen laten beheren?"
   },
   "iQmbPb": {
     "message": "License",
@@ -7920,7 +8611,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        387
+        414
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -7948,7 +8639,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        118
+        143
       ]
     ],
     "translation": "Lijst"
@@ -8029,7 +8720,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        181
+        209
       ],
       [
         "src/views/board/components/ViewToggle.tsx",
@@ -8057,7 +8748,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        662
+        668
       ]
     ],
     "translation": "Meer activiteiten laden"
@@ -8081,7 +8772,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        662
+        668
       ]
     ],
     "translation": "Laden..."
@@ -8225,6 +8916,30 @@
     "translation": "Leden beheren",
     "obsolete": true
   },
+  "eSyKYd": {
+    "message": "Manage people",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        38
+      ]
+    ],
+    "translation": "Mensen beheren"
+  },
+  "LGZGkJ": {
+    "message": "managing people",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        97
+      ]
+    ],
+    "translation": "mensen beheren"
+  },
   "IDvohQ": {
     "message": "marked a checklist item as incomplete",
     "placeholders": {},
@@ -8232,7 +8947,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        137
+        138
       ]
     ],
     "translation": "heeft een checklistitem als onvolledig gemarkeerd"
@@ -8248,7 +8963,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        259
+        260
       ]
     ],
     "translation": "heeft checklistitem <0>{0}</0> als onvolledig gemarkeerd"
@@ -8264,6 +8979,18 @@
       ]
     ],
     "translation": "Marketing"
+  },
+  "Dfn2pK": {
+    "message": "May do anything you can",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        102
+      ]
+    ],
+    "translation": "Mag alles wat jij mag"
   },
   "Zw-Zv-": {
     "message": "MCP server",
@@ -8336,11 +9063,11 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        54
+        55
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        87
+        88
       ],
       [
         "src/views/members/index.tsx",
@@ -8392,15 +9119,15 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        272
+        277
       ],
       [
         "src/views/board/components/Filters.tsx",
-        163
+        180
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        479
+        491
       ],
       [
         "src/views/card/components/MemberSelector.tsx",
@@ -8408,7 +9135,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        137
+        162
       ],
       [
         "src/views/members/index.tsx",
@@ -8532,7 +9259,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        344
+        371
       ]
     ],
     "translation": "Verplaatsen naar"
@@ -8601,7 +9328,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        161
+        162
       ]
     ],
     "translation": "heeft de kaart verplaatst van <0>{0}</0> naar <1>{1}</1>"
@@ -8613,7 +9340,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        126
+        127
       ]
     ],
     "translation": "heeft de kaart naar een andere lijst verplaatst"
@@ -8658,6 +9385,18 @@
     ],
     "translation": "Naam"
   },
+  "wJAhPZ": {
+    "message": "Name (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        245
+      ]
+    ],
+    "translation": "Naam (optioneel)"
+  },
   "UxKoFf": {
     "message": "Navigation",
     "placeholders": {},
@@ -8694,6 +9433,18 @@
     ],
     "translation": "Raak nooit de vervaldatums kwijt"
   },
+  "0spkbU": {
+    "message": "Never more than you can open yourself. It isn't told about the rest.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        290
+      ]
+    ],
+    "translation": "Nooit meer dan je zelf kunt openen. Over de rest hoort hij niets."
+  },
   "isRobC": {
     "message": "New",
     "placeholders": {},
@@ -8726,6 +9477,22 @@
     ],
     "translation": "Nieuwe {0}"
   },
+  "PlBr35": {
+    "message": "New agent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        243
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        207
+      ]
+    ],
+    "translation": "Nieuwe agent"
+  },
   "TjREUS": {
     "message": "New API key",
     "placeholders": {},
@@ -8757,7 +9524,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        407
+        419
       ]
     ],
     "translation": "Nieuwe kaart"
@@ -8849,6 +9616,18 @@
       ]
     ],
     "translation": "Nieuw wachtwoord moet verschillen van het huidige wachtwoord"
+  },
+  "bWLFIP": {
+    "message": "New setup message",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        329
+      ]
+    ],
+    "translation": "Nieuw installatiebericht"
   },
   "G1Gw0v": {
     "message": "New template",
@@ -8953,7 +9732,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        190
+        195
       ]
     ],
     "translation": "Volgende week"
@@ -8973,6 +9752,30 @@
       ]
     ],
     "translation": "Geen {0}"
+  },
+  "oPoLg-": {
+    "message": "No access",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        85
+      ]
+    ],
+    "translation": "Geen toegang"
+  },
+  "W8OLwP": {
+    "message": "No agents yet. Add one for Claude Code, Codex or anything else that can run a command.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        218
+      ]
+    ],
+    "translation": "Nog geen agents. Voeg er een toe voor Claude Code, Codex of iets anders dat een commando kan uitvoeren."
   },
   "tlhgDC": {
     "message": "No archived boards",
@@ -9091,7 +9894,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        146
+        162
       ]
     ],
     "translation": "Geen datums"
@@ -9169,6 +9972,18 @@
     ],
     "translation": "Er zijn nog geen lijsten aangemaakt"
   },
+  "N0UkbH": {
+    "message": "No longer here",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/AgentAvatar.tsx",
+        42
+      ]
+    ],
+    "translation": "Niet meer aanwezig"
+  },
   "qRyiNn": {
     "message": "No matching cards",
     "placeholders": {},
@@ -9245,6 +10060,58 @@
     ],
     "translation": "Geen webhooks geconfigureerd. Voeg een webhook toe om meldingen te ontvangen."
   },
+  "vMWpxh": {
+    "message": "No workspace yet",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        84
+      ]
+    ],
+    "translation": "Nog geen werkruimte"
+  },
+  "A7ym6y": {
+    "message": "Not allowed: {kept}",
+    "placeholders": {
+      "kept": [
+        "kept"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        102
+      ]
+    ],
+    "translation": "Niet toegestaan: {kept}"
+  },
+  "JZKT9y": {
+    "message": "Nothing written yet. This workspace's admins can add it.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentGuideEditor.tsx",
+        46
+      ]
+    ],
+    "translation": "Er is nog niets geschreven. De beheerders van deze werkruimte kunnen het toevoegen."
+  },
+  "pnKdXp": {
+    "message": "Nowhere",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        285
+      ]
+    ],
+    "translation": "Nergens"
+  },
   "dX_n9x": {
     "message": "Ocean",
     "placeholders": {},
@@ -9280,6 +10147,18 @@
       ]
     ],
     "translation": "Ouder"
+  },
+  "lN5L63": {
+    "message": "On those boards it can always create, edit, move, comment and archive. Anything it archives can be brought back.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        376
+      ]
+    ],
+    "translation": "Op die borden kan hij altijd maken, bewerken, verplaatsen, reageren en archiveren. Alles wat hij archiveert, kun je terughalen."
   },
   "QnzD50": {
     "message": "On-premise",
@@ -9353,6 +10232,34 @@
     ],
     "translation": "Een van je borden"
   },
+  "cTYsqW": {
+    "message": "Only some boards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        84
+      ]
+    ],
+    "translation": "Alleen sommige borden"
+  },
+  "fEl1eA": {
+    "message": "Only some boards in {some}",
+    "placeholders": {
+      "some": [
+        "some"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        85
+      ]
+    ],
+    "translation": "Alleen sommige borden in {some}"
+  },
   "1LuqJC": {
     "message": "Only the workspace's owner can delete it.",
     "placeholders": {},
@@ -9384,7 +10291,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        231
+        236
       ]
     ],
     "translation": "Openen in nieuw tabblad"
@@ -9519,6 +10426,30 @@
     "translation": "OSS Friends",
     "obsolete": true
   },
+  "Egj7xV": {
+    "message": "Other agent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/agents.ts",
+        27
+      ]
+    ],
+    "translation": "Andere agent"
+  },
+  "1KNaZ8": {
+    "message": "Others on its boards can assign it cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        263
+      ]
+    ],
+    "translation": "Anderen op zijn borden kunnen hem kaarten toewijzen"
+  },
   "ddrz1m": {
     "message": "Overdue",
     "placeholders": {},
@@ -9526,7 +10457,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        121
+        137
       ]
     ],
     "translation": "Achterstallig"
@@ -9684,26 +10615,50 @@
     ],
     "translation": "Wachtwoorden komen niet overeen"
   },
+  "jsl5EQ": {
+    "message": "Paste it as a message. It holds a one-time code, not a key, so it is worth nothing once used. It works on Mac and Linux.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentSetupMessage.tsx",
+        35
+      ]
+    ],
+    "translation": "Plak het als bericht. Er staat een eenmalige code in, geen sleutel, dus na gebruik is het niets waard. Werkt op Mac en Linux."
+  },
+  "IgrLD_": {
+    "message": "Pause",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        283
+      ]
+    ],
+    "translation": "Pauzeren"
+  },
   "URAE3q": {
     "message": "Paused",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/components/Avatar.tsx",
-        42
+        "src/components/AgentAvatar.tsx",
+        41
       ],
       [
         "src/components/Avatar.tsx",
-        49
+        23
       ],
       [
         "src/views/board/components/Filters.tsx",
-        90
+        96
       ],
       [
         "src/views/card/components/Comment.tsx",
-        150
+        153
       ],
       [
         "src/views/card/components/memberOptions.tsx",
@@ -9712,6 +10667,10 @@
       [
         "src/views/members/index.tsx",
         250
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        253
       ]
     ],
     "translation": "Gepauzeerd"
@@ -9811,7 +10770,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        58
+        59
       ]
     ],
     "translation": "Toestemmingen"
@@ -9943,7 +10902,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        323
+        350
       ]
     ],
     "translation": "Kies een datum..."
@@ -10131,7 +11090,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        70
+        80
       ]
     ],
     "translation": "Selecteer een bestand om te uploaden."
@@ -10163,7 +11122,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        201
+        206
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -10183,11 +11142,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        319
+        320
       ],
       [
         "src/views/board/index.tsx",
-        384
+        385
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -10203,7 +11162,7 @@
       ],
       [
         "src/views/board/useCardQuickActions.ts",
-        49
+        51
       ],
       [
         "src/views/boards/components/ImportBoardsForm.tsx",
@@ -10215,7 +11174,11 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        488
+        494
+      ],
+      [
+        "src/views/card/components/AgentSelector.tsx",
+        53
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
@@ -10239,7 +11202,7 @@
       ],
       [
         "src/views/card/components/Comment.tsx",
-        92
+        95
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -10283,11 +11246,11 @@
       ],
       [
         "src/views/card/index.tsx",
-        238
+        273
       ],
       [
         "src/views/card/index.tsx",
-        252
+        287
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -10323,7 +11286,7 @@
       ],
       [
         "src/views/settings/components/Avatar.tsx",
-        187
+        197
       ],
       [
         "src/views/settings/components/DeleteAccountConfirmation.tsx",
@@ -10391,7 +11354,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        179
+        184
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -10412,6 +11375,10 @@
       [
         "src/views/public/board/index.tsx",
         109
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        146
       ]
     ],
     "translation": "Probeer het opnieuw."
@@ -10428,6 +11395,18 @@
     ],
     "translation": "Positie in lijst (0 = eerste, leeg laten voor het einde)",
     "obsolete": true
+  },
+  "iC6dg_": {
+    "message": "Potentially dangerous",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        61
+      ]
+    ],
+    "translation": "Mogelijk gevaarlijk"
   },
   "1xwZj_": {
     "message": "Previous month",
@@ -10561,7 +11540,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        176
+        186
       ]
     ],
     "translation": "Profielafbeelding bijgewerkt"
@@ -10775,6 +11754,38 @@
     ],
     "translation": "Verwijderen"
   },
+  "ci0yi3": {
+    "message": "Remove {label}?",
+    "placeholders": {
+      "label": [
+        "label"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        387
+      ]
+    ],
+    "translation": "{label} verwijderen?"
+  },
+  "wByNc9": {
+    "message": "Remove agent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        302
+      ],
+      [
+        "src/views/settings/components/AgentList.tsx",
+        389
+      ]
+    ],
+    "translation": "Agent verwijderen"
+  },
   "ylbfBl": {
     "message": "Remove background",
     "placeholders": {},
@@ -10794,7 +11805,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        337
+        364
       ]
     ],
     "translation": "Vervaldatum verwijderen"
@@ -10806,7 +11817,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        637
+        678
       ]
     ],
     "translation": "Bestand verwijderen"
@@ -10863,6 +11874,18 @@
     ],
     "translation": "Lid verwijderen"
   },
+  "k8od7T": {
+    "message": "Remove photo",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        293
+      ]
+    ],
+    "translation": "Foto verwijderen"
+  },
   "BZkYSt": {
     "message": "removed {0} labels: <0>{labelList}</0>",
     "placeholders": {
@@ -10877,7 +11900,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        115
+        116
       ]
     ],
     "translation": "heeft {0} labels verwijderd: <0>{labelList}</0>"
@@ -10889,7 +11912,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        128
+        129
       ]
     ],
     "translation": "heeft een label van de kaart verwijderd"
@@ -10901,7 +11924,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        130
+        131
       ]
     ],
     "translation": "heeft een lid van de kaart verwijderd"
@@ -10913,7 +11936,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        140
+        141
       ]
     ],
     "translation": "heeft een bijlage verwijderd"
@@ -10929,7 +11952,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        289
+        290
       ]
     ],
     "translation": "heeft een bijlage verwijderd <0>{0}</0>"
@@ -10957,7 +11980,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        201
+        202
       ]
     ],
     "translation": "heeft label <0>{0}</0> verwijderd"
@@ -10969,11 +11992,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        143
+        144
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        325
+        326
       ]
     ],
     "translation": "heeft de vervaldatum verwijderd"
@@ -10985,7 +12008,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        132
+        133
       ]
     ],
     "translation": "heeft een checklist hernoemd"
@@ -11001,7 +12024,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        217
+        218
       ]
     ],
     "translation": "heeft checklist <0>{0}</0> hernoemd"
@@ -11017,7 +12040,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        241
+        242
       ]
     ],
     "translation": "heeft checklistitem hernoemd naar <0>{0}</0>"
@@ -11122,6 +12145,18 @@
       ]
     ],
     "translation": "Bronnen"
+  },
+  "v39wLo": {
+    "message": "Resume",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        283
+      ]
+    ],
+    "translation": "Hervatten"
   },
   "5k0NLb": {
     "message": "Review",
@@ -11252,11 +12287,15 @@
       ],
       [
         "src/views/card/components/Comment.tsx",
-        210
+        213
+      ],
+      [
+        "src/views/settings/components/AgentGuideEditor.tsx",
+        101
       ],
       [
         "src/views/settings/components/Avatar.tsx",
-        278
+        297
       ]
     ],
     "translation": "Opslaan"
@@ -11278,6 +12317,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        392
+      ],
       [
         "src/views/settings/components/NewWebhookModal.tsx",
         372
@@ -11600,7 +12643,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        170
+        171
       ]
     ],
     "translation": "heeft de kaart aan zichzelf toegewezen"
@@ -11680,6 +12723,22 @@
       ]
     ],
     "translation": "Test verzenden"
+  },
+  "GraoY8": {
+    "message": "Send this to {toolName}",
+    "placeholders": {
+      "toolName": [
+        "toolName"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentSetupMessage.tsx",
+        33
+      ]
+    ],
+    "translation": "Stuur dit naar {toolName}"
   },
   "v3YoMA": {
     "message": "Senior",
@@ -11764,7 +12823,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        141
+        142
       ]
     ],
     "translation": "heeft de vervaldatum ingesteld"
@@ -11781,6 +12840,30 @@
     ],
     "translation": "Stel je werkruimte in"
   },
+  "m8rADS": {
+    "message": "Set up, not used yet",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        187
+      ]
+    ],
+    "translation": "Ingesteld, nog niet gebruikt"
+  },
+  "zyNGGB": {
+    "message": "Set yourself up to work my Kan boards. This is my own Kan site. Run this on the computer you work on:",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentSetupMessage.tsx",
+        25
+      ]
+    ],
+    "translation": "Stel jezelf in om aan mijn Kan-borden te werken. Dit is mijn eigen Kan-site. Voer dit uit op de computer waarop je werkt:"
+  },
   "Tz0i8g": {
     "message": "Settings",
     "placeholders": {},
@@ -11788,7 +12871,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        106
+        113
       ],
       [
         "src/components/SideNavigation.tsx",
@@ -11808,6 +12891,18 @@
       ]
     ],
     "translation": "Instellingen | Account"
+  },
+  "If-lRl": {
+    "message": "Settings | Agents",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        104
+      ]
+    ],
+    "translation": "Instellingen | Agents"
   },
   "iy1wb-": {
     "message": "Settings | API",
@@ -11893,6 +12988,18 @@
     ],
     "translation": "Sneltoetsen"
   },
+  "8vETh9": {
+    "message": "Show",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        160
+      ]
+    ],
+    "translation": "Tonen"
+  },
   "WxWdoH": {
     "message": "Show card ID",
     "placeholders": {},
@@ -11940,6 +13047,18 @@
       ]
     ],
     "translation": "Oudste activiteit eerst tonen"
+  },
+  "di12tF": {
+    "message": "Shown on its work, with your name. Without one, the tool's name is shown.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        248
+      ]
+    ],
+    "translation": "Staat bij zijn werk, samen met jouw naam. Zonder naam wordt de naam van de tool getoond."
   },
   "5lWFkC": {
     "message": "Sign in",
@@ -12232,7 +13351,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        329
+        341
       ]
     ],
     "translation": "Sommige bijlagen zijn mislukt"
@@ -12260,6 +13379,18 @@
       ]
     ],
     "translation": "Een aantal van onze favoriete opensourceprojecten."
+  },
+  "aQyGJc": {
+    "message": "Something else",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        64
+      ]
+    ],
+    "translation": "Iets anders"
   },
   "J9-zIR": {
     "message": "Something went wrong during activation. Please try again.",
@@ -12607,11 +13738,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        848
+        849
       ],
       [
         "src/views/board/index.tsx",
-        908
+        907
       ]
     ],
     "translation": "Sjabloon"
@@ -12908,10 +14039,22 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        330
+        342
       ]
     ],
     "translation": "De kaart is aangemaakt, maar {failedCount} van de {0} bijlagen konden niet worden geüpload."
+  },
+  "sfpJf4": {
+    "message": "The code works once, within an hour. When it is done, run \"kan start\" and follow what it says.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentSetupMessage.tsx",
+        27
+      ]
+    ],
+    "translation": "De code werkt één keer, binnen een uur. Voer daarna \"kan start\" uit en volg wat er staat."
   },
   "jlB2RY": {
     "message": "The current password you entered is incorrect.",
@@ -12924,6 +14067,18 @@
       ]
     ],
     "translation": "Het huidige wachtwoord dat je hebt ingevoerd is onjuist."
+  },
+  "GShzX6": {
+    "message": "The general rules, your instructions and this guide, exactly as an agent gets them.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        152
+      ]
+    ],
+    "translation": "De algemene regels, je instructies en deze gids, precies zoals een agent ze krijgt."
   },
   "lkz85l": {
     "message": "The main difference between Kan and Trello is that Kan is open source, allowing anyone to view, modify, and contribute to our code. Our cloud offering also offers no restrictions on features for individual use, whereas Trello locks basic features such as the number of boards you can create behind a paywall.",
@@ -13119,7 +14274,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        423
+        458
       ]
     ],
     "translation": "Deze kaart is gearchiveerd."
@@ -13224,6 +14379,18 @@
     ],
     "translation": "Dit resulteert in de permanente verwijdering van alle gegevens die aan je account zijn gekoppeld."
   },
+  "919ad5": {
+    "message": "This workspace has no boards yet.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        129
+      ]
+    ],
+    "translation": "Deze werkruimte heeft nog geen borden."
+  },
   "PV7XRK": {
     "message": "This workspace has reached its member limit. The workspace owner will need to upgrade their plan.",
     "placeholders": {},
@@ -13279,7 +14446,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        405
+        432
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -13299,7 +14466,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        200
+        205
       ]
     ],
     "translation": "Titel"
@@ -13344,7 +14511,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        187
+        192
       ]
     ],
     "translation": "Vandaag"
@@ -13380,10 +14547,34 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        188
+        193
       ]
     ],
     "translation": "Morgen"
+  },
+  "LYzbQ2": {
+    "message": "Tool",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        261
+      ]
+    ],
+    "translation": "Tool"
+  },
+  "AhpoOW": {
+    "message": "Tool options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        326
+      ]
+    ],
+    "translation": "Toolopties"
   },
   "eEQyz-": {
     "message": "Track all card changes with detailed activity history.",
@@ -13585,7 +14776,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        251
+        286
       ]
     ],
     "translation": "Kan label niet toevoegen"
@@ -13633,7 +14824,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        407
+        434
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -13653,7 +14844,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        390
+        417
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -13677,7 +14868,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        198
+        203
       ]
     ],
     "translation": "Kan kaart niet aanmaken"
@@ -13837,7 +15028,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        487
+        493
       ]
     ],
     "translation": "Activiteiten kunnen niet worden geladen"
@@ -13971,6 +15162,18 @@
     ],
     "translation": "Kan webhook niet testen"
   },
+  "Q0hBh-": {
+    "message": "Unable to update agents",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AgentSelector.tsx",
+        52
+      ]
+    ],
+    "translation": "Kan agenten niet bijwerken"
+  },
   "T7Mywq": {
     "message": "Unable to update board",
     "placeholders": {},
@@ -14018,15 +15221,15 @@
       ],
       [
         "src/views/board/index.tsx",
-        383
+        384
       ],
       [
         "src/views/board/useCardQuickActions.ts",
-        48
+        50
       ],
       [
         "src/views/card/index.tsx",
-        237
+        272
       ]
     ],
     "translation": "Kan kaart niet bijwerken"
@@ -14062,7 +15265,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        91
+        94
       ]
     ],
     "translation": "Kan opmerking niet bijwerken"
@@ -14098,7 +15301,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        318
+        319
       ],
       [
         "src/views/card/components/ListSelector.tsx",
@@ -14182,7 +15385,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        431
+        466
       ]
     ],
     "translation": "Dearchiveren"
@@ -14222,7 +15425,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        145
+        146
       ]
     ],
     "translation": "heeft de kaart gedearchiveerd"
@@ -14238,7 +15441,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        184
+        185
       ]
     ],
     "translation": "heeft <0>{0}</0> van de kaart verwijderd"
@@ -14250,7 +15453,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        181
+        182
       ]
     ],
     "translation": "heeft zichzelf van de kaart verwijderd"
@@ -14513,7 +15716,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        135
+        136
       ]
     ],
     "translation": "heeft een checklistitem bijgewerkt"
@@ -14525,7 +15728,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        125
+        126
       ]
     ],
     "translation": "heeft de beschrijving bijgewerkt"
@@ -14537,7 +15740,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        142
+        143
       ]
     ],
     "translation": "heeft de deadline bijgewerkt"
@@ -14549,7 +15752,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        124
+        125
       ]
     ],
     "translation": "heeft de titel bijgewerkt"
@@ -14565,7 +15768,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        153
+        154
       ]
     ],
     "translation": "heeft de titel bijgewerkt naar <0>{0}</0>"
@@ -14627,6 +15830,22 @@
       ]
     ],
     "translation": "Upgrade je abonnement"
+  },
+  "WnfuZ0": {
+    "message": "Upload a photo",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/Avatar.tsx",
+        220
+      ],
+      [
+        "src/views/settings/components/Avatar.tsx",
+        221
+      ]
+    ],
+    "translation": "Een foto uploaden"
   },
   "ISKWIA": {
     "message": "Upload an image",
@@ -14934,6 +16153,18 @@
     ],
     "translation": "Vulkaan"
   },
+  "9LRqdV": {
+    "message": "Waiting to be set up",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        186
+      ]
+    ],
+    "translation": "Wacht op installatie"
+  },
   "BJbLe4": {
     "message": "We are using the <0>AGPL-3.0 license</0>.",
     "placeholders": {},
@@ -15149,7 +16380,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        76
+        83
       ],
       [
         "src/views/settings/WebhookSettings.tsx",
@@ -15186,6 +16417,30 @@
     ],
     "translation": "Welkom terug"
   },
+  "ohlsRO": {
+    "message": "What an agent reads",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        151
+      ]
+    ],
+    "translation": "Wat een agent leest"
+  },
+  "4w8OWp": {
+    "message": "What it may do",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        374
+      ]
+    ],
+    "translation": "Wat hij mag"
+  },
   "xEbBrW": {
     "message": "What license are you using?",
     "placeholders": {},
@@ -15198,6 +16453,18 @@
     ],
     "translation": "Welke licentie gebruik je?",
     "obsolete": true
+  },
+  "ZBwV6N": {
+    "message": "What the boards and lists here mean. Agents read it before they change anything. Everyone in this workspace can read it, so keep private things out.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        134
+      ]
+    ],
+    "translation": "Wat de borden en lijsten hier betekenen. Agents lezen dit voordat ze iets wijzigen. Iedereen in deze werkruimte kan het lezen, dus laat privézaken weg."
   },
   "1p_Gki": {
     "message": "What's holding up the launch?",
@@ -15268,6 +16535,30 @@
     "translation": "Toen Trello in 2011 werd gelanceerd, blies het iedereen omver met zijn zorgvuldig ontworpen eenvoud, maar door de jaren heen verloor het zijn magie en groeide het uit tot iets dat meer leek op \"Jira Lite\". Dit project is onze poging om de oorspronkelijke magie van Trello's eenvoud te heroveren, in open source.",
     "obsolete": true
   },
+  "e8bANO": {
+    "message": "Where it works",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        271
+      ]
+    ],
+    "translation": "Waar hij werkt"
+  },
+  "01zB39": {
+    "message": "Who can assign it cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        341
+      ]
+    ],
+    "translation": "Wie hem kaarten kan toewijzen"
+  },
   "SFnH1j": {
     "message": "Why make an open source Trello?",
     "placeholders": {},
@@ -15280,6 +16571,18 @@
     ],
     "translation": "Waarom een open source Trello maken?",
     "obsolete": true
+  },
+  "T-NyjP": {
+    "message": "With both Delete and Change settings on, it can also delete a whole workspace.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        25
+      ]
+    ],
+    "translation": "Met 'Verwijderen' en 'Instellingen wijzigen' allebei aan kan hij ook een hele werkruimte verwijderen."
   },
   "msdGrv": {
     "message": "Works with any MCP client",
@@ -15300,7 +16603,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        52
+        53
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -15514,6 +16817,18 @@
     ],
     "translation": "Werkruimte-rechten"
   },
+  "TkSTzt": {
+    "message": "Workspace settings, webhooks and the guide that agents follow.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentRights.tsx",
+        47
+      ]
+    ],
+    "translation": "Werkruimte-instellingen, webhooks en de gids die agents volgen."
+  },
   "MN6YzG": {
     "message": "Workspace slug updated",
     "placeholders": {},
@@ -15566,6 +16881,22 @@
       ]
     ],
     "translation": "werkruimte-url"
+  },
+  "fZyny5": {
+    "message": "Workspaces you join later",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        326
+      ],
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        329
+      ]
+    ],
+    "translation": "Werkruimtes waar je later bij komt"
   },
   "4kJRen": {
     "message": "Writing",
@@ -15639,6 +16970,18 @@
     ],
     "translation": "Ja, we bieden een gratis plan voor altijd aan voor individueel gebruik. Geen beperkingen, geen paywalls, geen limieten.",
     "obsolete": true
+  },
+  "os37xy": {
+    "message": "You always can, on any board it works on. An assigned card is a request to do what it says.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        343
+      ]
+    ],
+    "translation": "Jij kunt dat altijd, op elk bord waarop hij werkt. Een toegewezen kaart is een verzoek om te doen wat erop staat."
   },
   "RtlIYB": {
     "message": "You are about to change your password.",
@@ -15927,6 +17270,18 @@
     ],
     "translation": "Je account is verwijderd."
   },
+  "yMa4Ng": {
+    "message": "Your agents",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentList.tsx",
+        200
+      ]
+    ],
+    "translation": "Jouw agents"
+  },
   "c4nMcR": {
     "message": "Your avatar",
     "placeholders": {},
@@ -16011,6 +17366,22 @@
     ],
     "translation": "Je GitHub-account is gekoppeld."
   },
+  "V8XrRW": {
+    "message": "Your instructions",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        114
+      ],
+      [
+        "src/views/settings/AgentSettings.tsx",
+        118
+      ]
+    ],
+    "translation": "Jouw instructies"
+  },
   "ygpeZ8": {
     "message": "Your license has been activated successfully.",
     "placeholders": {},
@@ -16080,7 +17451,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        177
+        187
       ]
     ],
     "translation": "Je profielafbeelding is bijgewerkt."
@@ -16108,6 +17479,18 @@
       ]
     ],
     "translation": "Jouw team plant het werk, je agents helpen het af te maken."
+  },
+  "Z0By7y": {
+    "message": "Your text is still here. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/AgentSettings.tsx",
+        71
+      ]
+    ],
+    "translation": "Je tekst staat er nog. Probeer het opnieuw."
   },
   "CJWDTP": {
     "message": "Your Trello account has been disconnected.",

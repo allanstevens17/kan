@@ -13,15 +13,13 @@ import {
   readUploadHeaders,
 } from "../../common/raw-upload.util.js";
 import { headersFromRaw } from "../../common/session.util.js";
+import { maxAvatarBytes } from "../../common/store-avatar.util.js";
 import {
   SetPasswordDto,
   UpdateUserDto,
   UserResponseDto,
 } from "./dto/user.dto.js";
 import { UserService } from "./user.service.js";
-
-const maxAvatarBytes = () =>
-  Number.parseInt(process.env.S3_AVATAR_UPLOAD_LIMIT ?? "2097152", 10);
 
 @AuthenticatedController("Users", "users")
 export class UserController {

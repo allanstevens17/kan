@@ -15,6 +15,7 @@ describe("resolveBoard", () => {
       workspace: { members: [member("m1")] },
       // m2 lost board access but is still on a card.
       members: [member("m1"), member("m2")],
+      agents: [{ publicId: "a1", name: "Bo" }],
       lists: [
         {
           publicId: "a",
@@ -23,6 +24,7 @@ describe("resolveBoard", () => {
               publicId: "c1",
               labelPublicIds: ["l2", "l1", "gone"],
               memberPublicIds: ["m2", "m1"],
+              agentPublicIds: ["a1"],
             },
           ],
         },
@@ -32,5 +34,6 @@ describe("resolveBoard", () => {
     const [card] = resolveBoard(board).lists[0]!.cards;
     expect(card!.labels.map((l) => l.name)).toEqual(["Idea", "Bug"]);
     expect(card!.members.map((m) => m.publicId)).toEqual(["m2", "m1"]);
+    expect(card!.agents.map((a) => a.name)).toEqual(["Bo"]);
   });
 });

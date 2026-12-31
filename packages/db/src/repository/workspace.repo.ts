@@ -16,6 +16,7 @@ import { unionAll } from "drizzle-orm/pg-core";
 
 import type { dbClient } from "@kan/db/client";
 import type { Permission, Role } from "@kan/shared";
+import { agentActingAs, agentWorkspaceAccess } from "@kan/db/agent-context";
 import {
   boards,
   cards,
@@ -303,6 +304,7 @@ export const getAllByUserId = async (db: dbClient, userId: string) => {
     with: {
       workspace: {
         columns: {
+          id: true,
           publicId: true,
           name: true,
           description: true,
@@ -321,11 +323,21 @@ export const getAllByUserId = async (db: dbClient, userId: string) => {
     ),
   });
 
+  // Fork addition: an agent never learns of a workspace it can't reach.
+  const agent = agentActingAs(userId);
+
   // Filtered here: drizzle can't filter a one-relation (drizzle-orm#2903).
   return result
-    .filter((member) => !member.workspace.deletedAt)
+    .filter(
+      ({ workspace }) =>
+        !workspace.deletedAt &&
+        (!agent || agentWorkspaceAccess(agent, workspace.id) !== "none"),
+    )
     .map(
-      ({ workspace: { deletedAt: _deletedAt, ...workspace }, ...member }) => ({
+      ({
+        workspace: { deletedAt: _deletedAt, id: _id, ...workspace },
+        ...member
+      }) => ({
         ...member,
         workspace,
       }),
@@ -454,12 +466,17 @@ export const searchBoardsAndCards = async (
     // Undefined for workspace admins; otherwise the user's board memberships,
     // matching the scoping in boardRepo.getAllByWorkspaceId.
     memberBoardIds?: number[];
+    // Fork addition: set when an agent may only open these boards.
+    agentBoardIds?: number[];
   },
 ) => {
   const text = query.trim();
-  const boardAccess = args.memberBoardIds
-    ? or(eq(boards.type, "template"), inArray(boards.id, args.memberBoardIds))
-    : undefined;
+  const boardAccess = and(
+    args.memberBoardIds
+      ? or(eq(boards.type, "template"), inArray(boards.id, args.memberBoardIds))
+      : undefined,
+    args.agentBoardIds ? inArray(boards.id, args.agentBoardIds) : undefined,
+  );
   const ticketId = parseTicketId(text);
   const like = `%${text.replace(/[\\%_]/g, "\\$&")}%`;
   const words = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];

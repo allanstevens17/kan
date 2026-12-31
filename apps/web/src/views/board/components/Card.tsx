@@ -8,6 +8,8 @@ import {
 } from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
 
+import type { BoardAgent } from "~/utils/agents";
+import AgentAvatar from "~/components/AgentAvatar";
 import Avatar from "~/components/Avatar";
 import Badge from "~/components/Badge";
 import CircularProgress from "~/components/CircularProgress";
@@ -20,6 +22,7 @@ const Card = ({
   ticketNumber,
   labels,
   members,
+  agents = [],
   summary,
   checklists,
   description,
@@ -37,6 +40,8 @@ const Card = ({
     user: { name: string | null; email?: string; image: string | null } | null;
     icon?: ReactNode;
   }[];
+  // Fork addition: agents it is assigned to, drawn like members.
+  agents?: BoardAgent[];
   summary?: {
     hasDescription: boolean;
     attachmentCount: number;
@@ -98,6 +103,7 @@ const Card = ({
       <span className="wrap-break-word">{title}</span>
       {labels.length ||
       members.length ||
+      agents.length ||
       cardSummary.checklistItemCount > 0 ||
       cardSummary.hasDescription ||
       cardSummary.hasComments ||
@@ -162,7 +168,7 @@ const Card = ({
                   </span>
                 </div>
               )}
-              {members.length > 0 && (
+              {members.length + agents.length > 0 && (
                 <div className="isolate flex justify-end -space-x-1 overflow-hidden">
                   {members.map(({ publicId, user, email, status, icon }) => {
                     const avatarUrl = user?.image
@@ -181,6 +187,9 @@ const Card = ({
                       />
                     );
                   })}
+                  {agents.map((agent) => (
+                    <AgentAvatar key={agent.publicId} agent={agent} />
+                  ))}
                 </div>
               )}
             </div>

@@ -14,7 +14,10 @@ export default function ApiKeyList() {
     queryKey: ["apiKeys"],
     queryFn: () => authClient.apiKey.list(),
   });
-  const apiKeys = data?.data?.apiKeys ?? [];
+  // Fork addition: an agent's key is managed with the agent, on its own page.
+  const apiKeys = (data?.data?.apiKeys ?? []).filter(
+    ({ prefix }) => prefix !== "kan_agent_",
+  );
 
   const renderTableRow = ({
     key,

@@ -1,11 +1,13 @@
 import {
   BadRequestException,
+  ForbiddenException,
   Injectable,
   InternalServerErrorException,
   NotFoundException,
   UnauthorizedException,
 } from "@nestjs/common";
 
+import * as agentRepo from "@kan/db/repository/agent.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
 import { CardLabelBoardError } from "@kan/db/repository/card.repo";
 import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
@@ -16,6 +18,7 @@ import * as listRepo from "@kan/db/repository/list.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 import { createLogger } from "@kan/logger";
 import { mergeActivities } from "@kan/server/utils/activities";
+import { getBoardAgents } from "@kan/server/utils/agents";
 import { createAvatarUrlResolver } from "@kan/server/utils/avatarUrls";
 import { assertNoNewPausedMentions } from "@kan/server/utils/mention-permissions";
 import { sendMentionEmails } from "@kan/server/utils/notifications";
@@ -88,6 +91,7 @@ export class CardService {
     listPublicId: string;
     labelPublicIds: string[];
     memberPublicIds: string[];
+    agentPublicIds?: string[];
     position: "start" | "end";
     dueDate?: Date | null;
     userId: string;
@@ -166,6 +170,16 @@ export class CardService {
         `Paused members cannot be assigned to cards`,
       );
 
+    const agentIds = await this.assignableAgentIds(
+      userId,
+      {
+        id: list.boardId,
+        workspaceId: list.workspaceId,
+        type: list.boardType,
+      },
+      input.agentPublicIds ?? [],
+    );
+
     const description = normalizeDescription(input.description);
     await assertNoNewPausedMentions(
       db,
@@ -241,6 +255,8 @@ export class CardService {
 
       await cardActivityRepo.bulkCreate(db, cardActivitesInsert);
     }
+
+    await agentRepo.assignToCard(db, newCardId, agentIds, userId);
 
     if (input.description) {
       void sendMentionEmails({
@@ -683,6 +699,65 @@ export class CardService {
     return { success: true };
   }
 
+  /** Fork addition. Refuses any this user may not assign on the board. */
+  private async assignableAgentIds(
+    userId: string,
+    board: { id: number; workspaceId: number; type: string },
+    agentPublicIds: string[],
+  ) {
+    if (!agentPublicIds.length) return [];
+    const agents = await getBoardAgents(db, userId, board);
+    return [...new Set(agentPublicIds)].map((publicId) => {
+      const agent = agents.find((found) => found.publicId === publicId);
+      if (!agent)
+        throw new NotFoundException(
+          `Agent with public ID ${publicId} not found on this board`,
+        );
+      if (agent.status === "paused")
+        throw new BadRequestException(
+          `Paused agents cannot be assigned to cards`,
+        );
+      if (agent.status === "gone")
+        throw new BadRequestException(`This agent can't open this board`);
+      if (!agent.canAssign)
+        throw new ForbiddenException(
+          `Only this agent's owner can assign cards to it`,
+        );
+      return agent.id;
+    });
+  }
+
+  async addAgent(input: {
+    cardPublicId: string;
+    agentPublicId: string;
+    userId: string;
+  }) {
+    const card = await this.editableCard(input.cardPublicId, input.userId);
+    const agentIds = await this.assignableAgentIds(
+      input.userId,
+      { id: card.boardId, workspaceId: card.workspaceId, type: card.boardType },
+      [input.agentPublicId],
+    );
+    if (await agentRepo.assignToCard(db, card.id, agentIds, input.userId))
+      publishBoardChange(card.boardId, input.cardPublicId);
+    return { success: true };
+  }
+
+  // Anyone who can edit the card may take an agent off it.
+  async removeAgent(input: {
+    cardPublicId: string;
+    agentPublicId: string;
+    userId: string;
+  }) {
+    const card = await this.editableCard(input.cardPublicId, input.userId);
+    const agentIds = (await agentRepo.getCardAssignments(db, card.id))
+      .filter(({ publicId }) => publicId === input.agentPublicId)
+      .map(({ agentId }) => agentId);
+    if (await agentRepo.unassignFromCard(db, card.id, agentIds, input.userId))
+      publishBoardChange(card.boardId, input.cardPublicId);
+    return { success: true };
+  }
+
   // Cards on public boards can be read signed out, so emails are only shown
   // to workspace members.
   private async getViewableCard(input: {
@@ -712,19 +787,23 @@ export class CardService {
       });
       return {
         card,
+        isMember: true,
         showEmails: await canSeeMemberEmails(db, userId, card.workspaceId),
       };
     }
 
-    const showEmails =
+    const isMember =
       !!input.userId &&
-      (await hasPermission(db, input.userId, card.workspaceId, "card:view")) &&
+      (await hasPermission(db, input.userId, card.workspaceId, "card:view"));
+    const showEmails =
+      isMember &&
+      !!input.userId &&
       (await canSeeMemberEmails(db, input.userId, card.workspaceId));
-    return { card, showEmails };
+    return { card, isMember, showEmails };
   }
 
   async byId(input: { cardPublicId: string; userId?: string }) {
-    const { showEmails } = await this.getViewableCard(input);
+    const { card, isMember, showEmails } = await this.getViewableCard(input);
 
     const result = await cardRepo.getWithListAndMembersByPublicId(
       db,
@@ -761,6 +840,32 @@ export class CardService {
       ...result,
       attachments: attachmentsWithUrls,
       members: showEmails ? result.members : result.members.map(withoutEmail),
+      agents:
+        isMember && input.userId
+          ? await this.agentsOnCard(input.userId, card)
+          : [],
+    });
+  }
+
+  private async agentsOnCard(
+    userId: string,
+    card: {
+      id: number;
+      boardId: number;
+      workspaceId: number;
+      boardType: string;
+    },
+  ) {
+    const assignments = await agentRepo.getCardAssignments(db, card.id);
+    if (!assignments.length) return [];
+    const agents = await getBoardAgents(db, userId, {
+      id: card.boardId,
+      workspaceId: card.workspaceId,
+      type: card.boardType,
+    });
+    return assignments.flatMap(({ agentId, assignedBy }) => {
+      const agent = agents.find(({ id }) => id === agentId);
+      return agent ? [{ ...agent, assignedBy }] : [];
     });
   }
 
@@ -816,10 +921,21 @@ export class CardService {
         ? [...activitiesWithAvatarUrls].reverse()
         : activitiesWithAvatarUrls;
     const mergedActivities = mergeActivities(chronologicalActivities);
-    const orderedActivities =
+    const orderedActivities = (
       input.order === "newest"
         ? [...mergedActivities].reverse()
-        : mergedActivities;
+        : mergedActivities
+    ).map(({ agentConnection: by, assignedAgent, ...activity }) => ({
+      ...activity,
+      agent: by && { name: by.agent.name, tool: by.tool },
+      assignedAgent: assignedAgent && {
+        publicId: assignedAgent.publicId,
+        name: assignedAgent.name,
+        tools: [...new Set(assignedAgent.connections.map(({ tool }) => tool))],
+        ownerName: assignedAgent.user.name,
+        isOwn: assignedAgent.userId === input.userId,
+      },
+    }));
 
     return toJson({
       results: showEmails
@@ -1065,6 +1181,22 @@ export class CardService {
 
     if (activities.length > 0) {
       await cardActivityRepo.bulkCreate(db, activities);
+    }
+
+    if (newList && newList.boardId !== card.boardId) {
+      const canOpen = new Set(
+        (
+          await agentRepo.getForBoard(db, {
+            id: newList.boardId,
+            workspaceId: newList.workspaceId,
+            type: newList.boardType,
+          })
+        ).flatMap((agent) => (agent.canOpen ? [agent.id] : [])),
+      );
+      const lost = (await agentRepo.getCardAssignments(db, card.id))
+        .map(({ agentId }) => agentId)
+        .filter((agentId) => !canOpen.has(agentId));
+      await agentRepo.unassignFromCard(db, card.id, lost, userId);
     }
 
     const webhookChanges: Record<string, { from: unknown; to: unknown }> = {};
@@ -1457,6 +1589,30 @@ export class CardService {
           createdBy: userId,
         }));
         await cardActivityRepo.bulkCreate(db, cardActivitesInsert);
+      }
+    }
+
+    // A copy is a new piece of work, so only for agents this user may assign.
+    if (input.copyMembers) {
+      const onSource = new Set(
+        (await agentRepo.getCardAssignments(db, sourceCardMeta.id)).map(
+          ({ agentId }) => agentId,
+        ),
+      );
+      if (onSource.size) {
+        const agents = await getBoardAgents(db, userId, {
+          id: targetList.boardId,
+          workspaceId: targetList.workspaceId,
+          type: targetList.boardType,
+        });
+        await agentRepo.assignToCard(
+          db,
+          newCard.id,
+          agents.flatMap(({ id, canAssign }) =>
+            canAssign && onSource.has(id) ? [id] : [],
+          ),
+          userId,
+        );
       }
     }
 

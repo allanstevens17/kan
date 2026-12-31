@@ -130,6 +130,7 @@ describe("get_board", () => {
       },
       labels: [],
       members: [],
+      agents: [],
       lists: [],
       allLists: [],
     });
@@ -139,6 +140,7 @@ describe("get_board", () => {
         boardPublicId: "board_123456",
         labelPublicIds: ["label_123456"],
         memberPublicIds: ["member_12345"],
+        agentPublicIds: ["agent_123456"],
         listPublicIds: ["list_1234567"],
         dueDateFilters: ["overdue"],
       },
@@ -150,6 +152,7 @@ describe("get_board", () => {
       boardPublicId: "board_123456",
       labels: ["label_123456"],
       members: ["member_12345"],
+      agents: ["agent_123456"],
       lists: ["list_1234567"],
       dueDateFilters: ["overdue"],
       cardView: "summary",

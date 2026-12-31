@@ -14,6 +14,7 @@ import {
   HiOutlineBanknotes,
   HiOutlineBolt,
   HiOutlineCodeBracketSquare,
+  HiOutlineCpuChip,
   HiOutlineRectangleGroup,
   HiOutlineShieldCheck,
   HiOutlineUser,
@@ -63,6 +64,12 @@ export function SettingsLayout({ children, currentTab }: SettingsLayoutProps) {
       label: t`Billing`,
       icon: <HiOutlineBanknotes />,
       condition: env("NEXT_PUBLIC_KAN_ENV") === "cloud" && isAdmin,
+    },
+    {
+      key: "agents",
+      icon: <HiOutlineCpuChip />,
+      label: t`Agents`,
+      condition: true,
     },
     {
       key: "api",

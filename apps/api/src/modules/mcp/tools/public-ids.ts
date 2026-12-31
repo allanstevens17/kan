@@ -48,6 +48,10 @@ export const memberPublicId = publicId(
   "Get it from get_workspace.",
 );
 export const workspaceMemberPublicId = memberPublicId;
+export const agentPublicId = publicId(
+  "agent",
+  "Get it from list_board_agents.",
+);
 export const workspaceSlug = z
   .string()
   .min(1)

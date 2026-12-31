@@ -45,6 +45,8 @@ const config = {
   typescript: { ignoreBuildErrors: true },
 
   images: {
+    // Pictures from file storage on this computer.
+    dangerouslyAllowLocalIP: process.env.NODE_ENV === "development",
     remotePatterns: (() => {
       /** @type {Array<{protocol: "http" | "https", hostname: string}>} */
       const patterns = [

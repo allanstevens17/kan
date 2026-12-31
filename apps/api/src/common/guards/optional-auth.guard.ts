@@ -3,6 +3,7 @@ import type { IncomingHttpHeaders } from "http";
 import { Injectable } from "@nestjs/common";
 
 import type { User } from "../interfaces/user.interface.js";
+import { admitAgent } from "../agent-context.js";
 import { headersFromRaw, resolveUserFromHeaders } from "../session.util.js";
 
 // Attaches the user when the request carries a valid session or API key, and
@@ -14,9 +15,10 @@ export class OptionalAuthGuard implements CanActivate {
       .switchToHttp()
       .getRequest<{ headers: IncomingHttpHeaders; user?: User }>();
 
-    const { user } = await resolveUserFromHeaders(
+    const { user, agent } = await resolveUserFromHeaders(
       headersFromRaw(request.headers),
     );
+    admitAgent(context, agent);
     if (user) request.user = user;
 
     return true;

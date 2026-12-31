@@ -23,6 +23,7 @@ export default function CardPreview({
       }
       labels={card.labels}
       members={card.members}
+      agents={card.agents}
       summary={card.summary}
       checklists={card.checklists}
       description={card.description ?? null}

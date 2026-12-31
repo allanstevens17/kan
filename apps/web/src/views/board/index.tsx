@@ -225,6 +225,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   const queryParams = {
     boardPublicId: boardId ?? "",
     members: formatToArray(router.query.members),
+    agents: formatToArray(router.query.agents),
     labels: formatToArray(router.query.labels),
     lists: formatToArray(router.query.lists),
     ...(semanticFilters.length > 0 && {
@@ -924,6 +925,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                         members={boardData.workspace.members.filter(
                           (member) => member.user !== null,
                         )}
+                        agents={boardData.agents}
                         assignedMemberPublicIds={
                           new Set(boardData.assignedMemberPublicIds)
                         }

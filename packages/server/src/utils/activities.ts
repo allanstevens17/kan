@@ -58,6 +58,9 @@ export function mergeActivities(activities: Activity[]): Activity[] {
       if (
         next.type === current.type &&
         next.user?.id === current.user?.id &&
+        next.agentConnection?.agent.publicId ===
+          current.agentConnection?.agent.publicId &&
+        next.agentConnection?.tool === current.agentConnection?.tool &&
         timeDiff >= 0 && // next is newer or same time
         timeDiff <= MERGE_TIME_WINDOW_MS
       ) {

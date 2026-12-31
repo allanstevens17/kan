@@ -25,6 +25,348 @@ import type {
 } from '@tanstack/react-query';
 
 import { customFetch } from './mutator/custom-fetch';
+export type AgentGuideResponseDtoOutputVersionsItem = {
+  publicId: string;
+  content: string;
+  savedAt: string;
+  /** @nullable */
+  savedBy: string | null;
+};
+
+export interface AgentGuideResponseDtoOutput {
+  content: string;
+  canEdit: boolean;
+  /** Saved versions, newest first. The first one is in use. */
+  versions: AgentGuideResponseDtoOutputVersionsItem[];
+}
+
+export interface SaveAgentGuideDto {
+  /**
+     * The whole guide as plain text or markdown. Replaces it.
+     * @maxLength 20000
+     */
+  content: string;
+}
+
+export interface AgentOrientationResponseDtoOutput {
+  /** Markdown for the agent to follow. */
+  text: string;
+}
+
+export type AgentResponseDtoOutputOtherWorkspaces = typeof AgentResponseDtoOutputOtherWorkspaces[keyof typeof AgentResponseDtoOutputOtherWorkspaces];
+
+
+export const AgentResponseDtoOutputOtherWorkspaces = {
+  all: 'all',
+  none: 'none',
+} as const;
+
+export type AgentResponseDtoOutputWorkspacesItemAccess = typeof AgentResponseDtoOutputWorkspacesItemAccess[keyof typeof AgentResponseDtoOutputWorkspacesItemAccess];
+
+
+export const AgentResponseDtoOutputWorkspacesItemAccess = {
+  all: 'all',
+  boards: 'boards',
+  none: 'none',
+} as const;
+
+export type AgentResponseDtoOutputWorkspacesItem = {
+  publicId: string;
+  access: AgentResponseDtoOutputWorkspacesItemAccess;
+  boardPublicIds: string[];
+};
+
+export type AgentResponseDtoOutputConnectionsItemTool = typeof AgentResponseDtoOutputConnectionsItemTool[keyof typeof AgentResponseDtoOutputConnectionsItemTool];
+
+
+export const AgentResponseDtoOutputConnectionsItemTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+export type AgentResponseDtoOutputConnectionsItem = {
+  publicId: string;
+  tool: AgentResponseDtoOutputConnectionsItemTool;
+  /** False until it has been set up. */
+  connected: boolean;
+  /** @nullable */
+  lastActive: string | null;
+};
+
+export interface AgentResponseDtoOutput {
+  publicId: string;
+  /** @nullable */
+  name: string | null;
+  otherWorkspaces: AgentResponseDtoOutputOtherWorkspaces;
+  workspaces: AgentResponseDtoOutputWorkspacesItem[];
+  canDelete: boolean;
+  canManagePeople: boolean;
+  canManageSettings: boolean;
+  othersCanAssign: boolean;
+  /** @nullable */
+  image: string | null;
+  paused: boolean;
+  connections: AgentResponseDtoOutputConnectionsItem[];
+}
+
+/**
+ * Access to every workspace not listed, new ones included.
+ */
+export type CreateAgentDtoOtherWorkspaces = typeof CreateAgentDtoOtherWorkspaces[keyof typeof CreateAgentDtoOtherWorkspaces];
+
+
+export const CreateAgentDtoOtherWorkspaces = {
+  all: 'all',
+  none: 'none',
+} as const;
+
+export type CreateAgentDtoWorkspacesItemAccess = typeof CreateAgentDtoWorkspacesItemAccess[keyof typeof CreateAgentDtoWorkspacesItemAccess];
+
+
+export const CreateAgentDtoWorkspacesItemAccess = {
+  all: 'all',
+  boards: 'boards',
+  none: 'none',
+} as const;
+
+export type CreateAgentDtoWorkspacesItem = {
+  publicId: string;
+  access: CreateAgentDtoWorkspacesItemAccess;
+  /**
+     * The boards it may open, when access is "boards".
+     * @maxItems 500
+     */
+  boardPublicIds: string[];
+};
+
+export type CreateAgentDtoTool = typeof CreateAgentDtoTool[keyof typeof CreateAgentDtoTool];
+
+
+export const CreateAgentDtoTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+export interface CreateAgentDto {
+  /**
+     * Optional. Without one, its work shows the tool's name.
+     * @maxLength 40
+     * @nullable
+     */
+  name: string | null;
+  /** Access to every workspace not listed, new ones included. */
+  otherWorkspaces: CreateAgentDtoOtherWorkspaces;
+  /** @maxItems 200 */
+  workspaces: CreateAgentDtoWorkspacesItem[];
+  canDelete: boolean;
+  canManagePeople: boolean;
+  canManageSettings: boolean;
+  /** Let other people on a board assign its cards to this agent. */
+  othersCanAssign: boolean;
+  tool: CreateAgentDtoTool;
+}
+
+export type AgentSetupResponseDtoOutputTool = typeof AgentSetupResponseDtoOutputTool[keyof typeof AgentSetupResponseDtoOutputTool];
+
+
+export const AgentSetupResponseDtoOutputTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+export interface AgentSetupResponseDtoOutput {
+  /** Works once, for one hour. */
+  code: string;
+  /** What the kan command calls this agent on a computer. */
+  profile: string;
+  tool: AgentSetupResponseDtoOutputTool;
+}
+
+export type AssignedCardsResponseDtoOutputResultsItemList = {
+  publicId: string;
+  name: string;
+};
+
+export type AssignedCardsResponseDtoOutputResultsItemBoard = {
+  publicId: string;
+  name: string;
+};
+
+export type AssignedCardsResponseDtoOutputResultsItemWorkspace = {
+  publicId: string;
+  name: string;
+  cardPrefix: string;
+};
+
+export type AssignedCardsResponseDtoOutputResultsItem = {
+  publicId: string;
+  title: string;
+  /** @nullable */
+  cardNumber: number | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  /** @nullable */
+  assignedBy: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  assignedAt: string;
+  list: AssignedCardsResponseDtoOutputResultsItemList;
+  board: AssignedCardsResponseDtoOutputResultsItemBoard;
+  workspace: AssignedCardsResponseDtoOutputResultsItemWorkspace;
+};
+
+export interface AssignedCardsResponseDtoOutput {
+  results: AssignedCardsResponseDtoOutputResultsItem[];
+}
+
+/**
+ * Access to every workspace not listed, new ones included.
+ */
+export type UpdateAgentDtoOtherWorkspaces = typeof UpdateAgentDtoOtherWorkspaces[keyof typeof UpdateAgentDtoOtherWorkspaces];
+
+
+export const UpdateAgentDtoOtherWorkspaces = {
+  all: 'all',
+  none: 'none',
+} as const;
+
+export type UpdateAgentDtoWorkspacesItemAccess = typeof UpdateAgentDtoWorkspacesItemAccess[keyof typeof UpdateAgentDtoWorkspacesItemAccess];
+
+
+export const UpdateAgentDtoWorkspacesItemAccess = {
+  all: 'all',
+  boards: 'boards',
+  none: 'none',
+} as const;
+
+export type UpdateAgentDtoWorkspacesItem = {
+  publicId: string;
+  access: UpdateAgentDtoWorkspacesItemAccess;
+  /**
+     * The boards it may open, when access is "boards".
+     * @maxItems 500
+     */
+  boardPublicIds: string[];
+};
+
+export interface UpdateAgentDto {
+  /**
+     * Optional. Without one, its work shows the tool's name.
+     * @maxLength 40
+     * @nullable
+     */
+  name: string | null;
+  /** Access to every workspace not listed, new ones included. */
+  otherWorkspaces: UpdateAgentDtoOtherWorkspaces;
+  /** @maxItems 200 */
+  workspaces: UpdateAgentDtoWorkspacesItem[];
+  canDelete: boolean;
+  canManagePeople: boolean;
+  canManageSettings: boolean;
+  /** Let other people on a board assign its cards to this agent. */
+  othersCanAssign: boolean;
+}
+
+export interface SuccessResponseDtoOutput {
+  success: boolean;
+}
+
+export interface PauseAgentDto {
+  paused: boolean;
+}
+
+export type ConnectAgentToolDtoTool = typeof ConnectAgentToolDtoTool[keyof typeof ConnectAgentToolDtoTool];
+
+
+export const ConnectAgentToolDtoTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+export interface ConnectAgentToolDto {
+  tool: ConnectAgentToolDtoTool;
+}
+
+export interface FinishAgentSetupDto {
+  /** @maxLength 100 */
+  code: string;
+}
+
+export type FinishAgentSetupResponseDtoOutputTool = typeof FinishAgentSetupResponseDtoOutputTool[keyof typeof FinishAgentSetupResponseDtoOutputTool];
+
+
+export const FinishAgentSetupResponseDtoOutputTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+export interface FinishAgentSetupResponseDtoOutput {
+  key: string;
+  profile: string;
+  tool: FinishAgentSetupResponseDtoOutputTool;
+}
+
+export type BoardAgentsResponseDtoOutputResultsItemToolsItem = typeof BoardAgentsResponseDtoOutputResultsItemToolsItem[keyof typeof BoardAgentsResponseDtoOutputResultsItemToolsItem];
+
+
+export const BoardAgentsResponseDtoOutputResultsItemToolsItem = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * "gone" was removed, or can no longer open this board.
+ */
+export type BoardAgentsResponseDtoOutputResultsItemStatus = typeof BoardAgentsResponseDtoOutputResultsItemStatus[keyof typeof BoardAgentsResponseDtoOutputResultsItemStatus];
+
+
+export const BoardAgentsResponseDtoOutputResultsItemStatus = {
+  active: 'active',
+  paused: 'paused',
+  gone: 'gone',
+} as const;
+
+export type BoardAgentsResponseDtoOutputResultsItem = {
+  publicId: string;
+  /** @nullable */
+  name: string | null;
+  /** What it goes by when it has no name. */
+  tools: BoardAgentsResponseDtoOutputResultsItemToolsItem[];
+  /** @nullable */
+  image: string | null;
+  /**
+     * Whose agent it is.
+     * @nullable
+     */
+  ownerName: string | null;
+  /** Whether it is yours. */
+  isOwn: boolean;
+  /** "gone" was removed, or can no longer open this board. */
+  status: BoardAgentsResponseDtoOutputResultsItemStatus;
+  /** Whether you may assign cards to it. */
+  canAssign: boolean;
+  /** Whether it has a card on this board. */
+  isAssigned: boolean;
+};
+
+export interface BoardAgentsResponseDtoOutput {
+  results: BoardAgentsResponseDtoOutputResultsItem[];
+}
+
 export interface AttachmentResponseDtoOutput {
   publicId: string;
   filename: string;
@@ -263,6 +605,51 @@ export type BoardDetailDtoOutputMembersItem = {
   user: BoardDetailDtoOutputMembersItemUser;
 };
 
+export type BoardDetailDtoOutputAgentsItemToolsItem = typeof BoardDetailDtoOutputAgentsItemToolsItem[keyof typeof BoardDetailDtoOutputAgentsItemToolsItem];
+
+
+export const BoardDetailDtoOutputAgentsItemToolsItem = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * "gone" was removed, or can no longer open this board.
+ */
+export type BoardDetailDtoOutputAgentsItemStatus = typeof BoardDetailDtoOutputAgentsItemStatus[keyof typeof BoardDetailDtoOutputAgentsItemStatus];
+
+
+export const BoardDetailDtoOutputAgentsItemStatus = {
+  active: 'active',
+  paused: 'paused',
+  gone: 'gone',
+} as const;
+
+export type BoardDetailDtoOutputAgentsItem = {
+  publicId: string;
+  /** @nullable */
+  name: string | null;
+  /** What it goes by when it has no name. */
+  tools: BoardDetailDtoOutputAgentsItemToolsItem[];
+  /** @nullable */
+  image: string | null;
+  /**
+     * Whose agent it is.
+     * @nullable
+     */
+  ownerName: string | null;
+  /** Whether it is yours. */
+  isOwn: boolean;
+  /** "gone" was removed, or can no longer open this board. */
+  status: BoardDetailDtoOutputAgentsItemStatus;
+  /** Whether you may assign cards to it. */
+  canAssign: boolean;
+  /** Whether it has a card on this board. */
+  isAssigned: boolean;
+};
+
 /**
  * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
  * @nullable
@@ -341,6 +728,8 @@ export type BoardDetailDtoOutputListsItemCardsItem = {
   labelPublicIds: string[];
   /** The card's members, found in the board's members. */
   memberPublicIds: string[];
+  /** The agents it is assigned to, found in the board's agents. */
+  agentPublicIds: string[];
   attachments: BoardDetailDtoOutputListsItemCardsItemAttachmentsItem[];
   checklists: BoardDetailDtoOutputListsItemCardsItemChecklistsItem[];
   comments: BoardDetailDtoOutputListsItemCardsItemCommentsItem[];
@@ -381,6 +770,8 @@ export interface BoardDetailDtoOutput {
   labels: BoardDetailDtoOutputLabelsItem[];
   /** Everyone assigned to a card in this response. */
   members: BoardDetailDtoOutputMembersItem[];
+  /** The agents you can see on this board: your own, those others let you assign, and any assigned to its cards. */
+  agents: BoardDetailDtoOutputAgentsItem[];
   lists: BoardDetailDtoOutputListsItem[];
   allLists: BoardDetailDtoOutputAllListsItem[];
 }
@@ -837,6 +1228,11 @@ export interface CreateCardDto {
      * @items.minLength 12
      */
   memberPublicIds: string[];
+  /**
+     * Public IDs of agents to assign, from the board's agents.
+     * @items.minLength 12
+     */
+  agentPublicIds?: string[];
   /** Add the card at the start or end of the list. */
   position: CreateCardDtoPosition;
   /**
@@ -941,6 +1337,53 @@ export type CardDetailDtoOutputMembersItem = {
   user: CardDetailDtoOutputMembersItemUser;
 };
 
+export type CardDetailDtoOutputAgentsItemToolsItem = typeof CardDetailDtoOutputAgentsItemToolsItem[keyof typeof CardDetailDtoOutputAgentsItemToolsItem];
+
+
+export const CardDetailDtoOutputAgentsItemToolsItem = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * "gone" was removed, or can no longer open this board.
+ */
+export type CardDetailDtoOutputAgentsItemStatus = typeof CardDetailDtoOutputAgentsItemStatus[keyof typeof CardDetailDtoOutputAgentsItemStatus];
+
+
+export const CardDetailDtoOutputAgentsItemStatus = {
+  active: 'active',
+  paused: 'paused',
+  gone: 'gone',
+} as const;
+
+export type CardDetailDtoOutputAgentsItem = {
+  publicId: string;
+  /** @nullable */
+  name: string | null;
+  /** What it goes by when it has no name. */
+  tools: CardDetailDtoOutputAgentsItemToolsItem[];
+  /** @nullable */
+  image: string | null;
+  /**
+     * Whose agent it is.
+     * @nullable
+     */
+  ownerName: string | null;
+  /** Whether it is yours. */
+  isOwn: boolean;
+  /** "gone" was removed, or can no longer open this board. */
+  status: CardDetailDtoOutputAgentsItemStatus;
+  /** Whether you may assign cards to it. */
+  canAssign: boolean;
+  /** Whether it has a card on this board. */
+  isAssigned: boolean;
+  /** @nullable */
+  assignedBy: string | null;
+};
+
 export interface CardDetailDtoOutput {
   publicId: string;
   title: string;
@@ -966,6 +1409,8 @@ export interface CardDetailDtoOutput {
   checklists: CardDetailDtoOutputChecklistsItem[];
   list: CardDetailDtoOutputList;
   members: CardDetailDtoOutputMembersItem[];
+  /** The agents this card is assigned to, next to its members. */
+  agents: CardDetailDtoOutputAgentsItem[];
 }
 
 export interface UpdateCardDto {
@@ -1146,6 +1591,50 @@ export type ActivitiesResponseDtoOutputResultsItemUser = {
   image: string | null;
 } | null;
 
+export type ActivitiesResponseDtoOutputResultsItemAgentTool = typeof ActivitiesResponseDtoOutputResultsItemAgentTool[keyof typeof ActivitiesResponseDtoOutputResultsItemAgentTool];
+
+
+export const ActivitiesResponseDtoOutputResultsItemAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * The agent that did this for the user, if one did.
+ * @nullable
+ */
+export type ActivitiesResponseDtoOutputResultsItemAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: ActivitiesResponseDtoOutputResultsItemAgentTool;
+} | null;
+
+export type ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem = typeof ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem[keyof typeof ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem];
+
+
+export const ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when the member added to or removed from the card was an agent.
+ * @nullable
+ */
+export type ActivitiesResponseDtoOutputResultsItemAssignedAgent = {
+  publicId: string;
+  /** @nullable */
+  name: string | null;
+  tools: ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem[];
+  /** @nullable */
+  ownerName: string | null;
+  isOwn: boolean;
+} | null;
+
 /**
  * @nullable
  */
@@ -1195,6 +1684,16 @@ export type ActivitiesResponseDtoOutputResultsItem = {
   member: ActivitiesResponseDtoOutputResultsItemMember;
   /** @nullable */
   user: ActivitiesResponseDtoOutputResultsItemUser;
+  /**
+     * The agent that did this for the user, if one did.
+     * @nullable
+     */
+  agent: ActivitiesResponseDtoOutputResultsItemAgent;
+  /**
+     * Set when the member added to or removed from the card was an agent.
+     * @nullable
+     */
+  assignedAgent: ActivitiesResponseDtoOutputResultsItemAssignedAgent;
   /** @nullable */
   attachment: ActivitiesResponseDtoOutputResultsItemAttachment;
   mergedLabels?: string[];
@@ -2209,6 +2708,11 @@ export interface ApiError {
   errors?: ApiErrorErrorsItem[];
 }
 
+export type GetAgentOrientationParams = {
+  /** A workspace's public ID, slug or name, to include its guide. */
+  workspace?: string;
+};
+
 export type GetBoardsParams = {
   type?: GetBoardsType;
   archived?: GetBoardsArchived;
@@ -2238,6 +2742,8 @@ export type GetBoardParams = {
   /** @items.minLength 12 */
   lists?: string[];
   dueDateFilters?: GetBoardDueDateFiltersItem[];
+  /** @items.minLength 12 */
+  agents?: string[];
   type?: GetBoardType;
   cardView?: GetBoardCardView;
 };
@@ -2449,6 +2955,1937 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   }
   return result;
 };
+
+export type getWorkspaceAgentGuideResponse200 = {
+  data: AgentGuideResponseDtoOutput
+  status: 200
+}
+
+export type getWorkspaceAgentGuideResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getWorkspaceAgentGuideResponseSuccess = (getWorkspaceAgentGuideResponse200) & {
+  headers: Headers;
+};
+export type getWorkspaceAgentGuideResponseError = (getWorkspaceAgentGuideResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetWorkspaceAgentGuideUrl = (workspacePublicId: string,) => {
+
+
+
+
+  return `/workspaces/${workspacePublicId}/agent-guide`
+}
+
+/**
+ * @summary Get a workspace's guide for agents
+ */
+export const getWorkspaceAgentGuide = async (workspacePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getWorkspaceAgentGuideResponseSuccess> => {
+
+  return customFetch<getWorkspaceAgentGuideResponseSuccess>(getGetWorkspaceAgentGuideUrl(workspacePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetWorkspaceAgentGuideQueryKey = (workspacePublicId: string,) => {
+    return [
+    `/workspaces/${workspacePublicId}/agent-guide`
+    ] as const;
+    }
+
+
+export const getGetWorkspaceAgentGuideQueryOptions = <TData = Awaited<ReturnType<typeof getWorkspaceAgentGuide>>, TError = ApiError>(workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkspaceAgentGuide>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetWorkspaceAgentGuideQueryKey(workspacePublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getWorkspaceAgentGuide>>> = ({ signal }) => getWorkspaceAgentGuide(workspacePublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: workspacePublicId !== null && workspacePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWorkspaceAgentGuide>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetWorkspaceAgentGuideQueryResult = NonNullable<Awaited<ReturnType<typeof getWorkspaceAgentGuide>>>
+export type GetWorkspaceAgentGuideQueryError = ApiError
+
+
+/** @summary Get a workspace's guide for agents */
+export function useGetWorkspaceAgentGuide<TData = Awaited<ReturnType<typeof getWorkspaceAgentGuide>>, TError = ApiError>(
+ workspacePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkspaceAgentGuide>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getWorkspaceAgentGuide>>,
+          TError,
+          Awaited<ReturnType<typeof getWorkspaceAgentGuide>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a workspace's guide for agents */
+export function useGetWorkspaceAgentGuide<TData = Awaited<ReturnType<typeof getWorkspaceAgentGuide>>, TError = ApiError>(
+ workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkspaceAgentGuide>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getWorkspaceAgentGuide>>,
+          TError,
+          Awaited<ReturnType<typeof getWorkspaceAgentGuide>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a workspace's guide for agents */
+export function useGetWorkspaceAgentGuide<TData = Awaited<ReturnType<typeof getWorkspaceAgentGuide>>, TError = ApiError>(
+ workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkspaceAgentGuide>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a workspace's guide for agents */
+export function useGetWorkspaceAgentGuide<TData = Awaited<ReturnType<typeof getWorkspaceAgentGuide>>, TError = ApiError>(
+ workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkspaceAgentGuide>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetWorkspaceAgentGuideQueryOptions(workspacePublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type saveWorkspaceAgentGuideResponse200 = {
+  data: AgentGuideResponseDtoOutput
+  status: 200
+}
+
+export type saveWorkspaceAgentGuideResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type saveWorkspaceAgentGuideResponseSuccess = (saveWorkspaceAgentGuideResponse200) & {
+  headers: Headers;
+};
+export type saveWorkspaceAgentGuideResponseError = (saveWorkspaceAgentGuideResponseDefault) & {
+  headers: Headers;
+};
+
+export const getSaveWorkspaceAgentGuideUrl = (workspacePublicId: string,) => {
+
+
+
+
+  return `/workspaces/${workspacePublicId}/agent-guide`
+}
+
+/**
+ * @summary Save a workspace's guide for agents
+ */
+export const saveWorkspaceAgentGuide = async (workspacePublicId: string,
+    saveAgentGuideDto: SaveAgentGuideDto, options?: Parameters<typeof customFetch>[1]): Promise<saveWorkspaceAgentGuideResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<saveWorkspaceAgentGuideResponseSuccess>(getSaveWorkspaceAgentGuideUrl(workspacePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(saveAgentGuideDto)
+  }
+);}
+
+
+
+
+
+export const getSaveWorkspaceAgentGuideMutationKey = () => ['saveWorkspaceAgentGuide'] as const;
+
+export const getSaveWorkspaceAgentGuideMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveWorkspaceAgentGuide>>, TError,SaveWorkspaceAgentGuideMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof saveWorkspaceAgentGuide>>, TError,SaveWorkspaceAgentGuideMutationVariables, TContext> => {
+
+const mutationKey = getSaveWorkspaceAgentGuideMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof saveWorkspaceAgentGuide>>, SaveWorkspaceAgentGuideMutationVariables> = (props) => {
+          const {workspacePublicId,data} = props ?? {};
+
+          return  saveWorkspaceAgentGuide(workspacePublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SaveWorkspaceAgentGuideMutationResult = NonNullable<Awaited<ReturnType<typeof saveWorkspaceAgentGuide>>>
+    export type SaveWorkspaceAgentGuideMutationBody = SaveAgentGuideDto
+    export type SaveWorkspaceAgentGuideMutationError = ApiError
+    export type SaveWorkspaceAgentGuideMutationVariables = {workspacePublicId: string;data: SaveAgentGuideDto}
+
+    /** @summary Save a workspace's guide for agents */
+export const useSaveWorkspaceAgentGuide = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveWorkspaceAgentGuide>>, TError,SaveWorkspaceAgentGuideMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof saveWorkspaceAgentGuide>>,
+        TError,
+        SaveWorkspaceAgentGuideMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSaveWorkspaceAgentGuideMutationOptions(options), queryClient);
+    }
+
+export type getAgentOrientationResponse200 = {
+  data: AgentOrientationResponseDtoOutput
+  status: 200
+}
+
+export type getAgentOrientationResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getAgentOrientationResponseSuccess = (getAgentOrientationResponse200) & {
+  headers: Headers;
+};
+export type getAgentOrientationResponseError = (getAgentOrientationResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetAgentOrientationUrl = (params?: GetAgentOrientationParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/agents/orientation?${stringifiedParams}` : `/agents/orientation`
+}
+
+/**
+ * @summary What an agent should read before working a board
+ */
+export const getAgentOrientation = async (params?: GetAgentOrientationParams, options?: Parameters<typeof customFetch>[1]): Promise<getAgentOrientationResponseSuccess> => {
+
+  return customFetch<getAgentOrientationResponseSuccess>(getGetAgentOrientationUrl(params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAgentOrientationQueryKey = (params?: GetAgentOrientationParams,) => {
+    return [
+    `/agents/orientation`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetAgentOrientationQueryOptions = <TData = Awaited<ReturnType<typeof getAgentOrientation>>, TError = ApiError>(params?: GetAgentOrientationParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAgentOrientation>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAgentOrientationQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAgentOrientation>>> = ({ signal }) => getAgentOrientation(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAgentOrientation>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetAgentOrientationQueryResult = NonNullable<Awaited<ReturnType<typeof getAgentOrientation>>>
+export type GetAgentOrientationQueryError = ApiError
+
+
+/** @summary What an agent should read before working a board */
+export function useGetAgentOrientation<TData = Awaited<ReturnType<typeof getAgentOrientation>>, TError = ApiError>(
+ params: undefined |  GetAgentOrientationParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAgentOrientation>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAgentOrientation>>,
+          TError,
+          Awaited<ReturnType<typeof getAgentOrientation>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary What an agent should read before working a board */
+export function useGetAgentOrientation<TData = Awaited<ReturnType<typeof getAgentOrientation>>, TError = ApiError>(
+ params?: GetAgentOrientationParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAgentOrientation>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAgentOrientation>>,
+          TError,
+          Awaited<ReturnType<typeof getAgentOrientation>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary What an agent should read before working a board */
+export function useGetAgentOrientation<TData = Awaited<ReturnType<typeof getAgentOrientation>>, TError = ApiError>(
+ params?: GetAgentOrientationParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAgentOrientation>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary What an agent should read before working a board */
+export function useGetAgentOrientation<TData = Awaited<ReturnType<typeof getAgentOrientation>>, TError = ApiError>(
+ params?: GetAgentOrientationParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAgentOrientation>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetAgentOrientationQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getMyAgentInstructionsResponse200 = {
+  data: AgentGuideResponseDtoOutput
+  status: 200
+}
+
+export type getMyAgentInstructionsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getMyAgentInstructionsResponseSuccess = (getMyAgentInstructionsResponse200) & {
+  headers: Headers;
+};
+export type getMyAgentInstructionsResponseError = (getMyAgentInstructionsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetMyAgentInstructionsUrl = () => {
+
+
+
+
+  return `/agents/instructions`
+}
+
+/**
+ * @summary Get your own instructions for your agents
+ */
+export const getMyAgentInstructions = async ( options?: Parameters<typeof customFetch>[1]): Promise<getMyAgentInstructionsResponseSuccess> => {
+
+  return customFetch<getMyAgentInstructionsResponseSuccess>(getGetMyAgentInstructionsUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyAgentInstructionsQueryKey = () => {
+    return [
+    `/agents/instructions`
+    ] as const;
+    }
+
+
+export const getGetMyAgentInstructionsQueryOptions = <TData = Awaited<ReturnType<typeof getMyAgentInstructions>>, TError = ApiError>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAgentInstructions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyAgentInstructionsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyAgentInstructions>>> = ({ signal }) => getMyAgentInstructions({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyAgentInstructions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetMyAgentInstructionsQueryResult = NonNullable<Awaited<ReturnType<typeof getMyAgentInstructions>>>
+export type GetMyAgentInstructionsQueryError = ApiError
+
+
+/** @summary Get your own instructions for your agents */
+export function useGetMyAgentInstructions<TData = Awaited<ReturnType<typeof getMyAgentInstructions>>, TError = ApiError>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAgentInstructions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyAgentInstructions>>,
+          TError,
+          Awaited<ReturnType<typeof getMyAgentInstructions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get your own instructions for your agents */
+export function useGetMyAgentInstructions<TData = Awaited<ReturnType<typeof getMyAgentInstructions>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAgentInstructions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyAgentInstructions>>,
+          TError,
+          Awaited<ReturnType<typeof getMyAgentInstructions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get your own instructions for your agents */
+export function useGetMyAgentInstructions<TData = Awaited<ReturnType<typeof getMyAgentInstructions>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAgentInstructions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get your own instructions for your agents */
+export function useGetMyAgentInstructions<TData = Awaited<ReturnType<typeof getMyAgentInstructions>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyAgentInstructions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetMyAgentInstructionsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type saveMyAgentInstructionsResponse200 = {
+  data: AgentGuideResponseDtoOutput
+  status: 200
+}
+
+export type saveMyAgentInstructionsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type saveMyAgentInstructionsResponseSuccess = (saveMyAgentInstructionsResponse200) & {
+  headers: Headers;
+};
+export type saveMyAgentInstructionsResponseError = (saveMyAgentInstructionsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getSaveMyAgentInstructionsUrl = () => {
+
+
+
+
+  return `/agents/instructions`
+}
+
+/**
+ * @summary Save your own instructions for your agents
+ */
+export const saveMyAgentInstructions = async (saveAgentGuideDto: SaveAgentGuideDto, options?: Parameters<typeof customFetch>[1]): Promise<saveMyAgentInstructionsResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<saveMyAgentInstructionsResponseSuccess>(getSaveMyAgentInstructionsUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(saveAgentGuideDto)
+  }
+);}
+
+
+
+
+
+export const getSaveMyAgentInstructionsMutationKey = () => ['saveMyAgentInstructions'] as const;
+
+export const getSaveMyAgentInstructionsMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveMyAgentInstructions>>, TError,SaveMyAgentInstructionsMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof saveMyAgentInstructions>>, TError,SaveMyAgentInstructionsMutationVariables, TContext> => {
+
+const mutationKey = getSaveMyAgentInstructionsMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof saveMyAgentInstructions>>, SaveMyAgentInstructionsMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  saveMyAgentInstructions(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SaveMyAgentInstructionsMutationResult = NonNullable<Awaited<ReturnType<typeof saveMyAgentInstructions>>>
+    export type SaveMyAgentInstructionsMutationBody = SaveAgentGuideDto
+    export type SaveMyAgentInstructionsMutationError = ApiError
+    export type SaveMyAgentInstructionsMutationVariables = {data: SaveAgentGuideDto}
+
+    /** @summary Save your own instructions for your agents */
+export const useSaveMyAgentInstructions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveMyAgentInstructions>>, TError,SaveMyAgentInstructionsMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof saveMyAgentInstructions>>,
+        TError,
+        SaveMyAgentInstructionsMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSaveMyAgentInstructionsMutationOptions(options), queryClient);
+    }
+
+export type getAgentsResponse200 = {
+  data: AgentResponseDtoOutput[]
+  status: 200
+}
+
+export type getAgentsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getAgentsResponseSuccess = (getAgentsResponse200) & {
+  headers: Headers;
+};
+export type getAgentsResponseError = (getAgentsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetAgentsUrl = () => {
+
+
+
+
+  return `/agents`
+}
+
+/**
+ * @summary Get your agents
+ */
+export const getAgents = async ( options?: Parameters<typeof customFetch>[1]): Promise<getAgentsResponseSuccess> => {
+
+  return customFetch<getAgentsResponseSuccess>(getGetAgentsUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAgentsQueryKey = () => {
+    return [
+    `/agents`
+    ] as const;
+    }
+
+
+export const getGetAgentsQueryOptions = <TData = Awaited<ReturnType<typeof getAgents>>, TError = ApiError>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAgents>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAgentsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAgents>>> = ({ signal }) => getAgents({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAgents>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetAgentsQueryResult = NonNullable<Awaited<ReturnType<typeof getAgents>>>
+export type GetAgentsQueryError = ApiError
+
+
+/** @summary Get your agents */
+export function useGetAgents<TData = Awaited<ReturnType<typeof getAgents>>, TError = ApiError>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAgents>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAgents>>,
+          TError,
+          Awaited<ReturnType<typeof getAgents>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get your agents */
+export function useGetAgents<TData = Awaited<ReturnType<typeof getAgents>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAgents>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAgents>>,
+          TError,
+          Awaited<ReturnType<typeof getAgents>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get your agents */
+export function useGetAgents<TData = Awaited<ReturnType<typeof getAgents>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAgents>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get your agents */
+export function useGetAgents<TData = Awaited<ReturnType<typeof getAgents>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAgents>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetAgentsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type createAgentResponse201 = {
+  data: AgentSetupResponseDtoOutput
+  status: 201
+}
+
+export type createAgentResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type createAgentResponseSuccess = (createAgentResponse201) & {
+  headers: Headers;
+};
+export type createAgentResponseError = (createAgentResponseDefault) & {
+  headers: Headers;
+};
+
+export const getCreateAgentUrl = () => {
+
+
+
+
+  return `/agents`
+}
+
+/**
+ * @summary Add an agent, with a setup code for its first tool
+ */
+export const createAgent = async (createAgentDto: CreateAgentDto, options?: Parameters<typeof customFetch>[1]): Promise<createAgentResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<createAgentResponseSuccess>(getCreateAgentUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(createAgentDto)
+  }
+);}
+
+
+
+
+
+export const getCreateAgentMutationKey = () => ['createAgent'] as const;
+
+export const getCreateAgentMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAgent>>, TError,CreateAgentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createAgent>>, TError,CreateAgentMutationVariables, TContext> => {
+
+const mutationKey = getCreateAgentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createAgent>>, CreateAgentMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createAgent(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateAgentMutationResult = NonNullable<Awaited<ReturnType<typeof createAgent>>>
+    export type CreateAgentMutationBody = CreateAgentDto
+    export type CreateAgentMutationError = ApiError
+    export type CreateAgentMutationVariables = {data: CreateAgentDto}
+
+    /** @summary Add an agent, with a setup code for its first tool */
+export const useCreateAgent = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createAgent>>, TError,CreateAgentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createAgent>>,
+        TError,
+        CreateAgentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateAgentMutationOptions(options), queryClient);
+    }
+
+export type getAssignedCardsResponse200 = {
+  data: AssignedCardsResponseDtoOutput
+  status: 200
+}
+
+export type getAssignedCardsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getAssignedCardsResponseSuccess = (getAssignedCardsResponse200) & {
+  headers: Headers;
+};
+export type getAssignedCardsResponseError = (getAssignedCardsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetAssignedCardsUrl = () => {
+
+
+
+
+  return `/agents/assigned-cards`
+}
+
+/**
+ * @summary Get the cards assigned to the agent whose key this is
+ */
+export const getAssignedCards = async ( options?: Parameters<typeof customFetch>[1]): Promise<getAssignedCardsResponseSuccess> => {
+
+  return customFetch<getAssignedCardsResponseSuccess>(getGetAssignedCardsUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAssignedCardsQueryKey = () => {
+    return [
+    `/agents/assigned-cards`
+    ] as const;
+    }
+
+
+export const getGetAssignedCardsQueryOptions = <TData = Awaited<ReturnType<typeof getAssignedCards>>, TError = ApiError>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssignedCards>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAssignedCardsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAssignedCards>>> = ({ signal }) => getAssignedCards({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAssignedCards>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetAssignedCardsQueryResult = NonNullable<Awaited<ReturnType<typeof getAssignedCards>>>
+export type GetAssignedCardsQueryError = ApiError
+
+
+/** @summary Get the cards assigned to the agent whose key this is */
+export function useGetAssignedCards<TData = Awaited<ReturnType<typeof getAssignedCards>>, TError = ApiError>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssignedCards>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAssignedCards>>,
+          TError,
+          Awaited<ReturnType<typeof getAssignedCards>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get the cards assigned to the agent whose key this is */
+export function useGetAssignedCards<TData = Awaited<ReturnType<typeof getAssignedCards>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssignedCards>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAssignedCards>>,
+          TError,
+          Awaited<ReturnType<typeof getAssignedCards>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get the cards assigned to the agent whose key this is */
+export function useGetAssignedCards<TData = Awaited<ReturnType<typeof getAssignedCards>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssignedCards>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get the cards assigned to the agent whose key this is */
+export function useGetAssignedCards<TData = Awaited<ReturnType<typeof getAssignedCards>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAssignedCards>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetAssignedCardsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type updateAgentResponse200 = {
+  data: SuccessResponseDtoOutput
+  status: 200
+}
+
+export type updateAgentResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type updateAgentResponseSuccess = (updateAgentResponse200) & {
+  headers: Headers;
+};
+export type updateAgentResponseError = (updateAgentResponseDefault) & {
+  headers: Headers;
+};
+
+export const getUpdateAgentUrl = (agentPublicId: string,) => {
+
+
+
+
+  return `/agents/${agentPublicId}`
+}
+
+/**
+ * @summary Change what an agent can reach and do
+ */
+export const updateAgent = async (agentPublicId: string,
+    updateAgentDto: UpdateAgentDto, options?: Parameters<typeof customFetch>[1]): Promise<updateAgentResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<updateAgentResponseSuccess>(getUpdateAgentUrl(agentPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(updateAgentDto)
+  }
+);}
+
+
+
+
+
+export const getUpdateAgentMutationKey = () => ['updateAgent'] as const;
+
+export const getUpdateAgentMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAgent>>, TError,UpdateAgentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateAgent>>, TError,UpdateAgentMutationVariables, TContext> => {
+
+const mutationKey = getUpdateAgentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateAgent>>, UpdateAgentMutationVariables> = (props) => {
+          const {agentPublicId,data} = props ?? {};
+
+          return  updateAgent(agentPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateAgentMutationResult = NonNullable<Awaited<ReturnType<typeof updateAgent>>>
+    export type UpdateAgentMutationBody = UpdateAgentDto
+    export type UpdateAgentMutationError = ApiError
+    export type UpdateAgentMutationVariables = {agentPublicId: string;data: UpdateAgentDto}
+
+    /** @summary Change what an agent can reach and do */
+export const useUpdateAgent = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAgent>>, TError,UpdateAgentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateAgent>>,
+        TError,
+        UpdateAgentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateAgentMutationOptions(options), queryClient);
+    }
+
+export type deleteAgentResponse200 = {
+  data: SuccessResponseDtoOutput
+  status: 200
+}
+
+export type deleteAgentResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type deleteAgentResponseSuccess = (deleteAgentResponse200) & {
+  headers: Headers;
+};
+export type deleteAgentResponseError = (deleteAgentResponseDefault) & {
+  headers: Headers;
+};
+
+export const getDeleteAgentUrl = (agentPublicId: string,) => {
+
+
+
+
+  return `/agents/${agentPublicId}`
+}
+
+/**
+ * @summary Remove an agent and end its keys
+ */
+export const deleteAgent = async (agentPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<deleteAgentResponseSuccess> => {
+
+  return customFetch<deleteAgentResponseSuccess>(getDeleteAgentUrl(agentPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteAgentMutationKey = () => ['deleteAgent'] as const;
+
+export const getDeleteAgentMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteAgent>>, TError,DeleteAgentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteAgent>>, TError,DeleteAgentMutationVariables, TContext> => {
+
+const mutationKey = getDeleteAgentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteAgent>>, DeleteAgentMutationVariables> = (props) => {
+          const {agentPublicId} = props ?? {};
+
+          return  deleteAgent(agentPublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteAgentMutationResult = NonNullable<Awaited<ReturnType<typeof deleteAgent>>>
+
+    export type DeleteAgentMutationError = ApiError
+    export type DeleteAgentMutationVariables = {agentPublicId: string}
+
+    /** @summary Remove an agent and end its keys */
+export const useDeleteAgent = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteAgent>>, TError,DeleteAgentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deleteAgent>>,
+        TError,
+        DeleteAgentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeleteAgentMutationOptions(options), queryClient);
+    }
+
+export type pauseAgentResponse200 = {
+  data: SuccessResponseDtoOutput
+  status: 200
+}
+
+export type pauseAgentResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type pauseAgentResponseSuccess = (pauseAgentResponse200) & {
+  headers: Headers;
+};
+export type pauseAgentResponseError = (pauseAgentResponseDefault) & {
+  headers: Headers;
+};
+
+export const getPauseAgentUrl = (agentPublicId: string,) => {
+
+
+
+
+  return `/agents/${agentPublicId}/pause`
+}
+
+/**
+ * @summary Pause or resume an agent
+ */
+export const pauseAgent = async (agentPublicId: string,
+    pauseAgentDto: PauseAgentDto, options?: Parameters<typeof customFetch>[1]): Promise<pauseAgentResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<pauseAgentResponseSuccess>(getPauseAgentUrl(agentPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(pauseAgentDto)
+  }
+);}
+
+
+
+
+
+export const getPauseAgentMutationKey = () => ['pauseAgent'] as const;
+
+export const getPauseAgentMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof pauseAgent>>, TError,PauseAgentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof pauseAgent>>, TError,PauseAgentMutationVariables, TContext> => {
+
+const mutationKey = getPauseAgentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof pauseAgent>>, PauseAgentMutationVariables> = (props) => {
+          const {agentPublicId,data} = props ?? {};
+
+          return  pauseAgent(agentPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PauseAgentMutationResult = NonNullable<Awaited<ReturnType<typeof pauseAgent>>>
+    export type PauseAgentMutationBody = PauseAgentDto
+    export type PauseAgentMutationError = ApiError
+    export type PauseAgentMutationVariables = {agentPublicId: string;data: PauseAgentDto}
+
+    /** @summary Pause or resume an agent */
+export const usePauseAgent = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof pauseAgent>>, TError,PauseAgentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof pauseAgent>>,
+        TError,
+        PauseAgentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPauseAgentMutationOptions(options), queryClient);
+    }
+
+export type uploadAgentPhotoResponse200 = {
+  data: SuccessResponseDtoOutput
+  status: 200
+}
+
+export type uploadAgentPhotoResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type uploadAgentPhotoResponseSuccess = (uploadAgentPhotoResponse200) & {
+  headers: Headers;
+};
+export type uploadAgentPhotoResponseError = (uploadAgentPhotoResponseDefault) & {
+  headers: Headers;
+};
+
+export const getUploadAgentPhotoUrl = (agentPublicId: string,) => {
+
+
+
+
+  return `/agents/${agentPublicId}/photo`
+}
+
+/**
+ * @summary Upload an agent's photo
+ */
+export const uploadAgentPhoto = async (agentPublicId: string,
+    uploadAgentPhotoBody: Blob, options?: Parameters<typeof customFetch>[1]): Promise<uploadAgentPhotoResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<uploadAgentPhotoResponseSuccess>(getUploadAgentPhotoUrl(agentPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/octet-stream', ...getHeaders(options?.headers) },
+    body: uploadAgentPhotoBody
+  }
+);}
+
+
+
+
+
+export const getUploadAgentPhotoMutationKey = () => ['uploadAgentPhoto'] as const;
+
+export const getUploadAgentPhotoMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof uploadAgentPhoto>>, TError,UploadAgentPhotoMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof uploadAgentPhoto>>, TError,UploadAgentPhotoMutationVariables, TContext> => {
+
+const mutationKey = getUploadAgentPhotoMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof uploadAgentPhoto>>, UploadAgentPhotoMutationVariables> = (props) => {
+          const {agentPublicId,data} = props ?? {};
+
+          return  uploadAgentPhoto(agentPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UploadAgentPhotoMutationResult = NonNullable<Awaited<ReturnType<typeof uploadAgentPhoto>>>
+    export type UploadAgentPhotoMutationBody = Blob
+    export type UploadAgentPhotoMutationError = ApiError
+    export type UploadAgentPhotoMutationVariables = {agentPublicId: string;data: Blob}
+
+    /** @summary Upload an agent's photo */
+export const useUploadAgentPhoto = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof uploadAgentPhoto>>, TError,UploadAgentPhotoMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof uploadAgentPhoto>>,
+        TError,
+        UploadAgentPhotoMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUploadAgentPhotoMutationOptions(options), queryClient);
+    }
+
+export type removeAgentPhotoResponse200 = {
+  data: SuccessResponseDtoOutput
+  status: 200
+}
+
+export type removeAgentPhotoResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type removeAgentPhotoResponseSuccess = (removeAgentPhotoResponse200) & {
+  headers: Headers;
+};
+export type removeAgentPhotoResponseError = (removeAgentPhotoResponseDefault) & {
+  headers: Headers;
+};
+
+export const getRemoveAgentPhotoUrl = (agentPublicId: string,) => {
+
+
+
+
+  return `/agents/${agentPublicId}/photo`
+}
+
+/**
+ * @summary Remove an agent's photo
+ */
+export const removeAgentPhoto = async (agentPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<removeAgentPhotoResponseSuccess> => {
+
+  return customFetch<removeAgentPhotoResponseSuccess>(getRemoveAgentPhotoUrl(agentPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getRemoveAgentPhotoMutationKey = () => ['removeAgentPhoto'] as const;
+
+export const getRemoveAgentPhotoMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeAgentPhoto>>, TError,RemoveAgentPhotoMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof removeAgentPhoto>>, TError,RemoveAgentPhotoMutationVariables, TContext> => {
+
+const mutationKey = getRemoveAgentPhotoMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof removeAgentPhoto>>, RemoveAgentPhotoMutationVariables> = (props) => {
+          const {agentPublicId} = props ?? {};
+
+          return  removeAgentPhoto(agentPublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RemoveAgentPhotoMutationResult = NonNullable<Awaited<ReturnType<typeof removeAgentPhoto>>>
+
+    export type RemoveAgentPhotoMutationError = ApiError
+    export type RemoveAgentPhotoMutationVariables = {agentPublicId: string}
+
+    /** @summary Remove an agent's photo */
+export const useRemoveAgentPhoto = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeAgentPhoto>>, TError,RemoveAgentPhotoMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof removeAgentPhoto>>,
+        TError,
+        RemoveAgentPhotoMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRemoveAgentPhotoMutationOptions(options), queryClient);
+    }
+
+export type connectAgentToolResponse201 = {
+  data: AgentSetupResponseDtoOutput
+  status: 201
+}
+
+export type connectAgentToolResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type connectAgentToolResponseSuccess = (connectAgentToolResponse201) & {
+  headers: Headers;
+};
+export type connectAgentToolResponseError = (connectAgentToolResponseDefault) & {
+  headers: Headers;
+};
+
+export const getConnectAgentToolUrl = (agentPublicId: string,) => {
+
+
+
+
+  return `/agents/${agentPublicId}/connections`
+}
+
+/**
+ * @summary Connect another tool to an agent
+ */
+export const connectAgentTool = async (agentPublicId: string,
+    connectAgentToolDto: ConnectAgentToolDto, options?: Parameters<typeof customFetch>[1]): Promise<connectAgentToolResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<connectAgentToolResponseSuccess>(getConnectAgentToolUrl(agentPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(connectAgentToolDto)
+  }
+);}
+
+
+
+
+
+export const getConnectAgentToolMutationKey = () => ['connectAgentTool'] as const;
+
+export const getConnectAgentToolMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof connectAgentTool>>, TError,ConnectAgentToolMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof connectAgentTool>>, TError,ConnectAgentToolMutationVariables, TContext> => {
+
+const mutationKey = getConnectAgentToolMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof connectAgentTool>>, ConnectAgentToolMutationVariables> = (props) => {
+          const {agentPublicId,data} = props ?? {};
+
+          return  connectAgentTool(agentPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ConnectAgentToolMutationResult = NonNullable<Awaited<ReturnType<typeof connectAgentTool>>>
+    export type ConnectAgentToolMutationBody = ConnectAgentToolDto
+    export type ConnectAgentToolMutationError = ApiError
+    export type ConnectAgentToolMutationVariables = {agentPublicId: string;data: ConnectAgentToolDto}
+
+    /** @summary Connect another tool to an agent */
+export const useConnectAgentTool = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof connectAgentTool>>, TError,ConnectAgentToolMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof connectAgentTool>>,
+        TError,
+        ConnectAgentToolMutationVariables,
+        TContext
+      > => {
+      return useMutation(getConnectAgentToolMutationOptions(options), queryClient);
+    }
+
+export type renewAgentSetupResponse200 = {
+  data: AgentSetupResponseDtoOutput
+  status: 200
+}
+
+export type renewAgentSetupResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type renewAgentSetupResponseSuccess = (renewAgentSetupResponse200) & {
+  headers: Headers;
+};
+export type renewAgentSetupResponseError = (renewAgentSetupResponseDefault) & {
+  headers: Headers;
+};
+
+export const getRenewAgentSetupUrl = (connectionPublicId: string,) => {
+
+
+
+
+  return `/agent-connections/${connectionPublicId}/setup`
+}
+
+/**
+ * @summary Get a new setup code for a connected tool
+ */
+export const renewAgentSetup = async (connectionPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<renewAgentSetupResponseSuccess> => {
+
+  return customFetch<renewAgentSetupResponseSuccess>(getRenewAgentSetupUrl(connectionPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getRenewAgentSetupMutationKey = () => ['renewAgentSetup'] as const;
+
+export const getRenewAgentSetupMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof renewAgentSetup>>, TError,RenewAgentSetupMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof renewAgentSetup>>, TError,RenewAgentSetupMutationVariables, TContext> => {
+
+const mutationKey = getRenewAgentSetupMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof renewAgentSetup>>, RenewAgentSetupMutationVariables> = (props) => {
+          const {connectionPublicId} = props ?? {};
+
+          return  renewAgentSetup(connectionPublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RenewAgentSetupMutationResult = NonNullable<Awaited<ReturnType<typeof renewAgentSetup>>>
+
+    export type RenewAgentSetupMutationError = ApiError
+    export type RenewAgentSetupMutationVariables = {connectionPublicId: string}
+
+    /** @summary Get a new setup code for a connected tool */
+export const useRenewAgentSetup = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof renewAgentSetup>>, TError,RenewAgentSetupMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof renewAgentSetup>>,
+        TError,
+        RenewAgentSetupMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRenewAgentSetupMutationOptions(options), queryClient);
+    }
+
+export type disconnectAgentToolResponse200 = {
+  data: SuccessResponseDtoOutput
+  status: 200
+}
+
+export type disconnectAgentToolResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type disconnectAgentToolResponseSuccess = (disconnectAgentToolResponse200) & {
+  headers: Headers;
+};
+export type disconnectAgentToolResponseError = (disconnectAgentToolResponseDefault) & {
+  headers: Headers;
+};
+
+export const getDisconnectAgentToolUrl = (connectionPublicId: string,) => {
+
+
+
+
+  return `/agent-connections/${connectionPublicId}`
+}
+
+/**
+ * @summary Disconnect one tool and end its key
+ */
+export const disconnectAgentTool = async (connectionPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<disconnectAgentToolResponseSuccess> => {
+
+  return customFetch<disconnectAgentToolResponseSuccess>(getDisconnectAgentToolUrl(connectionPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDisconnectAgentToolMutationKey = () => ['disconnectAgentTool'] as const;
+
+export const getDisconnectAgentToolMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof disconnectAgentTool>>, TError,DisconnectAgentToolMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof disconnectAgentTool>>, TError,DisconnectAgentToolMutationVariables, TContext> => {
+
+const mutationKey = getDisconnectAgentToolMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof disconnectAgentTool>>, DisconnectAgentToolMutationVariables> = (props) => {
+          const {connectionPublicId} = props ?? {};
+
+          return  disconnectAgentTool(connectionPublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DisconnectAgentToolMutationResult = NonNullable<Awaited<ReturnType<typeof disconnectAgentTool>>>
+
+    export type DisconnectAgentToolMutationError = ApiError
+    export type DisconnectAgentToolMutationVariables = {connectionPublicId: string}
+
+    /** @summary Disconnect one tool and end its key */
+export const useDisconnectAgentTool = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof disconnectAgentTool>>, TError,DisconnectAgentToolMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof disconnectAgentTool>>,
+        TError,
+        DisconnectAgentToolMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDisconnectAgentToolMutationOptions(options), queryClient);
+    }
+
+export type finishAgentSetupResponse200 = {
+  data: FinishAgentSetupResponseDtoOutput
+  status: 200
+}
+
+export type finishAgentSetupResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type finishAgentSetupResponseSuccess = (finishAgentSetupResponse200) & {
+  headers: Headers;
+};
+export type finishAgentSetupResponseError = (finishAgentSetupResponseDefault) & {
+  headers: Headers;
+};
+
+export const getFinishAgentSetupUrl = () => {
+
+
+
+
+  return `/agent-setup`
+}
+
+/**
+ * @summary Swap a one-time setup code for an agent's key
+ */
+export const finishAgentSetup = async (finishAgentSetupDto: FinishAgentSetupDto, options?: Parameters<typeof customFetch>[1]): Promise<finishAgentSetupResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<finishAgentSetupResponseSuccess>(getFinishAgentSetupUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(finishAgentSetupDto)
+  }
+);}
+
+
+
+
+
+export const getFinishAgentSetupMutationKey = () => ['finishAgentSetup'] as const;
+
+export const getFinishAgentSetupMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof finishAgentSetup>>, TError,FinishAgentSetupMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof finishAgentSetup>>, TError,FinishAgentSetupMutationVariables, TContext> => {
+
+const mutationKey = getFinishAgentSetupMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof finishAgentSetup>>, FinishAgentSetupMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  finishAgentSetup(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type FinishAgentSetupMutationResult = NonNullable<Awaited<ReturnType<typeof finishAgentSetup>>>
+    export type FinishAgentSetupMutationBody = FinishAgentSetupDto
+    export type FinishAgentSetupMutationError = ApiError
+    export type FinishAgentSetupMutationVariables = {data: FinishAgentSetupDto}
+
+    /** @summary Swap a one-time setup code for an agent's key */
+export const useFinishAgentSetup = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof finishAgentSetup>>, TError,FinishAgentSetupMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof finishAgentSetup>>,
+        TError,
+        FinishAgentSetupMutationVariables,
+        TContext
+      > => {
+      return useMutation(getFinishAgentSetupMutationOptions(options), queryClient);
+    }
+
+export type getBoardAgentsResponse200 = {
+  data: BoardAgentsResponseDtoOutput
+  status: 200
+}
+
+export type getBoardAgentsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getBoardAgentsResponseSuccess = (getBoardAgentsResponse200) & {
+  headers: Headers;
+};
+export type getBoardAgentsResponseError = (getBoardAgentsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetBoardAgentsUrl = (boardPublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/agents`
+}
+
+/**
+ * Your own, those others let you assign, and any already assigned to a card on the board.
+ * @summary Get the agents you can see on a board
+ */
+export const getBoardAgents = async (boardPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getBoardAgentsResponseSuccess> => {
+
+  return customFetch<getBoardAgentsResponseSuccess>(getGetBoardAgentsUrl(boardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetBoardAgentsQueryKey = (boardPublicId: string,) => {
+    return [
+    `/boards/${boardPublicId}/agents`
+    ] as const;
+    }
+
+
+export const getGetBoardAgentsQueryOptions = <TData = Awaited<ReturnType<typeof getBoardAgents>>, TError = ApiError>(boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardAgents>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetBoardAgentsQueryKey(boardPublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getBoardAgents>>> = ({ signal }) => getBoardAgents(boardPublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: boardPublicId !== null && boardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getBoardAgents>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetBoardAgentsQueryResult = NonNullable<Awaited<ReturnType<typeof getBoardAgents>>>
+export type GetBoardAgentsQueryError = ApiError
+
+
+/**
+ * Your own, those others let you assign, and any already assigned to a card on the board.
+ * @summary Get the agents you can see on a board
+ */
+export function useGetBoardAgents<TData = Awaited<ReturnType<typeof getBoardAgents>>, TError = ApiError>(
+ boardPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardAgents>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBoardAgents>>,
+          TError,
+          Awaited<ReturnType<typeof getBoardAgents>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Your own, those others let you assign, and any already assigned to a card on the board.
+ * @summary Get the agents you can see on a board
+ */
+export function useGetBoardAgents<TData = Awaited<ReturnType<typeof getBoardAgents>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardAgents>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBoardAgents>>,
+          TError,
+          Awaited<ReturnType<typeof getBoardAgents>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Your own, those others let you assign, and any already assigned to a card on the board.
+ * @summary Get the agents you can see on a board
+ */
+export function useGetBoardAgents<TData = Awaited<ReturnType<typeof getBoardAgents>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardAgents>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Your own, those others let you assign, and any already assigned to a card on the board.
+ * @summary Get the agents you can see on a board
+ */
+export function useGetBoardAgents<TData = Awaited<ReturnType<typeof getBoardAgents>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardAgents>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetBoardAgentsQueryOptions(boardPublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 
 export type uploadAttachmentResponse201 = {
   data: AttachmentResponseDtoOutput
@@ -3116,7 +5553,7 @@ export const getGetBoardUrl = (boardPublicId: string,
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
-    const explodeParameters = ["members","labels","lists","dueDateFilters"];
+    const explodeParameters = ["members","labels","lists","dueDateFilters","agents"];
 
     if (Array.isArray(value) && explodeParameters.includes(key)) {
       value.forEach((v) => {
@@ -6333,6 +8770,198 @@ export const useRemoveCardMember = <TError = ApiError,
         TContext
       > => {
       return useMutation(getRemoveCardMemberMutationOptions(options), queryClient);
+    }
+
+export type addCardAgentResponse204 = {
+  data: void
+  status: 204
+}
+
+export type addCardAgentResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 204>
+}
+
+export type addCardAgentResponseSuccess = (addCardAgentResponse204) & {
+  headers: Headers;
+};
+export type addCardAgentResponseError = (addCardAgentResponseDefault) & {
+  headers: Headers;
+};
+
+export const getAddCardAgentUrl = (cardPublicId: string,
+    agentPublicId: string,) => {
+
+
+
+
+  return `/cards/${cardPublicId}/agents/${agentPublicId}`
+}
+
+/**
+ * Does nothing if the agent is already on the card.
+ * @summary Assign a card to an agent
+ */
+export const addCardAgent = async (cardPublicId: string,
+    agentPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<addCardAgentResponseSuccess> => {
+
+  return customFetch<addCardAgentResponseSuccess>(getAddCardAgentUrl(cardPublicId,agentPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PUT'
+
+
+  }
+);}
+
+
+
+
+
+export const getAddCardAgentMutationKey = () => ['addCardAgent'] as const;
+
+export const getAddCardAgentMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addCardAgent>>, TError,AddCardAgentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof addCardAgent>>, TError,AddCardAgentMutationVariables, TContext> => {
+
+const mutationKey = getAddCardAgentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addCardAgent>>, AddCardAgentMutationVariables> = (props) => {
+          const {cardPublicId,agentPublicId} = props ?? {};
+
+          return  addCardAgent(cardPublicId,agentPublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AddCardAgentMutationResult = NonNullable<Awaited<ReturnType<typeof addCardAgent>>>
+
+    export type AddCardAgentMutationError = ApiError
+    export type AddCardAgentMutationVariables = {cardPublicId: string;agentPublicId: string}
+
+    /**
+ * Does nothing if the agent is already on the card.
+ * @summary Assign a card to an agent
+ */
+export const useAddCardAgent = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addCardAgent>>, TError,AddCardAgentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof addCardAgent>>,
+        TError,
+        AddCardAgentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAddCardAgentMutationOptions(options), queryClient);
+    }
+
+export type removeCardAgentResponse204 = {
+  data: void
+  status: 204
+}
+
+export type removeCardAgentResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 204>
+}
+
+export type removeCardAgentResponseSuccess = (removeCardAgentResponse204) & {
+  headers: Headers;
+};
+export type removeCardAgentResponseError = (removeCardAgentResponseDefault) & {
+  headers: Headers;
+};
+
+export const getRemoveCardAgentUrl = (cardPublicId: string,
+    agentPublicId: string,) => {
+
+
+
+
+  return `/cards/${cardPublicId}/agents/${agentPublicId}`
+}
+
+/**
+ * Does nothing if the agent isn't on the card.
+ * @summary Remove an agent from a card
+ */
+export const removeCardAgent = async (cardPublicId: string,
+    agentPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<removeCardAgentResponseSuccess> => {
+
+  return customFetch<removeCardAgentResponseSuccess>(getRemoveCardAgentUrl(cardPublicId,agentPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getRemoveCardAgentMutationKey = () => ['removeCardAgent'] as const;
+
+export const getRemoveCardAgentMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeCardAgent>>, TError,RemoveCardAgentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof removeCardAgent>>, TError,RemoveCardAgentMutationVariables, TContext> => {
+
+const mutationKey = getRemoveCardAgentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof removeCardAgent>>, RemoveCardAgentMutationVariables> = (props) => {
+          const {cardPublicId,agentPublicId} = props ?? {};
+
+          return  removeCardAgent(cardPublicId,agentPublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RemoveCardAgentMutationResult = NonNullable<Awaited<ReturnType<typeof removeCardAgent>>>
+
+    export type RemoveCardAgentMutationError = ApiError
+    export type RemoveCardAgentMutationVariables = {cardPublicId: string;agentPublicId: string}
+
+    /**
+ * Does nothing if the agent isn't on the card.
+ * @summary Remove an agent from a card
+ */
+export const useRemoveCardAgent = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeCardAgent>>, TError,RemoveCardAgentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof removeCardAgent>>,
+        TError,
+        RemoveCardAgentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRemoveCardAgentMutationOptions(options), queryClient);
     }
 
 export type getCardActivitiesResponse200 = {

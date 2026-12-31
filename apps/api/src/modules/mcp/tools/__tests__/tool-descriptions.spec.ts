@@ -2,6 +2,7 @@ import { MCP_TOOL_METADATA_KEY } from "@rekog/mcp-nest";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
+import { AgentGuideTools } from "../agent-guide.tools.js";
 import { AttachmentTools } from "../attachment.tools.js";
 import { BoardMemberTools } from "../board-member.tools.js";
 import { BoardTools } from "../board.tools.js";
@@ -17,6 +18,7 @@ import { WebhookTools } from "../webhook.tools.js";
 import { WorkspaceTools } from "../workspace.tools.js";
 
 const TOOL_CLASSES = [
+  AgentGuideTools,
   AttachmentTools,
   BoardMemberTools,
   BoardTools,
@@ -42,15 +44,14 @@ const tools = TOOL_CLASSES.flatMap((cls) =>
     .map(
       ({ value }) =>
         Reflect.getMetadata(MCP_TOOL_METADATA_KEY, value as object) as
-          | ToolMetadata
-          | undefined,
+          ToolMetadata | undefined,
     )
     .filter((tool): tool is ToolMetadata => !!tool),
 );
 
 describe("MCP tool parameters", () => {
   it("finds every tool", () => {
-    expect(tools.length).toBe(81);
+    expect(tools.length).toBe(86);
   });
 
   it.each(tools.map((tool) => [tool.name, tool] as const))(

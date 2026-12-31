@@ -351,6 +351,27 @@
       "when": 1798720547113,
       "tag": "20261231123547_AddBoardBackground",
       "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1798741953202,
+      "tag": "20261231183233_AddAgentGuide",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1798743346945,
+      "tag": "20261231185546_AddAgents",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1798749501351,
+      "tag": "20261231203821_AddCardAgents",
+      "breakpoints": true
     }
   ]
 }

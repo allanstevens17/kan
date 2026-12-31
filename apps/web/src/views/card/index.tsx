@@ -7,7 +7,11 @@ import { useForm } from "react-hook-form";
 import { HiXMark } from "react-icons/hi2";
 import { IoChevronForwardSharp } from "react-icons/io5";
 
-import { useAddCardLabel, useGetCard } from "@kan/api-client/hooks";
+import {
+  useAddCardLabel,
+  useGetBoardAgents,
+  useGetCard,
+} from "@kan/api-client/hooks";
 import { authClient } from "@kan/auth/client";
 
 import Button from "~/components/Button";
@@ -37,6 +41,8 @@ import { updateCardFromInput } from "~/utils/cardMutations";
 import { DeleteLabelConfirmation } from "../../components/DeleteLabelConfirmation";
 import ActivityList from "./components/ActivityList";
 import { ActivitySortOrderToggle } from "./components/ActivitySortOrderToggle";
+import { getCardAgentOptions } from "./components/agentOptions";
+import AgentSelector from "./components/AgentSelector";
 import { AttachmentThumbnails } from "./components/AttachmentThumbnails";
 import { AttachmentUpload } from "./components/AttachmentUpload";
 import Checklists from "./components/Checklists";
@@ -83,6 +89,12 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
   const board = card?.list.board;
   const labels = board?.labels;
   const workspaceMembers = useBoardAssignableMembers(board);
+  const { data: boardAgents } = useGetBoardAgents(board?.publicId ?? "", {
+    query: {
+      enabled: !!board && !isTemplate && !!session,
+      select: (res) => res.data.results,
+    },
+  });
   const selectedLabels = card?.labels;
   const selectedMembers = card?.members;
 
@@ -112,6 +124,19 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
     selectedMembers?.map((member) => member.publicId) ?? [],
   );
 
+  // Those on the card come with it, so they show before the board's have loaded.
+  const cardAgents = card?.agents ?? [];
+  const cardAgentIds = cardAgents.map((agent) => agent.publicId);
+  const formattedAgents = getCardAgentOptions(
+    [
+      ...cardAgents,
+      ...(boardAgents ?? []).filter(
+        ({ publicId }) => !cardAgentIds.includes(publicId),
+      ),
+    ],
+    cardAgentIds,
+  );
+
   return (
     <div className="h-full w-[360px] border-l border-light-300 bg-light-50 p-8 text-light-900 dark:border-dark-300 dark:bg-dark-50 dark:text-dark-900">
       <div className="mb-4 flex w-full flex-row pt-[18px]">
@@ -139,6 +164,16 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
             cardPublicId={cardId ?? ""}
             members={formattedMembers}
             isLoading={!card}
+            disabled={!canEdit}
+          />
+        </div>
+      )}
+      {!isTemplate && formattedAgents.length > 0 && (
+        <div className="mb-4 flex w-full flex-row">
+          <p className="my-2 mb-2 w-[100px] text-sm font-medium">{t`Agents`}</p>
+          <AgentSelector
+            cardPublicId={cardId ?? ""}
+            agents={formattedAgents}
             disabled={!canEdit}
           />
         </div>

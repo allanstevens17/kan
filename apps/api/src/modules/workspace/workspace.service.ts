@@ -8,6 +8,7 @@ import {
 } from "@nestjs/common";
 
 import type { WorkspacePlan } from "@kan/db/schema";
+import { agentBoardIds, currentAgent } from "@kan/db/agent-context";
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as boardMemberRepo from "@kan/db/repository/boardMember.repo";
 import * as subscriptionRepo from "@kan/db/repository/subscription.repo";
@@ -207,6 +208,12 @@ export class WorkspaceService {
     userId: string;
     userEmail: string;
   }) {
+    // Fork addition: it wouldn't be able to open what it made.
+    if (currentAgent()?.otherWorkspaces === "none")
+      throw new ForbiddenException(
+        "This agent only works in the workspaces it was given",
+      );
+
     if (input.slug && isCloudEnv())
       throw new BadRequestException(
         "Custom URLs are only available for Pro workspaces",
@@ -416,6 +423,7 @@ export class WorkspaceService {
         offset,
         type: input.type,
         memberBoardIds,
+        agentBoardIds: agentBoardIds(input.userId, workspace.id),
       },
     );
 

@@ -70,6 +70,12 @@ const GetBoardSchema = BoardIdSchema.extend({
     .describe(
       "Only return cards assigned to any of these workspace members. Get their public IDs from get_workspace.",
     ),
+  agentPublicIds: z
+    .array(z.string().min(12))
+    .optional()
+    .describe(
+      "Only return cards assigned to any of these agents. Get their public IDs from list_board_agents.",
+    ),
   listPublicIds: z
     .array(z.string().min(12))
     .optional()
@@ -137,7 +143,7 @@ export class BoardTools {
   @Tool({
     name: "get_board",
     description:
-      "Get a board with its lists and cards. Optionally filter cards by label, member, list or due date, e.g. dueDateFilters ['overdue'] for overdue cards. Cards are summaries; use get_card for descriptions, checklists and comments.",
+      "Get a board with its lists and cards. Optionally filter cards by label, member, agent, list or due date, e.g. dueDateFilters ['overdue'] for overdue cards. Cards are summaries; use get_card for descriptions, checklists and comments.",
     parameters: GetBoardSchema,
   })
   @McpResponse(BoardDetailDto)
@@ -151,6 +157,7 @@ export class BoardTools {
       boardPublicId: args.boardPublicId,
       labels: args.labelPublicIds,
       members: args.memberPublicIds,
+      agents: args.agentPublicIds,
       lists: args.listPublicIds,
       dueDateFilters: args.dueDateFilters,
       cardView: "summary",

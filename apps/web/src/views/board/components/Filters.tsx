@@ -8,9 +8,12 @@ import {
   HiOutlineUserCircle,
 } from "react-icons/hi2";
 import { IoFilterOutline } from "react-icons/io5";
+import { TbRobot } from "react-icons/tb";
 
 import type { BoardDetailDtoOutputWorkspaceMembersItemStatus } from "@kan/api-client/hooks";
 
+import type { BoardAgent } from "~/utils/agents";
+import AgentAvatar, { agentLabel } from "~/components/AgentAvatar";
 import Avatar from "~/components/Avatar";
 import Button from "~/components/Button";
 import CheckboxDropdown from "~/components/CheckboxDropdown";
@@ -47,6 +50,7 @@ const Filters = ({
   position = "right",
   labels,
   members,
+  agents = [],
   assignedMemberPublicIds,
   lists,
   isLoading,
@@ -54,6 +58,7 @@ const Filters = ({
   position?: "left" | "right";
   labels: Label[];
   members: Member[];
+  agents?: BoardAgent[];
   assignedMemberPublicIds?: ReadonlySet<string>;
   lists: List[];
   isLoading: boolean;
@@ -68,6 +73,7 @@ const Filters = ({
         query: {
           ...router.query,
           members: [],
+          agents: [],
           labels: [],
           lists: [],
           dueDate: [],
@@ -101,6 +107,16 @@ const Filters = ({
       />
     ),
   }));
+
+  const formattedAgents = agents
+    .map((agent) => ({
+      key: agent.publicId,
+      value: agentLabel(agent),
+      selected: !!router.query.agents?.includes(agent.publicId),
+      isAssigned: agent.isAssigned,
+      leftIcon: <AgentAvatar size="2xs" agent={agent} />,
+    }))
+    .filter(({ isAssigned, selected }) => isAssigned || selected);
 
   const formattedLabels = labels.map((label) => ({
     key: label.publicId,
@@ -150,6 +166,7 @@ const Filters = ({
 
   const filterCounts = {
     members: formatToArray(router.query.members).length,
+    agents: formatToArray(router.query.agents).length,
     labels: formatToArray(router.query.labels).length,
     lists: formatToArray(router.query.lists).length,
     dueDate: formatToArray(router.query.dueDate).length,
@@ -164,6 +181,17 @@ const Filters = ({
             icon: <HiOutlineUserCircle size={16} />,
             items: formattedMembers,
             selectedCount: filterCounts.members,
+          },
+        ]
+      : []),
+    ...(formattedAgents.length
+      ? [
+          {
+            key: "agents",
+            label: t`Agents`,
+            icon: <TbRobot size={16} />,
+            items: formattedAgents,
+            selectedCount: filterCounts.agents,
           },
         ]
       : []),

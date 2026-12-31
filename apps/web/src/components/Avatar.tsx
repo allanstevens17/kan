@@ -20,6 +20,7 @@ const Avatar = ({
   imageUrl,
   isLoading,
   paused,
+  title = paused ? t`Paused` : undefined,
 }: {
   size?: "2xs" | "xs" | "sm" | "md" | "lg";
   name: string;
@@ -28,6 +29,7 @@ const Avatar = ({
   icon?: React.ReactNode;
   isLoading?: boolean;
   paused?: boolean;
+  title?: string;
 }) => {
   const initials = name.trim()
     ? getInitialsFromName(name)
@@ -39,16 +41,16 @@ const Avatar = ({
         <Image
           src={imageUrl}
           className={twMerge("rounded-full bg-gray-50", paused && "opacity-50")}
-          title={paused ? t`Paused` : undefined}
+          title={title}
           width={sizeMap[size]}
           height={sizeMap[size]}
           alt=""
         />
       ) : (
         <span
-          title={paused ? t`Paused` : undefined}
+          title={title}
           className={twMerge(
-            "inline-flex h-9 w-9 items-center justify-center rounded-full bg-light-1000 dark:bg-dark-400",
+            "inline-flex h-9 w-9 items-center justify-center rounded-full bg-light-1000 dark:bg-dark-700",
             paused && "opacity-50",
             isLoading && "animate-pulse bg-light-200 dark:bg-dark-200",
             size === "2xs" && "h-4 w-4",

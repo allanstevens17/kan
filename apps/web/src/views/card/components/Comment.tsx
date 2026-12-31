@@ -13,6 +13,7 @@ import Editor from "~/components/Editor";
 import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
+import { actorName } from "~/utils/agents";
 import { useCardCache } from "~/utils/cardCache";
 import { invalidateCard } from "~/utils/cardInvalidation";
 import { getAvatarUrl } from "~/utils/helpers";
@@ -32,6 +33,7 @@ const Comment = ({
   name,
   email,
   image,
+  agent,
   isLoading,
   createdAt,
   comment,
@@ -45,6 +47,7 @@ const Comment = ({
   name: string;
   email: string;
   image: string | null;
+  agent?: Parameters<typeof actorName>[1];
   isLoading: boolean;
   createdAt: string;
   comment: string | undefined;
@@ -144,7 +147,7 @@ const Comment = ({
           />
 
           <p className="text-sm">
-            <span className="font-medium dark:text-dark-1000">{`${name} `}</span>
+            <span className="font-medium dark:text-dark-1000">{`${actorName(name, agent)} `}</span>
             {isPaused && (
               <span className="text-light-800 dark:text-dark-800">
                 ({t`Paused`})
