@@ -2236,6 +2236,26 @@ export type UserResponseDtoOutputApiKey = {
   prefix: string | null;
 } | null;
 
+export type UserResponseDtoOutputAgentTool = typeof UserResponseDtoOutputAgentTool[keyof typeof UserResponseDtoOutputAgentTool];
+
+
+export const UserResponseDtoOutputAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent asks with its own key. It works for this user, and what it does is marked as the agent's.
+ * @nullable
+ */
+export type UserResponseDtoOutputAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: UserResponseDtoOutputAgentTool;
+} | null;
+
 export interface UserResponseDtoOutput {
   id: string;
   email: string;
@@ -2247,6 +2267,11 @@ export interface UserResponseDtoOutput {
   hasMagicLinkAccount: boolean;
   /** @nullable */
   apiKey: UserResponseDtoOutputApiKey;
+  /**
+     * Set when an agent asks with its own key. It works for this user, and what it does is marked as the agent's.
+     * @nullable
+     */
+  agent: UserResponseDtoOutputAgent;
 }
 
 export interface UpdateUserDto {

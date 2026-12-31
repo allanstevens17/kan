@@ -1,6 +1,8 @@
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 
+import { agentTools } from "@kan/db/schema";
+
 export const UserResponseSchema = z.object({
   id: z.string(),
   email: z.string(),
@@ -9,6 +11,12 @@ export const UserResponseSchema = z.object({
   hasPassword: z.boolean(),
   hasMagicLinkAccount: z.boolean(),
   apiKey: z.object({ prefix: z.string().nullable() }).nullable(),
+  agent: z
+    .object({ name: z.string().nullable(), tool: z.enum(agentTools) })
+    .nullable()
+    .describe(
+      "Set when an agent asks with its own key. It works for this user, and what it does is marked as the agent's.",
+    ),
 });
 
 export class UserResponseDto extends createZodDto(UserResponseSchema) {}

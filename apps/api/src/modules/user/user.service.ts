@@ -5,6 +5,7 @@ import {
   InternalServerErrorException,
 } from "@nestjs/common";
 
+import { agentActingAs } from "@kan/db/agent-context";
 import * as userRepo from "@kan/db/repository/user.repo";
 import { generateAvatarUrl } from "@kan/shared/utils";
 
@@ -20,6 +21,7 @@ export class UserService {
       `User not found`,
     );
     const apiKey = user.apiKeys[0];
+    const agent = agentActingAs(user.id);
 
     return {
       id: user.id,
@@ -29,6 +31,7 @@ export class UserService {
       hasPassword: user.hasPassword,
       hasMagicLinkAccount: user.hasMagicLinkAccount,
       apiKey: apiKey ? { prefix: apiKey.prefix } : null,
+      agent: agent ? { name: agent.name, tool: agent.tool } : null,
     };
   }
 

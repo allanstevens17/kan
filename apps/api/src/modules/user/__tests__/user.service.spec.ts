@@ -1,6 +1,8 @@
 import { Readable } from "node:stream";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { CurrentAgent } from "@kan/db/agent-context";
+import { setAgentReader } from "@kan/db/agent-context";
 import * as userRepo from "@kan/db/repository/user.repo";
 import * as sharedUtils from "@kan/shared/utils";
 
@@ -22,6 +24,7 @@ let service: UserService;
 
 beforeEach(() => {
   vi.restoreAllMocks();
+  setAgentReader(() => undefined);
   vi.spyOn(sharedUtils, "generateAvatarUrl").mockResolvedValue(
     "https://signed/avatar.png",
   );
@@ -42,8 +45,34 @@ describe("UserService.getUser", () => {
       hasPassword: false,
       hasMagicLinkAccount: true,
       apiKey: { prefix: "kan_" },
+      agent: null,
     });
     expect(JSON.stringify(result)).not.toContain("secret-key-material");
+  });
+
+  it("names the agent when one asks for its own user, and no one else's", async () => {
+    vi.spyOn(userRepo, "getById").mockResolvedValue(dbUser);
+    const agent: CurrentAgent = {
+      userId: "user_1",
+      agentId: 7,
+      connectionId: 8,
+      name: "Helper",
+      tool: "claude-code",
+      otherWorkspaces: "none",
+      workspaces: new Map(),
+      boardIds: new Set(),
+      canDelete: false,
+      canManagePeople: false,
+      canManageSettings: false,
+    };
+
+    setAgentReader(() => agent);
+    const own = await service.getUser({ userId: "user_1" });
+    setAgentReader(() => ({ ...agent, userId: "user_2" }));
+    const other = await service.getUser({ userId: "user_1" });
+
+    expect(own.agent).toEqual({ name: "Helper", tool: "claude-code" });
+    expect(other.agent).toBeNull();
   });
 
   it("throws NOT_FOUND when the user does not exist", async () => {

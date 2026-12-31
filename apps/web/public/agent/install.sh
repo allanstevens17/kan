@@ -164,7 +164,8 @@ main() {
   done
 
   echo
-  jq -r '"Installed. It acts as \(.name) <\(.email)>."' "$NEW/me.json"
+  echo "Installed. This is who it is:"
+  try me
   echo "Workspaces it can reach right now:"
   jq -r 'if (.results | length) == 0 then "  none yet" else .results[] | "  - \(.workspace.name) (\(.role))" end' "$NEW/ws.json"
   echo

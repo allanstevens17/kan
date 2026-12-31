@@ -15,7 +15,7 @@ set -u
 # So a refused request fails the command, even when jq reads its answer.
 set -o pipefail
 
-KAN_VERSION=1
+KAN_VERSION=2
 KAN_HOME="${KAN_HOME:-$HOME/.config/kan}"
 MAX_UPLOAD=52428800 # Kan's 50 MB cap per attachment
 TAB="$(printf '\t')"
@@ -286,7 +286,12 @@ EOF
 }
 
 cmd_me() {
-  req GET /users/me | jq -r '"\(.name) <\(.email)>"'
+  req GET /users/me | jq -r '"\(.name) <\(.email)>" as $person
+    | if .agent then
+        (.agent.name // ({"claude-code": "Claude Code", "codex": "Codex",
+          "grokbot": "Grokbot"}[.agent.tool]) // "An agent")
+        + ", working for " + $person + "\nWhat you do in Kan is marked as yours, not theirs."
+      else $person end'
 }
 
 cmd_workspaces() {

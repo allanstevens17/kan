@@ -10479,6 +10479,22 @@
             },
             "required": ["prefix"],
             "nullable": true
+          },
+          "agent": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "nullable": true
+              },
+              "tool": {
+                "type": "string",
+                "enum": ["claude-code", "codex", "grokbot", "other"]
+              }
+            },
+            "required": ["name", "tool"],
+            "description": "Set when an agent asks with its own key. It works for this user, and what it does is marked as the agent's.",
+            "nullable": true
           }
         },
         "required": [
@@ -10488,7 +10504,8 @@
           "image",
           "hasPassword",
           "hasMagicLinkAccount",
-          "apiKey"
+          "apiKey",
+          "agent"
         ]
       },
       "UpdateUserDto": {

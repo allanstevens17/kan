@@ -31,6 +31,7 @@ describe("UserTools", () => {
       hasPassword: true,
       hasMagicLinkAccount: false,
       apiKey: { prefix: null },
+      agent: null,
       stripeCustomerId: "cus_123",
     });
 
@@ -50,6 +51,7 @@ describe("UserTools", () => {
       hasPassword: true,
       hasMagicLinkAccount: false,
       apiKey: null,
+      agent: null,
     });
 
     await tools.updateCurrentUser({ name: "New" }, undefined, { user });

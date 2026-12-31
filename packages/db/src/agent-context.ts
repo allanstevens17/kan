@@ -1,3 +1,5 @@
+import type { AgentTool } from "./schema/agents";
+
 /**
  * Fork addition. Which agent, if any, is making the current request.
  *
@@ -16,7 +18,7 @@ export interface CurrentAgent {
   agentId: number;
   connectionId: number;
   name: string | null;
-  tool: string;
+  tool: AgentTool;
   /** What applies to a workspace that has no entry of its own. */
   otherWorkspaces: "all" | "none";
   workspaces: ReadonlyMap<number, AgentWorkspaceAccess>;
