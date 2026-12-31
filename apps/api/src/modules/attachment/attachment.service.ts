@@ -190,6 +190,9 @@ export class AttachmentService {
 
     const board = attachment.card.list.board;
     await assertPermission(db, input.userId, board.workspaceId, "card:edit");
+    // Fork change: deleting part of a card follows the card delete right.
+    // This delete also removes the file from storage, which cannot be undone.
+    await assertPermission(db, input.userId, board.workspaceId, "card:delete");
     await assertBoardAccess(db, input.userId, {
       id: board.id,
       workspaceId: board.workspaceId,

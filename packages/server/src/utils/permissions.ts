@@ -206,6 +206,38 @@ export async function assertCanManageMember(
   }
 }
 
+/**
+ * Fork change. True when this member has been denied the permission by name
+ * (a per-member override), as opposed to their role simply not including it.
+ *
+ * Upstream lets the creator of a card, comment, list or board delete or edit
+ * it whatever their rights say. That is right when a role just lacks the
+ * permission, but it leaves no way to give an account "edit and archive, never
+ * delete". So a denial made by name for one member wins over the creator rule.
+ */
+export async function isExplicitlyRevoked(
+  db: dbClient,
+  userId: string,
+  workspaceId: number,
+  permission: Permission,
+): Promise<boolean> {
+  const member = await permissionRepo.getMemberWithRole(
+    db,
+    userId,
+    workspaceId,
+  );
+
+  if (!member) return false;
+
+  const override = await permissionRepo.getMemberPermissionOverride(
+    db,
+    member.id,
+    permission,
+  );
+
+  return override ? !override.granted : false;
+}
+
 export async function assertCanDelete(
   db: dbClient,
   userId: string,
@@ -224,7 +256,11 @@ export async function assertCanDelete(
     return;
   }
 
-  if (createdBy && createdBy === userId) {
+  if (
+    createdBy &&
+    createdBy === userId &&
+    !(await isExplicitlyRevoked(db, userId, workspaceId, permission))
+  ) {
     return;
   }
 
@@ -251,7 +287,11 @@ export async function assertCanEdit(
     return;
   }
 
-  if (createdBy && createdBy === userId) {
+  if (
+    createdBy &&
+    createdBy === userId &&
+    !(await isExplicitlyRevoked(db, userId, workspaceId, permission))
+  ) {
     return;
   }
 

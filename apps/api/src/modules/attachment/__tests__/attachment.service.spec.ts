@@ -1,4 +1,5 @@
 import { Readable } from "node:stream";
+import { ForbiddenException } from "@nestjs/common";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as cardRepo from "@kan/db/repository/card.repo";
@@ -197,6 +198,30 @@ describe("AttachmentService.delete", () => {
       expect.anything(),
       expect.objectContaining({ type: "card.updated.attachment.removed" }),
     );
+  });
+
+  it("refuses without the card delete right, and leaves the file in place", async () => {
+    vi.spyOn(cardAttachmentRepo, "getByPublicId").mockResolvedValue(
+      storedAttachment as never,
+    );
+    vi.spyOn(permissions, "assertPermission").mockImplementation(
+      (_db, _userId, _workspaceId, permission) =>
+        permission === "card:delete"
+          ? Promise.reject(new ForbiddenException("no card:delete"))
+          : Promise.resolve(),
+    );
+    const deleteObject = vi
+      .spyOn(sharedUtils, "deleteObject")
+      .mockResolvedValue(undefined);
+    const softDelete = vi
+      .spyOn(cardAttachmentRepo, "softDelete")
+      .mockResolvedValue(undefined);
+
+    await expect(
+      service.delete({ attachmentPublicId: "attachment_1", userId: "user_1" }),
+    ).rejects.toMatchObject({ status: 403 });
+    expect(deleteObject).not.toHaveBeenCalled();
+    expect(softDelete).not.toHaveBeenCalled();
   });
 
   it("throws NOT_FOUND for an already-deleted attachment", async () => {

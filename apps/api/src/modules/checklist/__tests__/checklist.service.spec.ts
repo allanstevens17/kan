@@ -1,4 +1,4 @@
-import { BadRequestException } from "@nestjs/common";
+import { BadRequestException, ForbiddenException } from "@nestjs/common";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as cardRepo from "@kan/db/repository/card.repo";
@@ -139,6 +139,29 @@ describe("ChecklistService.delete", () => {
       expect.objectContaining({ checklistId: 1 }),
     );
   });
+
+  it("refuses without the card delete right", async () => {
+    vi.spyOn(checklistRepo, "getChecklistByPublicId").mockResolvedValue(
+      checklist as never,
+    );
+    vi.spyOn(permissions, "assertPermission").mockImplementation(
+      (_db, _userId, _workspaceId, permission) =>
+        permission === "card:delete"
+          ? Promise.reject(new ForbiddenException("no card:delete"))
+          : Promise.resolve(),
+    );
+    const softDeleteItems = vi
+      .spyOn(checklistRepo, "softDeleteAllItemsByChecklistId")
+      .mockResolvedValue([] as never);
+
+    await expect(
+      service.delete({
+        checklistPublicId: "checklist_12345",
+        userId: "user_1",
+      }),
+    ).rejects.toMatchObject({ status: 403 });
+    expect(softDeleteItems).not.toHaveBeenCalled();
+  });
 });
 
 describe("ChecklistService.createItem", () => {
@@ -265,6 +288,30 @@ describe("ChecklistService.deleteItem", () => {
     });
 
     expect(result).toEqual({ success: true });
+  });
+
+  it("refuses without the card delete right", async () => {
+    vi.spyOn(
+      checklistRepo,
+      "getChecklistItemByPublicIdWithChecklist",
+    ).mockResolvedValue(item as never);
+    vi.spyOn(permissions, "assertPermission").mockImplementation(
+      (_db, _userId, _workspaceId, permission) =>
+        permission === "card:delete"
+          ? Promise.reject(new ForbiddenException("no card:delete"))
+          : Promise.resolve(),
+    );
+    const softDeleteItem = vi
+      .spyOn(checklistRepo, "softDeleteItemById")
+      .mockResolvedValue({ id: 1 });
+
+    await expect(
+      service.deleteItem({
+        checklistItemPublicId: "item_12345",
+        userId: "user_1",
+      }),
+    ).rejects.toMatchObject({ status: 403 });
+    expect(softDeleteItem).not.toHaveBeenCalled();
   });
 });
 

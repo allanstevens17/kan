@@ -131,6 +131,8 @@ export class ChecklistService {
     const workspaceId = checklist.card.list.board.workspace.id;
 
     await assertPermission(db, input.userId, workspaceId, "card:edit");
+    // Fork change: deleting part of a card follows the card delete right.
+    await assertPermission(db, input.userId, workspaceId, "card:delete");
     await assertBoardAccess(db, input.userId, {
       id: checklist.card.list.board.id,
       workspaceId,
@@ -330,6 +332,8 @@ export class ChecklistService {
     const workspaceId = item.checklist.card.list.board.workspace.id;
 
     await assertPermission(db, input.userId, workspaceId, "card:edit");
+    // Fork change: deleting part of a card follows the card delete right.
+    await assertPermission(db, input.userId, workspaceId, "card:delete");
     await assertBoardAccess(db, input.userId, {
       id: item.checklist.card.list.board.id,
       workspaceId,
