@@ -46,7 +46,6 @@ beforeEach(() => {
   vi.spyOn(memberRepo, "markInviteEmailSent").mockResolvedValue({} as never);
   delete process.env.NEXT_PUBLIC_KAN_ENV;
   vi.spyOn(permissions, "assertPermission").mockResolvedValue(undefined);
-  vi.spyOn(permissions, "assertNotRevoked").mockResolvedValue(undefined);
   vi.spyOn(permissions, "assertCanManageMember").mockResolvedValue(undefined);
   vi.spyOn(permissions, "assertCanManageRole").mockResolvedValue(undefined);
   vi.spyOn(sessionUtil, "sendMagicLinkInvite").mockResolvedValue({
@@ -406,9 +405,12 @@ describe("MemberService.getActiveInviteLink", () => {
     expect(result).not.toHaveProperty("id");
   });
 
-  it("keeps the link from someone denied the right to invite", async () => {
-    vi.spyOn(permissions, "assertNotRevoked").mockRejectedValue(
-      new ForbiddenException(),
+  it("keeps the link from someone who may not invite", async () => {
+    vi.spyOn(permissions, "assertPermission").mockImplementation(
+      (_db, _userId, _workspaceId, permission) =>
+        permission === "member:invite"
+          ? Promise.reject(new ForbiddenException())
+          : Promise.resolve(),
     );
     const getLink = vi.spyOn(inviteLinkRepo, "getActiveForWorkspace");
 

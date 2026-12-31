@@ -18,7 +18,6 @@ import {
   assertCanManageMember,
   assertCanManageRole,
   assertNotOwner,
-  assertNotRevoked,
   assertPermission,
 } from "@kan/server/utils/permissions";
 import {
@@ -246,9 +245,8 @@ export class MemberService {
       `Workspace not found`,
     );
 
-    await assertPermission(db, input.userId, workspace.id, "member:view");
     // The link lets anyone in, so it takes more than seeing who is here.
-    await assertNotRevoked(db, input.userId, workspace.id, "member:invite");
+    await assertPermission(db, input.userId, workspace.id, "member:invite");
 
     const activeInviteLink = await inviteLinkRepo.getActiveForWorkspace(
       db,
