@@ -4,6 +4,7 @@ import { t } from "@lingui/core/macro";
 import { keepPreviousData } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { HiLink, HiOutlineLockClosed } from "react-icons/hi2";
+import { twMerge } from "tailwind-merge";
 
 import { useGetPublicBoardBySlug } from "@kan/api-client/hooks";
 import { env } from "@kan/shared/env";
@@ -18,6 +19,7 @@ import { useDragToScroll } from "~/hooks/useDragToScroll";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
 import { formatToArray } from "~/utils/helpers";
+import { listColumnClass } from "~/utils/listColours";
 import Card from "~/views/board/components/Card";
 import Filters from "~/views/board/components/Filters";
 import { CardModal } from "./CardModal";
@@ -189,10 +191,13 @@ export default function PublicBoardView() {
                 {data?.lists.map((list) => (
                   <div
                     key={list.publicId}
-                    className="mr-5 h-fit max-w-[18rem] min-w-[18rem] snap-start rounded-lg bg-light-200 py-2 pr-1 pl-2 text-neutral-900 md:snap-align-none dark:bg-dark-100 dark:text-dark-1000"
+                    className={twMerge(
+                      "mr-5 h-fit max-w-[18rem] min-w-[18rem] snap-start rounded-lg border-t-4 bg-light-200 pt-1 pr-1 pb-2 pl-2 text-neutral-900 md:snap-align-none dark:bg-dark-100 dark:text-dark-1000",
+                      listColumnClass(list.colour),
+                    )}
                   >
                     <div className="flex justify-between">
-                      <span className="mb-1 block px-3 py-1 text-sm font-medium text-neutral-900 dark:text-dark-1000">
+                      <span className="mb-1 block px-3 py-1 text-base font-bold tracking-tight text-neutral-900 dark:text-dark-1000">
                         {list.name}
                       </span>
                       <span className="px-2 py-1 text-[11px] text-light-800 tabular-nums dark:text-dark-800">

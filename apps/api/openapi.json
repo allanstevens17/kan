@@ -6166,6 +6166,26 @@
                 "index": {
                   "type": "number"
                 },
+                "colour": {
+                  "type": "string",
+                  "enum": [
+                    "yellow",
+                    "orange",
+                    "red",
+                    "pink",
+                    "purple",
+                    "blue",
+                    "green",
+                    "brown",
+                    null
+                  ],
+                  "description": "List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.",
+                  "nullable": true
+                },
+                "showCardId": {
+                  "type": "boolean",
+                  "description": "Whether cards in this list show their ID, such as FQ-60."
+                },
                 "cards": {
                   "type": "array",
                   "items": {
@@ -6339,6 +6359,8 @@
                 "publicId",
                 "name",
                 "index",
+                "colour",
+                "showCardId",
                 "cards"
               ]
             }
@@ -6622,6 +6644,26 @@
                 "index": {
                   "type": "number"
                 },
+                "colour": {
+                  "type": "string",
+                  "enum": [
+                    "yellow",
+                    "orange",
+                    "red",
+                    "pink",
+                    "purple",
+                    "blue",
+                    "green",
+                    "brown",
+                    null
+                  ],
+                  "description": "List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.",
+                  "nullable": true
+                },
+                "showCardId": {
+                  "type": "boolean",
+                  "description": "Whether cards in this list show their ID, such as FQ-60."
+                },
                 "cards": {
                   "type": "array",
                   "items": {
@@ -6749,6 +6791,8 @@
                 "publicId",
                 "name",
                 "index",
+                "colour",
+                "showCardId",
                 "cards"
               ]
             }
@@ -8236,6 +8280,26 @@
           "name": {
             "type": "string"
           },
+          "colour": {
+            "type": "string",
+            "enum": [
+              "yellow",
+              "orange",
+              "red",
+              "pink",
+              "purple",
+              "blue",
+              "green",
+              "brown",
+              null
+            ],
+            "description": "List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.",
+            "nullable": true
+          },
+          "showCardId": {
+            "type": "boolean",
+            "description": "Whether cards in this list show their ID, such as FQ-60."
+          },
           "boardPublicId": {
             "type": "string"
           }
@@ -8243,6 +8307,8 @@
         "required": [
           "publicId",
           "name",
+          "colour",
+          "showCardId",
           "boardPublicId"
         ]
       },
@@ -8253,6 +8319,26 @@
             "description": "New list name.",
             "type": "string",
             "minLength": 1
+          },
+          "colour": {
+            "type": "string",
+            "enum": [
+              "yellow",
+              "orange",
+              "red",
+              "pink",
+              "purple",
+              "blue",
+              "green",
+              "brown",
+              null
+            ],
+            "description": "List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.",
+            "nullable": true
+          },
+          "showCardId": {
+            "type": "boolean",
+            "description": "Whether cards in this list show their ID, such as FQ-60."
           },
           "index": {
             "description": "Zero-based position of the list on the board; 0 is leftmost.",

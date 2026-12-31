@@ -1056,6 +1056,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                                 listPublicId={list.publicId}
                                 cards={cardsByList[list.publicId] ?? list.cards}
                                 cardPrefix={boardData.workspace.cardPrefix}
+                                showCardId={list.showCardId}
                                 canEditCard={!!canEditCard}
                                 freezeHeight={dragCardsByList !== null}
                                 getCardHref={getCardHref}
@@ -1079,6 +1080,16 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                               <CardPreview
                                 card={activeCard}
                                 cardPrefix={boardData.workspace.cardPrefix}
+                                showCardId={
+                                  lists.find((list) =>
+                                    (
+                                      cardsByList[list.publicId] ?? list.cards
+                                    ).some(
+                                      (card) =>
+                                        card.publicId === activeCard.publicId,
+                                    ),
+                                  )?.showCardId ?? false
+                                }
                               />
                             </div>
                           ) : null}

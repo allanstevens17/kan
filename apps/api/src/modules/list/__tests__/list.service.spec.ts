@@ -22,6 +22,8 @@ const list = {
   boardId: 1,
   boardType: "public" as const,
   boardPublicId: "board_12345",
+  colour: null,
+  showCardId: false,
 };
 
 let service: ListService;
@@ -59,6 +61,8 @@ describe("ListService.create", () => {
     expect(result).toEqual({
       publicId: "list_12345",
       name: "To do",
+      colour: null,
+      showCardId: false,
       boardPublicId: "board_12345",
     });
   });
@@ -163,8 +167,82 @@ describe("ListService.update", () => {
     expect(result).toEqual({
       publicId: "list_12345",
       name: "Doing",
+      colour: null,
+      showCardId: false,
       boardPublicId: "board_12345",
     });
+  });
+
+  it("sets the colour and the card ID setting without renaming", async () => {
+    vi.spyOn(listRepo, "getWorkspaceAndListIdByListPublicId").mockResolvedValue(
+      list as never,
+    );
+    const update = vi.spyOn(listRepo, "update").mockResolvedValue({
+      publicId: "list_12345",
+      name: "To do",
+    });
+    vi.spyOn(listRepo, "getByPublicId").mockResolvedValue({
+      ...list,
+      colour: "blue",
+      showCardId: true,
+    } as never);
+
+    const result = await service.update({
+      listPublicId: "list_12345",
+      userId: "user_1",
+      colour: "blue",
+      showCardId: true,
+    });
+
+    expect(update).toHaveBeenCalledWith(
+      expect.anything(),
+      { colour: "blue", showCardId: true },
+      { listPublicId: "list_12345" },
+    );
+    expect(result).toEqual({
+      publicId: "list_12345",
+      name: "To do",
+      colour: "blue",
+      showCardId: true,
+      boardPublicId: "board_12345",
+    });
+  });
+
+  it("clears the colour when given null", async () => {
+    vi.spyOn(listRepo, "getWorkspaceAndListIdByListPublicId").mockResolvedValue(
+      list as never,
+    );
+    const update = vi.spyOn(listRepo, "update").mockResolvedValue({
+      publicId: "list_12345",
+      name: "To do",
+    });
+    vi.spyOn(listRepo, "getByPublicId").mockResolvedValue(list as never);
+
+    await service.update({
+      listPublicId: "list_12345",
+      userId: "user_1",
+      colour: null,
+    });
+
+    expect(update).toHaveBeenCalledWith(
+      expect.anything(),
+      { colour: null, showCardId: undefined },
+      { listPublicId: "list_12345" },
+    );
+  });
+
+  it("reports an unknown stored colour as none", async () => {
+    vi.spyOn(listRepo, "getByPublicId").mockResolvedValue({
+      ...list,
+      colour: "chartreuse",
+    } as never);
+
+    const result = await service.get({
+      listPublicId: "list_12345",
+      userId: "user_1",
+    });
+
+    expect(result.colour).toBeNull();
   });
 
   it("reorders the list when an index is given", async () => {
@@ -185,6 +263,8 @@ describe("ListService.update", () => {
     expect(result).toEqual({
       publicId: "list_12345",
       name: "To do",
+      colour: null,
+      showCardId: false,
       boardPublicId: "board_12345",
     });
   });
@@ -230,6 +310,8 @@ describe("ListService.get", () => {
     expect(result).toEqual({
       publicId: "list_12345",
       name: "To do",
+      colour: null,
+      showCardId: false,
       boardPublicId: "board_12345",
     });
     expect(permissions.assertPermission).toHaveBeenCalledWith(

@@ -32,6 +32,8 @@ describe("ListTools", () => {
       id: 4,
       publicId: "list_1",
       name: "To do",
+      colour: null,
+      showCardId: false,
       boardPublicId: "board_12345",
     });
 
@@ -44,6 +46,8 @@ describe("ListTools", () => {
     expect(result).toEqual({
       publicId: "list_1",
       name: "To do",
+      colour: null,
+      showCardId: false,
       boardPublicId: "board_12345",
     });
     expect(mockListService.get).toHaveBeenCalledWith({
@@ -56,6 +60,8 @@ describe("ListTools", () => {
     mockListService.create.mockResolvedValue({
       publicId: "list_1",
       name: "To do",
+      colour: null,
+      showCardId: false,
       boardPublicId: "board_12345",
     });
 
@@ -68,6 +74,8 @@ describe("ListTools", () => {
     expect(result).toEqual({
       publicId: "list_1",
       name: "To do",
+      colour: null,
+      showCardId: false,
       boardPublicId: "board_12345",
     });
     expect(mockListService.create).toHaveBeenCalledWith({
@@ -97,6 +105,8 @@ describe("ListTools", () => {
     mockListService.update.mockResolvedValue({
       publicId: "list_12345",
       name: "Doing",
+      colour: null,
+      showCardId: false,
       boardPublicId: "board_12345",
     });
 
@@ -109,6 +119,8 @@ describe("ListTools", () => {
     expect(result).toEqual({
       publicId: "list_12345",
       name: "Doing",
+      colour: null,
+      showCardId: false,
       boardPublicId: "board_12345",
     });
     expect(mockListService.update).toHaveBeenCalledWith({

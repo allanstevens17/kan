@@ -15,6 +15,7 @@ import {
 import { generateKeyBetween } from "fractional-indexing";
 
 import type { dbClient } from "@kan/db/client";
+import type { ListColour } from "@kan/shared/constants";
 import type { BoardVisibilityStatus } from "@kan/db/schema";
 import {
   boardMembers,
@@ -341,6 +342,8 @@ export const getByPublicId = async (
           publicId: true,
           name: true,
           boardId: true,
+          colour: true,
+          showCardId: true,
         },
         with: {
           cards: {
@@ -652,6 +655,8 @@ export const getBySlug = async (
           publicId: true,
           name: true,
           boardId: true,
+          colour: true,
+          showCardId: true,
         },
         with: {
           cards: {
@@ -983,6 +988,8 @@ export const createFromSnapshot = async (
       lists: {
         name: string;
         index: number;
+        colour?: ListColour | null;
+        showCardId?: boolean;
         cards: {
           title: string;
           description: string | null;
@@ -1078,6 +1085,8 @@ export const createFromSnapshot = async (
           createdBy: args.createdBy,
           boardId: newBoard.id,
           position: listPosition,
+          colour: list.colour ?? null,
+          showCardId: list.showCardId ?? false,
         })
         .returning({ id: lists.id });
       if (created) listIds.set(list, created.id);

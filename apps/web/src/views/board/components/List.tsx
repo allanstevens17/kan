@@ -3,22 +3,21 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { t } from "@lingui/core/macro";
 import { useForm, useWatch } from "react-hook-form";
-import {
-  HiEllipsisHorizontal,
-  HiOutlinePlusSmall,
-  HiOutlineSquaresPlus,
-  HiOutlineTrash,
-} from "react-icons/hi2";
+import { HiOutlinePlusSmall } from "react-icons/hi2";
+import { twMerge } from "tailwind-merge";
 
+import type { ListColour } from "@kan/shared/constants";
 import { useUpdateList } from "@kan/api-client/hooks";
 import { authClient } from "@kan/auth/client";
 
 import type { ListDragData } from "../dnd/types";
-import Dropdown from "~/components/Dropdown";
 import { Tooltip } from "~/components/Tooltip";
 import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
+import { useBoardCache } from "~/utils/boardCache";
 import { isPlaceholderPublicId } from "~/utils/helpers";
+import { listColumnClass } from "~/utils/listColours";
+import ListOptionsMenu from "./ListOptionsMenu";
 
 interface ListProps {
   children: ReactNode;
@@ -31,6 +30,8 @@ interface List {
   publicId: string;
   name: string;
   createdBy?: string | null;
+  colour?: ListColour | null;
+  showCardId?: boolean;
 }
 
 interface FormValues {
@@ -39,6 +40,9 @@ interface FormValues {
 }
 
 type PublicListId = string;
+
+// The list name is set like the board name, so the two read as one family.
+const listNameClass = "px-3 py-1 text-base font-bold tracking-tight";
 
 export default function List({
   children,
@@ -49,6 +53,7 @@ export default function List({
   const { openModal } = useModal();
   const { canCreateCard, canEditList, canDeleteList } = usePermissions();
   const { data: session } = authClient.useSession();
+  const boardCache = useBoardCache();
   const isCreator = list.createdBy && session?.user.id === list.createdBy;
   const isOptimistic = isPlaceholderPublicId(list.publicId);
   const canEdit = canEditList || isCreator;
@@ -93,6 +98,19 @@ export default function List({
     );
   };
 
+  // Colour and the card ID setting show straight away; the saved board follows.
+  const updateDisplay = (data: {
+    colour?: ListColour | null;
+    showCardId?: boolean;
+  }) => {
+    if (!canEdit || isOptimistic) return;
+    boardCache.patchList(list.publicId, data);
+    updateList.mutate(
+      { listPublicId: list.publicId, data },
+      { onError: () => void boardCache.invalidate() },
+    );
+  };
+
   const handleOpenDeleteListConfirmation = () => {
     setSelectedPublicListId(list.publicId);
     openModal("DELETE_LIST");
@@ -128,9 +146,11 @@ export default function List({
       style={style}
       {...attributes}
       {...listeners}
-      className={`group/list mr-5 h-fit max-w-[18rem] min-w-[18rem] snap-start rounded-lg bg-light-200 py-2 pr-1 pl-2 text-neutral-900 md:snap-align-none dark:bg-dark-100 dark:text-dark-1000 ${
-        canDrag ? (isDragging ? "cursor-grabbing" : "cursor-grab") : ""
-      }`}
+      className={twMerge(
+        "group/list mr-5 h-fit max-w-[18rem] min-w-[18rem] snap-start rounded-lg border-t-4 bg-light-200 pt-1 pr-1 pb-2 pl-2 text-neutral-900 md:snap-align-none dark:bg-dark-100 dark:text-dark-1000",
+        listColumnClass(list.colour),
+        canDrag ? (isDragging ? "cursor-grabbing" : "cursor-grab") : "",
+      )}
     >
       <div className="mb-1 flex items-center justify-between">
         <form
@@ -141,7 +161,10 @@ export default function List({
           <span className="inline-grid min-w-0 grid-cols-[minmax(0,auto)]">
             <span
               aria-hidden
-              className="invisible col-start-1 row-start-1 overflow-hidden px-3 py-1 text-sm font-medium whitespace-pre"
+              className={twMerge(
+                "invisible col-start-1 row-start-1 overflow-hidden whitespace-pre",
+                listNameClass,
+              )}
             >
               {listName || " "}
             </span>
@@ -153,7 +176,10 @@ export default function List({
               {...register("name")}
               onBlur={handleSubmit(onSubmit)}
               readOnly={!canEdit || isOptimistic}
-              className="col-start-1 row-start-1 w-full min-w-0 border-0 bg-transparent px-3 py-1 text-sm font-medium text-ellipsis text-neutral-900 focus:ring-0 focus-visible:outline-hidden dark:text-dark-1000"
+              className={twMerge(
+                "col-start-1 row-start-1 w-full min-w-0 border-0 bg-transparent text-ellipsis text-neutral-900 focus:ring-0 focus-visible:outline-hidden dark:text-dark-1000",
+                listNameClass,
+              )}
             />
           </span>
           {cardCount !== undefined && (
@@ -167,7 +193,7 @@ export default function List({
             content={!canCreateCard ? t`You don't have permission` : undefined}
           >
             <button
-              className="inline-flex h-6 w-6 items-center justify-center rounded-[5px] hover:bg-light-300 disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-dark-200"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-[5px] hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-white/10"
               onClick={() => openNewCardForm(list.publicId)}
               disabled={!canCreateCard || isOptimistic}
               aria-label={t`Add card`}
@@ -178,48 +204,23 @@ export default function List({
               />
             </button>
           </Tooltip>
-          {(() => {
-            const dropdownItems = [
-              ...(canCreateCard && !isOptimistic
-                ? [
-                    {
-                      label: t`Add a card`,
-                      action: () => openNewCardForm(list.publicId),
-                      icon: (
-                        <HiOutlineSquaresPlus className="h-[18px] w-[18px] text-light-800 dark:text-dark-900" />
-                      ),
-                    },
-                  ]
-                : []),
-              ...(!isOptimistic && (canDeleteList || isCreator)
-                ? [
-                    {
-                      label: t`Delete list`,
-                      action: handleOpenDeleteListConfirmation,
-                      icon: (
-                        <HiOutlineTrash className="h-[18px] w-[18px] text-light-800 dark:text-dark-900" />
-                      ),
-                    },
-                  ]
-                : []),
-            ];
-
-            if (dropdownItems.length === 0) {
-              return null;
+          <ListOptionsMenu
+            colour={list.colour ?? null}
+            showCardId={list.showCardId ?? false}
+            canEdit={!!canEdit && !isOptimistic}
+            onColourChange={(colour) => updateDisplay({ colour })}
+            onShowCardIdChange={(showCardId) => updateDisplay({ showCardId })}
+            onAddCard={
+              canCreateCard && !isOptimistic
+                ? () => openNewCardForm(list.publicId)
+                : undefined
             }
-
-            return (
-              <div className="relative mr-1 inline-block">
-                <Dropdown
-                  items={dropdownItems}
-                  ariaLabel={t`List options`}
-                  buttonClassName="h-6 w-6 hover:bg-light-300"
-                >
-                  <HiEllipsisHorizontal className="h-4 w-4 text-light-800 dark:text-dark-900" />
-                </Dropdown>
-              </div>
-            );
-          })()}
+            onDelete={
+              !isOptimistic && (canDeleteList || isCreator)
+                ? handleOpenDeleteListConfirmation
+                : undefined
+            }
+          />
         </div>
       </div>
       {children}
@@ -228,7 +229,7 @@ export default function List({
           type="button"
           aria-label={t`Add card to ${list.name}`}
           onClick={() => openNewCardForm(list.publicId)}
-          className="mr-1 flex w-[calc(100%-0.25rem)] items-center gap-1 rounded-md px-2.5 py-1 text-xs text-light-800 transition-colors hover:bg-light-300 hover:text-light-1000 dark:text-dark-800 dark:hover:bg-dark-200 dark:hover:text-dark-1000"
+          className="mr-1 flex w-[calc(100%-0.25rem)] items-center gap-1 rounded-md px-2.5 py-1 text-xs text-light-800 transition-colors hover:bg-black/5 hover:text-light-1000 dark:text-dark-800 dark:hover:bg-white/10 dark:hover:text-dark-1000"
         >
           <HiOutlinePlusSmall className="h-3.5 w-3.5" aria-hidden="true" />
           {t`Add card`}

@@ -362,7 +362,7 @@ export default function WorkspaceNameView() {
 
               {/* Footer */}
               <p className="mt-2 text-[10px] font-semibold text-light-900 dark:text-dark-900">
-                kan.bn
+                kan
               </p>
             </div>
           </div>

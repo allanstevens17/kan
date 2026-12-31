@@ -2,6 +2,7 @@ import { relations, sql } from "drizzle-orm";
 import {
   bigint,
   bigserial,
+  boolean,
   index,
   integer,
   pgTable,
@@ -9,6 +10,8 @@ import {
   uuid,
   varchar,
 } from "drizzle-orm/pg-core";
+
+import type { ListColour } from "@kan/shared/constants";
 
 import { boards } from "./boards";
 import { cards } from "./cards";
@@ -39,6 +42,9 @@ export const lists = pgTable(
     importId: bigint("importId", { mode: "number" }).references(
       () => imports.id,
     ),
+    // Fork additions: how the list is drawn on the board.
+    colour: varchar("colour", { length: 16 }).$type<ListColour>(),
+    showCardId: boolean("showCardId").notNull().default(false),
   },
   (table) => [
     index("list_board_position_idx")

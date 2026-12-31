@@ -420,6 +420,18 @@
     ],
     "translation": "Essai gratuit de 14 jours, annulation à tout moment"
   },
+  "W8V4BH": {
+    "message": "404 - Page Not Found | kan",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/pages/404.tsx",
+        12
+      ]
+    ],
+    "translation": "404 - Page introuvable | kan"
+  },
   "4obmDr": {
     "message": "404 - Page Not Found | kan.bn",
     "placeholders": {},
@@ -430,7 +442,8 @@
         12
       ]
     ],
-    "translation": "404 - Page introuvable | kan.bn"
+    "translation": "404 - Page introuvable | kan.bn",
+    "obsolete": true
   },
   "_rn4RE": {
     "message": "A powerful, flexible kanban app that helps you organise work, track progress, and deliver results—all in one place.",
@@ -610,8 +623,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/List.tsx",
-        186
+        "src/views/board/components/ListOptionsMenu.tsx",
+        141
       ]
     ],
     "translation": "Ajouter une carte"
@@ -651,11 +664,11 @@
       ],
       [
         "src/views/board/components/List.tsx",
-        173
+        199
       ],
       [
         "src/views/board/components/List.tsx",
-        234
+        235
       ]
     ],
     "translation": "Ajouter une carte"
@@ -671,7 +684,7 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        229
+        230
       ]
     ],
     "translation": "Ajouter une carte à {0}"
@@ -1972,6 +1985,18 @@
     ],
     "translation": "Article de blog"
   },
+  "Zn5crm": {
+    "message": "Blue",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        38
+      ]
+    ],
+    "translation": "Bleu"
+  },
   "QD8opX": {
     "message": "Board",
     "placeholders": {},
@@ -1995,7 +2020,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        122
+        124
       ]
     ],
     "translation": "Tableau"
@@ -2136,7 +2161,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        178
+        180
       ]
     ],
     "translation": "Tableau introuvable"
@@ -2212,7 +2237,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        87
+        89
       ]
     ],
     "translation": "URL du tableau copiée dans le presse-papiers"
@@ -2277,7 +2302,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        82
+        81
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -2321,6 +2346,18 @@
       ]
     ],
     "translation": "Brainstorming"
+  },
+  "JLxwQS": {
+    "message": "Brown",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        42
+      ]
+    ],
+    "translation": "Marron"
   },
   "vXemf6": {
     "message": "Bug",
@@ -3140,7 +3177,8 @@
         186
       ]
     ],
-    "translation": "Journal des modifications"
+    "translation": "Journal des modifications",
+    "obsolete": true
   },
   "pFGfsR": {
     "message": "Check out some of our favorite open source projects.",
@@ -3967,7 +4005,7 @@
       ],
       [
         "src/views/board/components/NewListForm.tsx",
-        161
+        163
       ]
     ],
     "translation": "Créer un autre"
@@ -4047,7 +4085,7 @@
     "origin": [
       [
         "src/views/board/components/NewListForm.tsx",
-        174
+        176
       ]
     ],
     "translation": "Créer une liste"
@@ -4421,7 +4459,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        74
+        65
       ],
       [
         "src/views/home/components/Footer.tsx",
@@ -4593,8 +4631,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/List.tsx",
-        197
+        "src/views/board/components/ListOptionsMenu.tsx",
+        171
       ]
     ],
     "translation": "Supprimer la liste"
@@ -4891,7 +4929,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        197
+        169
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -6007,10 +6045,6 @@
       [
         "src/components/FeedbackModal.tsx",
         63
-      ],
-      [
-        "src/components/UserMenu.tsx",
-        205
       ]
     ],
     "translation": "Commentaires"
@@ -6125,6 +6159,18 @@
     "translation": "Pour une durabilité à long terme, nous reconnaissons que tous les bons projets open source ont besoin d'une source de revenus. La nôtre provient de l'offre cloud payante pour les espaces de travail avec plusieurs utilisateurs et pour les slugs d'espace de travail personnalisés. Il n'y a aucune obligation de l'utiliser, et vous pouvez héberger le logiciel sur votre propre infrastructure gratuitement.",
     "obsolete": true
   },
+  "0fFxhm": {
+    "message": "Forgot password | kan",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/auth/forgot-password/index.tsx",
+        58
+      ]
+    ],
+    "translation": "Mot de passe oublié | kan"
+  },
   "GbjlZL": {
     "message": "Forgot password | kan.bn",
     "placeholders": {},
@@ -6135,7 +6181,8 @@
         58
       ]
     ],
-    "translation": "Mot de passe oublié | kan.bn"
+    "translation": "Mot de passe oublié | kan.bn",
+    "obsolete": true
   },
   "UNMVei": {
     "message": "Forgot password?",
@@ -6497,7 +6544,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        90
+        89
       ],
       [
         "src/pages/404.tsx",
@@ -6525,7 +6572,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        114
+        113
       ]
     ],
     "translation": "Aller aux membres"
@@ -6537,7 +6584,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        126
+        125
       ]
     ],
     "translation": "Aller aux paramètres"
@@ -6549,7 +6596,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        102
+        101
       ]
     ],
     "translation": "Aller aux modèles"
@@ -6605,6 +6652,18 @@
       ]
     ],
     "translation": "Google SSO + SAML"
+  },
+  "VmkjGB": {
+    "message": "Green",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        40
+      ]
+    ],
+    "translation": "Vert"
   },
   "O1wAlQ": {
     "message": "Guest",
@@ -7286,6 +7345,18 @@
     ],
     "translation": "Rejoindre l'espace de travail"
   },
+  "5n0bQ0": {
+    "message": "Join workspace | kan",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/invite/index.tsx",
+        18
+      ]
+    ],
+    "translation": "Rejoindre l'espace de travail | kan"
+  },
   "A23Y7X": {
     "message": "Join workspace | kan.bn",
     "placeholders": {},
@@ -7296,7 +7367,8 @@
         18
       ]
     ],
-    "translation": "Rejoindre l'espace de travail | kan.bn"
+    "translation": "Rejoindre l'espace de travail | kan.bn",
+    "obsolete": true
   },
   "wM8xd8": {
     "message": "Junior",
@@ -7660,7 +7732,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        75
+        66
       ],
       [
         "src/views/home/components/Footer.tsx",
@@ -7704,7 +7776,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        85
+        87
       ]
     ],
     "translation": "Lien copié"
@@ -7725,6 +7797,39 @@
     ],
     "translation": "Liste"
   },
+  "dvxuK_": {
+    "message": "List color",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        88
+      ],
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        91
+      ]
+    ],
+    "translation": "Couleur de la liste"
+  },
+  "t9w9jn": {
+    "message": "List colour",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        88
+      ],
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        91
+      ]
+    ],
+    "translation": "",
+    "obsolete": true
+  },
   "zQX5Dj": {
     "message": "List name",
     "placeholders": {},
@@ -7732,11 +7837,11 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        152
+        175
       ],
       [
         "src/views/board/components/NewListForm.tsx",
-        149
+        151
       ]
     ],
     "translation": "Nom de la liste"
@@ -7747,8 +7852,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/List.tsx",
-        215
+        "src/views/board/components/ListOptionsMenu.tsx",
+        72
       ]
     ],
     "translation": "Options de la liste"
@@ -7821,6 +7926,18 @@
     ],
     "translation": "Chargement..."
   },
+  "Z1rVSt": {
+    "message": "Login | kan",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/auth/login/index.tsx",
+        34
+      ]
+    ],
+    "translation": "Connexion | kan"
+  },
   "N_bcWA": {
     "message": "Login | kan.bn",
     "placeholders": {},
@@ -7831,7 +7948,8 @@
         34
       ]
     ],
-    "translation": "Connexion | kan.bn"
+    "translation": "Connexion | kan.bn",
+    "obsolete": true
   },
   "nOhz3x": {
     "message": "Logout",
@@ -7840,7 +7958,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        211
+        175
       ]
     ],
     "translation": "Déconnexion"
@@ -8082,7 +8200,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        106
+        105
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -8491,7 +8609,7 @@
     "origin": [
       [
         "src/views/board/components/NewListForm.tsx",
-        133
+        135
       ],
       [
         "src/views/board/index.tsx",
@@ -8719,6 +8837,31 @@
       ]
     ],
     "translation": "Aucune carte à échéance"
+  },
+  "H_SQFv": {
+    "message": "No color",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        95
+      ]
+    ],
+    "translation": "Aucune couleur"
+  },
+  "07xRBp": {
+    "message": "No colour",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        95
+      ]
+    ],
+    "translation": "",
+    "obsolete": true
   },
   "OpNhRn": {
     "message": "No credit card required",
@@ -9074,6 +9217,18 @@
       ]
     ],
     "translation": "ou"
+  },
+  "4OE5Sf": {
+    "message": "Orange",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        30
+      ]
+    ],
+    "translation": "Orange"
   },
   "Uci-Ph": {
     "message": "Ordered List",
@@ -9465,6 +9620,18 @@
     ],
     "translation": "Choisissez un forfait pour commencer. Tous les forfaits payants incluent un essai gratuit de 14 jours."
   },
+  "2FIjLb": {
+    "message": "Pink",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        34
+      ]
+    ],
+    "translation": "Rose"
+  },
   "GdgCoi": {
     "message": "Plan",
     "placeholders": {},
@@ -9644,7 +9811,7 @@
       ],
       [
         "src/views/board/components/NewListForm.tsx",
-        96
+        98
       ],
       [
         "src/views/board/components/NewTemplateForm.tsx",
@@ -9880,7 +10047,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        94
+        96
       ]
     ],
     "translation": "Veuillez réessayer."
@@ -10083,6 +10250,18 @@
     ],
     "translation": "Publication"
   },
+  "mF9LxA": {
+    "message": "Purple",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        36
+      ]
+    ],
+    "translation": "Violet"
+  },
   "bfgr_e": {
     "message": "Question",
     "placeholders": {},
@@ -10143,6 +10322,18 @@
       ]
     ],
     "translation": "Recrutement"
+  },
+  "wRTiSD": {
+    "message": "Red",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        32
+      ]
+    ],
+    "translation": "Rouge"
   },
   "ekCRTP": {
     "message": "Rejected",
@@ -10459,6 +10650,18 @@
     ],
     "translation": "Réinitialiser le mot de passe"
   },
+  "r4o82q": {
+    "message": "Reset password | kan",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/auth/reset-password/index.tsx",
+        79
+      ]
+    ],
+    "translation": "Réinitialiser le mot de passe | kan"
+  },
   "S57AHL": {
     "message": "Reset password | kan.bn",
     "placeholders": {},
@@ -10469,7 +10672,8 @@
         79
       ]
     ],
-    "translation": "Réinitialiser le mot de passe | kan.bn"
+    "translation": "Réinitialiser le mot de passe | kan.bn",
+    "obsolete": true
   },
   "e4hPSt": {
     "message": "Reset to role defaults",
@@ -11160,7 +11364,7 @@
       ],
       [
         "src/components/SideNavigation.tsx",
-        118
+        117
       ]
     ],
     "translation": "Paramètres"
@@ -11256,10 +11460,22 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        167
+        158
       ]
     ],
     "translation": "Raccourcis"
+  },
+  "WxWdoH": {
+    "message": "Show card ID",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        153
+      ]
+    ],
+    "translation": "Afficher l'ID de la carte"
   },
   "0XmVWH": {
     "message": "Show newest activity first",
@@ -11367,6 +11583,22 @@
     ],
     "translation": "S'inscrire"
   },
+  "woanN7": {
+    "message": "Sign up | kan",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/auth/signup/index.tsx",
+        37
+      ],
+      [
+        "src/views/auth/signup/index.tsx",
+        49
+      ]
+    ],
+    "translation": "S'inscrire | kan"
+  },
   "sUZo7y": {
     "message": "Sign up | kan.bn",
     "placeholders": {},
@@ -11381,7 +11613,8 @@
         49
       ]
     ],
-    "translation": "S'inscrire | kan.bn"
+    "translation": "S'inscrire | kan.bn",
+    "obsolete": true
   },
   "WRkpB1": {
     "message": "Sign up disabled",
@@ -11784,10 +12017,6 @@
     "comments": [],
     "origin": [
       [
-        "src/components/UserMenu.tsx",
-        178
-      ],
-      [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
         383
       ]
@@ -11814,7 +12043,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        73
+        64
       ],
       [
         "src/views/home/components/Footer.tsx",
@@ -11966,7 +12195,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        94
+        93
       ],
       [
         "src/views/boards/index.tsx",
@@ -12297,7 +12526,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        144
+        135
       ]
     ],
     "translation": "Thème"
@@ -12373,7 +12602,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        181
+        183
       ]
     ],
     "translation": "Ce tableau est privé ou n'existe pas"
@@ -12931,7 +13160,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        92
+        94
       ]
     ],
     "translation": "Impossible de copier le lien"
@@ -12967,7 +13196,7 @@
     "origin": [
       [
         "src/views/board/components/NewListForm.tsx",
-        95
+        97
       ]
     ],
     "translation": "Impossible de créer la liste"
@@ -14082,7 +14311,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        150
+        152
       ]
     ],
     "translation": "Lecture seule"
@@ -14107,7 +14336,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        184
+        186
       ]
     ],
     "translation": "Voir l'espace de travail"
@@ -14498,7 +14727,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        122
+        124
       ],
       [
         "src/views/public/boards/index.tsx",
@@ -14781,6 +15010,18 @@
     ],
     "translation": "Annuel"
   },
+  "QyCqHT": {
+    "message": "Yellow",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        28
+      ]
+    ],
+    "translation": "Jaune"
+  },
   "ZMup0e": {
     "message": "Yes, Kan is free forever for individual use.",
     "placeholders": {},
@@ -14913,7 +15154,7 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        167
+        193
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -15028,6 +15269,18 @@
     ],
     "translation": "Vous n'êtes pas encore membre de ce tableau. Demandez à un administrateur du tableau de vous ajouter."
   },
+  "RSQkOa": {
+    "message": "You've been invited to join a workspace on kan.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/invite/index.tsx",
+        124
+      ]
+    ],
+    "translation": "Vous avez été invité à rejoindre un espace de travail sur kan."
+  },
   "2SePRT": {
     "message": "You've been invited to join a workspace on kan.bn.",
     "placeholders": {},
@@ -15038,7 +15291,8 @@
         124
       ]
     ],
-    "translation": "Vous avez été invité à rejoindre un espace de travail sur kan.bn."
+    "translation": "Vous avez été invité à rejoindre un espace de travail sur kan.bn.",
+    "obsolete": true
   },
   "uOqaMC": {
     "message": "You've been invited to join a workspace.",

@@ -11,6 +11,8 @@ import {
   assertCanEdit,
   assertPermission,
 } from "@kan/server/utils/permissions";
+import type { ListColour } from "@kan/shared/constants";
+import { isListColour } from "@kan/shared/constants";
 
 import { assertFound } from "../../common/assert-found.util.js";
 import { publishBoardChange } from "../../common/realtime.js";
@@ -35,6 +37,8 @@ export class ListService {
     return {
       publicId: list.publicId,
       name: list.name,
+      colour: isListColour(list.colour) ? list.colour : null,
+      showCardId: list.showCardId,
       boardPublicId: list.boardPublicId,
     };
   }
@@ -114,6 +118,8 @@ export class ListService {
     listPublicId: string;
     userId: string;
     name?: string;
+    colour?: ListColour | null;
+    showCardId?: boolean;
     index?: number;
     afterListPublicId?: string;
     beforeListPublicId?: string;
@@ -157,10 +163,18 @@ export class ListService {
 
     let result: { name: string; publicId: string } | undefined;
 
-    if (input.name) {
+    if (
+      input.name ||
+      input.colour !== undefined ||
+      input.showCardId !== undefined
+    ) {
       result = await listRepo.update(
         db,
-        { name: input.name },
+        {
+          ...(input.name && { name: input.name }),
+          colour: input.colour,
+          showCardId: input.showCardId,
+        },
         { listPublicId: input.listPublicId },
       );
     }

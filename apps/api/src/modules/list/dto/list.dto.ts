@@ -1,9 +1,25 @@
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 
+import { listColours } from "@kan/shared/constants";
+
+// Fork additions: a list's colour and whether its cards show their ID.
+export const listColourSchema = z
+  .enum(listColours)
+  .nullable()
+  .describe(
+    `List colour: one of ${listColours.join(", ")}, or null for none.`,
+  );
+
+export const listShowCardIdSchema = z
+  .boolean()
+  .describe("Whether cards in this list show their ID, such as FQ-60.");
+
 export const ListResponseSchema = z.object({
   publicId: z.string(),
   name: z.string(),
+  colour: listColourSchema,
+  showCardId: listShowCardIdSchema,
 });
 
 export const ListDetailResponseSchema = ListResponseSchema.extend({
@@ -26,6 +42,8 @@ export class CreateListDto extends createZodDto(CreateListSchema) {}
 
 export const UpdateListSchema = z.object({
   name: z.string().min(1).optional().describe("New list name."),
+  colour: listColourSchema.optional(),
+  showCardId: listShowCardIdSchema.optional(),
   index: z
     .number()
     .optional()

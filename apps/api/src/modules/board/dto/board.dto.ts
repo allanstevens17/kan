@@ -5,6 +5,10 @@ import { memberStatuses } from "@kan/db/schema";
 
 import { nextCursor, paginationQuery } from "../../../common/pagination.js";
 import { EMAIL_VISIBILITY } from "../../board-member/dto/board-member.dto.js";
+import {
+  listColourSchema,
+  listShowCardIdSchema,
+} from "../../list/dto/list.dto.js";
 
 const slugSchema = z
   .string()
@@ -177,6 +181,8 @@ export const BoardDetailSchema = z.object({
       publicId: z.string(),
       name: z.string(),
       index: z.number(),
+      colour: listColourSchema,
+      showCardId: listShowCardIdSchema,
       cards: z.array(boardDetailCardSchema),
     }),
   ),
@@ -236,6 +242,8 @@ export const BoardBySlugSchema = z.object({
       publicId: z.string(),
       name: z.string(),
       index: z.number(),
+      colour: listColourSchema,
+      showCardId: listShowCardIdSchema,
       cards: z.array(
         z.object({
           publicId: z.string(),

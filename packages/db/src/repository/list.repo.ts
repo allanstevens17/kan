@@ -3,6 +3,7 @@ import { generateKeyBetween } from "fractional-indexing";
 
 import type { dbClient } from "@kan/db/client";
 import { boards, lists } from "@kan/db/schema";
+import type { ListColour } from "@kan/shared/constants";
 import { generateUID } from "@kan/shared/utils";
 
 import type { DbTransaction, Siblings, Slot } from "./position";
@@ -112,6 +113,8 @@ export const getByPublicId = async (db: dbClient, listPublicId: string) => {
       publicId: true,
       name: true,
       boardId: true,
+      colour: true,
+      showCardId: true,
     },
     with: {
       board: {
@@ -136,7 +139,9 @@ export const getByPublicId = async (db: dbClient, listPublicId: string) => {
 export const update = async (
   db: dbClient,
   listInput: {
-    name: string;
+    name?: string;
+    colour?: ListColour | null;
+    showCardId?: boolean;
   },
   args: {
     listPublicId: string;
@@ -144,7 +149,13 @@ export const update = async (
 ) => {
   const [result] = await db
     .update(lists)
-    .set({ name: listInput.name })
+    .set({
+      ...(listInput.name !== undefined && { name: listInput.name }),
+      ...(listInput.colour !== undefined && { colour: listInput.colour }),
+      ...(listInput.showCardId !== undefined && {
+        showCardId: listInput.showCardId,
+      }),
+    })
     .where(and(eq(lists.publicId, args.listPublicId), isNull(lists.deletedAt)))
     .returning({
       publicId: lists.publicId,

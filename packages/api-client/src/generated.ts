@@ -236,6 +236,24 @@ export type BoardDetailDtoOutputMembersItem = {
   user: BoardDetailDtoOutputMembersItemUser;
 };
 
+/**
+ * List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.
+ * @nullable
+ */
+export type BoardDetailDtoOutputListsItemColour = typeof BoardDetailDtoOutputListsItemColour[keyof typeof BoardDetailDtoOutputListsItemColour] | null;
+
+
+export const BoardDetailDtoOutputListsItemColour = {
+  yellow: 'yellow',
+  orange: 'orange',
+  red: 'red',
+  pink: 'pink',
+  purple: 'purple',
+  blue: 'blue',
+  green: 'green',
+  brown: 'brown',
+} as const;
+
 export type BoardDetailDtoOutputListsItemCardsItemAttachmentsItem = {
   publicId: string;
 };
@@ -305,6 +323,13 @@ export type BoardDetailDtoOutputListsItem = {
   publicId: string;
   name: string;
   index: number;
+  /**
+     * List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.
+     * @nullable
+     */
+  colour: BoardDetailDtoOutputListsItemColour;
+  /** Whether cards in this list show their ID, such as FQ-60. */
+  showCardId: boolean;
   cards: BoardDetailDtoOutputListsItemCardsItem[];
 };
 
@@ -447,6 +472,24 @@ export type BoardBySlugDtoOutputLabelsItem = {
   colourCode: string | null;
 };
 
+/**
+ * List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.
+ * @nullable
+ */
+export type BoardBySlugDtoOutputListsItemColour = typeof BoardBySlugDtoOutputListsItemColour[keyof typeof BoardBySlugDtoOutputListsItemColour] | null;
+
+
+export const BoardBySlugDtoOutputListsItemColour = {
+  yellow: 'yellow',
+  orange: 'orange',
+  red: 'red',
+  pink: 'pink',
+  purple: 'purple',
+  blue: 'blue',
+  green: 'green',
+  brown: 'brown',
+} as const;
+
 export type BoardBySlugDtoOutputListsItemCardsItemAttachmentsItem = {
   publicId: string;
 };
@@ -491,6 +534,13 @@ export type BoardBySlugDtoOutputListsItem = {
   publicId: string;
   name: string;
   index: number;
+  /**
+     * List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.
+     * @nullable
+     */
+  colour: BoardBySlugDtoOutputListsItemColour;
+  /** Whether cards in this list show their ID, such as FQ-60. */
+  showCardId: boolean;
   cards: BoardBySlugDtoOutputListsItemCardsItem[];
 };
 
@@ -1284,11 +1334,54 @@ export interface CreateListDto {
   boardPublicId: string;
 }
 
+/**
+ * List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.
+ * @nullable
+ */
+export type ListDetailResponseDtoOutputColour = typeof ListDetailResponseDtoOutputColour[keyof typeof ListDetailResponseDtoOutputColour] | null;
+
+
+export const ListDetailResponseDtoOutputColour = {
+  yellow: 'yellow',
+  orange: 'orange',
+  red: 'red',
+  pink: 'pink',
+  purple: 'purple',
+  blue: 'blue',
+  green: 'green',
+  brown: 'brown',
+} as const;
+
 export interface ListDetailResponseDtoOutput {
   publicId: string;
   name: string;
+  /**
+     * List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.
+     * @nullable
+     */
+  colour: ListDetailResponseDtoOutputColour;
+  /** Whether cards in this list show their ID, such as FQ-60. */
+  showCardId: boolean;
   boardPublicId: string;
 }
+
+/**
+ * List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.
+ * @nullable
+ */
+export type UpdateListDtoColour = typeof UpdateListDtoColour[keyof typeof UpdateListDtoColour] | null;
+
+
+export const UpdateListDtoColour = {
+  yellow: 'yellow',
+  orange: 'orange',
+  red: 'red',
+  pink: 'pink',
+  purple: 'purple',
+  blue: 'blue',
+  green: 'green',
+  brown: 'brown',
+} as const;
 
 export interface UpdateListDto {
   /**
@@ -1296,6 +1389,13 @@ export interface UpdateListDto {
      * @minLength 1
      */
   name?: string;
+  /**
+     * List colour: one of yellow, orange, red, pink, purple, blue, green, brown, or null for none.
+     * @nullable
+     */
+  colour?: UpdateListDtoColour;
+  /** Whether cards in this list show their ID, such as FQ-60. */
+  showCardId?: boolean;
   /** Zero-based position of the list on the board; 0 is leftmost. */
   index?: number;
   /**

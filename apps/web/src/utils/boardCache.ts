@@ -51,6 +51,29 @@ export function useBoardCache() {
         return data === undefined ? old : { ...old, data };
       }),
 
+    // Fork addition: change how one list is drawn in every cached copy of its
+    // board (each filter and card view is cached separately).
+    patchList: (
+      listPublicId: string,
+      patch: Partial<
+        Pick<BoardDetail["lists"][number], "colour" | "showCardId">
+      >,
+    ) =>
+      queryClient.setQueriesData<BoardResponse>(boardPrefix(), (old) => {
+        const lists = old?.data.lists;
+        if (!old || !Array.isArray(lists)) return old;
+        if (!lists.some((list) => list.publicId === listPublicId)) return old;
+        return {
+          ...old,
+          data: {
+            ...old.data,
+            lists: lists.map((list) =>
+              list.publicId === listPublicId ? { ...list, ...patch } : list,
+            ),
+          },
+        };
+      }),
+
     cancel: (boardPublicId?: string) =>
       queryClient.cancelQueries(boardPrefix(boardPublicId)),
 
