@@ -20,6 +20,7 @@ import settingsIconDark from "~/assets/settings-dark.json";
 import settingsIconLight from "~/assets/settings-light.json";
 import templatesIconDark from "~/assets/templates-dark.json";
 import templatesIconLight from "~/assets/templates-light.json";
+import BoardMenu from "~/components/BoardMenu";
 import ReactiveButton from "~/components/ReactiveButton";
 import UserMenu from "~/components/UserMenu";
 import WorkspaceMenu from "~/components/WorkspaceMenu";
@@ -182,15 +183,24 @@ export default function SideNavigation({
           <ul role="list" className="space-y-1">
             {navigation.map((item) => (
               <li key={item.name}>
-                <ReactiveButton
-                  href={item.href}
-                  current={pathname.startsWith(item.href)}
-                  name={item.name}
-                  json={item.icon}
-                  isCollapsed={isCollapsed}
-                  onCloseSideNav={onCloseSideNav}
-                  keyboardShortcut={item.keyboardShortcut}
-                />
+                {item.href === "/boards" ? (
+                  <BoardMenu
+                    json={item.icon}
+                    isCollapsed={isCollapsed}
+                    onCloseSideNav={onCloseSideNav}
+                    keyboardShortcut={item.keyboardShortcut}
+                  />
+                ) : (
+                  <ReactiveButton
+                    href={item.href}
+                    current={pathname.startsWith(item.href)}
+                    name={item.name}
+                    json={item.icon}
+                    isCollapsed={isCollapsed}
+                    onCloseSideNav={onCloseSideNav}
+                    keyboardShortcut={item.keyboardShortcut}
+                  />
+                )}
               </li>
             ))}
           </ul>

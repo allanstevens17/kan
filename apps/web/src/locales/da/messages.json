@@ -188,7 +188,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        890
+        897
       ]
     ],
     "translation": "{0} blev ikke fundet"
@@ -1777,7 +1777,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        431
+        444
       ],
       [
         "src/views/onboarding/workspace-details/index.tsx",
@@ -1996,7 +1996,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        84
+        85
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -2133,7 +2133,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        880
+        887
       ]
     ],
     "translation": ""
@@ -2309,8 +2309,20 @@
     "comments": [],
     "origin": [
       [
+        "src/components/BoardMenu.tsx",
+        94
+      ],
+      [
+        "src/components/BoardMenu.tsx",
+        95
+      ],
+      [
+        "src/components/BoardMenu.tsx",
+        105
+      ],
+      [
         "src/components/SideNavigation.tsx",
-        84
+        85
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -2998,7 +3010,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        983
+        990
       ]
     ],
     "translation": ""
@@ -3114,11 +3126,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        410
+        423
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        416
+        429
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
@@ -3228,7 +3240,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        388
+        401
       ]
     ],
     "translation": "Kontrollér, at filen er et billede, og prøv igen."
@@ -3400,7 +3412,7 @@
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        444
+        457
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -3484,11 +3496,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        409
+        422
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        508
+        521
       ]
     ],
     "translation": "Farver"
@@ -4212,7 +4224,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1063
+        1070
       ]
     ],
     "translation": "Opret ny liste"
@@ -4320,7 +4332,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        65
+        66
       ]
     ],
     "translation": "Krystal"
@@ -4356,7 +4368,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        532
+        545
       ]
     ],
     "translation": "Egne"
@@ -5176,7 +5188,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        73
+        74
       ]
     ],
     "translation": "Jord"
@@ -5569,7 +5581,7 @@
     "origin": [
       [
         "src/views/boards/components/NewBoardForm.tsx",
-        93
+        94
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
@@ -5900,7 +5912,7 @@
     "origin": [
       [
         "src/views/boards/components/NewBoardForm.tsx",
-        94
+        95
       ]
     ],
     "translation": "Tavlen kunne ikke oprettes"
@@ -6173,7 +6185,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        71
+        72
       ]
     ],
     "translation": "Blomst"
@@ -6457,7 +6469,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1045
+        1052
       ]
     ],
     "translation": "Kom i gang ved at oprette en ny liste"
@@ -6600,7 +6612,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        92
+        93
       ],
       [
         "src/pages/404.tsx",
@@ -6628,7 +6640,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        116
+        117
       ]
     ],
     "translation": "Gå til medlemmer"
@@ -6640,7 +6652,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        128
+        129
       ]
     ],
     "translation": "Gå til indstillinger"
@@ -6652,7 +6664,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        104
+        105
       ]
     ],
     "translation": "Gå til skabeloner"
@@ -6716,7 +6728,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        100
+        101
       ]
     ],
     "translation": "Grå"
@@ -6728,7 +6740,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        88
+        89
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -7794,7 +7806,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        96
+        97
       ]
     ],
     "translation": "Lime"
@@ -8258,7 +8270,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        108
+        109
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -8330,7 +8342,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        59
+        60
       ]
     ],
     "translation": "Midnat"
@@ -8612,6 +8624,18 @@
     ],
     "translation": "Ny API-nøgle"
   },
+  "zDw80P": {
+    "message": "New board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/BoardMenu.tsx",
+        192
+      ]
+    ],
+    "translation": "Ny tavle"
+  },
   "pnrmSP": {
     "message": "New card",
     "placeholders": {},
@@ -8683,7 +8707,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        949
+        956
       ]
     ],
     "translation": "Ny liste"
@@ -9014,7 +9038,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1041
+        1048
       ]
     ],
     "translation": "Ingen lister"
@@ -9026,7 +9050,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1046
+        1053
       ]
     ],
     "translation": "Der er endnu ikke oprettet nogen lister"
@@ -9050,7 +9074,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        228
+        234
       ]
     ],
     "translation": "Ingen billeder fundet"
@@ -9114,7 +9138,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        63
+        64
       ]
     ],
     "translation": "Hav"
@@ -9319,7 +9343,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        86
+        87
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -9573,7 +9597,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        69
+        70
       ]
     ],
     "translation": "Fersken"
@@ -9701,7 +9725,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        526
+        539
       ]
     ],
     "translation": "Foto af"
@@ -9717,7 +9741,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        243
+        249
       ]
     ],
     "translation": "Foto af {0}"
@@ -9729,7 +9753,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        217
+        223
       ]
     ],
     "translation": "Billedsøgningen har nået sin timegrænse. Prøv igen senere."
@@ -9741,11 +9765,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        407
+        420
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        495
+        508
       ]
     ],
     "translation": "Billeder"
@@ -9757,7 +9781,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        218
+        224
       ]
     ],
     "translation": "Billederne kunne ikke indlæses. Prøv igen senere."
@@ -9769,7 +9793,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        272
+        278
       ]
     ],
     "translation": "Billeder fra Unsplash"
@@ -9817,7 +9841,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        94
+        95
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -10201,11 +10225,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        354
+        367
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        399
+        412
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
@@ -10459,7 +10483,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        92
+        93
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -10512,7 +10536,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        67
+        68
       ]
     ],
     "translation": "Regnbue"
@@ -10548,7 +10572,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        90
+        91
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -10620,7 +10644,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        604
+        617
       ]
     ],
     "translation": "Fjern baggrund"
@@ -10680,11 +10704,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        581
+        594
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        582
+        595
       ]
     ],
     "translation": "Fjern fra uploads"
@@ -11202,11 +11226,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        205
+        211
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        206
+        212
       ]
     ],
     "translation": "Søg efter billeder"
@@ -11630,7 +11654,7 @@
       ],
       [
         "src/components/SideNavigation.tsx",
-        120
+        121
       ]
     ],
     "translation": "Indstillinger"
@@ -11750,7 +11774,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        261
+        267
       ]
     ],
     "translation": "Vis mere"
@@ -11974,7 +11998,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        98
+        99
       ]
     ],
     "translation": "Himmel"
@@ -11998,7 +12022,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        75
+        76
       ]
     ],
     "translation": "Skifer"
@@ -12022,7 +12046,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        61
+        62
       ]
     ],
     "translation": "Sne"
@@ -12449,7 +12473,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        899
+        906
       ]
     ],
     "translation": "Skabelon"
@@ -12521,7 +12545,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        96
+        97
       ],
       [
         "src/views/boards/index.tsx",
@@ -12727,7 +12751,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        984
+        991
       ]
     ],
     "translation": ""
@@ -13442,7 +13466,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        353
+        366
       ]
     ],
     "translation": "Baggrunden kunne ikke ændres"
@@ -13719,7 +13743,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        398
+        411
       ]
     ],
     "translation": "Billedet kunne ikke fjernes"
@@ -14003,7 +14027,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        387
+        400
       ]
     ],
     "translation": "Billedet kunne ikke uploades"
@@ -14451,11 +14475,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        539
+        552
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        540
+        553
       ]
     ],
     "translation": "Upload et billede"
@@ -14479,7 +14503,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        567
+        580
       ]
     ],
     "translation": "Uploadet billede"
@@ -14640,6 +14664,18 @@
     ],
     "translation": "Video"
   },
+  "v9jGPH": {
+    "message": "View all boards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/BoardMenu.tsx",
+        175
+      ]
+    ],
+    "translation": "Vis alle tavler"
+  },
   "FmfJjN": {
     "message": "View and manage your API keys.",
     "placeholders": {},
@@ -14733,7 +14769,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        77
+        78
       ]
     ],
     "translation": "Vulkan"
@@ -15521,11 +15557,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        933
+        940
       ],
       [
         "src/views/board/index.tsx",
-        1052
+        1059
       ],
       [
         "src/views/boards/components/BoardsList.tsx",

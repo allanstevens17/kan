@@ -188,7 +188,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        890
+        897
       ]
     ],
     "translation": "{0} nie znaleziono"
@@ -1777,7 +1777,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        431
+        444
       ],
       [
         "src/views/onboarding/workspace-details/index.tsx",
@@ -1996,7 +1996,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        84
+        85
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -2133,7 +2133,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        880
+        887
       ]
     ],
     "translation": "Nazwa tablicy"
@@ -2309,8 +2309,20 @@
     "comments": [],
     "origin": [
       [
+        "src/components/BoardMenu.tsx",
+        94
+      ],
+      [
+        "src/components/BoardMenu.tsx",
+        95
+      ],
+      [
+        "src/components/BoardMenu.tsx",
+        105
+      ],
+      [
         "src/components/SideNavigation.tsx",
-        84
+        85
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -2998,7 +3010,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        983
+        990
       ]
     ],
     "translation": "Karta została przeniesiona"
@@ -3114,11 +3126,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        410
+        423
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        416
+        429
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
@@ -3228,7 +3240,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        388
+        401
       ]
     ],
     "translation": "Sprawdź, czy plik jest obrazem, i spróbuj ponownie."
@@ -3400,7 +3412,7 @@
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        444
+        457
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -3484,11 +3496,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        409
+        422
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        508
+        521
       ]
     ],
     "translation": "Kolory"
@@ -4225,7 +4237,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1063
+        1070
       ]
     ],
     "translation": "Utwórz nową listę"
@@ -4333,7 +4345,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        65
+        66
       ]
     ],
     "translation": "Kryształ"
@@ -4369,7 +4381,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        532
+        545
       ]
     ],
     "translation": "Własne"
@@ -5215,7 +5227,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        73
+        74
       ]
     ],
     "translation": "Ziemia"
@@ -5608,7 +5620,7 @@
     "origin": [
       [
         "src/views/boards/components/NewBoardForm.tsx",
-        93
+        94
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
@@ -5952,7 +5964,7 @@
     "origin": [
       [
         "src/views/boards/components/NewBoardForm.tsx",
-        94
+        95
       ]
     ],
     "translation": "Nie udało się utworzyć tablicy"
@@ -6225,7 +6237,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        71
+        72
       ]
     ],
     "translation": "Kwiat"
@@ -6509,7 +6521,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1045
+        1052
       ]
     ],
     "translation": "Rozpocznij, tworząc nową listę"
@@ -6652,7 +6664,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        92
+        93
       ],
       [
         "src/pages/404.tsx",
@@ -6680,7 +6692,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        116
+        117
       ]
     ],
     "translation": "Przejdź do członków"
@@ -6692,7 +6704,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        128
+        129
       ]
     ],
     "translation": "Przejdź do ustawień"
@@ -6704,7 +6716,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        104
+        105
       ]
     ],
     "translation": "Przejdź do szablonów"
@@ -6768,7 +6780,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        100
+        101
       ]
     ],
     "translation": "Szary"
@@ -6780,7 +6792,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        88
+        89
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -7872,7 +7884,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        96
+        97
       ]
     ],
     "translation": "Limonkowy"
@@ -8336,7 +8348,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        108
+        109
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -8408,7 +8420,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        59
+        60
       ]
     ],
     "translation": "Północ"
@@ -8690,6 +8702,18 @@
     ],
     "translation": "Nowy klucz API"
   },
+  "zDw80P": {
+    "message": "New board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/BoardMenu.tsx",
+        192
+      ]
+    ],
+    "translation": "Nowa tablica"
+  },
   "pnrmSP": {
     "message": "New card",
     "placeholders": {},
@@ -8761,7 +8785,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        949
+        956
       ]
     ],
     "translation": "Nowa lista"
@@ -9092,7 +9116,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1041
+        1048
       ]
     ],
     "translation": "Brak list"
@@ -9104,7 +9128,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1046
+        1053
       ]
     ],
     "translation": "Nie utworzono jeszcze żadnych list"
@@ -9128,7 +9152,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        228
+        234
       ]
     ],
     "translation": "Nie znaleziono zdjęć"
@@ -9192,7 +9216,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        63
+        64
       ]
     ],
     "translation": "Ocean"
@@ -9397,7 +9421,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        86
+        87
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -9651,7 +9675,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        69
+        70
       ]
     ],
     "translation": "Brzoskwinia"
@@ -9779,7 +9803,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        526
+        539
       ]
     ],
     "translation": "Zdjęcie:"
@@ -9795,7 +9819,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        243
+        249
       ]
     ],
     "translation": "Zdjęcie: {0}"
@@ -9807,7 +9831,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        217
+        223
       ]
     ],
     "translation": "Wyszukiwanie zdjęć osiągnęło limit godzinowy. Spróbuj ponownie później."
@@ -9819,11 +9843,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        407
+        420
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        495
+        508
       ]
     ],
     "translation": "Zdjęcia"
@@ -9835,7 +9859,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        218
+        224
       ]
     ],
     "translation": "Nie udało się wczytać zdjęć. Spróbuj ponownie później."
@@ -9847,7 +9871,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        272
+        278
       ]
     ],
     "translation": "Zdjęcia z Unsplash"
@@ -9895,7 +9919,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        94
+        95
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -10279,11 +10303,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        354
+        367
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        399
+        412
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
@@ -10537,7 +10561,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        92
+        93
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -10590,7 +10614,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        67
+        68
       ]
     ],
     "translation": "Tęcza"
@@ -10626,7 +10650,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        90
+        91
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -10698,7 +10722,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        604
+        617
       ]
     ],
     "translation": "Usuń tło"
@@ -10758,11 +10782,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        581
+        594
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        582
+        595
       ]
     ],
     "translation": "Usuń z przesłanych"
@@ -11280,11 +11304,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        205
+        211
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        206
+        212
       ]
     ],
     "translation": "Szukaj zdjęć"
@@ -11708,7 +11732,7 @@
       ],
       [
         "src/components/SideNavigation.tsx",
-        120
+        121
       ]
     ],
     "translation": "Ustawienia"
@@ -11828,7 +11852,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        261
+        267
       ]
     ],
     "translation": "Pokaż więcej"
@@ -12052,7 +12076,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        98
+        99
       ]
     ],
     "translation": "Niebo"
@@ -12076,7 +12100,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        75
+        76
       ]
     ],
     "translation": "Łupek"
@@ -12100,7 +12124,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        61
+        62
       ]
     ],
     "translation": "Śnieg"
@@ -12527,7 +12551,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        899
+        906
       ]
     ],
     "translation": "Szablon"
@@ -12599,7 +12623,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        96
+        97
       ],
       [
         "src/views/boards/index.tsx",
@@ -12805,7 +12829,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        984
+        991
       ]
     ],
     "translation": "Karta znajduje się teraz na liście {listName}."
@@ -13520,7 +13544,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        353
+        366
       ]
     ],
     "translation": "Nie można zmienić tła"
@@ -13797,7 +13821,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        398
+        411
       ]
     ],
     "translation": "Nie można usunąć obrazu"
@@ -14081,7 +14105,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        387
+        400
       ]
     ],
     "translation": "Nie można przesłać obrazu"
@@ -14546,11 +14570,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        539
+        552
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        540
+        553
       ]
     ],
     "translation": "Prześlij obraz"
@@ -14574,7 +14598,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        567
+        580
       ]
     ],
     "translation": "Przesłany obraz"
@@ -14735,6 +14759,18 @@
     ],
     "translation": "Wideo"
   },
+  "v9jGPH": {
+    "message": "View all boards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/BoardMenu.tsx",
+        175
+      ]
+    ],
+    "translation": "Zobacz wszystkie tablice"
+  },
   "FmfJjN": {
     "message": "View and manage your API keys.",
     "placeholders": {},
@@ -14828,7 +14864,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        77
+        78
       ]
     ],
     "translation": "Wulkan"
@@ -15642,11 +15678,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        933
+        940
       ],
       [
         "src/views/board/index.tsx",
-        1052
+        1059
       ],
       [
         "src/views/boards/components/BoardsList.tsx",

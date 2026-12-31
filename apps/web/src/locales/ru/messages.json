@@ -188,7 +188,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        890
+        897
       ]
     ],
     "translation": "{0} не найдено"
@@ -1777,7 +1777,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        431
+        444
       ],
       [
         "src/views/onboarding/workspace-details/index.tsx",
@@ -1996,7 +1996,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        84
+        85
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -2133,7 +2133,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        880
+        887
       ]
     ],
     "translation": "Название доски"
@@ -2309,8 +2309,20 @@
     "comments": [],
     "origin": [
       [
+        "src/components/BoardMenu.tsx",
+        94
+      ],
+      [
+        "src/components/BoardMenu.tsx",
+        95
+      ],
+      [
+        "src/components/BoardMenu.tsx",
+        105
+      ],
+      [
         "src/components/SideNavigation.tsx",
-        84
+        85
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -2998,7 +3010,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        983
+        990
       ]
     ],
     "translation": "Карточка перемещена"
@@ -3114,11 +3126,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        410
+        423
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        416
+        429
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
@@ -3228,7 +3240,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        388
+        401
       ]
     ],
     "translation": "Проверьте, что файл является изображением, и повторите попытку."
@@ -3400,7 +3412,7 @@
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        444
+        457
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -3484,11 +3496,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        409
+        422
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        508
+        521
       ]
     ],
     "translation": "Цвета"
@@ -4225,7 +4237,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1063
+        1070
       ]
     ],
     "translation": "Создать новый список"
@@ -4333,7 +4345,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        65
+        66
       ]
     ],
     "translation": "Кристалл"
@@ -4369,7 +4381,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        532
+        545
       ]
     ],
     "translation": "Свои"
@@ -5215,7 +5227,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        73
+        74
       ]
     ],
     "translation": "Земля"
@@ -5608,7 +5620,7 @@
     "origin": [
       [
         "src/views/boards/components/NewBoardForm.tsx",
-        93
+        94
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
@@ -5952,7 +5964,7 @@
     "origin": [
       [
         "src/views/boards/components/NewBoardForm.tsx",
-        94
+        95
       ]
     ],
     "translation": "Не удалось создать доску"
@@ -6225,7 +6237,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        71
+        72
       ]
     ],
     "translation": "Цветок"
@@ -6509,7 +6521,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1045
+        1052
       ]
     ],
     "translation": "Начните с создания нового списка"
@@ -6652,7 +6664,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        92
+        93
       ],
       [
         "src/pages/404.tsx",
@@ -6680,7 +6692,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        116
+        117
       ]
     ],
     "translation": "Перейти к участникам"
@@ -6692,7 +6704,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        128
+        129
       ]
     ],
     "translation": "Перейти к настройкам"
@@ -6704,7 +6716,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        104
+        105
       ]
     ],
     "translation": "Перейти к шаблонам"
@@ -6768,7 +6780,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        100
+        101
       ]
     ],
     "translation": "Серый"
@@ -6780,7 +6792,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        88
+        89
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -7872,7 +7884,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        96
+        97
       ]
     ],
     "translation": "Лаймовый"
@@ -8336,7 +8348,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        108
+        109
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -8408,7 +8420,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        59
+        60
       ]
     ],
     "translation": "Полночь"
@@ -8690,6 +8702,18 @@
     ],
     "translation": "Новый API-ключ"
   },
+  "zDw80P": {
+    "message": "New board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/BoardMenu.tsx",
+        192
+      ]
+    ],
+    "translation": "Новая доска"
+  },
   "pnrmSP": {
     "message": "New card",
     "placeholders": {},
@@ -8761,7 +8785,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        949
+        956
       ]
     ],
     "translation": "Новый список"
@@ -9092,7 +9116,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1041
+        1048
       ]
     ],
     "translation": "Нет списков"
@@ -9104,7 +9128,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1046
+        1053
       ]
     ],
     "translation": "Списки ещё не созданы"
@@ -9128,7 +9152,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        228
+        234
       ]
     ],
     "translation": "Фотографии не найдены"
@@ -9192,7 +9216,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        63
+        64
       ]
     ],
     "translation": "Океан"
@@ -9397,7 +9421,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        86
+        87
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -9651,7 +9675,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        69
+        70
       ]
     ],
     "translation": "Персик"
@@ -9779,7 +9803,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        526
+        539
       ]
     ],
     "translation": "Фото:"
@@ -9795,7 +9819,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        243
+        249
       ]
     ],
     "translation": "Фото: {0}"
@@ -9807,7 +9831,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        217
+        223
       ]
     ],
     "translation": "Достигнут часовой лимит поиска фотографий. Повторите попытку позже."
@@ -9819,11 +9843,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        407
+        420
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        495
+        508
       ]
     ],
     "translation": "Фотографии"
@@ -9835,7 +9859,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        218
+        224
       ]
     ],
     "translation": "Не удалось загрузить фотографии. Повторите попытку позже."
@@ -9847,7 +9871,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        272
+        278
       ]
     ],
     "translation": "Фотографии с Unsplash"
@@ -9895,7 +9919,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        94
+        95
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -10279,11 +10303,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        354
+        367
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        399
+        412
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
@@ -10537,7 +10561,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        92
+        93
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -10590,7 +10614,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        67
+        68
       ]
     ],
     "translation": "Радуга"
@@ -10626,7 +10650,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        90
+        91
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
@@ -10698,7 +10722,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        604
+        617
       ]
     ],
     "translation": "Убрать фон"
@@ -10758,11 +10782,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        581
+        594
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        582
+        595
       ]
     ],
     "translation": "Убрать из загруженных"
@@ -11280,11 +11304,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        205
+        211
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        206
+        212
       ]
     ],
     "translation": "Поиск фотографий"
@@ -11708,7 +11732,7 @@
       ],
       [
         "src/components/SideNavigation.tsx",
-        120
+        121
       ]
     ],
     "translation": "Настройки"
@@ -11828,7 +11852,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        261
+        267
       ]
     ],
     "translation": "Показать ещё"
@@ -12052,7 +12076,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        98
+        99
       ]
     ],
     "translation": "Небо"
@@ -12076,7 +12100,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        75
+        76
       ]
     ],
     "translation": "Сланец"
@@ -12100,7 +12124,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        61
+        62
       ]
     ],
     "translation": "Снег"
@@ -12527,7 +12551,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        899
+        906
       ]
     ],
     "translation": "Шаблон"
@@ -12599,7 +12623,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        96
+        97
       ],
       [
         "src/views/boards/index.tsx",
@@ -12805,7 +12829,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        984
+        991
       ]
     ],
     "translation": "Теперь карточка находится в списке {listName}."
@@ -13520,7 +13544,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        353
+        366
       ]
     ],
     "translation": "Не удалось изменить фон"
@@ -13797,7 +13821,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        398
+        411
       ]
     ],
     "translation": "Не удалось убрать изображение"
@@ -14081,7 +14105,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        387
+        400
       ]
     ],
     "translation": "Не удалось загрузить изображение"
@@ -14546,11 +14570,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        539
+        552
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        540
+        553
       ]
     ],
     "translation": "Загрузить изображение"
@@ -14574,7 +14598,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        567
+        580
       ]
     ],
     "translation": "Загруженное изображение"
@@ -14735,6 +14759,18 @@
     ],
     "translation": "Видео"
   },
+  "v9jGPH": {
+    "message": "View all boards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/BoardMenu.tsx",
+        175
+      ]
+    ],
+    "translation": "Показать все доски"
+  },
   "FmfJjN": {
     "message": "View and manage your API keys.",
     "placeholders": {},
@@ -14828,7 +14864,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        77
+        78
       ]
     ],
     "translation": "Вулкан"
@@ -15642,11 +15678,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        933
+        940
       ],
       [
         "src/views/board/index.tsx",
-        1052
+        1059
       ],
       [
         "src/views/boards/components/BoardsList.tsx",

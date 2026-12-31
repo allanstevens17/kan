@@ -1,7 +1,7 @@
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { t } from "@lingui/core/macro";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { HiXMark } from "react-icons/hi2";
 import { z } from "zod";
@@ -40,6 +40,7 @@ export function NewBoardForm({ isTemplate }: { isTemplate?: boolean }) {
   const { showPopup } = usePopup();
   const { workspace } = useWorkspace();
   const [showTemplates, setShowTemplates] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
   const { data: templates } = useGetBoards(
     workspace.publicId,
     { type: "template" },
@@ -112,13 +113,12 @@ export function NewBoardForm({ isTemplate }: { isTemplate?: boolean }) {
   };
 
   useEffect(() => {
-    const titleElement: HTMLElement | null =
-      document.querySelector<HTMLElement>("#name");
-    if (titleElement) titleElement.focus();
+    // Looked up inside the form: a board page has a "name" field of its own.
+    formRef.current?.querySelector<HTMLElement>("#name")?.focus();
   }, []);
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
+    <form ref={formRef} onSubmit={handleSubmit(onSubmit)}>
       <div className="px-5 pt-5">
         <div className="flex w-full items-center justify-between pb-4 dark:text-dark-1000">
           <h2 className="text-sm font-semibold text-neutral-900 dark:text-dark-1000">{t`New ${isTemplate ? "template" : "board"}`}</h2>
