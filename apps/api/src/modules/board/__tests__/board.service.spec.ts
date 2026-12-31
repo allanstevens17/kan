@@ -390,11 +390,12 @@ describe("BoardService.move", () => {
     ).rejects.toMatchObject({ status });
   });
 
-  it("refuses to move for a member denied board:delete by name", async () => {
+  it.each([
+    "assertContainedDeletesNotRevoked" as const,
+    "assertNotRevoked" as const,
+  ])("does not move the board when %s refuses", async (guard) => {
     vi.spyOn(boardRepo, "getBoardForMove").mockResolvedValue(movable as never);
-    vi.spyOn(permissions, "assertNotRevoked").mockRejectedValue(
-      new ForbiddenException(),
-    );
+    vi.spyOn(permissions, guard).mockRejectedValue(new ForbiddenException());
     const moveRepo = vi.spyOn(boardRepo, "moveToWorkspace");
 
     await expect(
@@ -405,6 +406,31 @@ describe("BoardService.move", () => {
       }),
     ).rejects.toBeInstanceOf(ForbiddenException);
     expect(moveRepo).not.toHaveBeenCalled();
+  });
+
+  it("checks every contained delete and the right to invite before moving", async () => {
+    vi.spyOn(boardRepo, "getBoardForMove").mockResolvedValue(movable as never);
+    vi.spyOn(workspaceRepo, "getByPublicId").mockResolvedValue(null as never);
+    const contained = vi.spyOn(permissions, "assertContainedDeletesNotRevoked");
+    const notRevoked = vi.spyOn(permissions, "assertNotRevoked");
+
+    await expect(
+      service.move({
+        boardPublicId: "board_123456",
+        targetWorkspacePublicId: "workspace_target",
+        userId: "user_1",
+      }),
+    ).rejects.toMatchObject({ status: 404 });
+    expect(contained.mock.calls[0]?.slice(1)).toEqual([
+      "user_1",
+      1,
+      ["board:delete", "list:delete", "card:delete"],
+    ]);
+    expect(notRevoked.mock.calls[0]?.slice(1)).toEqual([
+      "user_1",
+      1,
+      "member:invite",
+    ]);
   });
 
   it("rejects a deleted target workspace", async () => {

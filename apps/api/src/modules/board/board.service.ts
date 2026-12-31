@@ -646,8 +646,14 @@ export class BoardService {
       board.createdBy ?? null,
     );
     await assertBoardAccess(db, userId, board);
-    // Moving takes the board away from this workspace, like deleting it here.
-    await assertNotRevoked(db, userId, board.workspaceId, "board:delete");
+    // Moving takes the board, its lists and its cards away from this workspace,
+    // like deleting them here, and shows them to the people in the other one.
+    await assertContainedDeletesNotRevoked(db, userId, board.workspaceId, [
+      "board:delete",
+      "list:delete",
+      "card:delete",
+    ]);
+    await assertNotRevoked(db, userId, board.workspaceId, "member:invite");
 
     // getByPublicId doesn't filter soft-deleted workspaces, so check deletedAt here.
     const targetWorkspace = await workspaceRepo.getByPublicId(
