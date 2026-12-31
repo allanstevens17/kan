@@ -7,8 +7,10 @@ import {
   assertCanDelete,
   assertCanDeleteWorkspace,
   assertCanEdit,
+  assertCanManageBoardMembers,
   assertContainedDeletesNotRevoked,
   assertNotOwner,
+  assertNotRevoked,
   filterBoardAssignable,
 } from "./permissions";
 
@@ -200,6 +202,55 @@ describe("assertContainedDeletesNotRevoked", () => {
 });
 
 // Fork behaviour: the person who created a workspace is its owner.
+describe("rights denied by name to an admin", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(permissionRepo.getMemberWithRole).mockResolvedValue({
+      id: 42,
+      role: "admin",
+    } as never);
+  });
+
+  const deny = (denied: string) =>
+    vi
+      .mocked(permissionRepo.getMemberPermissionOverride)
+      .mockImplementation(((
+        _db: unknown,
+        _memberId: number,
+        permission: string,
+      ) =>
+        Promise.resolve(
+          permission === denied ? { granted: false } : undefined,
+        )) as never);
+
+  it("assertNotRevoked refuses only the denied right", async () => {
+    deny("board:delete");
+
+    await expect(
+      assertNotRevoked(db, "user_me", 7, "board:delete"),
+    ).rejects.toThrow(/board:delete/);
+    await expect(
+      assertNotRevoked(db, "user_me", 7, "member:invite"),
+    ).resolves.toBeUndefined();
+  });
+
+  it("keeps an admin denied member:edit from managing board members", async () => {
+    deny("member:edit");
+
+    await expect(
+      assertCanManageBoardMembers(db, "user_me", { id: 1, workspaceId: 7 }),
+    ).rejects.toThrow(/member:edit/);
+  });
+
+  it("lets any other admin manage board members", async () => {
+    deny("card:delete");
+
+    await expect(
+      assertCanManageBoardMembers(db, "user_me", { id: 1, workspaceId: 7 }),
+    ).resolves.toBeUndefined();
+  });
+});
+
 describe("workspace owner", () => {
   const workspace = { id: 7, createdBy: "user_owner" };
 

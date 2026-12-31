@@ -1,4 +1,7 @@
-import { InternalServerErrorException } from "@nestjs/common";
+import {
+  ForbiddenException,
+  InternalServerErrorException,
+} from "@nestjs/common";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as boardRepo from "@kan/db/repository/board.repo";
@@ -22,6 +25,7 @@ beforeEach(() => {
   vi.restoreAllMocks();
   vi.spyOn(permissions, "assertPermission").mockResolvedValue(undefined);
   vi.spyOn(permissions, "assertBoardAccess").mockResolvedValue(undefined);
+  vi.spyOn(permissions, "assertNotRevoked").mockResolvedValue(undefined);
   service = new LabelService();
 });
 
@@ -154,5 +158,31 @@ describe("LabelService.delete", () => {
     expect(hardDelete.mock.calls[0]?.[1]).toBe(1);
     expect(softDelete.mock.calls[0]?.[1]?.labelId).toBe(1);
     expect(softDelete.mock.calls[0]?.[1]?.deletedBy).toBe("user_1");
+  });
+
+  it("refuses a member denied board:delete by name, touching nothing", async () => {
+    vi.spyOn(
+      labelRepo,
+      "getWorkspaceAndLabelIdByLabelPublicId",
+    ).mockResolvedValue(label as never);
+    const notRevoked = vi
+      .spyOn(permissions, "assertNotRevoked")
+      .mockRejectedValue(new ForbiddenException());
+    const hardDelete = vi.spyOn(
+      cardRepo,
+      "hardDeleteAllCardLabelRelationships",
+    );
+    const softDelete = vi.spyOn(labelRepo, "softDelete");
+
+    await expect(
+      service.delete({ labelPublicId: "label_12345", userId: "user_1" }),
+    ).rejects.toBeInstanceOf(ForbiddenException);
+    expect(notRevoked.mock.calls[0]?.slice(1)).toEqual([
+      "user_1",
+      1,
+      "board:delete",
+    ]);
+    expect(hardDelete).not.toHaveBeenCalled();
+    expect(softDelete).not.toHaveBeenCalled();
   });
 });

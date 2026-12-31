@@ -2,7 +2,10 @@ import { Injectable, InternalServerErrorException } from "@nestjs/common";
 
 import * as boardLabelRepo from "@kan/db/repository/boardLabel.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
-import { assertPermission } from "@kan/server/utils/permissions";
+import {
+  assertNotRevoked,
+  assertPermission,
+} from "@kan/server/utils/permissions";
 
 import { assertFound } from "../../common/assert-found.util.js";
 import { db } from "../../common/session.util.js";
@@ -69,6 +72,7 @@ export class BoardLabelService {
   async delete(input: { boardLabelPublicId: string; userId: string }) {
     const label = await this.label(input.boardLabelPublicId);
     await assertPermission(db, input.userId, label.workspaceId, "board:edit");
+    await assertNotRevoked(db, input.userId, label.workspaceId, "board:delete");
     await boardLabelRepo.softDelete(db, label.id, input.userId);
     return { success: true };
   }

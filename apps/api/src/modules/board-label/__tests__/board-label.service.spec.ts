@@ -12,6 +12,7 @@ let service: BoardLabelService;
 beforeEach(() => {
   vi.restoreAllMocks();
   vi.spyOn(permissions, "assertPermission").mockResolvedValue(undefined);
+  vi.spyOn(permissions, "assertNotRevoked").mockResolvedValue(undefined);
   vi.spyOn(workspaceRepo, "getByPublicId").mockResolvedValue({
     id: 1,
   } as never);
@@ -53,6 +54,18 @@ describe("BoardLabelService", () => {
 
   it("checks permission against the label's workspace before deleting", async () => {
     vi.spyOn(permissions, "assertPermission").mockRejectedValue(
+      new ForbiddenException(),
+    );
+    const softDelete = vi.spyOn(boardLabelRepo, "softDelete");
+
+    await expect(
+      service.delete({ boardLabelPublicId: "blabel_12345", userId: "user_2" }),
+    ).rejects.toBeInstanceOf(ForbiddenException);
+    expect(softDelete).not.toHaveBeenCalled();
+  });
+
+  it("refuses to delete for a member denied board:delete by name", async () => {
+    vi.spyOn(permissions, "assertNotRevoked").mockRejectedValue(
       new ForbiddenException(),
     );
     const softDelete = vi.spyOn(boardLabelRepo, "softDelete");

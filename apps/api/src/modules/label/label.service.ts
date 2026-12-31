@@ -5,6 +5,7 @@ import * as cardRepo from "@kan/db/repository/card.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
 import {
   assertBoardAccess,
+  assertNotRevoked,
   assertPermission,
 } from "@kan/server/utils/permissions";
 
@@ -120,6 +121,8 @@ export class LabelService {
       workspaceId: label.workspaceId,
       type: label.boardType,
     });
+
+    await assertNotRevoked(db, input.userId, label.workspaceId, "board:delete");
 
     await cardRepo.hardDeleteAllCardLabelRelationships(db, label.id);
 

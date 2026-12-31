@@ -19,6 +19,7 @@ import {
   assertCanDelete,
   assertCanEdit,
   assertContainedDeletesNotRevoked,
+  assertNotRevoked,
   assertPermission,
   canSeeMemberEmails,
   filterBoardAssignable,
@@ -438,6 +439,9 @@ export class BoardService {
       board.createdBy ?? null,
     );
     await assertBoardAccess(db, userId, board);
+    // Publishing a board lets outsiders in, so it follows the right to invite.
+    if (input.visibility === "public")
+      await assertNotRevoked(db, userId, board.workspaceId, "member:invite");
 
     if (input.favorite !== undefined) {
       if (input.favorite) {
@@ -642,6 +646,8 @@ export class BoardService {
       board.createdBy ?? null,
     );
     await assertBoardAccess(db, userId, board);
+    // Moving takes the board away from this workspace, like deleting it here.
+    await assertNotRevoked(db, userId, board.workspaceId, "board:delete");
 
     // getByPublicId doesn't filter soft-deleted workspaces, so check deletedAt here.
     const targetWorkspace = await workspaceRepo.getByPublicId(

@@ -45,6 +45,7 @@ beforeEach(() => {
   vi.spyOn(boardRepo, "getSummaryByPublicId").mockResolvedValue(boardSummary);
   vi.spyOn(permissions, "assertPermission").mockResolvedValue(undefined);
   vi.spyOn(permissions, "assertBoardAccess").mockResolvedValue(undefined);
+  vi.spyOn(permissions, "assertNotRevoked").mockResolvedValue(undefined);
   vi.spyOn(permissions, "canSeeMemberEmails").mockResolvedValue(true);
   vi.spyOn(permissions, "assertCanEdit").mockResolvedValue(undefined);
   vi.spyOn(permissions, "assertCanDelete").mockResolvedValue(undefined);
@@ -253,6 +254,27 @@ describe("BoardService.update", () => {
     expect(update).not.toHaveBeenCalled();
   });
 
+  it("refuses to publish for a member denied member:invite by name", async () => {
+    const notRevoked = vi
+      .spyOn(permissions, "assertNotRevoked")
+      .mockRejectedValue(new ForbiddenException());
+    const update = vi.spyOn(boardRepo, "update");
+
+    await expect(
+      service.update({
+        boardPublicId: "board_123456",
+        visibility: "public",
+        userId: "user_1",
+      }),
+    ).rejects.toBeInstanceOf(ForbiddenException);
+    expect(notRevoked.mock.calls[0]?.slice(1)).toEqual([
+      "user_1",
+      1,
+      "member:invite",
+    ]);
+    expect(update).not.toHaveBeenCalled();
+  });
+
   it("rejects a slug that is already taken", async () => {
     vi.spyOn(boardRepo, "isBoardSlugAvailable").mockResolvedValue(false);
 
@@ -366,6 +388,23 @@ describe("BoardService.move", () => {
         userId: "user_1",
       }),
     ).rejects.toMatchObject({ status });
+  });
+
+  it("refuses to move for a member denied board:delete by name", async () => {
+    vi.spyOn(boardRepo, "getBoardForMove").mockResolvedValue(movable as never);
+    vi.spyOn(permissions, "assertNotRevoked").mockRejectedValue(
+      new ForbiddenException(),
+    );
+    const moveRepo = vi.spyOn(boardRepo, "moveToWorkspace");
+
+    await expect(
+      service.move({
+        boardPublicId: "board_123456",
+        targetWorkspacePublicId: "workspace_target",
+        userId: "user_1",
+      }),
+    ).rejects.toBeInstanceOf(ForbiddenException);
+    expect(moveRepo).not.toHaveBeenCalled();
   });
 
   it("rejects a deleted target workspace", async () => {

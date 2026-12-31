@@ -359,6 +359,25 @@ export async function assertCanDelete(
   );
 }
 
+/**
+ * Fork change. `board:edit` also covers things that go past editing: deleting
+ * labels, publishing a board, moving it to another workspace. A member who has
+ * been denied the matching right by name stays unable to do those, so an
+ * account can be given "edit boards, never delete or share".
+ */
+export async function assertNotRevoked(
+  db: dbClient,
+  userId: string,
+  workspaceId: number,
+  permission: Permission,
+): Promise<void> {
+  if (await isExplicitlyRevoked(db, userId, workspaceId, permission)) {
+    throw new ForbiddenException(
+      `You do not have permission to perform this action (${permission})`,
+    );
+  }
+}
+
 export async function assertCanEdit(
   db: dbClient,
   userId: string,
@@ -494,6 +513,9 @@ export async function assertCanManageBoardMembers(
   if (!member) {
     throw new ForbiddenException("You are not a member of this workspace");
   }
+
+  // Fork change: choosing who is on a board is managing people.
+  await assertNotRevoked(db, userId, board.workspaceId, "member:edit");
 
   if (member.role === "admin") return;
 
