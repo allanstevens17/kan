@@ -11,6 +11,7 @@ import * as boardRepo from "@kan/db/repository/board.repo";
 import * as backgroundImageRepo from "@kan/db/repository/boardBackgroundImage.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 import {
+  assertAgentHasWholeWorkspace,
   assertBoardAccess,
   assertCanDelete,
   assertCanEdit,
@@ -54,6 +55,8 @@ export class BoardBackgroundService {
       board.createdBy ?? null,
     );
     await assertBoardAccess(db, userId, board);
+    // The images are shared by every board, private ones included.
+    assertAgentHasWholeWorkspace(userId, board.workspaceId);
     return board;
   }
 

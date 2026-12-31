@@ -1,3 +1,4 @@
+import { ForbiddenException } from "@nestjs/common";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as inviteLinkRepo from "@kan/db/repository/inviteLink.repo";
@@ -45,6 +46,7 @@ beforeEach(() => {
   vi.spyOn(memberRepo, "markInviteEmailSent").mockResolvedValue({} as never);
   delete process.env.NEXT_PUBLIC_KAN_ENV;
   vi.spyOn(permissions, "assertPermission").mockResolvedValue(undefined);
+  vi.spyOn(permissions, "assertNotRevoked").mockResolvedValue(undefined);
   vi.spyOn(permissions, "assertCanManageMember").mockResolvedValue(undefined);
   vi.spyOn(permissions, "assertCanManageRole").mockResolvedValue(undefined);
   vi.spyOn(sessionUtil, "sendMagicLinkInvite").mockResolvedValue({
@@ -402,6 +404,21 @@ describe("MemberService.getActiveInviteLink", () => {
 
     expect(result).toMatchObject({ isActive: true, inviteCode: "code123" });
     expect(result).not.toHaveProperty("id");
+  });
+
+  it("keeps the link from someone denied the right to invite", async () => {
+    vi.spyOn(permissions, "assertNotRevoked").mockRejectedValue(
+      new ForbiddenException(),
+    );
+    const getLink = vi.spyOn(inviteLinkRepo, "getActiveForWorkspace");
+
+    await expect(
+      service.getActiveInviteLink({
+        workspacePublicId: "workspace_12345",
+        userId: "user_1",
+      }),
+    ).rejects.toMatchObject({ status: 403 });
+    expect(getLink).not.toHaveBeenCalled();
   });
 
   it("treats an expired invite link as inactive", async () => {

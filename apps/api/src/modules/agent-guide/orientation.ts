@@ -136,20 +136,26 @@ export interface OrientationCard {
 
 const CARDS_SHOWN = 20;
 
-const oneLine = (text: string) => text.replace(/\s+/g, " ").trim();
+/**
+ * For names, which other people choose. On one line and short, so a name can't
+ * pass for a rule or a heading.
+ */
+const oneLine = (text: string, length = 100) => {
+  const line = text.replace(/[\s\p{Cc}]+/gu, " ").trim();
+  return line.length > length ? `${line.slice(0, length - 1)}…` : line;
+};
 
 const cardLine = (card: OrientationCard, withWorkspace: boolean) => {
   const number =
     card.cardNumber === null
       ? ""
       : `${card.workspace.cardPrefix}-${card.cardNumber} `;
-  const title = oneLine(card.title);
   const place = [
     withWorkspace && card.workspace.name,
     card.board.name,
     card.list.name,
   ].filter((name) => name !== false);
-  return `- ${number}"${title.length > 100 ? `${title.slice(0, 99)}…` : title}" (\`${card.publicId}\`), in ${place.map(oneLine).join(" / ")}, assigned by ${oneLine(card.assignedBy ?? "someone who has left")}`;
+  return `- ${number}"${oneLine(card.title)}" (\`${card.publicId}\`), in ${place.map((name) => oneLine(name)).join(" / ")}, assigned by ${oneLine(card.assignedBy ?? "someone who has left")}`;
 };
 
 export function writeOrientation(input: {
@@ -166,7 +172,11 @@ export function writeOrientation(input: {
     permissions: readonly string[];
   };
 }): string {
-  const { userName, agent, workspaces, personal, selected } = input;
+  const { workspaces, personal, selected } = input;
+  const userName = oneLine(input.userName);
+  const agent = input.agent && {
+    name: input.agent.name && oneLine(input.agent.name),
+  };
   const parts = [
     `# Working on ${userName}'s boards in Kan
 
@@ -193,7 +203,7 @@ ${personal}`,
   if (selected) {
     const refused = refusals(selected.permissions);
     parts.push(
-      `## ${selected.name}: what the boards and lists mean
+      `## ${oneLine(selected.name)}: what the boards and lists mean
 
 ${
   selected.guide
@@ -233,7 +243,7 @@ ${
     ? workspaces
         .map(
           (workspace) =>
-            `- ${workspace.name} (\`${workspace.slug}\`), as ${workspace.role}${workspace.hasGuide ? ". Has a guide" : ""}`,
+            `- ${oneLine(workspace.name)} (\`${workspace.slug}\`), as ${workspace.role}${workspace.hasGuide ? ". Has a guide" : ""}`,
         )
         .join("\n")
     : "None yet."

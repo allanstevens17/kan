@@ -244,6 +244,7 @@ describe("an agent with everything", () => {
       ["PATCH", `/v1/workspaces/${home}`, { name: "Renamed" }],
       ["DELETE", `/v1/workspaces/${home}`],
       ["GET", `/v1/workspaces/${home}/webhooks`],
+      ["GET", `/v1/workspaces/${home}/invites`],
       [
         "POST",
         `/v1/workspaces/${home}/members/invite`,
@@ -732,6 +733,52 @@ describe("assigning cards to an agent", () => {
       othersCanAssign: true,
     });
     expect(await put(big.publicId)).toBe(204);
+  });
+
+  it("shows a public board's visitors nothing of the agents", async () => {
+    const { publicId, key } = await addAgent({ name: "Hush" });
+    const board = await addBoard(team, "Public board", owner);
+    const card = await addCard(board.publicId, "Seen by all", owner);
+    await assign(card.publicId, publicId);
+    await call(key)("POST", `/v1/cards/${card.publicId}/comments`, {
+      comment: "Done",
+    });
+    await boards.update({
+      boardPublicId: board.publicId,
+      visibility: "public",
+      userId: owner,
+    });
+    const path = `${url}/v1/cards/${card.publicId}`;
+    const [detail, history] = await Promise.all(
+      [path, `${path}/activities`].map(async (each) => {
+        const res = await fetch(each);
+        return { status: res.status, text: await res.text() };
+      }),
+    );
+    expect([detail?.status, history?.status]).toEqual([200, 200]);
+    expect(history?.text).toContain("Done");
+    expect(detail?.text).not.toContain("Hush");
+    expect(history?.text).not.toContain("Hush");
+    // Members still see both.
+    const { results } = await cards.getActivities({
+      cardPublicId: card.publicId,
+      limit: 50,
+      order: "newest",
+      userId: mate,
+    });
+    expect(JSON.stringify(results)).toContain("Hush");
+  });
+
+  it("keeps shared background images from an agent with some boards", async () => {
+    const { key } = await addAgent({
+      workspaces: [
+        { publicId: team, access: "boards", boardPublicIds: [shared.publicId] },
+      ],
+    });
+    const { key: whole } = await addAgent();
+    const path = `/v1/boards/${shared.publicId}/backgrounds`;
+    expect((await call(key)("GET", path)).status).toBe(403);
+    expect((await call(whole)("GET", path)).status).toBe(200);
   });
 
   it("leaves nothing behind when the board moves away", async () => {

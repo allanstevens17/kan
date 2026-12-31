@@ -876,7 +876,7 @@ export class CardService {
     order: "oldest" | "newest";
     userId?: string;
   }) {
-    const { card, showEmails } = await this.getViewableCard(input);
+    const { card, isMember, showEmails } = await this.getViewableCard(input);
 
     const result = await cardActivityRepo
       .getPaginatedActivities(db, card.id, {
@@ -925,17 +925,22 @@ export class CardService {
       input.order === "newest"
         ? [...mergedActivities].reverse()
         : mergedActivities
-    ).map(({ agentConnection: by, assignedAgent, ...activity }) => ({
-      ...activity,
-      agent: by && { name: by.agent.name, tool: by.tool },
-      assignedAgent: assignedAgent && {
-        publicId: assignedAgent.publicId,
-        name: assignedAgent.name,
-        tools: [...new Set(assignedAgent.connections.map(({ tool }) => tool))],
-        ownerName: assignedAgent.user.name,
-        isOwn: assignedAgent.userId === input.userId,
-      },
-    }));
+    )
+      // Whose agents work here is nothing for visitors of a public board.
+      .filter(({ assignedAgent }) => isMember || !assignedAgent)
+      .map(({ agentConnection: by, assignedAgent, ...activity }) => ({
+        ...activity,
+        agent: isMember && by ? { name: by.agent.name, tool: by.tool } : null,
+        assignedAgent: assignedAgent && {
+          publicId: assignedAgent.publicId,
+          name: assignedAgent.name,
+          tools: [
+            ...new Set(assignedAgent.connections.map(({ tool }) => tool)),
+          ],
+          ownerName: assignedAgent.user.name,
+          isOwn: assignedAgent.userId === input.userId,
+        },
+      }));
 
     return toJson({
       results: showEmails
