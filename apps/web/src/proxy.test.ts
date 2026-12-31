@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { env } from "@kan/shared/env";
 
@@ -8,6 +8,9 @@ import { proxy } from "./proxy";
 vi.mock("@kan/shared/env", () => ({
   env: vi.fn(),
 }));
+
+const serverEnv = vi.hoisted(() => ({ BETTER_AUTH_TRUSTED_ORIGINS: "" }));
+vi.mock("~/env", () => ({ env: serverEnv }));
 
 const mockedEnv = vi.mocked(env);
 
@@ -28,6 +31,31 @@ describe("proxy", () => {
     expect(response.headers.get("location")).toBe(
       "https://kan.example.com/login",
     );
+  });
+
+  describe("with a second address", () => {
+    beforeEach(() => {
+      serverEnv.BETTER_AUTH_TRUSTED_ORIGINS =
+        "not-a-url, https://kan.second.example";
+      mockedEnv.mockImplementation((key) => {
+        if (key === "NEXT_PUBLIC_BASE_URL") return "https://kan.example.com";
+      });
+    });
+    afterEach(() => {
+      serverEnv.BETTER_AUTH_TRUSTED_ORIGINS = "";
+    });
+
+    it.each([
+      ["kan.second.example", "https://kan.second.example/login"],
+      ["kan.example.com", "https://kan.example.com/login"],
+      ["evil.example", "https://kan.example.com/login"],
+    ])("sends a visitor to %s to %s", (host, location) => {
+      const response = proxy(
+        new NextRequest("http://localhost:3000/", { headers: { host } }),
+      );
+
+      expect(response.headers.get("location")).toBe(location);
+    });
   });
 
   it.each([undefined, ""])(

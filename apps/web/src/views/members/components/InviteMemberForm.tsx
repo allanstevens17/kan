@@ -26,11 +26,16 @@ import { useWorkspace } from "~/providers/workspace";
 import { track } from "~/utils/analytics";
 import { getApiErrorCode, getApiErrorStatus } from "~/utils/apiError";
 import { useBoardCache } from "~/utils/boardCache";
+import { siteUrl } from "~/utils/siteUrl";
 
 interface InviteMemberInput {
   email: string;
   workspacePublicId: string;
 }
+
+// Built here rather than by the API, so it opens on the address in use.
+const toInviteLink = (inviteCode?: string) =>
+  inviteCode ? `${siteUrl()}/invite/${inviteCode}` : "";
 
 export function InviteMemberForm({
   subscriptions,
@@ -80,7 +85,7 @@ export function InviteMemberForm({
 
   useEffect(() => {
     if (activeInviteLink) {
-      setInviteLink(activeInviteLink.data.inviteLink ?? "");
+      setInviteLink(toInviteLink(activeInviteLink.data.inviteCode));
     }
   }, [activeInviteLink]);
 
@@ -125,7 +130,7 @@ export function InviteMemberForm({
   const createInviteLink = useCreateInviteLink({
     mutation: {
       onSuccess: (result) => {
-        setInviteLink(result.data.inviteLink);
+        setInviteLink(toInviteLink(result.data.inviteCode));
       },
       onError: (error) => {
         if (getApiErrorStatus(error) === 403) {

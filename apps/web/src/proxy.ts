@@ -3,7 +3,21 @@ import { NextResponse } from "next/server";
 
 import { env } from "@kan/shared/env";
 
+import { env as serverEnv } from "~/env";
+
+// Fork addition: the other addresses this site answers on, as listed for sign-in.
+function matchTrustedOrigin(request: NextRequest) {
+  const host =
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  return serverEnv.BETTER_AUTH_TRUSTED_ORIGINS?.split(",")
+    .map((origin) => origin.trim())
+    .find((origin) => URL.canParse(origin) && new URL(origin).host === host);
+}
+
 function resolveLoginUrl(request: NextRequest) {
+  const trustedOrigin = matchTrustedOrigin(request);
+  if (trustedOrigin) return new URL("/login", trustedOrigin);
+
   const publicBaseUrl = env("NEXT_PUBLIC_BASE_URL");
 
   if (publicBaseUrl?.length) {

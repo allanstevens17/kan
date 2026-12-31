@@ -12,6 +12,7 @@ export const env = createEnv({
   server: {
     POSTGRES_URL: z.string().url().optional().or(z.literal("")),
     KAN_API_URL: z.string().url().optional().or(z.literal("")),
+    BETTER_AUTH_TRUSTED_ORIGINS: z.string().optional(),
     RATE_LIMIT_IP_HEADER: z.string().optional(),
     REDIS_URL: z.string().url().optional().or(z.literal("")),
   },

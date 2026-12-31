@@ -1,8 +1,9 @@
-import { env } from "@kan/shared/env";
-
-/** Sends a file to an API upload endpoint as a raw body, with its type and name in headers. */
+/**
+ * Sends a file to an API upload endpoint as a raw body, with its type and name in headers.
+ * The path is relative so the session cookie goes along on every address the site has.
+ */
 export const uploadFile = (path: string, file: Blob, filename: string) =>
-  fetch(`${env("NEXT_PUBLIC_BASE_URL") ?? ""}/api/v1${path}`, {
+  fetch(`/api/v1${path}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/octet-stream",

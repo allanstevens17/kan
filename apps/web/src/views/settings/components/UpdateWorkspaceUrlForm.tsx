@@ -17,6 +17,7 @@ import Button from "~/components/Button";
 import Input from "~/components/Input";
 import { useDebounce } from "~/hooks/useDebounce";
 import { usePopup } from "~/providers/popup";
+import { useSiteUrl } from "~/utils/siteUrl";
 
 const UpdateWorkspaceUrlForm = ({
   workspacePublicId,
@@ -31,6 +32,7 @@ const UpdateWorkspaceUrlForm = ({
 }) => {
   const queryClient = useQueryClient();
   const { showPopup } = usePopup();
+  const siteUrl = useSiteUrl();
   const router = useRouter();
 
   const schema = z.object({
@@ -133,9 +135,7 @@ const UpdateWorkspaceUrlForm = ({
               : undefined)
           }
           prefix={
-            env("NEXT_PUBLIC_KAN_ENV") === "cloud"
-              ? "kan.bn/"
-              : `${env("NEXT_PUBLIC_BASE_URL")}/`
+            env("NEXT_PUBLIC_KAN_ENV") === "cloud" ? "kan.bn/" : `${siteUrl}/`
           }
           iconRight={
             isWorkspaceSlugAvailable?.isAvailable ? (

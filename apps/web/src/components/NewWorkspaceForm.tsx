@@ -12,7 +12,6 @@ import {
   useCheckSlugAvailability,
   useCreateWorkspace,
 } from "@kan/api-client/hooks";
-import { env } from "@kan/shared/env";
 
 import Button from "~/components/Button";
 import Input from "~/components/Input";
@@ -20,6 +19,7 @@ import { useDebounce } from "~/hooks/useDebounce";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
 import { useWorkspace } from "~/providers/workspace";
+import { useSiteUrl } from "~/utils/siteUrl";
 import LoadingSpinner from "./LoadingSpinner";
 
 const schema = z.object({
@@ -45,6 +45,7 @@ type FormValues = z.infer<typeof schema>;
 export function NewWorkspaceForm() {
   const { closeModal } = useModal();
   const { showPopup } = usePopup();
+  const siteUrl = useSiteUrl();
   const { switchWorkspace, availableWorkspaces } = useWorkspace();
   const {
     register,
@@ -197,7 +198,7 @@ export function NewWorkspaceForm() {
                   ? t`This workspace URL is reserved`
                   : undefined)
             }
-            prefix={`${env("NEXT_PUBLIC_BASE_URL")}/`}
+            prefix={`${siteUrl}/`}
             iconRight={
               slug && slug.length >= 3 && !errors.slug ? (
                 isWorkspaceSlugAvailable?.isAvailable ? (
