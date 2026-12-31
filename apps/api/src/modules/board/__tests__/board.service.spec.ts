@@ -48,6 +48,9 @@ beforeEach(() => {
   vi.spyOn(permissions, "canSeeMemberEmails").mockResolvedValue(true);
   vi.spyOn(permissions, "assertCanEdit").mockResolvedValue(undefined);
   vi.spyOn(permissions, "assertCanDelete").mockResolvedValue(undefined);
+  vi.spyOn(permissions, "assertContainedDeletesNotRevoked").mockResolvedValue(
+    undefined,
+  );
   vi.spyOn(
     boardRepo,
     "getWorkspaceAndBoardIdByBoardPublicId",
@@ -295,6 +298,30 @@ describe("BoardService.update", () => {
 });
 
 describe("BoardService.delete", () => {
+  it("refuses when deleting lists or cards was denied to this member by name", async () => {
+    vi.spyOn(boardRepo, "getWithListIdsByPublicId").mockResolvedValue({
+      ...board,
+      lists: [{ id: 5 }],
+    } as never);
+    const contained = vi
+      .spyOn(permissions, "assertContainedDeletesNotRevoked")
+      .mockRejectedValue(new ForbiddenException("card:delete revoked"));
+    const softDelete = vi
+      .spyOn(boardRepo, "softDelete")
+      .mockResolvedValue(undefined);
+
+    await expect(
+      service.delete({ boardPublicId: "board_123456", userId: "user_1" }),
+    ).rejects.toMatchObject({ status: 403 });
+    expect(contained).toHaveBeenCalledWith(
+      expect.anything(),
+      "user_1",
+      expect.anything(),
+      ["list:delete", "card:delete"],
+    );
+    expect(softDelete).not.toHaveBeenCalled();
+  });
+
   it("soft deletes the board, its lists and cards, and logs card deleted activity", async () => {
     vi.spyOn(boardRepo, "getWithListIdsByPublicId").mockResolvedValue({
       ...board,

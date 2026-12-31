@@ -6,6 +6,7 @@ import * as permissionRepo from "@kan/db/repository/permission.repo";
 import {
   assertCanDelete,
   assertCanEdit,
+  assertContainedDeletesNotRevoked,
   filterBoardAssignable,
 } from "./permissions";
 
@@ -133,5 +134,62 @@ describe("creator rule for delete and edit", () => {
     await expect(
       assertCanEdit(db, me, workspaceId, "board:edit", me),
     ).rejects.toThrow(/do not have permission to edit/);
+  });
+
+  it("gives a creator nothing once they are no longer an active member", async () => {
+    vi.mocked(permissionRepo.getMemberWithRole).mockResolvedValue(
+      undefined as never,
+    );
+    withOverride(null);
+
+    await expect(
+      assertCanDelete(db, me, workspaceId, "card:delete", me),
+    ).rejects.toThrow(/do not have permission to delete/);
+    await expect(
+      assertCanEdit(db, me, workspaceId, "board:edit", me),
+    ).rejects.toThrow(/do not have permission to edit/);
+  });
+});
+
+// Fork behaviour: a member denied a narrower delete by name cannot do it by
+// deleting the list or board that holds the items.
+describe("assertContainedDeletesNotRevoked", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  const member = { id: 42, publicId: "member_42", role: "member", roleId: null };
+
+  it("refuses when one of the contained deletes was revoked by name", async () => {
+    vi.mocked(permissionRepo.getMemberWithRole).mockResolvedValue(
+      member as never,
+    );
+    vi.mocked(permissionRepo.getMemberPermissionOverride).mockImplementation(
+      ((_db: unknown, _memberId: number, permission: string) =>
+        Promise.resolve(
+          permission === "card:delete" ? { granted: false } : undefined,
+        )) as never,
+    );
+
+    await expect(
+      assertContainedDeletesNotRevoked(db, "user_me", 7, [
+        "list:delete",
+        "card:delete",
+      ]),
+    ).rejects.toThrow(/card:delete/);
+  });
+
+  it("passes when nothing was revoked by name", async () => {
+    vi.mocked(permissionRepo.getMemberWithRole).mockResolvedValue(
+      member as never,
+    );
+    vi.mocked(permissionRepo.getMemberPermissionOverride).mockResolvedValue(
+      undefined as never,
+    );
+
+    await expect(
+      assertContainedDeletesNotRevoked(db, "user_me", 7, [
+        "list:delete",
+        "card:delete",
+      ]),
+    ).resolves.toBeUndefined();
   });
 });

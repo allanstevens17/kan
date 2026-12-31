@@ -17,6 +17,7 @@ import { createAvatarUrlResolver } from "@kan/server/utils/avatarUrls";
 import {
   assertBoardAccess,
   assertCanDelete,
+  assertContainedDeletesNotRevoked,
   assertCanEdit,
   assertPermission,
   canSeeMemberEmails,
@@ -539,6 +540,11 @@ export class BoardService {
       "board:delete",
       board.createdBy ?? null,
     );
+    // Fork change: deleting a board deletes its lists and cards.
+    await assertContainedDeletesNotRevoked(db, userId, board.workspaceId, [
+      "list:delete",
+      "card:delete",
+    ]);
     await assertBoardAccess(db, userId, board);
 
     const listIds = board.lists.map((list) => list.id);

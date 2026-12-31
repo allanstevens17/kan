@@ -7,6 +7,7 @@ import * as listRepo from "@kan/db/repository/list.repo";
 import {
   assertBoardAccess,
   assertCanDelete,
+  assertContainedDeletesNotRevoked,
   assertCanEdit,
   assertPermission,
 } from "@kan/server/utils/permissions";
@@ -71,6 +72,10 @@ export class ListService {
       "list:delete",
       list.createdBy,
     );
+    // Fork change: deleting a list deletes its cards.
+    await assertContainedDeletesNotRevoked(db, input.userId, list.workspaceId, [
+      "card:delete",
+    ]);
     await assertBoardAccess(db, input.userId, {
       id: list.boardId,
       workspaceId: list.workspaceId,

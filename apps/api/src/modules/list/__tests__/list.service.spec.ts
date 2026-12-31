@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   InternalServerErrorException,
+  ForbiddenException,
 } from "@nestjs/common";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -29,6 +30,9 @@ beforeEach(() => {
   vi.restoreAllMocks();
   vi.spyOn(permissions, "assertPermission").mockResolvedValue(undefined);
   vi.spyOn(permissions, "assertCanDelete").mockResolvedValue(undefined);
+  vi.spyOn(permissions, "assertContainedDeletesNotRevoked").mockResolvedValue(
+    undefined,
+  );
   vi.spyOn(permissions, "assertCanEdit").mockResolvedValue(undefined);
   vi.spyOn(listRepo, "getByPublicId").mockResolvedValue(list as never);
   vi.spyOn(permissions, "assertBoardAccess").mockResolvedValue(undefined);
@@ -76,6 +80,29 @@ describe("ListService.create", () => {
 });
 
 describe("ListService.delete", () => {
+  it("refuses when deleting cards was denied to this member by name", async () => {
+    vi.spyOn(listRepo, "getWorkspaceAndListIdByListPublicId").mockResolvedValue(
+      list as never,
+    );
+    const contained = vi
+      .spyOn(permissions, "assertContainedDeletesNotRevoked")
+      .mockRejectedValue(new ForbiddenException("card:delete revoked"));
+    const softDelete = vi
+      .spyOn(listRepo, "softDeleteById")
+      .mockResolvedValue({ id: 1 } as never);
+
+    await expect(
+      service.delete({ listPublicId: "list_12345", userId: "user_1" }),
+    ).rejects.toMatchObject({ status: 403 });
+    expect(contained).toHaveBeenCalledWith(
+      expect.anything(),
+      "user_1",
+      expect.anything(),
+      ["card:delete"],
+    );
+    expect(softDelete).not.toHaveBeenCalled();
+  });
+
   it("soft deletes the list and its cards", async () => {
     vi.spyOn(listRepo, "getWorkspaceAndListIdByListPublicId").mockResolvedValue(
       list as never,

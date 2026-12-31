@@ -238,6 +238,54 @@ export async function isExplicitlyRevoked(
   return override ? !override.granted : false;
 }
 
+/**
+ * Fork change. Having created something only counts for someone who is still
+ * an active member of the workspace and has not been denied the permission by
+ * name. Anyone else gets no rights from having created it.
+ */
+async function creatorRuleApplies(
+  db: dbClient,
+  userId: string,
+  workspaceId: number,
+  permission: Permission,
+): Promise<boolean> {
+  const member = await permissionRepo.getMemberWithRole(
+    db,
+    userId,
+    workspaceId,
+  );
+
+  if (!member) return false;
+
+  const override = await permissionRepo.getMemberPermissionOverride(
+    db,
+    member.id,
+    permission,
+  );
+
+  return override ? override.granted : true;
+}
+
+/**
+ * Fork change. Deleting a list deletes its cards, and deleting a board deletes
+ * its lists and cards. So a member who has been denied one of those narrower
+ * deletes by name cannot get around it by deleting the container instead.
+ */
+export async function assertContainedDeletesNotRevoked(
+  db: dbClient,
+  userId: string,
+  workspaceId: number,
+  permissions: readonly Permission[],
+): Promise<void> {
+  for (const permission of permissions) {
+    if (await isExplicitlyRevoked(db, userId, workspaceId, permission)) {
+      throw new ForbiddenException(
+        `You do not have permission to delete this entity (${permission})`,
+      );
+    }
+  }
+}
+
 export async function assertCanDelete(
   db: dbClient,
   userId: string,
@@ -259,7 +307,7 @@ export async function assertCanDelete(
   if (
     createdBy &&
     createdBy === userId &&
-    !(await isExplicitlyRevoked(db, userId, workspaceId, permission))
+    (await creatorRuleApplies(db, userId, workspaceId, permission))
   ) {
     return;
   }
@@ -290,7 +338,7 @@ export async function assertCanEdit(
   if (
     createdBy &&
     createdBy === userId &&
-    !(await isExplicitlyRevoked(db, userId, workspaceId, permission))
+    (await creatorRuleApplies(db, userId, workspaceId, permission))
   ) {
     return;
   }
