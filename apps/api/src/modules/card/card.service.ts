@@ -1,6 +1,5 @@
 import {
   BadRequestException,
-  ForbiddenException,
   Injectable,
   InternalServerErrorException,
   NotFoundException,
@@ -11,6 +10,7 @@ import * as agentRepo from "@kan/db/repository/agent.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
 import { CardLabelBoardError } from "@kan/db/repository/card.repo";
 import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
+import * as cardAttachmentRepo from "@kan/db/repository/cardAttachment.repo";
 import * as cardCommentRepo from "@kan/db/repository/cardComment.repo";
 import * as checklistRepo from "@kan/db/repository/checklist.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
@@ -35,9 +35,14 @@ import {
   createCardWebhookPayload,
   sendWebhooksForWorkspace,
 } from "@kan/server/utils/webhook";
-import { generateAttachmentUrl, normalizeDescription } from "@kan/shared/utils";
+import {
+  generateAttachmentUrl,
+  generateCoverUrl,
+  normalizeDescription,
+} from "@kan/shared/utils";
 
 import { assertFound } from "../../common/assert-found.util.js";
+import { assignableAgentIds } from "../../common/assignable.util.js";
 import { badCursorAs400 } from "../../common/pagination.js";
 import { publishBoardChange } from "../../common/realtime.js";
 import { resolveSlot } from "../../common/resolve-slot.util.js";
@@ -170,7 +175,7 @@ export class CardService {
         `Paused members cannot be assigned to cards`,
       );
 
-    const agentIds = await this.assignableAgentIds(
+    const agentIds = await assignableAgentIds(
       userId,
       {
         id: list.boardId,
@@ -699,41 +704,13 @@ export class CardService {
     return { success: true };
   }
 
-  /** Fork addition. Refuses any this user may not assign on the board. */
-  private async assignableAgentIds(
-    userId: string,
-    board: { id: number; workspaceId: number; type: string },
-    agentPublicIds: string[],
-  ) {
-    if (!agentPublicIds.length) return [];
-    const agents = await getBoardAgents(db, userId, board);
-    return [...new Set(agentPublicIds)].map((publicId) => {
-      const agent = agents.find((found) => found.publicId === publicId);
-      if (!agent)
-        throw new NotFoundException(
-          `Agent with public ID ${publicId} not found on this board`,
-        );
-      if (agent.status === "paused")
-        throw new BadRequestException(
-          `Paused agents cannot be assigned to cards`,
-        );
-      if (agent.status === "gone")
-        throw new BadRequestException(`This agent can't open this board`);
-      if (!agent.canAssign)
-        throw new ForbiddenException(
-          `Only this agent's owner can assign cards to it`,
-        );
-      return agent.id;
-    });
-  }
-
   async addAgent(input: {
     cardPublicId: string;
     agentPublicId: string;
     userId: string;
   }) {
     const card = await this.editableCard(input.cardPublicId, input.userId);
-    const agentIds = await this.assignableAgentIds(
+    const agentIds = await assignableAgentIds(
       input.userId,
       { id: card.boardId, workspaceId: card.workspaceId, type: card.boardType },
       [input.agentPublicId],
@@ -830,43 +807,90 @@ export class CardService {
           contentType: attachment.contentType,
           originalFilename: attachment.originalFilename,
           size: attachment.size,
+          createdAt: attachment.createdAt,
           url,
           downloadUrl,
         };
       }),
     );
 
+    const { completedBy, coverAttachment, ...rest } = result;
+    const agents = await this.agentsOnCard(
+      isMember ? input.userId : undefined,
+      card,
+      result.checklists.some(({ items }) => items.some(({ agent }) => agent)),
+    );
+    const resolveAvatarUrl = createAvatarUrlResolver();
+
     return toJson({
-      ...result,
+      ...rest,
+      // Who did the work is nothing for visitors of a public board.
+      completedBy: isMember ? completedBy : null,
+      cover:
+        coverAttachment && !coverAttachment.deletedAt
+          ? {
+              attachmentPublicId: coverAttachment.publicId,
+              url: await generateCoverUrl(coverAttachment.s3Key),
+            }
+          : null,
       attachments: attachmentsWithUrls,
       members: showEmails ? result.members : result.members.map(withoutEmail),
-      agents:
-        isMember && input.userId
-          ? await this.agentsOnCard(input.userId, card)
-          : [],
+      agents: agents.assigned,
+      checklists: await Promise.all(
+        result.checklists.map(async (checklist) => ({
+          ...checklist,
+          items: await Promise.all(
+            checklist.items.map(async ({ member, agent, ...item }) => ({
+              ...item,
+              member:
+                isMember && member && !member.deletedAt
+                  ? {
+                      publicId: member.publicId,
+                      ...(showEmails && { email: member.email }),
+                      user: member.user && {
+                        name: member.user.name,
+                        image:
+                          member.user.image &&
+                          (await resolveAvatarUrl(member.user.image)),
+                      },
+                    }
+                  : null,
+              agent:
+                agents.onBoard.find(
+                  ({ publicId }) => publicId === agent?.publicId,
+                ) ?? null,
+            })),
+          ),
+        })),
+      ),
     });
   }
 
+  /** Those it is assigned to, and all on the board to look step owners up in. */
   private async agentsOnCard(
-    userId: string,
+    userId: string | undefined,
     card: {
       id: number;
       boardId: number;
       workspaceId: number;
       boardType: string;
     },
+    ownSteps: boolean,
   ) {
+    // Whose agents work here is nothing for visitors of a public board.
+    if (!userId) return { assigned: [], onBoard: [] };
     const assignments = await agentRepo.getCardAssignments(db, card.id);
-    if (!assignments.length) return [];
-    const agents = await getBoardAgents(db, userId, {
+    if (!assignments.length && !ownSteps) return { assigned: [], onBoard: [] };
+    const onBoard = await getBoardAgents(db, userId, {
       id: card.boardId,
       workspaceId: card.workspaceId,
       type: card.boardType,
     });
-    return assignments.flatMap(({ agentId, assignedBy }) => {
-      const agent = agents.find(({ id }) => id === agentId);
+    const assigned = assignments.flatMap(({ agentId, assignedBy }) => {
+      const agent = onBoard.find(({ id }) => id === agentId);
       return agent ? [{ ...agent, assignedBy }] : [];
     });
+    return { assigned, onBoard };
   }
 
   async getActivities(input: {
@@ -874,6 +898,7 @@ export class CardService {
     limit: number;
     cursor?: string;
     order: "oldest" | "newest";
+    onlyComments?: boolean;
     userId?: string;
   }) {
     const { card, isMember, showEmails } = await this.getViewableCard(input);
@@ -883,6 +908,7 @@ export class CardService {
         limit: input.limit,
         cursor: input.cursor,
         order: input.order,
+        onlyComments: input.onlyComments,
       })
       .catch(badCursorAs400);
 
@@ -912,6 +938,17 @@ export class CardService {
           };
         }
 
+        if (isMember && activity.agentConnection?.agent.image) {
+          const { agent } = activity.agentConnection;
+          updatedActivity.agentConnection = {
+            ...activity.agentConnection,
+            agent: {
+              ...agent,
+              image: await resolveAvatarUrl(agent.image ?? ""),
+            },
+          };
+        }
+
         return updatedActivity;
       }),
     );
@@ -930,7 +967,10 @@ export class CardService {
       .filter(({ assignedAgent }) => isMember || !assignedAgent)
       .map(({ agentConnection: by, assignedAgent, ...activity }) => ({
         ...activity,
-        agent: isMember && by ? { name: by.agent.name, tool: by.tool } : null,
+        agent:
+          isMember && by
+            ? { name: by.agent.name, tool: by.tool, image: by.agent.image }
+            : null,
         assignedAgent: assignedAgent && {
           publicId: assignedAgent.publicId,
           name: assignedAgent.name,
@@ -966,11 +1006,16 @@ export class CardService {
     beforeCardPublicId?: string;
     listPublicId?: string;
     dueDate?: Date | null;
+    completed?: boolean;
+    coverAttachmentPublicId?: string | null;
     userId: string;
     userName: string;
   }) {
     const { userId } = input;
     const card = await this.getEditableCard(input);
+
+    if (input.completed && card.boardType === "template")
+      throw new BadRequestException(`Template cards cannot be marked done`);
 
     if (
       card.archivedAt &&
@@ -1040,6 +1085,7 @@ export class CardService {
           description: string | null;
           publicId: string;
           dueDate: Date | null;
+          completedAt: Date | null;
         }
       | undefined;
 
@@ -1060,10 +1106,23 @@ export class CardService {
         normalizedDescription ?? "",
       );
 
+    const wasCompleted = !!existingCard.completedAt;
+    const completedChanged =
+      input.completed !== undefined && input.completed !== wasCompleted;
+    const coverAttachmentId = await this.coverAttachmentId(
+      existingCard.id,
+      input.coverAttachmentPublicId,
+    );
+    const coverChanged =
+      coverAttachmentId !== undefined &&
+      coverAttachmentId !== existingCard.coverAttachmentId;
+
     if (
       input.title ||
       normalizedDescription !== undefined ||
-      input.dueDate !== undefined
+      input.dueDate !== undefined ||
+      input.completed !== undefined ||
+      coverAttachmentId !== undefined
     ) {
       result = await cardRepo.update(
         db,
@@ -1073,6 +1132,11 @@ export class CardService {
             description: normalizedDescription,
           }),
           ...(input.dueDate !== undefined && { dueDate: input.dueDate }),
+          // Saying so twice keeps when it was done, and by whom.
+          ...(completedChanged && {
+            completed: input.completed ? { at: new Date(), by: userId } : null,
+          }),
+          ...(coverChanged && { coverAttachmentId }),
         },
         { cardPublicId: input.cardPublicId },
       );
@@ -1147,6 +1211,25 @@ export class CardService {
       });
     }
 
+    if (completedChanged)
+      activities.push({
+        type: input.completed
+          ? ("card.completed" as const)
+          : ("card.uncompleted" as const),
+        cardId: result.id,
+        createdBy: userId,
+      });
+
+    if (coverChanged)
+      activities.push({
+        type: coverAttachmentId
+          ? ("card.updated.cover.added" as const)
+          : ("card.updated.cover.removed" as const),
+        cardId: result.id,
+        createdBy: userId,
+        attachmentId: coverAttachmentId ?? undefined,
+      });
+
     if (newListId && existingCard.listId !== newListId) {
       activities.push({
         type: "card.updated.list" as const,
@@ -1159,6 +1242,17 @@ export class CardService {
 
     // Moving to another board unassigns anyone who isn't on that board.
     if (newList && newList.boardId !== card.boardId) {
+      activities.push(
+        ...(await this.clearLostStepOwners(
+          card.id,
+          {
+            id: newList.boardId,
+            workspaceId: newList.workspaceId,
+            type: newList.boardType,
+          },
+          userId,
+        )),
+      );
       const assignees = await cardRepo.getAssignees(db, card.id);
       const keep = new Set(
         (
@@ -1220,6 +1314,11 @@ export class CardService {
     ) {
       webhookChanges.dueDate = { from: previousDueDate, to: input.dueDate };
     }
+    if (completedChanged)
+      webhookChanges.completedAt = {
+        from: existingCard.completedAt,
+        to: result.completedAt,
+      };
     // newList is set exactly when listPublicId was given and resolved.
     const movedToList =
       newList && existingCard.listId !== newList.id ? newList : undefined;
@@ -1246,6 +1345,7 @@ export class CardService {
           title: result.title,
           description: result.description,
           dueDate: result.dueDate,
+          completedAt: result.completedAt,
           listPublicId: currentWebhookListPublicId,
         },
         {
@@ -1266,6 +1366,64 @@ export class CardService {
       publishBoardChange(newList.boardId, input.cardPublicId);
 
     return this.byId(input);
+  }
+
+  /** Undefined leaves the cover as it is, null takes it off. */
+  private async coverAttachmentId(
+    cardId: number,
+    attachmentPublicId: string | null | undefined,
+  ) {
+    if (!attachmentPublicId) return attachmentPublicId as null | undefined;
+    const attachment = await cardAttachmentRepo.getByPublicId(
+      db,
+      attachmentPublicId,
+    );
+    if (!attachment || attachment.deletedAt || attachment.cardId !== cardId)
+      throw new NotFoundException(
+        `Attachment with public ID ${attachmentPublicId} not found on this card`,
+      );
+    if (!attachment.contentType.startsWith("image/"))
+      throw new BadRequestException(`Only an image can be the cover`);
+    return attachment.id;
+  }
+
+  /** Takes steps off anyone who can't open the board the card moved to. */
+  private async clearLostStepOwners(
+    cardId: number,
+    board: { id: number; workspaceId: number; type: string },
+    userId: string,
+  ) {
+    const items = await checklistRepo.getOwnedItems(db, cardId);
+    if (!items.length) return [];
+
+    const members = items.flatMap(({ workspaceMemberId, role }) =>
+      workspaceMemberId && role ? [{ id: workspaceMemberId, role }] : [],
+    );
+    const keepMembers = new Set(
+      (await filterBoardAssignable(db, board, members)).map(({ id }) => id),
+    );
+    const keepAgents = new Set(
+      (await agentRepo.getForBoard(db, board)).flatMap(({ id, canOpen }) =>
+        canOpen ? [id] : [],
+      ),
+    );
+    const lost = items.filter(({ workspaceMemberId, agentId }) =>
+      workspaceMemberId
+        ? !keepMembers.has(workspaceMemberId)
+        : agentId && !keepAgents.has(agentId),
+    );
+    await checklistRepo.clearItemOwners(
+      db,
+      lost.map(({ id }) => id),
+    );
+    return lost.map((item) => ({
+      type: "card.updated.checklist.item.unassigned" as const,
+      cardId,
+      createdBy: userId,
+      toTitle: item.title,
+      workspaceMemberId: item.workspaceMemberId ?? undefined,
+      assignedAgentId: item.agentId ?? undefined,
+    }));
   }
 
   async delete(input: {
@@ -1433,6 +1591,7 @@ export class CardService {
           title: fullCard.title,
           description: fullCard.description,
           dueDate: fullCard.dueDate,
+          completedAt: fullCard.completedAt,
           listPublicId: fullCard.list.publicId,
         },
         {
@@ -1622,6 +1781,15 @@ export class CardService {
     }
 
     if (input.copyChecklists && sourceCard.checklists.length) {
+      const ownerOf = await this.stepOwnersForCopy(
+        input.copyMembers ? sourceCard.checklists : [],
+        {
+          id: targetList.boardId,
+          workspaceId: targetList.workspaceId,
+          type: targetList.boardType,
+        },
+        userId,
+      );
       for (const checklist of sourceCard.checklists) {
         const newChecklist = await checklistRepo.create(db, {
           cardId: newCard.id,
@@ -1636,6 +1804,8 @@ export class CardService {
               title: item.title,
               createdBy: userId,
               completed: false,
+              dueDate: item.dueDate,
+              ...ownerOf(item),
             });
           }
         }
@@ -1651,5 +1821,49 @@ export class CardService {
     publishBoardChange(targetList.boardId, newCard.publicId);
 
     return this.byId({ cardPublicId: newCard.publicId, userId: input.userId });
+  }
+
+  /** A copy's steps keep their owners where this user may assign them. */
+  private async stepOwnersForCopy(
+    checklists: {
+      items: {
+        member: { publicId: string } | null;
+        agent: { publicId: string } | null;
+      }[];
+    }[],
+    board: { id: number; workspaceId: number; type: string },
+    userId: string,
+  ) {
+    const items = checklists.flatMap(({ items }) => items);
+    const memberPublicIds = items.flatMap(({ member }) =>
+      member ? [member.publicId] : [],
+    );
+    const members = memberPublicIds.length
+      ? await filterBoardAssignable(
+          db,
+          board,
+          (
+            await workspaceRepo.getAllMembersByPublicIds(
+              db,
+              [...new Set(memberPublicIds)],
+              board.workspaceId,
+            )
+          ).filter((member) => member.status !== "paused"),
+        )
+      : [];
+    const agents = items.some(({ agent }) => agent)
+      ? (await getBoardAgents(db, userId, board)).filter(
+          ({ canAssign }) => canAssign,
+        )
+      : [];
+    const idOf = (
+      found: { id: number; publicId: string }[],
+      wanted: { publicId: string } | null,
+    ) => found.find(({ publicId }) => publicId === wanted?.publicId)?.id;
+
+    return (item: (typeof items)[number]) => ({
+      workspaceMemberId: idOf(members, item.member),
+      agentId: idOf(agents, item.agent),
+    });
   }
 }

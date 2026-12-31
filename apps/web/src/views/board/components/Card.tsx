@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { format, isBefore, isSameYear, startOfDay } from "date-fns";
+import Image from "next/image";
 import { HiOutlinePaperClip } from "react-icons/hi";
 import {
   HiBars3BottomLeft,
@@ -13,8 +13,10 @@ import AgentAvatar from "~/components/AgentAvatar";
 import Avatar from "~/components/Avatar";
 import Badge from "~/components/Badge";
 import CircularProgress from "~/components/CircularProgress";
+import DoneCheck from "~/components/DoneCheck";
 import LabelIcon from "~/components/LabelIcon";
 import { useLocalisation } from "~/hooks/useLocalisation";
+import { dueDateClass, formatDueDate } from "~/utils/dueDate";
 import { getAvatarUrl } from "~/utils/helpers";
 
 const Card = ({
@@ -29,6 +31,10 @@ const Card = ({
   comments,
   attachments,
   dueDate: dueDateIso,
+  isDone = false,
+  coverUrl,
+  isOpen = false,
+  onToggleDone,
 }: {
   title: string;
   ticketNumber?: string | null;
@@ -63,11 +69,14 @@ const Card = ({
   comments: { publicId: string }[];
   attachments: { publicId: string }[];
   dueDate?: string | null;
+  isDone?: boolean;
+  coverUrl?: string | null;
+  /** Whether it is the card in the panel beside the board. */
+  isOpen?: boolean;
+  onToggleDone?: () => void;
 }) => {
   const { dateLocale } = useLocalisation();
   const dueDate = dueDateIso ? new Date(dueDateIso) : null;
-  const showYear = dueDate ? !isSameYear(dueDate, new Date()) : false;
-  const isOverdue = dueDate ? isBefore(dueDate, startOfDay(new Date())) : false;
   const cardSummary = summary ?? {
     hasDescription:
       (description?.replace(/<[^>]*>/g, "").trim().length ?? 0) > 0,
@@ -94,13 +103,38 @@ const Card = ({
   const hasDueDate = !!dueDate;
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-lg bg-light-50 px-3 py-2 text-[14px] leading-[20px] text-neutral-900 shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-black/5 outline-offset-2 outline-[#2684ff] hover:outline-2 dark:bg-[#242528] dark:text-dark-1000 dark:shadow-none dark:ring-white/5 dark:outline-[#99c8ff]">
+    <div
+      className={twMerge(
+        "flex flex-col overflow-hidden rounded-lg bg-light-50 px-3 py-2 text-[14px] leading-[20px] text-neutral-900 shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-black/5 outline-offset-2 outline-[#2684ff] hover:outline-2 dark:bg-[#242528] dark:text-dark-1000 dark:shadow-none dark:ring-white/5 dark:outline-[#99c8ff]",
+        isOpen && "outline-2",
+      )}
+    >
+      {coverUrl && (
+        <div className="relative -mx-3 -mt-2 mb-2 h-32 bg-light-300 dark:bg-dark-300">
+          <Image
+            src={coverUrl}
+            alt=""
+            fill
+            sizes="280px"
+            draggable={false}
+            className="object-cover"
+          />
+        </div>
+      )}
       {ticketNumber && (
         <span className="mb-1 text-xs text-light-800 dark:text-dark-800">
           {ticketNumber}
         </span>
       )}
-      <span className="wrap-break-word">{title}</span>
+      <div className="flex items-start gap-2">
+        <DoneCheck
+          size="sm"
+          isDone={isDone}
+          onToggle={onToggleDone}
+          className="mt-0.5"
+        />
+        <span className="min-w-0 wrap-break-word">{title}</span>
+      </div>
       {labels.length ||
       members.length ||
       agents.length ||
@@ -130,16 +164,13 @@ const Card = ({
                 <div
                   className={twMerge(
                     "flex items-center gap-1",
-                    isOverdue
-                      ? "text-red-600 dark:text-red-400"
-                      : "text-light-800 dark:text-dark-800",
+                    dueDateClass(dueDate, isDone) ??
+                      "text-light-800 dark:text-dark-800",
                   )}
                 >
                   <HiOutlineClock className="h-4 w-4" />
                   <span className="text-[11px]">
-                    {format(dueDate, showYear ? "do MMM yyyy" : "do MMM", {
-                      locale: dateLocale,
-                    })}
+                    {formatDueDate(dueDate, dateLocale)}
                   </span>
                 </div>
               )}

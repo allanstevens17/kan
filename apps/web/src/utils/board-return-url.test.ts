@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { getBoardReturnUrl } from "./board-return-url";
+import {
+  boardUrlWithCard,
+  boardUrlWithoutCard,
+  getBoardReturnUrl,
+} from "./board-return-url";
 
 describe("getBoardReturnUrl", () => {
   const boardUrl = "/boards/board123456";
@@ -34,5 +38,33 @@ describe("getBoardReturnUrl", () => {
     "/templates/board123456?members=member123456",
   ])("falls back for an unrelated or invalid return URL: %s", (returnUrl) => {
     expect(getBoardReturnUrl(returnUrl, boardUrl)).toBe(boardUrl);
+  });
+});
+
+describe("the card open beside a board", () => {
+  const filtered = "/boards/board123456?members=member123456";
+
+  it("keeps the board's own query", () => {
+    expect(boardUrlWithCard("/boards/board123456", "card12345678")).toBe(
+      "/boards/board123456?card=card12345678",
+    );
+    expect(boardUrlWithCard(filtered, "card12345678")).toBe(
+      `${filtered}&card=card12345678`,
+    );
+  });
+
+  it("holds one card at a time", () => {
+    expect(
+      boardUrlWithCard("/boards/board123456?card=card12345678", "other1234567"),
+    ).toBe("/boards/board123456?card=other1234567");
+  });
+
+  it("goes back to the address without it", () => {
+    expect(
+      boardUrlWithoutCard(boardUrlWithCard(filtered, "card12345678")),
+    ).toBe(filtered);
+    expect(boardUrlWithoutCard("/boards/board123456")).toBe(
+      "/boards/board123456",
+    );
   });
 });

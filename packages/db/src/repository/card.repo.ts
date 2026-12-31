@@ -285,6 +285,9 @@ export const update = async (
     title?: string;
     description?: string | null;
     dueDate?: Date | null;
+    /** Fork additions. When and by whom it was done, and its cover. */
+    completed?: { at: Date; by: string } | null;
+    coverAttachmentId?: number | null;
   },
   args: {
     cardPublicId: string;
@@ -296,6 +299,11 @@ export const update = async (
       title: cardInput.title,
       description: cardInput.description,
       dueDate: cardInput.dueDate !== undefined ? cardInput.dueDate : undefined,
+      ...(cardInput.completed !== undefined && {
+        completedAt: cardInput.completed?.at ?? null,
+        completedBy: cardInput.completed?.by ?? null,
+      }),
+      coverAttachmentId: cardInput.coverAttachmentId,
       updatedAt: new Date(),
     })
     .where(and(eq(cards.publicId, args.cardPublicId), isNull(cards.deletedAt)))
@@ -305,6 +313,7 @@ export const update = async (
       title: cards.title,
       description: cards.description,
       dueDate: cards.dueDate,
+      completedAt: cards.completedAt,
     });
 
   return result;
@@ -319,6 +328,8 @@ export const getByPublicId = (db: dbClient, cardPublicId: string) => {
       description: true,
       listId: true,
       dueDate: true,
+      completedAt: true,
+      coverAttachmentId: true,
       archivedAt: true,
       deletedAt: true,
     },
@@ -509,6 +520,7 @@ export const getWithListAndMembersByPublicId = async (
       title: true,
       description: true,
       dueDate: true,
+      completedAt: true,
       createdBy: true,
       cardNumber: true,
       listId: true,
@@ -516,6 +528,23 @@ export const getWithListAndMembersByPublicId = async (
       archivedAt: true,
     },
     with: {
+      completedBy: { columns: { name: true } },
+      // Knows the agent, if one marked it done for that person.
+      activities: {
+        columns: {},
+        where: eq(cardActivities.type, "card.completed"),
+        orderBy: [desc(cardActivities.createdAt), desc(cardActivities.id)],
+        limit: 1,
+        with: {
+          agentConnection: {
+            columns: { tool: true },
+            with: { agent: { columns: { name: true } } },
+          },
+        },
+      },
+      coverAttachment: {
+        columns: { publicId: true, s3Key: true, deletedAt: true },
+      },
       labels: {
         with: {
           label: {
@@ -534,6 +563,7 @@ export const getWithListAndMembersByPublicId = async (
           s3Key: true,
           originalFilename: true,
           size: true,
+          createdAt: true,
         },
         where: isNull(cardAttachments.deletedAt),
         orderBy: asc(cardAttachments.createdAt),
@@ -551,6 +581,14 @@ export const getWithListAndMembersByPublicId = async (
               publicId: true,
               title: true,
               completed: true,
+              dueDate: true,
+            },
+            with: {
+              member: {
+                columns: { publicId: true, email: true, deletedAt: true },
+                with: { user: { columns: { name: true, image: true } } },
+              },
+              agent: { columns: { publicId: true } },
             },
             where: isNull(checklistItems.deletedAt),
             orderBy: [asc(checklistItems.position), asc(checklistItems.id)],
@@ -624,7 +662,8 @@ export const getWithListAndMembersByPublicId = async (
 
   if (!card) return null;
 
-  const { listId, position, ...rest } = card;
+  const { listId, position, activities, completedBy, ...rest } = card;
+  const by = activities[0]?.agentConnection;
   const [above] = await db
     .select({ count: count() })
     .from(cards)
@@ -639,6 +678,10 @@ export const getWithListAndMembersByPublicId = async (
   const formattedResult = {
     ...rest,
     index: above?.count ?? 0,
+    completedBy: completedBy && {
+      ...completedBy,
+      agent: by ? { name: by.agent.name, tool: by.tool } : null,
+    },
     checklists: card.checklists.map((checklist, index) => ({
       ...checklist,
       index,
@@ -695,6 +738,7 @@ export const reorder = async (
         title: true,
         description: true,
         dueDate: true,
+        completedAt: true,
       },
       where: eq(cards.id, card.id),
     });

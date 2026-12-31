@@ -46,12 +46,7 @@ export function NewChecklistForm({ cardPublicId }: { cardPublicId: string }) {
             publicId: optimisticPublicId,
             name: args.data.name,
             index: old.checklists.length,
-            items: [] as {
-              publicId: string;
-              title: string;
-              completed: boolean;
-              index: number;
-            }[],
+            items: [],
           };
           return {
             ...old,
@@ -93,9 +88,8 @@ export function NewChecklistForm({ cardPublicId }: { cardPublicId: string }) {
   });
 
   useEffect(() => {
-    const nameElement: HTMLElement | null =
-      document.querySelector<HTMLElement>("#checklist-name");
-    if (nameElement) nameElement.focus();
+    // Selected, so typing replaces the suggested name.
+    document.querySelector<HTMLInputElement>("#checklist-name")?.select();
   }, []);
 
   const onSubmit = (data: NewChecklistFormInput) => {

@@ -4,6 +4,7 @@ import { CSS } from "@dnd-kit/utilities";
 
 import type { CardDragData } from "../dnd/types";
 import type { BoardCard } from "../types";
+import { isPlainClick } from "~/utils/isPlainClick";
 import CardPreview from "./CardPreview";
 
 interface SortableCardProps {
@@ -13,6 +14,10 @@ interface SortableCardProps {
   showCardId: boolean;
   cardHref: string;
   canEditCard: boolean;
+  onOpen: (cardPublicId: string) => void;
+  /** Whether it is the card in the panel beside the board. */
+  isOpen: boolean;
+  onToggleDone?: (card: BoardCard) => void;
 }
 
 export default function SortableCard({
@@ -22,6 +27,9 @@ export default function SortableCard({
   showCardId,
   cardHref,
   canEditCard,
+  onOpen,
+  isOpen,
+  onToggleDone,
 }: SortableCardProps) {
   const isPlaceholder = card.publicId.startsWith("PLACEHOLDER");
 
@@ -50,7 +58,12 @@ export default function SortableCard({
       data-card-id={card.publicId}
       onClick={(e) => {
         if (isPlaceholder) e.preventDefault();
+        else if (isPlainClick(e)) {
+          e.preventDefault();
+          onOpen(card.publicId);
+        }
       }}
+      aria-current={isOpen || undefined}
       href={cardHref}
       className={`mb-2 flex flex-col ${
         isPlaceholder ? "pointer-events-none" : ""
@@ -68,6 +81,10 @@ export default function SortableCard({
         card={card}
         cardPrefix={cardPrefix}
         showCardId={showCardId}
+        isOpen={isOpen}
+        onToggleDone={
+          onToggleDone && !isPlaceholder ? () => onToggleDone(card) : undefined
+        }
       />
     </Link>
   );

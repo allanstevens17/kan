@@ -74,6 +74,30 @@ export function useBoardCache() {
         };
       }),
 
+    // Fork addition: show a change to an open card on the board beside it.
+    patchCard: (
+      cardPublicId: string,
+      patch: Partial<BoardDetail["lists"][number]["cards"][number]>,
+    ) =>
+      queryClient.setQueriesData<BoardResponse>(boardPrefix(), (old) =>
+        old && Array.isArray(old.data.lists)
+          ? {
+              ...old,
+              data: {
+                ...old.data,
+                lists: old.data.lists.map((list) => ({
+                  ...list,
+                  cards: list.cards.map((card) =>
+                    card.publicId === cardPublicId
+                      ? { ...card, ...patch }
+                      : card,
+                  ),
+                })),
+              },
+            }
+          : old,
+      ),
+
     // Fork addition: change what one board is drawn on in every cached copy.
     patchBoard: (
       boardPublicId: string,

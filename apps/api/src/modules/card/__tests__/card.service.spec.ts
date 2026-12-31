@@ -5,6 +5,7 @@ import * as cardRepo from "@kan/db/repository/card.repo";
 import { CardLabelBoardError } from "@kan/db/repository/card.repo";
 import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
 import * as cardCommentRepo from "@kan/db/repository/cardComment.repo";
+import * as checklistRepo from "@kan/db/repository/checklist.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
 import * as listRepo from "@kan/db/repository/list.repo";
 import { InvalidCursorError } from "@kan/db/repository/pagination";
@@ -44,6 +45,7 @@ const cardDetail = {
   publicId: "card_1234567",
   dueDate: new Date("2026-03-01T00:00:00.000Z"),
   attachments: [],
+  checklists: [],
   members: [{ publicId: "member_1234", email: "ann@example.com" }],
 };
 
@@ -442,6 +444,8 @@ describe("CardService.update", () => {
     title: "Old",
     description: null,
     dueDate: null,
+    completedAt: null,
+    coverAttachmentId: null,
     listId: 7,
     archivedAt: null,
     deletedAt: null,
@@ -453,10 +457,12 @@ describe("CardService.update", () => {
     title: "Old",
     description: null,
     dueDate: new Date("2026-04-01T00:00:00.000Z"),
+    completedAt: null,
   };
 
   beforeEach(() => {
     stubDetail();
+    vi.spyOn(checklistRepo, "getOwnedItems").mockResolvedValue([]);
     vi.spyOn(cardRepo, "getByPublicId").mockResolvedValue(existing);
   });
 
@@ -521,6 +527,36 @@ describe("CardService.update", () => {
       expect.anything(),
       [expect.objectContaining({ type: "card.updated.dueDate.added" })],
     );
+  });
+
+  it("marks a card done once, however often it is told", async () => {
+    const update = vi.spyOn(cardRepo, "update").mockResolvedValue({
+      ...updated,
+      completedAt: new Date(),
+    });
+    const done = () =>
+      service.update({
+        cardPublicId: "card_1234567",
+        completed: true,
+        userId: "user_1",
+        userName: "Henry",
+      });
+
+    await done();
+    expect(update.mock.lastCall?.[1].completed).toMatchObject({ by: "user_1" });
+    expect(cardActivityRepo.bulkCreate).toHaveBeenCalledWith(
+      expect.anything(),
+      [expect.objectContaining({ type: "card.completed" })],
+    );
+
+    vi.mocked(cardActivityRepo.bulkCreate).mockClear();
+    vi.spyOn(cardRepo, "getByPublicId").mockResolvedValue({
+      ...existing,
+      completedAt: new Date("2026-04-02T00:00:00.000Z"),
+    });
+    await done();
+    expect(update.mock.lastCall?.[1]).toEqual({});
+    expect(cardActivityRepo.bulkCreate).not.toHaveBeenCalled();
   });
 
   it("unassigns members who are not on the destination board", async () => {
@@ -829,6 +865,8 @@ describe("paused members", () => {
       title: "Card",
       description: null,
       dueDate: null,
+      completedAt: null,
+      coverAttachmentId: null,
       listId: 7,
       archivedAt: null,
       deletedAt: null,

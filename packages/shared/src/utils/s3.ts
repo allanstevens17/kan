@@ -109,6 +109,9 @@ export async function generateBackgroundUrl(
   }
 }
 
+/** Fork addition. The same for a card's cover, which the board shows too. */
+export const generateCoverUrl = generateBackgroundUrl;
+
 export async function uploadObject(
   bucket: string,
   key: string,

@@ -372,6 +372,13 @@
       "when": 1798749501351,
       "tag": "20261231203821_AddCardAgents",
       "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1798757926761,
+      "tag": "20261231225846_AddDoneCoversAndStepOwners",
+      "breakpoints": true
     }
   ]
 }

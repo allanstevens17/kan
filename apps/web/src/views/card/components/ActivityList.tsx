@@ -6,11 +6,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   HiOutlineArrowLeft,
   HiOutlineArrowRight,
+  HiOutlineCheck,
   HiOutlineCheckCircle,
   HiOutlineClock,
   HiOutlineInboxStack,
   HiOutlinePaperClip,
   HiOutlinePencil,
+  HiOutlinePhoto,
   HiOutlinePlus,
   HiOutlineTag,
   HiOutlineTrash,
@@ -28,8 +30,9 @@ import { useLocalisation } from "~/hooks/useLocalisation";
 import { usePopup } from "~/providers/popup";
 import { actorName, boardAgentName } from "~/utils/agents";
 import { useCardCache } from "~/utils/cardCache";
+import { formatDueDate } from "~/utils/dueDate";
 import { getAvatarUrl } from "~/utils/helpers";
-import Comment from "./Comment";
+import Comment, { commentElementId } from "./Comment";
 
 type ActivityType = CardActivities["results"][number]["type"];
 
@@ -143,6 +146,14 @@ const getActivityText = ({
     "card.updated.dueDate.updated": t`updated the due date`,
     "card.updated.dueDate.removed": t`removed the due date`,
     "card.archived": t`archived the card`,
+    "card.completed": t`marked the card done`,
+    "card.uncompleted": t`marked the card not done`,
+    "card.updated.cover.added": t`set the cover image`,
+    "card.updated.cover.removed": t`removed the cover image`,
+    "card.updated.checklist.item.assigned": t`assigned a checklist item`,
+    "card.updated.checklist.item.unassigned": t`unassigned a checklist item`,
+    "card.updated.checklist.item.dueDate.updated": t`set a checklist item's due date`,
+    "card.updated.checklist.item.dueDate.removed": t`removed a checklist item's due date`,
     "card.unarchived": t`unarchived the card`,
   } as const;
 
@@ -273,6 +284,54 @@ const getActivityText = ({
     );
   }
 
+  if (type === "card.updated.checklist.item.assigned" && toTitle) {
+    if (isSelf)
+      return (
+        <Trans>
+          took checklist item <TextHighlight>{truncate(toTitle)}</TextHighlight>
+        </Trans>
+      );
+    return (
+      <Trans>
+        assigned checklist item{" "}
+        <TextHighlight>{truncate(toTitle)}</TextHighlight> to{" "}
+        <TextHighlight>{truncate(displayName)}</TextHighlight>
+      </Trans>
+    );
+  }
+
+  if (type === "card.updated.checklist.item.unassigned" && toTitle) {
+    return (
+      <Trans>
+        unassigned checklist item{" "}
+        <TextHighlight>{truncate(toTitle)}</TextHighlight>
+      </Trans>
+    );
+  }
+
+  if (
+    type === "card.updated.checklist.item.dueDate.updated" &&
+    toTitle &&
+    toDueDate
+  ) {
+    const formattedDate = formatDueDate(toDueDate, dateLocale);
+    return (
+      <Trans>
+        set checklist item <TextHighlight>{truncate(toTitle)}</TextHighlight>{" "}
+        due <TextHighlight>{formattedDate}</TextHighlight>
+      </Trans>
+    );
+  }
+
+  if (type === "card.updated.checklist.item.dueDate.removed" && toTitle) {
+    return (
+      <Trans>
+        removed the due date of checklist item{" "}
+        <TextHighlight>{truncate(toTitle)}</TextHighlight>
+      </Trans>
+    );
+  }
+
   if (type === "card.updated.attachment.added") {
     const filename = attachmentName ?? toTitle;
     if (!filename) return baseText;
@@ -351,6 +410,14 @@ const ACTIVITY_ICON_MAP: Partial<Record<ActivityType, React.ReactNode | null>> =
     "card.updated.dueDate.added": <HiOutlineClock />,
     "card.updated.dueDate.updated": <HiOutlineClock />,
     "card.updated.dueDate.removed": <HiOutlineClock />,
+    "card.completed": <HiOutlineCheck />,
+    "card.uncompleted": <HiOutlineCheck />,
+    "card.updated.cover.added": <HiOutlinePhoto />,
+    "card.updated.cover.removed": <HiOutlinePhoto />,
+    "card.updated.checklist.item.assigned": <HiOutlineUserPlus />,
+    "card.updated.checklist.item.unassigned": <HiOutlineUserMinus />,
+    "card.updated.checklist.item.dueDate.updated": <HiOutlineClock />,
+    "card.updated.checklist.item.dueDate.removed": <HiOutlineClock />,
     "card.archived": <HiOutlineInboxStack />,
     "card.unarchived": <HiOutlineInboxStack />,
   } as const;
@@ -371,6 +438,7 @@ const getActivityIcon = (
 };
 
 const ACTIVITIES_PAGE_SIZE = 20;
+const ONLY_COMMENTS = { onlyComments: "true" } as const;
 
 const ActivityItems = ({
   activities,
@@ -442,7 +510,13 @@ const ActivityItems = ({
             size="sm"
             name={activity.user?.name ?? ""}
             email={activity.user?.email ?? ""}
-            imageUrl={getAvatarUrl(activity.user?.image ?? null) || undefined}
+            imageUrl={
+              getAvatarUrl(
+                (activity.agent
+                  ? activity.agent.image
+                  : activity.user?.image) ?? null,
+              ) || undefined
+            }
             icon={getActivityIcon(
               activity.type,
               activity.fromList?.index,
@@ -454,7 +528,7 @@ const ActivityItems = ({
             <div className="absolute top-[30px] bottom-[-14px] left-1/2 w-0.5 -translate-x-1/2 bg-light-600 dark:bg-dark-600" />
           )}
         </div>
-        <p className="text-sm">
+        <p className="min-w-0 text-[13px] leading-5 wrap-anywhere">
           <span className="font-medium dark:text-dark-1000">{`${actorName(getUserDisplayName(activity.user), activity.agent)} `}</span>
           <span className="space-x-1 text-light-900 dark:text-dark-800">
             {activityText}
@@ -478,12 +552,14 @@ const ActivityList = ({
   order,
   recentCommentPublicIds = [],
   isViewOnly,
+  onlyComments = false,
 }: {
   cardPublicId: string;
   isLoading: boolean;
   order: ActivitySortOrder;
   recentCommentPublicIds?: string[];
   isViewOnly?: boolean;
+  onlyComments?: boolean;
 }) => {
   const cardCache = useCardCache();
   const { showPopup } = usePopup();
@@ -502,6 +578,7 @@ const ActivityList = ({
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const hasMore = nextCursor !== null;
+  const filter = onlyComments ? ONLY_COMMENTS : undefined;
 
   const isFullyExpandedRef = useRef(false);
   const lastDataUpdatedAtRef = useRef<number | null>(null);
@@ -512,7 +589,7 @@ const ActivityList = ({
     dataUpdatedAt,
   } = useGetCardActivities(
     cardPublicId,
-    { limit: ACTIVITIES_PAGE_SIZE, order },
+    { limit: ACTIVITIES_PAGE_SIZE, order, ...filter },
     {
       query: {
         enabled: !!cardPublicId && cardPublicId.length >= 12,
@@ -522,7 +599,7 @@ const ActivityList = ({
   );
   const { data: recentPageData } = useGetCardActivities(
     cardPublicId,
-    { limit: 100, order: "newest" },
+    { limit: 100, order: "newest", ...filter },
     {
       query: {
         enabled:
@@ -540,7 +617,7 @@ const ActivityList = ({
     setNextCursor(null);
     isFullyExpandedRef.current = false;
     lastDataUpdatedAtRef.current = null;
-  }, [cardPublicId, order]);
+  }, [cardPublicId, order, onlyComments]);
 
   useEffect(() => {
     let cancelled = false;
@@ -561,6 +638,7 @@ const ActivityList = ({
               limit: ACTIVITIES_PAGE_SIZE,
               cursor: currentCursor,
               order,
+              ...(onlyComments && ONLY_COMMENTS),
             });
             if (cancelled) return;
 
@@ -598,6 +676,7 @@ const ActivityList = ({
     dataUpdatedAt,
     cardPublicId,
     order,
+    onlyComments,
     cardCache.getActivities,
     showLoadError,
   ]);
@@ -612,6 +691,7 @@ const ActivityList = ({
         limit: ACTIVITIES_PAGE_SIZE,
         cursor: nextCursor,
         order,
+        ...filter,
       });
 
       const existingIds = new Set(allActivities.map((a) => a.publicId));
@@ -650,8 +730,29 @@ const ActivityList = ({
           .reverse()
       : [];
 
+  // Bring a comment just written into view, wherever the order puts it.
+  const newest = recentCommentPublicIds.at(-1);
+  const isNewestShown =
+    !!newest &&
+    [...allActivities, ...recentActivities].some(
+      ({ comment }) => comment?.publicId === newest,
+    );
+  useEffect(() => {
+    if (newest && isNewestShown)
+      document
+        .getElementById(commentElementId(newest))
+        ?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [newest, isNewestShown]);
+
+  if (onlyComments && firstPageData?.results.length === 0)
+    return (
+      <p className="py-3 text-[13px] text-light-900 dark:text-dark-900">
+        {t`No comments yet`}
+      </p>
+    );
+
   return (
-    <div className="flex flex-col space-y-4 pt-4">
+    <div className="flex flex-col space-y-4 pt-3">
       <ActivityItems
         activities={allActivities}
         cardPublicId={cardPublicId}

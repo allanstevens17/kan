@@ -125,6 +125,7 @@ describe("webhook utilities", () => {
         title: "Test Card",
         description: undefined,
         dueDate: null,
+        completedAt: null,
         listPublicId: "list-456",
         boardPublicId: "board-789",
       });

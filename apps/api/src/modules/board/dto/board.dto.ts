@@ -109,6 +109,16 @@ export const BoardDetailQuerySchema = z.object({
 
 export class BoardDetailQueryDto extends createZodDto(BoardDetailQuerySchema) {}
 
+// Fork additions
+const completedAt = z.iso
+  .datetime()
+  .nullable()
+  .describe("When the card was marked done. Null if it isn't.");
+const coverUrl = z
+  .string()
+  .nullable()
+  .describe("The image shown across the top of the card.");
+
 const boardDetailCardSchema = z.object({
   publicId: z.string(),
   title: z.string(),
@@ -116,6 +126,8 @@ const boardDetailCardSchema = z.object({
   index: z.number(),
   cardNumber: z.number().nullable(),
   dueDate: z.iso.datetime().nullable(),
+  completedAt,
+  coverUrl,
   labelPublicIds: z
     .array(z.string())
     .describe("The card's labels, found in the board's labels."),
@@ -267,6 +279,8 @@ export const BoardBySlugSchema = z.object({
           description: z.string().nullable(),
           index: z.number(),
           dueDate: z.iso.datetime().nullable(),
+          completedAt,
+          coverUrl,
           labelPublicIds: z
             .array(z.string())
             .describe("The card's labels, found in the board's labels."),

@@ -3121,6 +3121,16 @@
               "type": "string",
               "enum": ["oldest", "newest"]
             }
+          },
+          {
+            "name": "onlyComments",
+            "required": false,
+            "in": "query",
+            "description": "\"true\" returns the comments and leaves out the rest.",
+            "schema": {
+              "type": "string",
+              "enum": ["true", "false"]
+            }
           }
         ],
         "responses": {
@@ -7027,7 +7037,31 @@
                 "assignedAt": {
                   "type": "string",
                   "format": "date-time",
-                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "description": "Null when only steps on the card are yours.",
+                  "nullable": true
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "publicId": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "dueDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                        "nullable": true
+                      }
+                    },
+                    "required": ["publicId", "title", "dueDate"]
+                  },
+                  "description": "The checklist items on it that are yours and not done."
                 },
                 "list": {
                   "type": "object",
@@ -7076,6 +7110,7 @@
                 "dueDate",
                 "assignedBy",
                 "assignedAt",
+                "steps",
                 "list",
                 "board",
                 "workspace"
@@ -7881,6 +7916,18 @@
                         "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
                         "nullable": true
                       },
+                      "completedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                        "description": "When the card was marked done. Null if it isn't.",
+                        "nullable": true
+                      },
+                      "coverUrl": {
+                        "description": "The image shown across the top of the card.",
+                        "type": "string",
+                        "nullable": true
+                      },
                       "labelPublicIds": {
                         "type": "array",
                         "items": {
@@ -8011,6 +8058,8 @@
                       "index",
                       "cardNumber",
                       "dueDate",
+                      "completedAt",
+                      "coverUrl",
                       "labelPublicIds",
                       "memberPublicIds",
                       "agentPublicIds",
@@ -8513,6 +8562,18 @@
                         "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
                         "nullable": true
                       },
+                      "completedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                        "description": "When the card was marked done. Null if it isn't.",
+                        "nullable": true
+                      },
+                      "coverUrl": {
+                        "description": "The image shown across the top of the card.",
+                        "type": "string",
+                        "nullable": true
+                      },
                       "labelPublicIds": {
                         "type": "array",
                         "items": {
@@ -8595,6 +8656,8 @@
                       "description",
                       "index",
                       "dueDate",
+                      "completedAt",
+                      "coverUrl",
                       "labelPublicIds",
                       "attachments",
                       "checklists",
@@ -8960,6 +9023,55 @@
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
             "nullable": true
           },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "When the card was marked done. Null if it isn't.",
+            "nullable": true
+          },
+          "completedBy": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "nullable": true
+              },
+              "agent": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "tool": {
+                    "type": "string",
+                    "enum": ["claude-code", "codex", "grokbot", "other"]
+                  }
+                },
+                "required": ["name", "tool"],
+                "description": "The agent that did this for the user, if one did.",
+                "nullable": true
+              }
+            },
+            "required": ["name", "agent"],
+            "nullable": true
+          },
+          "cover": {
+            "type": "object",
+            "properties": {
+              "attachmentPublicId": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": ["attachmentPublicId", "url"],
+            "description": "The image attachment shown across the top of the card.",
+            "nullable": true
+          },
           "createdBy": {
             "type": "string",
             "nullable": true
@@ -9008,6 +9120,11 @@
                   "type": "number",
                   "nullable": true
                 },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
                 "url": {
                   "type": "string",
                   "nullable": true
@@ -9022,6 +9139,7 @@
                 "contentType",
                 "originalFilename",
                 "size",
+                "createdAt",
                 "url",
                 "downloadUrl"
               ]
@@ -9057,9 +9175,117 @@
                       },
                       "index": {
                         "type": "number"
+                      },
+                      "dueDate": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                        "nullable": true
+                      },
+                      "member": {
+                        "type": "object",
+                        "properties": {
+                          "publicId": {
+                            "type": "string"
+                          },
+                          "email": {
+                            "description": "Only returned to members of the card's workspace.",
+                            "type": "string"
+                          },
+                          "user": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "image": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "required": ["name", "image"],
+                            "nullable": true
+                          }
+                        },
+                        "required": ["publicId", "user"],
+                        "description": "The person whose item it is, if it is a person's.",
+                        "nullable": true
+                      },
+                      "agent": {
+                        "type": "object",
+                        "properties": {
+                          "publicId": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "tools": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "claude-code",
+                                "codex",
+                                "grokbot",
+                                "other"
+                              ]
+                            },
+                            "description": "What it goes by when it has no name."
+                          },
+                          "image": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "ownerName": {
+                            "description": "Whose agent it is.",
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "isOwn": {
+                            "type": "boolean",
+                            "description": "Whether it is yours."
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": ["active", "paused", "gone"],
+                            "description": "\"gone\" was removed, or can no longer open this board."
+                          },
+                          "canAssign": {
+                            "type": "boolean",
+                            "description": "Whether you may assign cards to it."
+                          },
+                          "isAssigned": {
+                            "type": "boolean",
+                            "description": "Whether it has a card on this board."
+                          }
+                        },
+                        "required": [
+                          "publicId",
+                          "name",
+                          "tools",
+                          "image",
+                          "ownerName",
+                          "isOwn",
+                          "status",
+                          "canAssign",
+                          "isAssigned"
+                        ],
+                        "description": "The agent whose item it is, if it is an agent's.",
+                        "nullable": true
                       }
                     },
-                    "required": ["publicId", "title", "completed", "index"]
+                    "required": [
+                      "publicId",
+                      "title",
+                      "completed",
+                      "index",
+                      "dueDate",
+                      "member",
+                      "agent"
+                    ]
                   }
                 }
               },
@@ -9245,6 +9471,9 @@
           "cardNumber",
           "index",
           "dueDate",
+          "completedAt",
+          "completedBy",
+          "cover",
           "createdBy",
           "archivedAt",
           "labels",
@@ -9292,6 +9521,16 @@
             "format": "date-time",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
             "description": "Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null to clear it.",
+            "nullable": true
+          },
+          "completed": {
+            "description": "Mark the card done, or not done. It stays in its list.",
+            "type": "boolean"
+          },
+          "coverAttachmentPublicId": {
+            "type": "string",
+            "minLength": 12,
+            "description": "Public ID of one of the card's image attachments to show as its cover, or null for none.",
             "nullable": true
           }
         }
@@ -9592,9 +9831,13 @@
                     "tool": {
                       "type": "string",
                       "enum": ["claude-code", "codex", "grokbot", "other"]
+                    },
+                    "image": {
+                      "type": "string",
+                      "nullable": true
                     }
                   },
-                  "required": ["name", "tool"],
+                  "required": ["name", "tool", "image"],
                   "description": "The agent that did this for the user, if one did.",
                   "nullable": true
                 },
@@ -9630,7 +9873,7 @@
                     "ownerName",
                     "isOwn"
                   ],
-                  "description": "Set when the member added to or removed from the card was an agent.",
+                  "description": "Set when the member added to or removed from the card, or from one of its checklist items, was an agent.",
                   "nullable": true
                 },
                 "attachment": {
@@ -9717,12 +9960,36 @@
                 "completed": {
                   "type": "boolean"
                 },
+                "dueDate": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "nullable": true
+                },
+                "memberPublicId": {
+                  "description": "The workspace member whose item it is, if it is a person's.",
+                  "type": "string",
+                  "nullable": true
+                },
+                "agentPublicId": {
+                  "description": "The agent whose item it is, if it is an agent's.",
+                  "type": "string",
+                  "nullable": true
+                },
                 "index": {
                   "type": "number",
                   "description": "Zero-based position in the checklist."
                 }
               },
-              "required": ["publicId", "title", "completed", "index"]
+              "required": [
+                "publicId",
+                "title",
+                "completed",
+                "dueDate",
+                "memberPublicId",
+                "agentPublicId",
+                "index"
+              ]
             }
           }
         },
@@ -9748,6 +10015,25 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 500
+          },
+          "memberPublicId": {
+            "type": "string",
+            "minLength": 12,
+            "description": "Public ID of the workspace member (not user ID) whose item it is, or null for nobody's. Replaces an agent.",
+            "nullable": true
+          },
+          "agentPublicId": {
+            "type": "string",
+            "minLength": 12,
+            "description": "Public ID of the agent whose item it is, from the board's agents, or null for nobody's. Replaces a member.",
+            "nullable": true
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null for none.",
+            "nullable": true
           }
         },
         "required": ["title"]
@@ -9763,9 +10049,32 @@
           },
           "completed": {
             "type": "boolean"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "nullable": true
+          },
+          "memberPublicId": {
+            "description": "The workspace member whose item it is, if it is a person's.",
+            "type": "string",
+            "nullable": true
+          },
+          "agentPublicId": {
+            "description": "The agent whose item it is, if it is an agent's.",
+            "type": "string",
+            "nullable": true
           }
         },
-        "required": ["publicId", "title", "completed"]
+        "required": [
+          "publicId",
+          "title",
+          "completed",
+          "dueDate",
+          "memberPublicId",
+          "agentPublicId"
+        ]
       },
       "UpdateChecklistItemDto": {
         "type": "object",
@@ -9795,6 +10104,25 @@
             "description": "Put the item straight before this item. Use instead of index.",
             "type": "string",
             "minLength": 12
+          },
+          "memberPublicId": {
+            "type": "string",
+            "minLength": 12,
+            "description": "Public ID of the workspace member (not user ID) whose item it is, or null for nobody's. Replaces an agent.",
+            "nullable": true
+          },
+          "agentPublicId": {
+            "type": "string",
+            "minLength": 12,
+            "description": "Public ID of the agent whose item it is, from the board's agents, or null for nobody's. Replaces a member.",
+            "nullable": true
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null for none.",
+            "nullable": true
           }
         }
       },

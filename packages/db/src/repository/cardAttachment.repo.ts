@@ -1,7 +1,7 @@
 import { and, count, eq, isNull } from "drizzle-orm";
 
 import type { dbClient } from "@kan/db/client";
-import { cardAttachments } from "@kan/db/schema";
+import { cardAttachments, cards } from "@kan/db/schema";
 import { generateUID } from "@kan/shared/utils";
 
 export const getCount = async (db: dbClient) => {
@@ -99,11 +99,18 @@ export const softDelete = async (
     deletedAt: Date;
   },
 ) => {
-  const [result] = await db
-    .update(cardAttachments)
-    .set({ deletedAt: args.deletedAt })
-    .where(eq(cardAttachments.id, args.attachmentId))
-    .returning({ id: cardAttachments.id });
+  return db.transaction(async (tx) => {
+    await tx
+      .update(cards)
+      .set({ coverAttachmentId: null })
+      .where(eq(cards.coverAttachmentId, args.attachmentId));
 
-  return result;
+    const [result] = await tx
+      .update(cardAttachments)
+      .set({ deletedAt: args.deletedAt })
+      .where(eq(cardAttachments.id, args.attachmentId))
+      .returning({ id: cardAttachments.id });
+
+    return result;
+  });
 };

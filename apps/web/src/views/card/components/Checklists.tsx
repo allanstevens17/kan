@@ -14,11 +14,14 @@ import {
 } from "@dnd-kit/sortable";
 import { t } from "@lingui/core/macro";
 import { useMemo } from "react";
-import { HiPlus, HiXMark } from "react-icons/hi2";
+import { HiOutlineTrash, HiPlus } from "react-icons/hi2";
+import { twMerge } from "tailwind-merge";
 
 import { useUpdateChecklistItem } from "@kan/api-client/hooks";
 
-import CircularProgress from "~/components/CircularProgress";
+import type { Checklist, ChecklistPeople } from "./checklistTypes";
+import { toggleHideDone, useHideDone } from "~/hooks/useHideDoneItems";
+import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
 import { useCardCache } from "~/utils/cardCache";
@@ -26,22 +29,13 @@ import ChecklistNameInput from "./ChecklistNameInput";
 import NewChecklistItemForm from "./NewChecklistItemForm";
 import SortableChecklistItemRow from "./SortableChecklistItemRow";
 
-interface ChecklistItem {
-  publicId: string;
-  title: string;
-  completed: boolean;
-  clientId?: string;
-}
-
-interface Checklist {
-  publicId: string;
-  name: string;
-  items: ChecklistItem[];
-}
+const headingButtonClass =
+  "shrink-0 rounded-md px-2 py-1 text-xs text-light-900 hover:bg-light-200 hover:text-light-1000 dark:text-dark-900 dark:hover:bg-dark-200 dark:hover:text-dark-1000";
 
 interface ChecklistsProps {
   checklists: Checklist[];
   cardPublicId: string;
+  people?: ChecklistPeople;
   activeChecklistForm?: string | null;
   setActiveChecklistForm?: (id: string | null) => void;
   viewOnly?: boolean;
@@ -50,6 +44,7 @@ interface ChecklistsProps {
 export default function Checklists({
   checklists,
   cardPublicId,
+  people,
   activeChecklistForm,
   setActiveChecklistForm,
   viewOnly = false,
@@ -58,6 +53,8 @@ export default function Checklists({
   const { showPopup } = usePopup();
 
   const cardCache = useCardCache();
+  const { canDeleteCard } = usePermissions();
+  const hidesDone = useHideDone();
 
   const reorderItemMutation = useUpdateChecklistItem({
     mutation: {
@@ -154,115 +151,117 @@ export default function Checklists({
       collisionDetection={closestCenter}
       onDragEnd={handleDragEnd}
     >
-      <div className="border-light-300 pb-4 dark:border-dark-300">
-        <div>
-          {checklists.map((checklist) => {
-            const completedItems = checklist.items.filter(
-              (item) => item.completed,
-            );
-            const progress =
-              checklist.items.length > 0 && completedItems.length > 0
-                ? (completedItems.length / checklist.items.length) * 100
-                : 2;
+      <div className="flex flex-col gap-6">
+        {checklists.map((checklist) => {
+          const { publicId, items } = checklist;
+          const total = items.length;
+          const done = items.filter((item) => item.completed).length;
+          const hideDone = done > 0 && hidesDone.includes(publicId);
+          const isAdding = activeChecklistForm === publicId;
 
-            return (
-              <div key={checklist.publicId} className="mb-4">
-                <div className="mb-2 flex items-center font-medium text-light-1000 dark:text-dark-1000">
-                  <div className="min-w-0 flex-1">
-                    <ChecklistNameInput
-                      checklistPublicId={checklist.publicId}
-                      initialName={checklist.name}
-                      cardPublicId={cardPublicId}
-                      viewOnly={viewOnly}
+          return (
+            <section key={publicId} aria-label={checklist.name}>
+              <div className="flex items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <ChecklistNameInput
+                    checklistPublicId={publicId}
+                    initialName={checklist.name}
+                    cardPublicId={cardPublicId}
+                    viewOnly={viewOnly}
+                  />
+                </div>
+                {done > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => toggleHideDone(publicId)}
+                    className={headingButtonClass}
+                  >
+                    {hideDone ? t`Show done (${done})` : t`Hide done`}
+                  </button>
+                )}
+                {!viewOnly && canDeleteCard && (
+                  <button
+                    type="button"
+                    aria-label={t`Delete checklist`}
+                    title={t`Delete checklist`}
+                    className={headingButtonClass}
+                    onClick={() => openModal("DELETE_CHECKLIST", publicId)}
+                  >
+                    <HiOutlineTrash size={14} />
+                  </button>
+                )}
+              </div>
+              {total > 0 && (
+                <div className="mt-1.5 mb-2 flex items-center gap-2 text-xs text-light-900 tabular-nums dark:text-dark-900">
+                  <div
+                    role="progressbar"
+                    aria-label={checklist.name}
+                    aria-valuenow={done}
+                    aria-valuemin={0}
+                    aria-valuemax={total}
+                    className="h-1.5 flex-1 overflow-hidden rounded-full bg-light-400 dark:bg-dark-500"
+                  >
+                    <div
+                      className={twMerge(
+                        "h-full rounded-full bg-indigo-600 transition-[width]",
+                        done === total && "bg-green-600",
+                      )}
+                      style={{ width: `${(done / total) * 100}%` }}
                     />
                   </div>
-                  {!viewOnly && (
-                    <div className="ml-2 flex shrink-0 items-center gap-2">
-                      <div className="flex items-center gap-1 rounded-full border border-light-300 px-2 py-1 dark:border-dark-300">
-                        <CircularProgress
-                          progress={progress}
-                          size="sm"
-                          className="shrink-0"
-                        />
-                        <span className="text-[11px] text-light-900 dark:text-dark-700">
-                          {completedItems.length}/{checklist.items.length}
-                        </span>
-                      </div>
-                      <div>
-                        <button
-                          aria-label={t`Delete checklist`}
-                          className="rounded-md p-1 text-light-900 hover:bg-light-100 dark:text-dark-700 dark:hover:bg-dark-100"
-                          onClick={() =>
-                            openModal("DELETE_CHECKLIST", checklist.publicId)
-                          }
-                        >
-                          <HiXMark size={16} />
-                        </button>
-                        <button
-                          aria-label={t`Add checklist item`}
-                          onClick={() =>
-                            setActiveChecklistForm?.(checklist.publicId)
-                          }
-                          className="rounded-md p-1 text-light-900 hover:bg-light-100 dark:text-dark-700 dark:hover:bg-dark-100"
-                        >
-                          <HiPlus size={16} />
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                  {viewOnly && (
-                    <div className="ml-2 flex shrink-0 items-center gap-2">
-                      <div className="flex items-center gap-1 rounded-full border border-light-300 px-2 py-1 dark:border-dark-300">
-                        <CircularProgress
-                          progress={progress}
-                          size="sm"
-                          className="shrink-0"
-                        />
-                        <span className="text-[11px] text-light-900 dark:text-dark-700">
-                          {completedItems.length}/{checklist.items.length}
-                        </span>
-                      </div>
-                    </div>
-                  )}
+                  {done}/{total}
                 </div>
+              )}
 
-                <SortableContext
-                  items={itemIdsByChecklist.get(checklist.publicId) ?? []}
-                  strategy={verticalListSortingStrategy}
-                >
-                  <div className="ml-1">
-                    {checklist.items.map((item) => (
+              <SortableContext
+                items={itemIdsByChecklist.get(publicId) ?? []}
+                strategy={verticalListSortingStrategy}
+              >
+                {/* Out by the row's own padding, to line up with the heading. */}
+                <div className="-mx-2">
+                  {items
+                    .filter((item) => !hideDone || !item.completed)
+                    .map((item) => (
                       <SortableChecklistItemRow
-                        key={item.clientId ?? item.publicId}
-                        item={{
-                          publicId: item.publicId,
-                          title: item.title,
-                          completed: item.completed,
-                          clientId: item.clientId,
-                        }}
+                        key={
+                          (item as { clientId?: string }).clientId ??
+                          item.publicId
+                        }
+                        item={item}
                         cardPublicId={cardPublicId}
+                        people={people}
                         onCreateNewItem={() =>
-                          setActiveChecklistForm?.(checklist.publicId)
+                          setActiveChecklistForm?.(publicId)
                         }
                         viewOnly={viewOnly}
                       />
                     ))}
-                  </div>
-                </SortableContext>
-                {activeChecklistForm === checklist.publicId && !viewOnly && (
-                  <div className="ml-1">
+                </div>
+              </SortableContext>
+              {!viewOnly && (
+                <div className="-mx-2">
+                  {isAdding ? (
                     <NewChecklistItemForm
-                      checklistPublicId={checklist.publicId}
+                      checklistPublicId={publicId}
                       cardPublicId={cardPublicId}
                       onCancel={() => setActiveChecklistForm?.(null)}
                       readOnly={viewOnly}
                     />
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setActiveChecklistForm?.(publicId)}
+                      className="flex h-9 w-full items-center gap-3 rounded-md pl-2 text-left text-[14px] text-light-900 hover:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-200"
+                    >
+                      <HiPlus size={14} />
+                      {t`Add an item`}
+                    </button>
+                  )}
+                </div>
+              )}
+            </section>
+          );
+        })}
       </div>
     </DndContext>
   );

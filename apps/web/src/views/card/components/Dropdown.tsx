@@ -2,10 +2,10 @@ import { t } from "@lingui/core/macro";
 import {
   HiEllipsisHorizontal,
   HiHashtag,
-  HiLink,
   HiOutlineCheckCircle,
   HiOutlineDocumentDuplicate,
   HiOutlineInboxStack,
+  HiOutlinePhoto,
   HiOutlineTrash,
 } from "react-icons/hi2";
 
@@ -19,22 +19,46 @@ import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
 import { useBoardCache } from "~/utils/boardCache";
 
+export function useCopyCardLink(path: string) {
+  const { showPopup } = usePopup();
+  return async () => {
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}${path}`);
+      showPopup({
+        header: t`Link copied`,
+        icon: "success",
+        message: t`Card URL copied to clipboard`,
+      });
+    } catch {
+      showPopup({
+        header: t`Unable to copy link`,
+        icon: "error",
+        message: t`Please try again.`,
+      });
+    }
+  };
+}
+
 export default function CardDropdown({
   cardPublicId,
   isTemplate,
-  boardPublicId,
   cardCreatedBy,
   ticketNumber,
   listPublicId,
   isArchived,
+  hasCover,
+  onAddCover,
+  onRemoveCover,
 }: {
   cardPublicId: string;
   isTemplate?: boolean;
-  boardPublicId?: string;
   cardCreatedBy?: string | null;
   ticketNumber?: string | null;
   listPublicId?: string;
   isArchived?: boolean;
+  hasCover?: boolean;
+  onAddCover?: () => void;
+  onRemoveCover?: () => void;
 }) {
   const { openModal } = useModal();
   const { showPopup } = usePopup();
@@ -66,29 +90,6 @@ export default function CardDropdown({
     },
   });
 
-  const handleCopyCardLink = async () => {
-    const path =
-      isTemplate && boardPublicId
-        ? `/templates/${boardPublicId}/cards/${cardPublicId}`
-        : `/cards/${cardPublicId}`;
-    const url = `${window.location.origin}${path}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      showPopup({
-        header: t`Link copied`,
-        icon: "success",
-        message: t`Card URL copied to clipboard`,
-      });
-    } catch (error) {
-      console.error(error);
-      showPopup({
-        header: t`Unable to copy link`,
-        icon: "error",
-        message: t`Please try again.`,
-      });
-    }
-  };
-
   const handleCopyTicketId = async () => {
     if (!ticketNumber) return;
     try {
@@ -109,11 +110,6 @@ export default function CardDropdown({
   };
 
   const items = [
-    {
-      label: t`Copy card link`,
-      action: handleCopyCardLink,
-      icon: <HiLink className="h-[16px] w-[16px] text-dark-900" />,
-    },
     ...(ticketNumber
       ? [
           {
@@ -130,6 +126,28 @@ export default function CardDropdown({
             action: () => openModal("ADD_CHECKLIST"),
             icon: (
               <HiOutlineCheckCircle className="h-[16px] w-[16px] text-dark-900" />
+            ),
+          },
+        ]
+      : []),
+    ...(onAddCover
+      ? [
+          {
+            label: hasCover ? t`Change cover image` : t`Add cover image`,
+            action: onAddCover,
+            icon: (
+              <HiOutlinePhoto className="h-[16px] w-[16px] text-dark-900" />
+            ),
+          },
+        ]
+      : []),
+    ...(hasCover && onRemoveCover
+      ? [
+          {
+            label: t`Remove cover image`,
+            action: onRemoveCover,
+            icon: (
+              <HiOutlinePhoto className="h-[16px] w-[16px] text-dark-900" />
             ),
           },
         ]
@@ -175,7 +193,7 @@ export default function CardDropdown({
       ? [
           {
             label: t`Delete card`,
-            action: () => openModal("DELETE_CARD"),
+            action: () => openModal("DELETE_CARD", cardPublicId),
             icon: (
               <HiOutlineTrash className="h-[16px] w-[16px] text-dark-900" />
             ),

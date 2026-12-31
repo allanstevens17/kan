@@ -64,10 +64,16 @@ import { usePopup } from "~/providers/popup";
 import { useShellBackground } from "~/providers/shell-background";
 import { useWorkspace } from "~/providers/workspace";
 import { getApiErrorStatus } from "~/utils/apiError";
+import {
+  boardUrlWithCard,
+  boardUrlWithoutCard,
+} from "~/utils/board-return-url";
 import { useBoardCache } from "~/utils/boardCache";
+import { useCardCache } from "~/utils/cardCache";
 import { updateCardFromInput } from "~/utils/cardMutations";
 import { formatToArray, isPlaceholderPublicId } from "~/utils/helpers";
 import { BoardLabelsModal } from "~/views/boards/components/BoardLabels";
+import CardPanel from "~/views/card/CardPanel";
 import { DeleteCardConfirmation } from "~/views/card/components/DeleteCardConfirmation";
 import { findCardInList } from "./boardUpdates";
 import BackgroundPicker from "./components/BackgroundPicker";
@@ -109,6 +115,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   const params = useParams() as { boardId: string | string[] } | null;
   const router = useRouter();
   const boardCache = useBoardCache();
+  const cardCache = useCardCache();
   const { showPopup } = usePopup();
   const { workspace, selectWorkspaceById } = useWorkspace();
   const {
@@ -143,9 +150,12 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
       ? params.boardId[0]
       : params.boardId
     : null;
-  const cardReturnQuery = router.asPath.includes("?")
-    ? `?returnUrl=${encodeURIComponent(router.asPath)}`
+  // The open card is in ?card=, everything else is the board's own.
+  const boardUrl = boardUrlWithoutCard(router.asPath);
+  const cardReturnQuery = boardUrl.includes("?")
+    ? `?returnUrl=${encodeURIComponent(boardUrl)}`
     : "";
+  const openCardId = formatToArray(router.query.card)[0] ?? null;
 
   const openNewListForm = useCallback(
     (publicBoardId: string) => {
@@ -268,7 +278,12 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   }, [boardWorkspacePublicId, selectWorkspaceById]);
 
   const refetchBoard = async () => {
-    if (boardId) await boardCache.refetch(queryParams.boardPublicId);
+    if (!boardId) return;
+    await Promise.all([
+      boardCache.refetch(queryParams.boardPublicId),
+      // Labels are changed from an open card too.
+      openCardId && cardCache.byId.invalidate({ cardPublicId: openCardId }),
+    ]);
   };
 
   useEffect(() => {
@@ -411,6 +426,12 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [modalStates.NEW_LABEL_CREATED, isOpen]);
 
+  const toggleDone = (card: BoardCard) =>
+    quickActions.setCompleted.mutate({
+      cardPublicId: card.publicId,
+      completed: !card.completedAt,
+    });
+
   const boardName = boardData?.name;
   useEffect(() => {
     if (isSuccess) {
@@ -444,6 +465,47 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     isTemplate
       ? `/templates/${boardId}/cards/${cardPublicId}${cardReturnQuery}`
       : `/cards/${cardPublicId}${cardReturnQuery}`;
+
+  // The board's address when a card was opened on it from here, so closing the
+  // card can go back to that instead of adding to the history.
+  const openedFrom = useRef<string | null>(null);
+
+  const openCard = (cardPublicId: string) => {
+    const url = boardUrlWithCard(router.asPath, cardPublicId);
+    const options = { shallow: true, scroll: false };
+    // From one card to the next replaces it: Back closes the panel.
+    if (openCardId) return void router.replace(url, undefined, options);
+    openedFrom.current = router.asPath;
+    void router.push(url, undefined, options);
+  };
+
+  const closeCard = () => {
+    if (openedFrom.current === boardUrl) router.back();
+    else
+      void router.replace(boardUrl, undefined, {
+        shallow: true,
+        scroll: false,
+      });
+    openedFrom.current = null;
+  };
+
+  const openCardListId = boardData?.lists.find((list) =>
+    list.cards.some((card) => card.publicId === openCardId),
+  )?.publicId;
+
+  // Slide the open card out from under its panel, wherever it is moved to.
+  useEffect(() => {
+    const board = scrollRef.current;
+    if (!openCardId || !board) return;
+    const card = board.querySelector(`[data-card-id="${openCardId}"]`);
+    const panel = document.querySelector("[data-card-panel]");
+    if (!card || !panel) return;
+    const hidden =
+      card.getBoundingClientRect().right +
+      16 -
+      panel.getBoundingClientRect().left;
+    if (hidden > 0) board.scrollBy({ left: hidden, behavior: "smooth" });
+  }, [openCardId, openCardListId, scrollRef]);
 
   const [activeId, setActiveId] = useState<UniqueIdentifier | null>(null);
   const [activeWidth, setActiveWidth] = useState<number | null>(null);
@@ -720,6 +782,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
             listPublicId={selectedPublicListId}
             queryParams={queryParams}
             initialDueDate={newCardInitialDueDate}
+            onOpenCard={openCard}
           />
         </Modal>
 
@@ -836,7 +899,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
           <DeleteCardConfirmation
             cardPublicId={entityId}
             boardPublicId={boardId ?? ""}
-            returnUrl={router.asPath}
+            returnUrl={entityId === openCardId ? boardUrl : router.asPath}
           />
         </Modal>
       </>
@@ -848,7 +911,10 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
       <PageHead
         title={`${boardData?.name ?? (isTemplate ? t`Template` : t`Board`)} | ${workspace.name}`}
       />
-      <div className="relative flex h-full flex-col">
+      <div
+        data-card-panel-area
+        className="relative flex h-full flex-col overflow-hidden"
+      >
         {!background && <PatternedBackground />}
         {isBackgroundPickerOpen && boardId && (
           <BackgroundPicker
@@ -1011,11 +1077,11 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                   lists={boardData.lists}
                   cardPrefix={boardData.workspace.cardPrefix}
                   weekStartsOn={workspace.weekStartDay}
-                  isTemplate={!!isTemplate}
-                  boardId={boardId ?? ""}
                   canEditCard={canEditCard}
                   canCreateCard={canCreateCard}
-                  cardReturnQuery={cardReturnQuery}
+                  getCardHref={getCardHref}
+                  onOpenCard={openCard}
+                  openCardId={openCardId}
                   isLocked={isFreeCloudPlan}
                   trialEligible={trialEligible}
                   upgradeUrl={upgradeUrl}
@@ -1111,10 +1177,23 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                                 canEditCard={!!canEditCard}
                                 freezeHeight={dragCardsByList !== null}
                                 getCardHref={getCardHref}
+                                onOpenCard={openCard}
+                                openCardId={openCardId}
+                                onToggleDone={
+                                  canEditCard && !isTemplate
+                                    ? toggleDone
+                                    : undefined
+                                }
                               />
                             </List>
                           ))}
-                          <div className="min-w-[calc(100vw-18rem)] md:min-w-3" />
+                          <div
+                            className={twMerge(
+                              "min-w-[calc(100vw-18rem)] md:min-w-3",
+                              // Room to scroll the last list out from under it.
+                              openCardId && "md:min-w-[max(48vw,500px)]",
+                            )}
+                          />
                         </div>
                       </SortableContext>
                       {/* Portalled so the scroll container's stacking and offsets can't clip or shift it. */}
@@ -1154,6 +1233,14 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
             </div>
           )}
         </CardContextMenu>
+        {openCardId && (
+          <CardPanel
+            cardPublicId={openCardId}
+            isTemplate={isTemplate}
+            pageHref={getCardHref(openCardId)}
+            onClose={closeCard}
+          />
+        )}
         {renderModalContent()}
       </div>
     </>

@@ -1,8 +1,22 @@
-import { and, asc, count, eq, isNull } from "drizzle-orm";
+import {
+  and,
+  asc,
+  count,
+  eq,
+  inArray,
+  isNotNull,
+  isNull,
+  or,
+} from "drizzle-orm";
 import { generateKeyBetween } from "fractional-indexing";
 
 import type { dbClient } from "@kan/db/client";
-import { cards, checklistItems, checklists } from "@kan/db/schema";
+import {
+  cards,
+  checklistItems,
+  checklists,
+  workspaceMembers,
+} from "@kan/db/schema";
 import { generateUID } from "@kan/shared/utils";
 
 import type { Slot } from "./position";
@@ -15,6 +29,13 @@ const checklistSiblings = (cardId: number) => ({
   where: and(eq(checklists.cardId, cardId), isNull(checklists.deletedAt)),
   parent: { table: cards, id: cards.id, value: cardId },
 });
+
+/** Fork addition: whose step an item is, one or the other, and when it's due. */
+export interface ItemAssignment {
+  workspaceMemberId?: number | null;
+  agentId?: number | null;
+  dueDate?: Date | null;
+}
 
 const itemSiblings = (checklistId: number) => ({
   table: checklistItems,
@@ -80,7 +101,7 @@ export const createItem = async (
     title: string;
     createdBy: string;
     completed?: boolean;
-  },
+  } & ItemAssignment,
 ) => {
   return db.transaction(async (tx) => {
     const [result] = await tx
@@ -97,6 +118,9 @@ export const createItem = async (
           )),
         ),
         completed: checklistItemInput.completed ?? false,
+        workspaceMemberId: checklistItemInput.workspaceMemberId,
+        agentId: checklistItemInput.agentId,
+        dueDate: checklistItemInput.dueDate,
       })
       .returning({
         id: checklistItems.id,
@@ -141,7 +165,11 @@ export const getChecklistByPublicId = async (
 
 export const getItemsByChecklistId = (db: dbClient, checklistId: number) =>
   db.query.checklistItems.findMany({
-    columns: { publicId: true, title: true, completed: true },
+    columns: { publicId: true, title: true, completed: true, dueDate: true },
+    with: {
+      member: { columns: { publicId: true } },
+      agent: { columns: { publicId: true } },
+    },
     where: and(
       eq(checklistItems.checklistId, checklistId),
       isNull(checklistItems.deletedAt),
@@ -159,6 +187,8 @@ export const getChecklistItemByPublicIdWithChecklist = async (
       isNull(checklistItems.deletedAt),
     ),
     with: {
+      member: { columns: { publicId: true } },
+      agent: { columns: { publicId: true } },
       checklist: {
         with: {
           card: {
@@ -182,13 +212,17 @@ export const getChecklistItemByPublicIdWithChecklist = async (
 
 export const updateItemById = async (
   db: dbClient,
-  args: { id: number; title?: string; completed?: boolean },
+  args: { id: number; title?: string; completed?: boolean } & ItemAssignment,
 ) => {
   const [result] = await db
     .update(checklistItems)
     .set({
       ...(args.title !== undefined ? { title: args.title } : {}),
       ...(args.completed !== undefined ? { completed: args.completed } : {}),
+      // Drizzle leaves out what is undefined.
+      workspaceMemberId: args.workspaceMemberId,
+      agentId: args.agentId,
+      dueDate: args.dueDate,
       updatedAt: new Date(),
     })
     .where(eq(checklistItems.id, args.id))
@@ -366,4 +400,40 @@ export const reorderItem = async (
 
     return updated;
   });
+};
+
+/** Fork addition. The steps of a card that belong to someone. */
+export const getOwnedItems = (db: dbClient, cardId: number) =>
+  db
+    .select({
+      id: checklistItems.id,
+      title: checklistItems.title,
+      workspaceMemberId: checklistItems.workspaceMemberId,
+      agentId: checklistItems.agentId,
+      role: workspaceMembers.role,
+    })
+    .from(checklistItems)
+    .innerJoin(checklists, eq(checklists.id, checklistItems.checklistId))
+    .leftJoin(
+      workspaceMembers,
+      eq(workspaceMembers.id, checklistItems.workspaceMemberId),
+    )
+    .where(
+      and(
+        eq(checklists.cardId, cardId),
+        isNull(checklists.deletedAt),
+        isNull(checklistItems.deletedAt),
+        or(
+          isNotNull(checklistItems.workspaceMemberId),
+          isNotNull(checklistItems.agentId),
+        ),
+      ),
+    );
+
+export const clearItemOwners = async (db: dbClient, itemIds: number[]) => {
+  if (!itemIds.length) return;
+  await db
+    .update(checklistItems)
+    .set({ workspaceMemberId: null, agentId: null, updatedAt: new Date() })
+    .where(inArray(checklistItems.id, itemIds));
 };

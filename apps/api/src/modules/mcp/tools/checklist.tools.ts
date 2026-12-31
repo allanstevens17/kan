@@ -130,7 +130,8 @@ export class ChecklistTools {
 
   @Tool({
     name: "create_checklist_item",
-    description: "Add an item to a checklist, on behalf of the current user.",
+    description:
+      "Add an item to a checklist, optionally for one member or agent and with a due date, on behalf of the current user.",
     parameters: CreateChecklistItemWithChecklistSchema,
   })
   @McpResponse(ChecklistItemResponseDto)
@@ -140,17 +141,13 @@ export class ChecklistTools {
     @McpRawRequest() rawRequest: { user?: unknown } | undefined,
   ) {
     const user = requireMcpUser(rawRequest);
-    return this.checklistService.createItem({
-      checklistPublicId: args.checklistPublicId,
-      title: args.title,
-      userId: user.id,
-    });
+    return this.checklistService.createItem({ ...args, userId: user.id });
   }
 
   @Tool({
     name: "update_checklist_item",
     description:
-      "Update a checklist item's title or completed state, or move it (index, afterItemPublicId or beforeItemPublicId), on behalf of the current user.",
+      "Update a checklist item's title, completed state, owner (memberPublicId or agentPublicId) or due date, or move it (index, afterItemPublicId or beforeItemPublicId), on behalf of the current user.",
     parameters: UpdateChecklistItemWithIdSchema,
   })
   @McpResponse(ChecklistItemResponseDto)

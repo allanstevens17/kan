@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useRouter } from "next/router";
 import { t } from "@lingui/core/macro";
 import { useEffect, useRef, useState } from "react";
@@ -6,6 +7,7 @@ import { HiLink, HiXMark } from "react-icons/hi2";
 import { useGetCard } from "@kan/api-client/hooks";
 
 import Badge from "~/components/Badge";
+import DoneCheck from "~/components/DoneCheck";
 import Editor from "~/components/Editor";
 import LabelIcon from "~/components/LabelIcon";
 import { useActivitySortOrder } from "~/hooks/useActivitySortOrder";
@@ -115,8 +117,11 @@ export function CardModal({
                           {data.cardNumber}
                         </span>
                       )}
-                    <h1 className="leading-[2.3rem] font-bold tracking-tight text-neutral-900 sm:text-[1.2rem] dark:text-dark-1000">
-                      {data?.title}
+                    <h1 className="flex items-center gap-2 leading-[2.3rem] font-bold tracking-tight text-neutral-900 sm:text-[1.2rem] dark:text-dark-1000">
+                      <DoneCheck isDone={!!data?.completedAt} />
+                      <span className="min-w-0 wrap-anywhere">
+                        {data?.title}
+                      </span>
                     </h1>
                   </>
                 )}
@@ -187,6 +192,17 @@ export function CardModal({
                   <div className="flex h-6 items-center">
                     <div className="h-3 w-1/2 animate-pulse rounded bg-light-300 dark:bg-dark-300" />
                   </div>
+                </div>
+              )}
+              {data?.cover?.url && (
+                <div className="relative mb-6 h-40 overflow-hidden rounded-md bg-light-300 dark:bg-dark-300">
+                  <Image
+                    src={data.cover.url}
+                    alt=""
+                    fill
+                    sizes="550px"
+                    className="object-cover"
+                  />
                 </div>
               )}
               {data?.description && (

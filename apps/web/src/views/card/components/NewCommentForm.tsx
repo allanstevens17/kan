@@ -1,10 +1,13 @@
 import { t } from "@lingui/core/macro";
-import { useForm } from "react-hook-form";
+import { useState } from "react";
 import { HiOutlineArrowUp } from "react-icons/hi2";
+import { twMerge } from "tailwind-merge";
 
 import { useAddCardComment } from "@kan/api-client/hooks";
+import { authClient } from "@kan/auth/client";
 
 import type { WorkspaceMember } from "~/components/Editor";
+import Avatar from "~/components/Avatar";
 import Editor from "~/components/Editor";
 import LoadingSpinner from "~/components/LoadingSpinner";
 import { Tooltip } from "~/components/Tooltip";
@@ -12,10 +15,13 @@ import { usePermissions } from "~/hooks/usePermissions";
 import { usePopup } from "~/providers/popup";
 import { useCardCache } from "~/utils/cardCache";
 import { invalidateCard } from "~/utils/cardInvalidation";
+import { getAvatarUrl } from "~/utils/helpers";
+import { cardTextClass } from "./styles";
 
-interface FormValues {
-  comment: string;
-}
+// Unsent comments, so closing a card or opening another doesn't lose one.
+const drafts = new Map<string, string>();
+
+const isEmpty = (html: string) => !html.replace(/<[^>]*>|&nbsp;/g, "").trim();
 
 const NewCommentForm = ({
   cardPublicId,
@@ -29,36 +35,35 @@ const NewCommentForm = ({
   const cardCache = useCardCache();
   const { showPopup } = usePopup();
   const { canCreateComment } = usePermissions();
-  const { handleSubmit, setValue, watch, reset } = useForm<FormValues>({
-    values: {
-      comment: "",
-    },
-  });
+  const { data: session } = authClient.useSession();
+  const [comment, setComment] = useState(() => drafts.get(cardPublicId) ?? "");
+
+  const change = (value: string) => {
+    setComment(value);
+    if (isEmpty(value)) drafts.delete(cardPublicId);
+    else drafts.set(cardPublicId, value);
+  };
 
   const addCommentMutation = useAddCardComment({
     mutation: {
-      onSuccess: ({ data: comment }) => {
-        onCommentCreated?.(comment.publicId);
+      onSuccess: ({ data }) => {
+        change("");
+        onCommentCreated?.(data.publicId);
       },
-      onError: (_error, _newList) => {
+      onError: () => {
         showPopup({
           header: t`Unable to add comment`,
           message: t`Please try again later, or contact customer support.`,
           icon: "error",
         });
       },
-      onSettled: async () => {
-        reset();
-        await invalidateCard(cardCache, cardPublicId);
-      },
+      onSettled: () => invalidateCard(cardCache, cardPublicId),
     },
   });
 
-  const onSubmit = (data: FormValues) => {
-    addCommentMutation.mutate({
-      cardPublicId,
-      data: { comment: data.comment },
-    });
+  const submit = () => {
+    if (isEmpty(comment) || addCommentMutation.isPending) return;
+    addCommentMutation.mutate({ cardPublicId, data: { comment } });
   };
 
   const isMac =
@@ -82,25 +87,43 @@ const NewCommentForm = ({
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="flex w-full max-w-[800px] flex-col rounded-xl border border-light-600 bg-light-100 p-4 text-light-900 focus-visible:outline-hidden sm:text-sm sm:leading-6 dark:border-dark-400 dark:bg-dark-100 dark:text-dark-1000"
+      onSubmit={(e) => {
+        e.preventDefault();
+        submit();
+      }}
+      className="flex shrink-0 items-start gap-2.5 border-t border-light-300 px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] dark:border-dark-300"
     >
-      <Editor
-        content={watch("comment")}
-        onChange={(value) => setValue("comment", value)}
-        onSubmit={handleSubmit(onSubmit)}
-        workspaceMembers={workspaceMembers}
-        enableYouTubeEmbed={false}
-        placeholder={t`Add comment...`}
-        disableHeadings={true}
-      />
-      <div className="flex justify-end">
+      <span className="mt-2 flex shrink-0">
+        <Avatar
+          size="sm"
+          name={session?.user.name ?? ""}
+          email={session?.user.email ?? ""}
+          imageUrl={getAvatarUrl(session?.user.image ?? null) || undefined}
+        />
+      </span>
+      <div className="flex min-w-0 flex-1 items-end gap-2 rounded-lg border border-light-600 bg-white py-1 pr-1 pl-3 focus-within:border-light-800 dark:border-dark-600 dark:bg-dark-100 dark:focus-within:border-dark-800">
+        <div
+          className={twMerge(
+            cardTextClass,
+            "max-h-48 min-w-0 flex-1 self-center overflow-y-auto py-1",
+          )}
+        >
+          <Editor
+            content={comment}
+            onChange={change}
+            onSubmit={submit}
+            workspaceMembers={workspaceMembers}
+            enableYouTubeEmbed={false}
+            placeholder={t`Add comment...`}
+            disableHeadings={true}
+          />
+        </div>
         <Tooltip content={submitTooltip} placement="top">
           <button
             type="submit"
             aria-label={t`Submit comment`}
-            disabled={addCommentMutation.isPending}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-light-600 bg-light-300 hover:bg-light-400 disabled:opacity-50 dark:border-dark-400 dark:bg-dark-200 dark:hover:bg-dark-400"
+            disabled={addCommentMutation.isPending || isEmpty(comment)}
+            className="flex h-8 w-8 items-center justify-center rounded-md bg-light-1000 text-light-50 disabled:bg-light-300 disabled:text-light-900 dark:bg-dark-1000 dark:text-dark-50 dark:disabled:bg-dark-300 dark:disabled:text-dark-900"
           >
             {addCommentMutation.isPending ? (
               <LoadingSpinner size="sm" />

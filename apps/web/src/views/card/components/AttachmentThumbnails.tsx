@@ -1,18 +1,24 @@
 import Image from "next/image";
 import { Dialog, Transition } from "@headlessui/react";
 import { t } from "@lingui/core/macro";
+import { format, isSameYear } from "date-fns";
 import { Fragment, useEffect, useState } from "react";
 import {
   HiArrowDownTray,
   HiChevronLeft,
   HiChevronRight,
-  HiDocumentText,
+  HiEllipsisHorizontal,
+  HiOutlineDocumentText,
+  HiOutlinePhoto,
   HiOutlineTrash,
   HiXMark,
 } from "react-icons/hi2";
 
 import { useDeleteAttachment } from "@kan/api-client/hooks";
 
+import Dropdown from "~/components/Dropdown";
+import LoadingSpinner from "~/components/LoadingSpinner";
+import { useLocalisation } from "~/hooks/useLocalisation";
 import { usePopup } from "~/providers/popup";
 import { useCardCache } from "~/utils/cardCache";
 import { invalidateCard } from "~/utils/cardInvalidation";
@@ -24,30 +30,41 @@ interface Attachment {
   downloadUrl?: string | null;
   originalFilename: string | null;
   size?: number | null;
+  createdAt?: string;
 }
+
+// More than this and the rest wait behind a button.
+const SHOWN_AT_FIRST = 6;
 
 export function AttachmentThumbnails({
   attachments,
   cardPublicId,
   isReadOnly = false,
+  canDelete = !isReadOnly,
+  coverPublicId,
+  onSetCover,
+  uploading = [],
 }: {
   attachments?: Attachment[];
   cardPublicId: string;
   isReadOnly?: boolean;
+  canDelete?: boolean;
+  /** The attachment shown across the top of the card. */
+  coverPublicId?: string | null;
+  onSetCover?: (attachmentPublicId: string | null) => void;
+  /** Names of files still on their way up. */
+  uploading?: string[];
 }) {
   const { showPopup } = usePopup();
   const cardCache = useCardCache();
+  const [showsAll, setShowsAll] = useState(false);
   const imageAttachments =
     attachments?.filter(
       (attachment) =>
         attachment.contentType.startsWith("image/") && attachment.url,
     ) ?? [];
 
-  const nonImageAttachments =
-    attachments?.filter(
-      (attachment) =>
-        !attachment.contentType.startsWith("image/") && attachment.url,
-    ) ?? [];
+  const files = attachments?.filter(({ url }) => url) ?? [];
 
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
@@ -64,7 +81,14 @@ export function AttachmentThumbnails({
           const updatedAttachments = oldCard.attachments.filter(
             (attachment) => attachment.publicId !== args.attachmentPublicId,
           );
-          return { ...oldCard, attachments: updatedAttachments };
+          return {
+            ...oldCard,
+            attachments: updatedAttachments,
+            cover:
+              oldCard.cover?.attachmentPublicId === args.attachmentPublicId
+                ? null
+                : oldCard.cover,
+          };
         });
 
         return { previousState: currentState };
@@ -112,7 +136,7 @@ export function AttachmentThumbnails({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedIndex, imageAttachments.length]);
 
-  if (imageAttachments.length === 0 && nonImageAttachments.length === 0) {
+  if (files.length === 0 && uploading.length === 0) {
     return null;
   }
 
@@ -155,52 +179,68 @@ export function AttachmentThumbnails({
     link.click();
   };
 
+  const shown =
+    showsAll || files.length <= SHOWN_AT_FIRST + 1
+      ? files
+      : files.slice(0, SHOWN_AT_FIRST);
+
   const selectedAttachment =
     selectedIndex !== null ? imageAttachments[selectedIndex] : null;
 
   return (
     <>
-      <div className="mb-3 flex flex-wrap gap-2 pt-1">
-        {imageAttachments.map((attachment, index) => {
-          if (!attachment.url) return null;
+      <ul className="-mx-2 flex flex-col">
+        {shown.map((attachment) => {
+          const imageIndex = imageAttachments.indexOf(attachment);
           return (
-            <AttachmentThumbnail
+            <AttachmentRow
               key={attachment.publicId}
-              attachment={{
-                publicId: attachment.publicId,
-                url: attachment.url,
-                originalFilename: attachment.originalFilename ?? "",
-                contentType: attachment.contentType,
-              }}
-              onClick={() => openViewer(index)}
-              isImage={true}
+              attachment={attachment}
+              isImage={imageIndex >= 0}
+              isCover={attachment.publicId === coverPublicId}
+              onOpen={() =>
+                imageIndex >= 0
+                  ? openViewer(imageIndex)
+                  : handleDownload(attachment)
+              }
+              onDownload={() => handleDownload(attachment)}
+              onSetCover={isReadOnly ? undefined : onSetCover}
+              onDelete={
+                !canDelete
+                  ? undefined
+                  : () =>
+                      deleteAttachment.mutate({
+                        attachmentPublicId: attachment.publicId,
+                      })
+              }
             />
           );
         })}
-      </div>
-
-      {nonImageAttachments.length > 0 && (
-        <div className="mb-3 flex flex-col gap-2">
-          {nonImageAttachments.map((attachment) => {
-            if (!attachment.url) return null;
-            return (
-              <FileListItem
-                key={attachment.publicId}
-                attachment={attachment}
-                onDownload={() => handleDownload(attachment)}
-                onDelete={
-                  isReadOnly
-                    ? undefined
-                    : () => {
-                        deleteAttachment.mutate({
-                          attachmentPublicId: attachment.publicId,
-                        });
-                      }
-                }
-              />
-            );
-          })}
-        </div>
+        {uploading.map((name, index) => (
+          <li
+            key={`${name}-${index}`}
+            className="flex items-center gap-3 px-2 py-1.5 text-light-900 dark:text-dark-900"
+          >
+            <span className={thumbnailClass}>
+              <LoadingSpinner size="sm" />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-[14px] leading-5">
+                {name}
+              </span>
+              <span className="block text-xs">{t`Uploading...`}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      {files.length > shown.length && (
+        <button
+          type="button"
+          onClick={() => setShowsAll(true)}
+          className="mt-1 rounded-md py-1 text-xs text-light-900 hover:text-light-1000 dark:text-dark-900 dark:hover:text-dark-1000"
+        >
+          {t`Show all ${files.length} attachments`}
+        </button>
       )}
 
       <Transition.Root show={selectedIndex !== null} as={Fragment}>
@@ -238,7 +278,7 @@ export function AttachmentThumbnails({
                 onMouseDown={(e) => e.stopPropagation()}
                 onClick={(e) => e.stopPropagation()}
               >
-                {!isReadOnly && (
+                {canDelete && (
                   <button
                     onMouseDown={(e) => {
                       e.preventDefault();
@@ -364,43 +404,6 @@ export function AttachmentThumbnails({
   );
 }
 
-function AttachmentThumbnail({
-  attachment,
-  onClick,
-  isImage,
-}: {
-  attachment: {
-    publicId: string;
-    url: string;
-    originalFilename: string;
-    contentType: string;
-  };
-  onClick: () => void;
-  isImage: boolean;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      className="relative h-16 w-16 overflow-hidden rounded-xl border border-light-300 transition-transform hover:scale-105 dark:border-dark-300"
-      aria-label={`View ${attachment.originalFilename}`}
-    >
-      {isImage ? (
-        <Image
-          src={attachment.url}
-          alt={attachment.originalFilename}
-          fill
-          className="object-cover"
-          sizes="64px"
-        />
-      ) : (
-        <div className="flex h-full w-full items-center justify-center bg-light-100 dark:bg-dark-100">
-          <HiDocumentText className="h-6 w-6 text-light-700 dark:text-dark-700" />
-        </div>
-      )}
-    </button>
-  );
-}
-
 function formatFileSize(bytes: number | null | undefined): string {
   if (!bytes || bytes === 0 || isNaN(bytes)) return "0 B";
   const k = 1024;
@@ -409,54 +412,99 @@ function formatFileSize(bytes: number | null | undefined): string {
   return `${(bytes / Math.pow(k, i)).toFixed(1)} ${sizes[i] ?? "B"}`;
 }
 
-function FileListItem({
+const thumbnailClass =
+  "relative flex h-12 w-16 shrink-0 items-center justify-center overflow-hidden rounded-md border border-light-400 bg-light-200 dark:border-dark-400 dark:bg-dark-200";
+
+function AttachmentRow({
   attachment,
+  isImage,
+  isCover,
+  onOpen,
   onDownload,
+  onSetCover,
   onDelete,
 }: {
   attachment: Attachment;
+  isImage: boolean;
+  isCover: boolean;
+  onOpen: () => void;
   onDownload: () => void;
+  onSetCover?: (attachmentPublicId: string | null) => void;
   onDelete?: () => void;
 }) {
+  const { dateLocale } = useLocalisation();
+  const name = attachment.originalFilename ?? t`File`;
+  const added = attachment.createdAt ? new Date(attachment.createdAt) : null;
+  const extension = /\.([a-z0-9]{1,5})$/i.exec(name)?.[1];
+  const details = [
+    added &&
+      format(added, isSameYear(added, new Date()) ? "do MMM" : "do MMM yyyy", {
+        locale: dateLocale,
+      }),
+    attachment.size ? formatFileSize(attachment.size) : null,
+    isCover && t`Cover`,
+  ].filter(Boolean);
+
   return (
-    <div className="group flex w-full items-center gap-3 rounded-lg border border-light-300 bg-light-50 px-3 py-2 dark:border-dark-200 dark:bg-dark-100">
-      <div className="shrink-0">
-        <HiDocumentText className="h-5 w-5 text-light-700 dark:text-dark-700" />
-      </div>
-      <div className="min-w-0 flex-1 truncate text-sm text-light-1000 dark:text-dark-1000">
-        {attachment.originalFilename ?? "File"}
-      </div>
-      <div className="flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100">
-        <div className="text-xs text-light-500 dark:text-dark-900">
-          {attachment.size != null &&
-            !isNaN(attachment.size) &&
-            `${formatFileSize(attachment.size)}`}
-        </div>
-        <div className="flex items-center gap-1">
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onDownload();
-            }}
-            className="shrink-0 rounded-full bg-light-100 p-1.5 text-light-1000 transition-colors hover:bg-light-200 focus:outline-hidden dark:bg-dark-100 dark:text-dark-950 dark:hover:bg-dark-300"
-            aria-label={`Download ${attachment.originalFilename}`}
-          >
-            <HiArrowDownTray className="h-4 w-4" />
-          </button>
-          {onDelete && (
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onDelete();
-              }}
-              className="shrink-0 rounded-full bg-light-100 p-1.5 text-light-1000 transition-colors hover:bg-light-200 focus:outline-hidden dark:bg-dark-100 dark:text-dark-950 dark:hover:bg-dark-300"
-              aria-label={`Delete ${attachment.originalFilename}`}
-            >
-              <HiXMark className="h-4 w-4" />
-            </button>
+    <li className="flex items-center gap-1 rounded-md pr-1 hover:bg-light-200 dark:hover:bg-dark-200">
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={isImage ? t`View ${name}` : t`Download ${name}`}
+        className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 px-2 py-1.5 text-left"
+      >
+        <span className={thumbnailClass}>
+          {isImage && attachment.url ? (
+            <Image
+              src={attachment.url}
+              alt=""
+              fill
+              className="object-cover"
+              sizes="64px"
+            />
+          ) : extension ? (
+            <span className="text-[11px] font-semibold text-light-900 uppercase dark:text-dark-900">
+              {extension}
+            </span>
+          ) : (
+            <HiOutlineDocumentText className="h-5 w-5 text-light-900 dark:text-dark-900" />
           )}
-        </div>
-      </div>
-    </div>
+        </span>
+        <span className="min-w-0">
+          <span className="block truncate text-[14px] leading-5 text-light-1000 dark:text-dark-1000">
+            {name}
+          </span>
+          <span className="block truncate text-xs text-light-900 dark:text-dark-900">
+            {details.join(" · ")}
+          </span>
+        </span>
+      </button>
+      <Dropdown
+        ariaLabel={t`Options for ${name}`}
+        items={[
+          {
+            label: t`Download`,
+            action: onDownload,
+            icon: <HiArrowDownTray />,
+          },
+          ...(isImage && onSetCover
+            ? [
+                {
+                  label: isCover ? t`Remove cover` : t`Use as cover`,
+                  action: () =>
+                    onSetCover(isCover ? null : attachment.publicId),
+                  icon: <HiOutlinePhoto />,
+                },
+              ]
+            : []),
+          ...(onDelete
+            ? [{ label: t`Delete`, action: onDelete, icon: <HiOutlineTrash /> }]
+            : []),
+        ]}
+        buttonClassName="hover:bg-light-300 dark:hover:bg-dark-400"
+      >
+        <HiEllipsisHorizontal className="h-5 w-5 text-light-900 dark:text-dark-900" />
+      </Dropdown>
+    </li>
   );
 }

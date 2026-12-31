@@ -6,12 +6,16 @@ interface CardPreviewProps {
   cardPrefix: string;
   // Fork addition: set by the card's list. Off hides the ID line.
   showCardId?: boolean;
+  isOpen?: boolean;
+  onToggleDone?: () => void;
 }
 
 export default function CardPreview({
   card,
   cardPrefix,
   showCardId = false,
+  isOpen,
+  onToggleDone,
 }: CardPreviewProps) {
   return (
     <Card
@@ -30,6 +34,10 @@ export default function CardPreview({
       comments={card.comments}
       attachments={card.attachments}
       dueDate={card.dueDate ?? null}
+      isDone={!!card.completedAt}
+      coverUrl={card.coverUrl}
+      isOpen={isOpen}
+      onToggleDone={onToggleDone}
     />
   );
 }

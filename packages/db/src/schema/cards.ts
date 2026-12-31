@@ -1,3 +1,4 @@
+import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import { relations, sql } from "drizzle-orm";
 import {
   bigint,
@@ -56,6 +57,15 @@ export const activityTypes = [
   "card.archived",
   "card.unarchived",
   "card.deleted",
+  // Fork additions
+  "card.completed",
+  "card.uncompleted",
+  "card.updated.cover.added",
+  "card.updated.cover.removed",
+  "card.updated.checklist.item.assigned",
+  "card.updated.checklist.item.unassigned",
+  "card.updated.checklist.item.dueDate.updated",
+  "card.updated.checklist.item.dueDate.removed",
 ] as const;
 
 export type ActivityType = (typeof activityTypes)[number];
@@ -92,6 +102,17 @@ export const cards = pgTable(
       () => imports.id,
     ),
     dueDate: timestamp("dueDate"),
+    // Fork addition: a card can be done wherever it is on the board.
+    completedAt: timestamp("completedAt"),
+    completedBy: uuid("completedBy").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    // Fork addition: the image attachment shown across the top of the card.
+    coverAttachmentId: bigint("coverAttachmentId", {
+      mode: "number",
+    }).references((): AnyPgColumn => cardAttachments.id, {
+      onDelete: "set null",
+    }),
     // Title words rank above description words; tags are stripped from the HTML description.
     searchVector: tsvector("searchVector").generatedAlwaysAs(
       sql`setweight(to_tsvector('simple', coalesce("title", '')), 'A') || setweight(to_tsvector('simple', regexp_replace(coalesce("description", ''), '<[^>]+>', ' ', 'g')), 'B')`,
@@ -129,6 +150,16 @@ export const cardsRelations = relations(cards, ({ one, many }) => ({
     fields: [cards.archivedBy],
     references: [users.id],
     relationName: "cardsArchivedByUser",
+  }),
+  completedBy: one(users, {
+    fields: [cards.completedBy],
+    references: [users.id],
+    relationName: "cardsCompletedByUser",
+  }),
+  coverAttachment: one(cardAttachments, {
+    fields: [cards.coverAttachmentId],
+    references: [cardAttachments.id],
+    relationName: "cardsCoverAttachment",
   }),
   labels: many(cardsToLabels),
   members: many(cardToWorkspaceMembers),

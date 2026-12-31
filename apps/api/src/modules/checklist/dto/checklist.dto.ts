@@ -32,6 +32,15 @@ export const ChecklistItemResponseSchema = z.object({
   publicId: z.string(),
   title: z.string(),
   completed: z.boolean(),
+  dueDate: z.iso.datetime().nullable(),
+  memberPublicId: z
+    .string()
+    .nullable()
+    .describe("The workspace member whose item it is, if it is a person's."),
+  agentPublicId: z
+    .string()
+    .nullable()
+    .describe("The agent whose item it is, if it is an agent's."),
 });
 
 export class ChecklistItemResponseDto extends createZodDto(
@@ -51,6 +60,34 @@ export class ChecklistDetailResponseDto extends createZodDto(
   ChecklistDetailResponseSchema,
 ) {}
 
+// Fork addition: an item can be someone's, and due.
+const assignment = {
+  memberPublicId: z
+    .string()
+    .min(12)
+    .nullable()
+    .optional()
+    .describe(
+      "Public ID of the workspace member (not user ID) whose item it is, or null for nobody's. Replaces an agent.",
+    ),
+  agentPublicId: z
+    .string()
+    .min(12)
+    .nullable()
+    .optional()
+    .describe(
+      "Public ID of the agent whose item it is, from the board's agents, or null for nobody's. Replaces a member.",
+    ),
+  dueDate: z.iso
+    .datetime()
+    .transform((value) => new Date(value))
+    .nullable()
+    .optional()
+    .describe(
+      "Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null for none.",
+    ),
+};
+
 export const CreateChecklistItemSchema = z.object({
   title: z
     .string()
@@ -58,6 +95,7 @@ export const CreateChecklistItemSchema = z.object({
     .max(500)
     .transform(stripHtml)
     .describe("Checklist item text."),
+  ...assignment,
 });
 
 export class CreateChecklistItemDto extends createZodDto(
@@ -89,6 +127,7 @@ export const UpdateChecklistItemSchema = z.object({
     .min(12)
     .optional()
     .describe("Put the item straight before this item. Use instead of index."),
+  ...assignment,
 });
 
 export class UpdateChecklistItemDto extends createZodDto(

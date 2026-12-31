@@ -35,10 +35,12 @@ import {
 import { twMerge } from "tailwind-merge";
 
 import Button from "~/components/Button";
+import DoneCheck from "~/components/DoneCheck";
 import LabelIcon from "~/components/LabelIcon";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { track } from "~/utils/analytics";
 import { isPlaceholderPublicId } from "~/utils/helpers";
+import { isPlainClick } from "~/utils/isPlainClick";
 
 const MAX_CARDS_PER_DAY = 3;
 
@@ -47,6 +49,7 @@ interface CalendarCard {
   title: string;
   cardNumber: number | null;
   dueDate: string | null;
+  completedAt: string | null;
   labels: { name: string; colourCode: string | null }[];
 }
 
@@ -55,6 +58,8 @@ interface DraggableCalendarCardProps {
   href: string;
   ticketNumber: string | null;
   disabled: boolean;
+  isOpen: boolean;
+  onOpen: (cardPublicId: string) => void;
 }
 
 function DraggableCalendarCard({
@@ -62,6 +67,8 @@ function DraggableCalendarCard({
   href,
   ticketNumber,
   disabled,
+  isOpen,
+  onOpen,
 }: DraggableCalendarCardProps) {
   const { attributes, listeners, setNodeRef, transform, isDragging } =
     useDraggable({
@@ -86,18 +93,27 @@ function DraggableCalendarCard({
           e.stopPropagation();
           if (isPlaceholderPublicId(card.publicId)) {
             e.preventDefault();
+          } else if (isPlainClick(e)) {
+            e.preventDefault();
+            onOpen(card.publicId);
           }
         }}
+        aria-current={isOpen || undefined}
         className={twMerge(
           "group flex items-center gap-1.5 rounded-[4px] px-1 py-0.5 text-xs hover:bg-light-200 dark:hover:bg-dark-200",
           !disabled && isDragging ? "cursor-grabbing" : "cursor-pointer",
+          isOpen && "bg-light-300 dark:bg-dark-300",
         )}
       >
-        <span className="flex size-2 flex-none items-center">
-          {card.labels[0] && (
-            <LabelIcon colourCode={card.labels[0].colourCode} />
-          )}
-        </span>
+        {card.completedAt ? (
+          <DoneCheck isDone size="sm" className="-ml-1" />
+        ) : (
+          <span className="flex size-2 flex-none items-center">
+            {card.labels[0] && (
+              <LabelIcon colourCode={card.labels[0].colourCode} />
+            )}
+          </span>
+        )}
         <span className="flex-auto truncate text-light-1000 dark:text-dark-1000">
           {card.title}
         </span>
@@ -136,11 +152,11 @@ interface CalendarViewProps {
   lists: { cards: CalendarCard[] }[];
   cardPrefix: string;
   weekStartsOn: 0 | 1 | 6;
-  isTemplate: boolean;
-  boardId: string;
   canEditCard: boolean;
   canCreateCard: boolean;
-  cardReturnQuery: string;
+  getCardHref: (cardPublicId: string) => string;
+  onOpenCard: (cardPublicId: string) => void;
+  openCardId: string | null;
   isLocked: boolean;
   trialEligible: boolean;
   upgradeUrl: string;
@@ -156,11 +172,11 @@ const CalendarView = ({
   lists,
   cardPrefix,
   weekStartsOn,
-  isTemplate,
-  boardId,
   canEditCard,
   canCreateCard,
-  cardReturnQuery,
+  getCardHref,
+  onOpenCard,
+  openCardId,
   isLocked,
   trialEligible,
   upgradeUrl,
@@ -172,11 +188,6 @@ const CalendarView = ({
     startOfMonth(new Date()),
   );
   const [selectedDate, setSelectedDate] = useState(() => new Date());
-
-  const cardHref = (cardPublicId: string) =>
-    isTemplate
-      ? `/templates/${boardId}/cards/${cardPublicId}${cardReturnQuery}`
-      : `/cards/${cardPublicId}${cardReturnQuery}`;
 
   const ticketNumber = (card: CalendarCard) =>
     card.cardNumber != null ? `${cardPrefix}-${card.cardNumber}` : null;
@@ -395,7 +406,9 @@ const CalendarView = ({
                             <DraggableCalendarCard
                               key={card.publicId}
                               card={card}
-                              href={cardHref(card.publicId)}
+                              href={getCardHref(card.publicId)}
+                              isOpen={card.publicId === openCardId}
+                              onOpen={onOpenCard}
                               ticketNumber={ticketNumber(card)}
                               disabled={
                                 !canEditCard ||
@@ -518,19 +531,28 @@ const CalendarView = ({
                     <li key={card.publicId}>
                       <Link
                         data-card-id={card.publicId}
-                        href={cardHref(card.publicId)}
+                        href={getCardHref(card.publicId)}
                         onClick={(e) => {
                           if (isPlaceholderPublicId(card.publicId)) {
                             e.preventDefault();
+                          } else if (isPlainClick(e)) {
+                            e.preventDefault();
+                            onOpenCard(card.publicId);
                           }
                         }}
                         className="flex items-center gap-2 p-3 hover:bg-light-100 dark:hover:bg-dark-100"
                       >
-                        <span className="flex size-2 flex-none items-center">
-                          {card.labels[0] && (
-                            <LabelIcon colourCode={card.labels[0].colourCode} />
-                          )}
-                        </span>
+                        {card.completedAt ? (
+                          <DoneCheck isDone size="sm" className="-ml-1" />
+                        ) : (
+                          <span className="flex size-2 flex-none items-center">
+                            {card.labels[0] && (
+                              <LabelIcon
+                                colourCode={card.labels[0].colourCode}
+                              />
+                            )}
+                          </span>
+                        )}
                         <span className="flex-auto truncate text-sm text-light-1000 dark:text-dark-1000">
                           {card.title}
                         </span>

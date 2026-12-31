@@ -67,6 +67,9 @@ const NewChecklistItemForm = ({
             clientId: optimisticPublicId,
             title: vars.data.title,
             completed: false,
+            dueDate: null,
+            member: null,
+            agent: null,
           };
           const updatedChecklists = old.checklists.map((cl) =>
             cl.publicId === checklistPublicId
@@ -146,7 +149,7 @@ const NewChecklistItemForm = ({
 
   return (
     <form onSubmit={(e) => e.preventDefault()}>
-      <div className="group relative flex h-9 items-center gap-3 rounded-md pl-4 hover:bg-light-100 dark:hover:bg-dark-100">
+      <div className="group relative flex min-h-9 items-center gap-3 rounded-md bg-light-200 pl-2 dark:bg-dark-200">
         <Checkbox
           disabled
           className="disabled:cursor-default disabled:opacity-100"
@@ -159,7 +162,7 @@ const NewChecklistItemForm = ({
             html={title}
             disabled={readOnly}
             onChange={(e) => setValue("title", e.target.value)}
-            className="m-0 min-h-[20px] w-full p-0 text-sm leading-5 text-light-900 outline-hidden focus-visible:outline-hidden dark:text-dark-950"
+            className="m-0 min-h-[20px] w-full p-0 text-[14px] leading-5 text-light-1000 outline-hidden focus-visible:outline-hidden dark:text-dark-1000"
             onBlur={() => submitIfNotEmpty(false)}
             onKeyDown={(e) => {
               if (readOnly) return;

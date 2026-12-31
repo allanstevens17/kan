@@ -7,6 +7,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AgentTool } from "@kan/db/schema";
 import { currentAgent } from "@kan/db/agent-context";
 import * as boardRepo from "@kan/db/repository/board.repo";
+import * as cardRepo from "@kan/db/repository/card.repo";
+import * as cardAttachmentRepo from "@kan/db/repository/cardAttachment.repo";
 import {
   agentConnections,
   users,
@@ -18,9 +20,11 @@ import { generateUID } from "@kan/shared/utils";
 import type { UpdateAgentDto } from "../dto/agent.dto.js";
 import { AppModule } from "../../../app.module.js";
 import { db } from "../../../common/session.util.js";
+import { AttachmentService } from "../../attachment/attachment.service.js";
 import { BoardMemberService } from "../../board-member/board-member.service.js";
 import { BoardService } from "../../board/board.service.js";
 import { CardService } from "../../card/card.service.js";
+import { ChecklistService } from "../../checklist/checklist.service.js";
 import { mcpStrategy } from "../../mcp/mcp.strategy.js";
 import { WorkspaceService } from "../../workspace/workspace.service.js";
 import { AgentService, profileName } from "../agent.service.js";
@@ -210,7 +214,11 @@ describe("an agent with everything", () => {
       order: "oldest",
       userId: owner,
     });
-    expect(results.at(-1)?.agent).toEqual({ name: "Bo", tool: "grokbot" });
+    expect(results.at(-1)?.agent).toEqual({
+      name: "Bo",
+      tool: "grokbot",
+      image: null,
+    });
     expect(results.at(-1)?.user?.name).toBe("Olive");
     // The owner's own work, before and after, is not the agent's.
     expect(results[0]?.agent).toBeNull();
@@ -230,7 +238,11 @@ describe("an agent with everything", () => {
       order: "newest",
       userId: owner,
     });
-    expect(results[0]?.agent).toEqual({ name: null, tool: "codex" });
+    expect(results[0]?.agent).toEqual({
+      name: null,
+      tool: "codex",
+      image: null,
+    });
   });
 
   it("can't delete, manage people or change settings unless allowed", async () => {
@@ -451,6 +463,7 @@ describe("an agent with some of a workspace's boards", () => {
 describe("assigning cards to an agent", () => {
   let team: string; // the owner's, shared with `mate`
   let mate: string;
+  let mateMember: string;
   let shared: { publicId: string };
   let apart: { publicId: string }; // a board `mate` isn't on
 
@@ -470,6 +483,7 @@ describe("assigning cards to an agent", () => {
     shared = await addBoard(team, "Shared board", owner);
     apart = await addBoard(team, "Apart board", owner);
     const publicId = generateUID();
+    mateMember = publicId;
     await db.insert(workspaceMembers).values({
       publicId,
       email: `${mate}@example.com`,
@@ -740,6 +754,8 @@ describe("assigning cards to an agent", () => {
     const board = await addBoard(team, "Public board", owner);
     const card = await addCard(board.publicId, "Seen by all", owner);
     await assign(card.publicId, publicId);
+    const [step] = await addSteps(card.publicId, ["Seen step"]);
+    await give(step, { agentPublicId: publicId });
     await call(key)("POST", `/v1/cards/${card.publicId}/comments`, {
       comment: "Done",
     });
@@ -757,6 +773,7 @@ describe("assigning cards to an agent", () => {
     );
     expect([detail?.status, history?.status]).toEqual([200, 200]);
     expect(history?.text).toContain("Done");
+    expect(detail?.text).toContain("Seen step");
     expect(detail?.text).not.toContain("Hush");
     expect(history?.text).not.toContain("Hush");
     // Members still see both.
@@ -781,17 +798,301 @@ describe("assigning cards to an agent", () => {
     expect((await call(whole)("GET", path)).status).toBe(200);
   });
 
+  const checklists = () => app.get(ChecklistService, { strict: false });
+  const addSteps = async (cardPublicId: string, titles: string[]) => {
+    const { publicId } = await checklists().create({
+      cardPublicId,
+      name: "Steps",
+      userId: owner,
+    });
+    const steps = [];
+    for (const title of titles)
+      steps.push(
+        await checklists().createItem({
+          checklistPublicId: publicId,
+          title,
+          userId: owner,
+        }),
+      );
+    return steps.map((step) => step.publicId);
+  };
+  const steps = async (cardPublicId: string, userId = owner) =>
+    (await cards.byId({ cardPublicId, userId })).checklists.flatMap(
+      ({ items }) => items,
+    );
+  const give = (
+    step: string | undefined,
+    to: { memberPublicId?: string | null; agentPublicId?: string | null },
+    userId = owner,
+  ) =>
+    checklists().updateItem({
+      checklistItemPublicId: step ?? "",
+      ...to,
+      userId,
+    });
+
+  it("gives a step one owner, a person or an agent", async () => {
+    const { publicId } = await addAgent({ name: "Stepper" });
+    const card = await addCard(shared.publicId, "In steps", owner);
+    const [step] = await addSteps(card.publicId, ["One"]);
+
+    await give(step, { memberPublicId: mateMember });
+    expect((await steps(card.publicId))[0]).toMatchObject({
+      member: { publicId: mateMember, user: { name: "Mia" } },
+      agent: null,
+    });
+    await give(step, { agentPublicId: publicId });
+    expect((await steps(card.publicId))[0]).toMatchObject({
+      member: null,
+      agent: { publicId, name: "Stepper" },
+    });
+    // Mia sees whose step it is, though she couldn't have given it.
+    expect((await steps(card.publicId, mate))[0]?.agent).toMatchObject({
+      name: "Stepper",
+      canAssign: false,
+    });
+    await expect(
+      give(step, { agentPublicId: publicId, memberPublicId: mateMember }),
+    ).rejects.toThrow(/not both/);
+    await give(step, { agentPublicId: null });
+    expect((await steps(card.publicId))[0]).toMatchObject({
+      member: null,
+      agent: null,
+    });
+    await expect(
+      give(step, { agentPublicId: publicId }, mate),
+    ).rejects.toThrow();
+    const { results } = await cards.getActivities({
+      cardPublicId: card.publicId,
+      limit: 50,
+      order: "oldest",
+      userId: owner,
+    });
+    expect(results.map(({ type }) => type).slice(-3)).toEqual([
+      "card.updated.checklist.item.assigned",
+      "card.updated.checklist.item.assigned",
+      "card.updated.checklist.item.unassigned",
+    ]);
+  });
+
+  it("only gives steps to people on the board", async () => {
+    const card = await addCard(apart.publicId, "Apart", owner);
+    const [step] = await addSteps(card.publicId, ["One"]);
+    await expect(give(step, { memberPublicId: mateMember })).rejects.toThrow(
+      /not on this board/,
+    );
+  });
+
+  it("lists an agent's own open steps, and drops what is done", async () => {
+    const bo = await addAgent({ name: "Bo" });
+    const card = await addCard(shared.publicId, "Shared work", owner);
+    const [mineStep, otherStep] = await addSteps(card.publicId, [
+      "For Bo",
+      "Not for Bo",
+    ]);
+    await give(mineStep, { agentPublicId: bo.publicId });
+    const it = call(bo.key);
+    const mine = async () =>
+      (await it("GET", "/v1/agents/assigned-cards")).body.results as {
+        publicId: string;
+        assignedAt: string | null;
+        steps: { publicId: string }[];
+      }[];
+
+    expect(await mine()).toMatchObject([
+      {
+        publicId: card.publicId,
+        assignedAt: null,
+        steps: [{ publicId: mineStep }],
+      },
+    ]);
+    const { text } = await it("GET", "/v1/agents/orientation");
+    expect(text).toContain("only these steps");
+    expect(text).toContain("For Bo");
+    expect(text).not.toContain("Not for Bo");
+
+    await it("PATCH", `/v1/checklist-items/${mineStep}`, { completed: true });
+    expect(await mine()).toEqual([]);
+
+    await assign(card.publicId, bo.publicId);
+    expect(await mine()).toMatchObject([
+      { publicId: card.publicId, steps: [] },
+    ]);
+    const done = await it("PATCH", `/v1/cards/${card.publicId}`, {
+      completed: true,
+    });
+    expect(done.body.completedBy).toMatchObject({
+      name: "Olive",
+      agent: { name: "Bo" },
+    });
+    expect(await mine()).toEqual([]);
+    await tool(bo.key, "update_card", {
+      cardPublicId: card.publicId,
+      completed: false,
+    });
+    expect(await mine()).toHaveLength(1);
+    expect(otherStep).toBeDefined();
+  });
+
+  it("copies steps with their owners and due dates, not their ticks", async () => {
+    const { publicId } = await addAgent({ name: "Copied" });
+    const card = await addCard(shared.publicId, "Original", owner);
+    const [step] = await addSteps(card.publicId, ["One"]);
+    const dueDate = new Date("2027-01-05T00:00:00.000Z");
+    await checklists().updateItem({
+      checklistItemPublicId: step ?? "",
+      agentPublicId: publicId,
+      completed: true,
+      dueDate,
+      userId: owner,
+    });
+    await cards.update({
+      cardPublicId: card.publicId,
+      completed: true,
+      userId: owner,
+      userName: "Olive",
+    });
+    const { list } = await cards.byId({
+      cardPublicId: card.publicId,
+      userId: owner,
+    });
+    const duplicate = (copyMembers: boolean, userId = owner) =>
+      cards.duplicate({
+        cardPublicId: card.publicId,
+        listPublicId: list.publicId,
+        copyLabels: true,
+        copyMembers,
+        copyChecklists: true,
+        userId,
+      });
+    const copy = await duplicate(true);
+    expect(copy.completedAt).toBeNull();
+    expect(copy.checklists[0]?.items[0]).toMatchObject({
+      completed: false,
+      dueDate: dueDate.toISOString(),
+      agent: { publicId },
+    });
+    expect((await duplicate(false)).checklists[0]?.items[0]?.agent).toBeNull();
+    // Mia may not give this agent work, and copying is no way around that.
+    expect(
+      (await duplicate(true, mate)).checklists[0]?.items[0]?.agent,
+    ).toBeNull();
+  });
+
+  it("takes steps off those who can't follow the card", async () => {
+    const kept = await addAgent({ name: "Follows" });
+    const lost = await addAgent({
+      name: "Stays",
+      workspaces: [
+        { publicId: team, access: "boards", boardPublicIds: [shared.publicId] },
+      ],
+    });
+    const card = await addCard(shared.publicId, "Travelling", owner);
+    const [a, b, c] = await addSteps(card.publicId, ["A", "B", "C"]);
+    await give(a, { agentPublicId: kept.publicId });
+    await give(b, { agentPublicId: lost.publicId });
+    await give(c, { memberPublicId: mateMember });
+    const target = await boards.byId({
+      boardPublicId: apart.publicId,
+      cardView: "summary",
+      userId: owner,
+    });
+    await cards.update({
+      cardPublicId: card.publicId,
+      listPublicId: target.lists[0]?.publicId,
+      userId: owner,
+      userName: "Olive",
+    });
+    expect(
+      (await steps(card.publicId)).map(({ member, agent }) => [
+        member?.publicId ?? null,
+        agent?.publicId ?? null,
+      ]),
+    ).toEqual([
+      [null, kept.publicId],
+      [null, null],
+      [null, null],
+    ]);
+  });
+
+  it("takes only an image of the card itself as its cover", async () => {
+    const card = await addCard(shared.publicId, "Pictured", owner);
+    const elsewhere = await addCard(shared.publicId, "Elsewhere", owner);
+    const attach = async (cardPublicId: string, contentType: string) => {
+      const found = await cardRepo.getByPublicId(db, cardPublicId);
+      const attachment = await cardAttachmentRepo.create(db, {
+        cardId: found?.id ?? 0,
+        filename: "file",
+        originalFilename: "file",
+        contentType,
+        size: 1,
+        s3Key: `test/${generateUID()}`,
+        createdBy: owner,
+      });
+      return attachment?.publicId ?? "";
+    };
+    const setCover = (coverAttachmentPublicId: string | null) =>
+      cards.update({
+        cardPublicId: card.publicId,
+        coverAttachmentPublicId,
+        userId: owner,
+        userName: "Olive",
+      });
+    const image = await attach(card.publicId, "image/png");
+    await expect(
+      setCover(await attach(card.publicId, "application/pdf")),
+    ).rejects.toThrow(/image/);
+    await expect(
+      setCover(await attach(elsewhere.publicId, "image/png")),
+    ).rejects.toThrow(/not found/);
+
+    expect((await setCover(image)).cover?.attachmentPublicId).toBe(image);
+    expect((await setCover(null)).cover).toBeNull();
+    await setCover(image);
+    await app
+      .get(AttachmentService, { strict: false })
+      .delete({ attachmentPublicId: image, userId: owner });
+    expect(
+      (await cards.byId({ cardPublicId: card.publicId, userId: owner })).cover,
+    ).toBeNull();
+  });
+
+  it("can leave everything but comments out of the history", async () => {
+    const { key } = await addAgent({ name: "Talker" });
+    const card = await addCard(shared.publicId, "Talked about", owner);
+    const it = call(key);
+    await it("PATCH", `/v1/cards/${card.publicId}`, { title: "Renamed" });
+    await it("POST", `/v1/cards/${card.publicId}/comments`, { comment: "Hi" });
+    await it("PATCH", `/v1/cards/${card.publicId}`, { completed: true });
+    const types = async (query: string) =>
+      (
+        (await it("GET", `/v1/cards/${card.publicId}/activities${query}`)).body
+          .results as { type: string }[]
+      ).map(({ type }) => type);
+    expect(await types("?onlyComments=true")).toEqual([
+      "card.updated.comment.added",
+    ]);
+    expect((await types("")).at(-1)).toBe("card.completed");
+    expect(
+      (await tool(key, "get_card_activities", { cardPublicId: card.publicId }))
+        .text,
+    ).toContain("card.completed");
+  });
+
   it("leaves nothing behind when the board moves away", async () => {
     const { publicId } = await addAgent();
     const board = await addBoard(team, "Moving out", owner);
     const card = await addCard(board.publicId, "Boxed", owner);
     await assign(card.publicId, publicId);
+    const [step] = await addSteps(card.publicId, ["Pack"]);
+    await give(step, { agentPublicId: publicId });
     await boards.move({
       boardPublicId: board.publicId,
       targetWorkspacePublicId: home,
       userId: owner,
     });
     expect(await onCard(card.publicId)).toEqual([]);
+    expect((await steps(card.publicId))[0]?.agent).toBeNull();
   });
 });
 

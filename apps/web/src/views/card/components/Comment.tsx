@@ -3,13 +3,17 @@ import { formatDistanceToNow } from "date-fns";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { HiEllipsisHorizontal, HiPencil, HiTrash } from "react-icons/hi2";
+import { TbRobot } from "react-icons/tb";
+import { twMerge } from "tailwind-merge";
 
 import { useGetCard, useUpdateCardComment } from "@kan/api-client/hooks";
 
+import type { CardActivities } from "~/utils/cardCache";
 import Avatar from "~/components/Avatar";
 import Button from "~/components/Button";
 import Dropdown from "~/components/Dropdown";
 import Editor from "~/components/Editor";
+import { useLocalisation } from "~/hooks/useLocalisation";
 import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
@@ -21,6 +25,9 @@ import {
   getMentionableMembers,
   useBoardAssignableMembers,
 } from "./memberOptions";
+import { cardTextClass } from "./styles";
+
+export const commentElementId = (publicId: string) => `comment-${publicId}`;
 
 interface FormValues {
   comment: string;
@@ -47,7 +54,7 @@ const Comment = ({
   name: string;
   email: string;
   image: string | null;
-  agent?: Parameters<typeof actorName>[1];
+  agent?: CardActivities["results"][number]["agent"];
   isLoading: boolean;
   createdAt: string;
   comment: string | undefined;
@@ -59,6 +66,7 @@ const Comment = ({
   const cardCache = useCardCache();
   const { showPopup } = usePopup();
   const { openModal } = useModal();
+  const { dateLocale } = useLocalisation();
   const { canEditComment, canDeleteComment } = usePermissions();
   const { handleSubmit, setValue, watch } = useForm<FormValues>({
     defaultValues: {
@@ -132,11 +140,20 @@ const Comment = ({
 
   return (
     <div
-      key={publicId}
-      className="group relative flex w-full flex-col rounded-xl border border-light-600 bg-light-200 p-4 text-light-900 focus-visible:outline-hidden sm:text-sm sm:leading-6 dark:border-dark-400 dark:bg-dark-100 dark:text-dark-1000"
+      id={commentElementId(publicId)}
+      className="group relative flex w-full scroll-my-8 gap-2.5 text-light-1000 dark:text-dark-1000"
     >
-      <div className="flex justify-between">
-        <div className="flex items-center space-x-2">
+      <span className="flex h-6 shrink-0">
+        {agent ? (
+          <Avatar
+            size="sm"
+            name={actorName(name, agent)}
+            email=""
+            imageUrl={getAvatarUrl(agent.image) || undefined}
+            icon={<TbRobot size={16} aria-hidden />}
+            isLoading={isLoading}
+          />
+        ) : (
           <Avatar
             size="sm"
             name={name}
@@ -145,76 +162,86 @@ const Comment = ({
             isLoading={isLoading}
             paused={isPaused}
           />
-
-          <p className="text-sm">
-            <span className="font-medium dark:text-dark-1000">{`${actorName(name, agent)} `}</span>
+        )}
+      </span>
+      <div className="min-w-0 flex-1">
+        <div className="flex min-h-6 items-center justify-between gap-2">
+          <p className="min-w-0 text-[13px] leading-5">
+            <span className="font-semibold">{`${actorName(name, agent)} `}</span>
             {isPaused && (
-              <span className="text-light-800 dark:text-dark-800">
-                ({t`Paused`})
+              <span className="text-light-900 dark:text-dark-900">
+                ({t`Paused`}){" "}
               </span>
             )}
-            <span className="mx-1 text-light-900 dark:text-dark-800">·</span>
-            <span className="space-x-1 text-light-900 dark:text-dark-800">
+            <span
+              className="ml-1 text-xs text-light-900 dark:text-dark-900"
+              title={new Date(createdAt).toLocaleString()}
+            >
               {formatDistanceToNow(new Date(createdAt), {
                 addSuffix: true,
+                locale: dateLocale,
               })}
+              {isEdited && t` (edited)`}
             </span>
-            {isEdited && (
-              <span className="text-light-900 dark:text-dark-800">
-                {t` (edited)`}
-              </span>
-            )}
           </p>
+          {dropdownItems.length > 0 && !isViewOnly && (
+            <div className="shrink-0">
+              <Dropdown
+                items={dropdownItems}
+                ariaLabel={t`Comment options`}
+                buttonClassName="h-6"
+              >
+                <HiEllipsisHorizontal className="h-5 w-5 text-light-900 dark:text-dark-900" />
+              </Dropdown>
+            </div>
+          )}
         </div>
-
-        {dropdownItems.length > 0 && !isViewOnly && (
-          <div className="absolute top-4 right-4">
-            <Dropdown items={dropdownItems} ariaLabel={t`Comment options`}>
-              <HiEllipsisHorizontal className="h-5 w-5 text-light-900 dark:text-dark-800" />
-            </Dropdown>
-          </div>
-        )}
-      </div>
-      {!isEditing ? (
-        <div className="mt-2">
-          <Editor
-            content={comment ?? null}
-            readOnly={true}
-            workspaceMembers={workspaceMembers}
-            enableYouTubeEmbed={false}
-            disableHeadings={true}
-          />
-        </div>
-      ) : (
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <div className="mt-2">
+        {!isEditing ? (
+          <div className={cardTextClass}>
             <Editor
-              content={watch("comment")}
-              onChange={(value) => setValue("comment", value)}
+              content={comment ?? null}
+              readOnly={true}
               workspaceMembers={workspaceMembers}
               enableYouTubeEmbed={false}
-              placeholder={t`Add comment...`}
               disableHeadings={true}
             />
           </div>
-          <div className="mt-2 flex justify-end space-x-2">
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => setIsEditing(false)}
+        ) : (
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <div
+              className={twMerge(
+                cardTextClass,
+                "mt-1 rounded-lg border border-light-600 px-3 py-2 dark:border-dark-600",
+              )}
             >
-              {t`Cancel`}
-            </Button>
-            <Button
-              isLoading={updateCommentMutation.isPending}
-              type="submit"
-              size="sm"
-            >
-              {t`Save`}
-            </Button>
-          </div>
-        </form>
-      )}
+              <Editor
+                content={watch("comment")}
+                onChange={(value) => setValue("comment", value)}
+                workspaceMembers={workspaceMembers}
+                enableYouTubeEmbed={false}
+                placeholder={t`Add comment...`}
+                disableHeadings={true}
+              />
+            </div>
+            <div className="mt-2 flex justify-end space-x-2">
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => setIsEditing(false)}
+              >
+                {t`Cancel`}
+              </Button>
+              <Button
+                isLoading={updateCommentMutation.isPending}
+                type="submit"
+                size="sm"
+              >
+                {t`Save`}
+              </Button>
+            </div>
+          </form>
+        )}
+      </div>
     </div>
   );
 };

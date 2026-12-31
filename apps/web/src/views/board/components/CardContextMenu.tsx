@@ -13,6 +13,7 @@ import {
   HiMiniPlus,
   HiOutlineArrowRightCircle,
   HiOutlineCalendar,
+  HiOutlineCheckCircle,
   HiOutlineDocumentDuplicate,
   HiOutlineInboxStack,
   HiOutlineTag,
@@ -239,6 +240,20 @@ export function CardContextMenu({
             {separator}
             {canEditCard && (
               <>
+                {!isTemplate && (
+                  <ContextMenu.Item
+                    className={itemClass}
+                    onSelect={() =>
+                      actions.setCompleted.mutate({
+                        cardPublicId,
+                        completed: !card.completedAt,
+                      })
+                    }
+                  >
+                    <HiOutlineCheckCircle className={iconClass} />
+                    {card.completedAt ? t`Mark not done` : t`Mark done`}
+                  </ContextMenu.Item>
+                )}
                 <Submenu
                   icon={<HiOutlineTag className={iconClass} />}
                   label={t`Labels`}

@@ -126,6 +126,18 @@ export function useCardQuickActions(queryParams: BoardQueryParams) {
     ),
   });
 
+  const setCompleted = useMutation({
+    mutationFn: (input: CardInput & { completed: boolean }) =>
+      updateCardFromInput(input),
+    ...options<CardInput & { completed: boolean }>(
+      (board, { cardPublicId, completed }) =>
+        updateCardOnBoard(board, cardPublicId, (card) => ({
+          ...card,
+          completedAt: completed ? new Date().toISOString() : null,
+        })),
+    ),
+  });
+
   const moveToList = useMutation({
     mutationFn: ({
       cardPublicId,
@@ -162,5 +174,13 @@ export function useCardQuickActions(queryParams: BoardQueryParams) {
       }),
   });
 
-  return { setLabel, setMember, setAgent, setDueDate, moveToList, duplicate };
+  return {
+    setLabel,
+    setMember,
+    setAgent,
+    setDueDate,
+    setCompleted,
+    moveToList,
+    duplicate,
+  };
 }

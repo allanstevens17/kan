@@ -388,9 +388,11 @@ export const getByPublicId = async (
               description: includeCardDetails,
               listId: true,
               dueDate: true,
+              completedAt: true,
               cardNumber: true,
             },
             with: {
+              coverAttachment: { columns: { s3Key: true, deletedAt: true } },
               labels: {
                 with: { label: { columns: { publicId: true } } },
               },
@@ -708,9 +710,11 @@ export const getBySlug = async (
               description: true,
               listId: true,
               dueDate: true,
+              completedAt: true,
               cardNumber: true,
             },
             with: {
+              coverAttachment: { columns: { s3Key: true, deletedAt: true } },
               labels: {
                 with: { label: { columns: { publicId: true } } },
               },
@@ -1311,6 +1315,18 @@ export const moveToWorkspace = async (
         await tx
           .delete(cardToAgents)
           .where(inArray(cardToAgents.cardId, cardIds));
+        await tx
+          .update(checklistItems)
+          .set({ workspaceMemberId: null, agentId: null })
+          .where(
+            inArray(
+              checklistItems.checklistId,
+              tx
+                .select({ id: checklists.id })
+                .from(checklists)
+                .where(inArray(checklists.cardId, cardIds)),
+            ),
+          );
       }
     }
 

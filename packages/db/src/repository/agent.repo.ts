@@ -1,5 +1,16 @@
 // Fork addition: agents, what they may reach, and the tools connected to them.
-import { and, asc, desc, eq, gt, inArray, isNull, or, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  gt,
+  inArray,
+  isNotNull,
+  isNull,
+  or,
+  sql,
+} from "drizzle-orm";
 
 import type { AgentWorkspaceAccess, CurrentAgent } from "@kan/db/agent-context";
 import type { dbClient } from "@kan/db/client";
@@ -15,6 +26,8 @@ import {
   cardActivities,
   cards,
   cardToAgents,
+  checklistItems,
+  checklists,
   lists,
   users,
   workspaceMembers,
@@ -418,14 +431,14 @@ const idsReachingBoard = async (
 };
 
 /**
- * The agents that can open a board, and those assigned to its cards whether or
- * not they still can.
+ * The agents that can open a board, and those assigned to its cards, or to a
+ * step on one, whether or not they still can.
  */
 export const getForBoard = async (
   db: dbClient,
   board: { id: number; workspaceId: number; type: string },
 ) => {
-  const [reaching, assigned] = await Promise.all([
+  const [reaching, assigned, withSteps] = await Promise.all([
     idsReachingBoard(db, board),
     db
       .select({
@@ -443,10 +456,27 @@ export const getForBoard = async (
         ),
       )
       .groupBy(cardToAgents.agentId),
+    db
+      .selectDistinct({ id: checklistItems.agentId })
+      .from(checklistItems)
+      .innerJoin(checklists, eq(checklists.id, checklistItems.checklistId))
+      .innerJoin(cards, eq(cards.id, checklists.cardId))
+      .innerJoin(lists, eq(lists.id, cards.listId))
+      .where(
+        and(
+          isNotNull(checklistItems.agentId),
+          eq(lists.boardId, board.id),
+          isNull(lists.deletedAt),
+          isNull(cards.deletedAt),
+          isNull(checklists.deletedAt),
+          isNull(checklistItems.deletedAt),
+        ),
+      ),
   ]);
   const canOpen = new Set(reaching);
   const cardsOf = new Map(assigned.map((row) => [row.id, row]));
-  const ids = [...new Set([...canOpen, ...cardsOf.keys()])];
+  const stepOwners = new Set(withSteps.flatMap(({ id }) => id ?? []));
+  const ids = [...new Set([...canOpen, ...cardsOf.keys(), ...stepOwners])];
   if (!ids.length) return [];
 
   const rows = await db.query.agents.findMany({
@@ -482,7 +512,7 @@ export const getForBoard = async (
         ),
       ],
       canOpen: canOpen.has(agent.id),
-      hasCards: cardsOf.has(agent.id),
+      hasCards: cardsOf.has(agent.id) || stepOwners.has(agent.id),
       hasActiveCards: (cardsOf.get(agent.id)?.activeCards ?? 0) > 0,
     };
   });
@@ -559,23 +589,57 @@ export const unassignFromCard = (
     return true;
   });
 
-/** The cards an agent was given, newest first. Not all may be open to it. */
+/**
+ * What an agent still has to do, newest first: the cards it was given, and those
+ * where only a step is its own. Not all may be open to it. Done ones are left
+ * out.
+ */
 export const getAssignedCards = async (db: dbClient, agentId: number) => {
-  // On its own, so the few cards are found by ID below. In one query a database
-  // without statistics (a new or local one) goes through every card instead.
-  const assigned = await db
-    .select({ cardId: cardToAgents.cardId })
-    .from(cardToAgents)
-    .where(eq(cardToAgents.agentId, agentId));
-  if (!assigned.length) return [];
+  // On their own, so the few cards are found by ID below. In one query a
+  // database without statistics (a new or local one) goes through every card.
+  const [assigned, steps] = await Promise.all([
+    db
+      .select({ cardId: cardToAgents.cardId })
+      .from(cardToAgents)
+      .where(eq(cardToAgents.agentId, agentId)),
+    db
+      .select({
+        cardId: checklists.cardId,
+        publicId: checklistItems.publicId,
+        title: checklistItems.title,
+        dueDate: checklistItems.dueDate,
+      })
+      .from(checklistItems)
+      .innerJoin(checklists, eq(checklists.id, checklistItems.checklistId))
+      .where(
+        and(
+          eq(checklistItems.agentId, agentId),
+          eq(checklistItems.completed, false),
+          isNull(checklistItems.deletedAt),
+          isNull(checklists.deletedAt),
+        ),
+      )
+      .orderBy(
+        asc(checklists.position),
+        asc(checklists.id),
+        asc(checklistItems.position),
+        asc(checklistItems.id),
+      ),
+  ]);
+  const cardIds = [
+    ...new Set([...assigned, ...steps].map(({ cardId }) => cardId)),
+  ];
+  if (!cardIds.length) return [];
 
-  return db
+  const found = await db
     .select({
+      id: cards.id,
       publicId: cards.publicId,
       title: cards.title,
       cardNumber: cards.cardNumber,
       dueDate: cards.dueDate,
       assignedBy: users.name,
+      // Null when only steps on the card are the agent's.
       assignedAt: cardToAgents.createdAt,
       list: { publicId: lists.publicId, name: lists.name },
       board: {
@@ -591,26 +655,33 @@ export const getAssignedCards = async (db: dbClient, agentId: number) => {
         cardPrefix: workspaces.cardPrefix,
       },
     })
-    .from(cardToAgents)
-    .innerJoin(cards, eq(cards.id, cardToAgents.cardId))
+    .from(cards)
+    .leftJoin(
+      cardToAgents,
+      and(eq(cardToAgents.cardId, cards.id), eq(cardToAgents.agentId, agentId)),
+    )
     .innerJoin(lists, eq(lists.id, cards.listId))
     .innerJoin(boards, eq(boards.id, lists.boardId))
     .innerJoin(workspaces, eq(workspaces.id, boards.workspaceId))
     .leftJoin(users, eq(users.id, cardToAgents.assignedBy))
     .where(
       and(
-        eq(cardToAgents.agentId, agentId),
-        inArray(
-          cards.id,
-          assigned.map(({ cardId }) => cardId),
-        ),
+        inArray(cards.id, cardIds),
         isNull(cards.deletedAt),
         isNull(cards.archivedAt),
+        isNull(cards.completedAt),
         isNull(lists.deletedAt),
         isNull(boards.deletedAt),
         eq(boards.isArchived, false),
         isNull(workspaces.deletedAt),
       ),
     )
-    .orderBy(desc(cardToAgents.createdAt), desc(cards.id));
+    .orderBy(sql`${cardToAgents.createdAt} desc nulls last`, desc(cards.id));
+
+  return found.map(({ id, ...card }) => ({
+    ...card,
+    steps: steps
+      .filter(({ cardId }) => cardId === id)
+      .map(({ cardId: _cardId, ...step }) => step),
+  }));
 };

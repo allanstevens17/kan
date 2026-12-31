@@ -1,8 +1,6 @@
 import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
-import { format } from "date-fns";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { HiOutlinePaperClip } from "react-icons/hi";
 import {
@@ -10,31 +8,37 @@ import {
   HiOutlineBarsArrowUp,
   HiXMark,
 } from "react-icons/hi2";
+import { twMerge } from "tailwind-merge";
 
 import { generateUID } from "@kan/shared/utils";
 
-import type { WorkspaceMember } from "~/components/Editor";
 import type { BoardDetail } from "~/utils/boardCache";
 import type { CreateCardInput } from "~/utils/cardMutations";
-import AgentAvatar from "~/components/AgentAvatar";
-import Avatar from "~/components/Avatar";
 import Button from "~/components/Button";
-import CheckboxDropdown from "~/components/CheckboxDropdown";
-import DateSelector from "~/components/DateSelector";
 import Editor from "~/components/Editor";
-import Input from "~/components/Input";
+import FileDropOverlay from "~/components/FileDropOverlay";
 import LabelIcon from "~/components/LabelIcon";
 import Toggle from "~/components/Toggle";
+import { useFileDrop } from "~/hooks/useFileDrop";
 import { useModalFormState } from "~/hooks/useModalFormState";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
-import { useWorkspace } from "~/providers/workspace";
 import { getApiFieldError } from "~/utils/apiError";
 import { useBoardCache } from "~/utils/boardCache";
+import { useCardCache } from "~/utils/cardCache";
+import { invalidateCard } from "~/utils/cardInvalidation";
 import { createCardFromInput } from "~/utils/cardMutations";
-import { formatMemberDisplayName, getAvatarUrl } from "~/utils/helpers";
 import { uploadFile } from "~/utils/uploadFile";
 import { getCardAgentOptions } from "~/views/card/components/agentOptions";
+import {
+  AssigneeField,
+  DueDateField,
+  LabelField,
+  ListField,
+  PropertyRow,
+} from "~/views/card/components/fields";
+import { getCardMemberOptions } from "~/views/card/components/memberOptions";
+import { cardTextClass } from "~/views/card/components/styles";
 
 type NewCardFormInput = CreateCardInput & {
   isCreateAnotherEnabled: boolean;
@@ -55,7 +59,11 @@ interface NewCardFormProps {
   listPublicId: string;
   queryParams: QueryParams;
   initialDueDate?: Date | null;
+  onOpenCard: (cardPublicId: string) => void;
 }
+
+const toggled = (ids: string[], id: string, on: boolean) =>
+  on ? [...ids, id] : ids.filter((other) => other !== id);
 
 export function NewCardForm({
   isTemplate,
@@ -63,12 +71,13 @@ export function NewCardForm({
   listPublicId,
   queryParams,
   initialDueDate = null,
+  onOpenCard,
 }: NewCardFormProps) {
   const { showPopup } = usePopup();
-  const { workspace } = useWorkspace();
   const { closeModal, openModal, modalStates, clearModalState } = useModal();
 
   const boardCache = useBoardCache();
+  const cardCache = useCardCache();
 
   const { formState, saveFormState } = useModalFormState<NewCardFormInput>({
     modalType: "NEW_CARD",
@@ -86,6 +95,20 @@ export function NewCardForm({
     resetOnClose: true,
   });
 
+  // Attached once the card is there. Like the rest of the form, they outlast a
+  // visit to the label form.
+  const {
+    formState: { files },
+    saveFormState: saveFiles,
+  } = useModalFormState<{ files: File[] }>({
+    modalType: "NEW_CARD_FILES",
+    initialValues: { files: [] },
+    resetOnClose: true,
+  });
+  const addFiles = (added: File[]) => {
+    if (added.length) saveFiles({ files: [...files, ...added] });
+  };
+
   const { register, handleSubmit, reset, setValue, watch } =
     useForm<NewCardFormInput>({
       values: formState,
@@ -99,13 +122,11 @@ export function NewCardForm({
   const title = watch("title");
   const description = watch("description");
   const dueDate = watch("dueDate");
-  const [isDateSelectorOpen, setIsDateSelectorOpen] = useState(false);
+  const selectedListPublicId = watch("listPublicId");
 
-  // Files queued for upload after the card is created. Kept outside of
-  // useModalFormState: File objects do not survive serialization.
-  const [pendingFiles, setPendingFiles] = useState<File[]>([]);
-  const [isDraggingFiles, setIsDraggingFiles] = useState(false);
+  const titleRef = useRef<HTMLTextAreaElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const { isOver, dropProps } = useFileDrop(addFiles, !isTemplate);
 
   useEffect(() => {
     const subscription = watch((data) => {
@@ -157,13 +178,15 @@ export function NewCardForm({
         if (!oldBoard) return oldBoard;
 
         const updatedLists = oldBoard.lists.map((list) => {
-          if (list.publicId === listPublicId) {
+          if (list.publicId === args.listPublicId) {
             const newCard = {
               publicId: `PLACEHOLDER_${generateUID()}`,
               title: args.title,
               listId: 2,
               description: "",
               dueDate: args.dueDate?.toISOString() ?? null,
+              completedAt: null,
+              coverUrl: null,
               cardNumber: null,
               comments: [],
               checklists: [],
@@ -207,88 +230,39 @@ export function NewCardForm({
         icon: "error",
       });
     },
-    onSuccess: async () => {
-      const isCreateAnotherEnabled = watch("isCreateAnotherEnabled");
-      if (!isCreateAnotherEnabled) {
-        closeModal();
-      } else {
-        const newFormState = {
-          title: "",
-          description: "",
-          listPublicId: watch("listPublicId"),
-          labelPublicIds: [],
-          memberPublicIds: [],
-          agentPublicIds: [],
-          isCreateAnotherEnabled,
-          position,
-          dueDate: null,
-        };
-        reset(newFormState);
-        saveFormState(newFormState);
-      }
-      await boardCache.invalidate(queryParams.boardPublicId);
-    },
   });
 
   useEffect(() => {
-    const titleElement: HTMLElement | null =
-      document.querySelector<HTMLElement>("#title");
-    if (titleElement) titleElement.focus();
+    // Whatever opened the form may take the focus back as it closes.
+    const frame = requestAnimationFrame(() => titleRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
   }, []);
 
-  const formattedLabels =
-    boardData?.labels.map((label) => ({
-      key: label.publicId,
-      value: label.name,
-      leftIcon: <LabelIcon colourCode={label.colourCode} />,
-      selected: labelPublicIds.includes(label.publicId),
-    })) ?? [];
-
-  const formattedLists =
-    boardData?.lists.map((list) => ({
-      key: list.publicId,
-      value: list.name,
-      selected: list.publicId === watch("listPublicId"),
-    })) ?? [];
+  // As tall as its text.
+  useEffect(() => {
+    const element = titleRef.current;
+    if (!element) return;
+    element.style.height = "auto";
+    element.style.height = `${element.scrollHeight}px`;
+  }, [title]);
 
   // Paused members can't be assigned or mentioned on new cards.
   const assignableMembers =
     boardData?.workspace.members.filter(
       (member) => member.status !== "paused",
     ) ?? [];
-
-  const formattedMembers = assignableMembers.map((member) => ({
-    key: member.publicId,
-    value: formatMemberDisplayName(
-      member.user?.name ?? null,
-      member.user?.email ?? member.email ?? null,
-    ),
-    selected: memberPublicIds.includes(member.publicId),
-    leftIcon: (
-      <Avatar
-        size="2xs"
-        name={member.user?.name ?? ""}
-        imageUrl={
-          member.user?.image ? getAvatarUrl(member.user.image) : undefined
-        }
-        email={member.user?.email ?? member.email ?? ""}
-      />
-    ),
-  }));
-
-  const agentOptions = getCardAgentOptions(
-    boardData?.agents ?? [],
-    agentPublicIds,
+  const members = getCardMemberOptions(
+    assignableMembers.map((member) => ({
+      ...member,
+      user: member.user && {
+        ...member.user,
+        id: null,
+        image: member.user.image ?? null,
+      },
+    })),
+    memberPublicIds,
   );
-
-  const addFiles = (files: File[]) => {
-    if (files.length === 0) return;
-    setPendingFiles((prev) => [...prev, ...files]);
-  };
-
-  const removeFile = (index: number) => {
-    setPendingFiles((prev) => prev.filter((_, i) => i !== index));
-  };
+  const agents = getCardAgentOptions(boardData?.agents ?? [], agentPublicIds);
 
   const uploadAttachments = async (cardPublicId: string, files: File[]) => {
     let failedCount = 0;
@@ -309,400 +283,295 @@ export function NewCardForm({
     return failedCount;
   };
 
-  const onSubmit = async (data: NewCardFormInput) => {
-    const filesToUpload = pendingFiles;
-    setPendingFiles([]);
+  const onSubmit = async (
+    { isCreateAnotherEnabled: createsAnother, ...data }: NewCardFormInput,
+    opens: boolean,
+  ) => {
+    // The keys that submit it work while it is on its way too.
+    if (!data.title.trim() || createCard.isPending) return;
 
     let newCard;
     try {
       newCard = await createCard.mutateAsync({
-        title: data.title,
-        description: data.description,
-        listPublicId: data.listPublicId,
-        labelPublicIds: data.labelPublicIds,
-        memberPublicIds: data.memberPublicIds,
-        agentPublicIds: data.agentPublicIds,
-        position: data.position,
+        ...data,
+        title: data.title.trim(),
         dueDate: data.dueDate ?? null,
       });
     } catch {
-      // onError already surfaced the failure; keep the files queued for retry.
-      setPendingFiles(filesToUpload);
+      // onError already surfaced the failure; the form stays for a retry.
       return;
     }
 
-    if (filesToUpload.length > 0) {
-      const failedCount = await uploadAttachments(
-        newCard.publicId,
-        filesToUpload,
-      );
-      if (failedCount > 0) {
-        showPopup({
-          header: t`Some attachments failed`,
-          message: t`The card was created, but ${failedCount} of ${filesToUpload.length} attachments could not be uploaded.`,
-          icon: "error",
-        });
-      }
-      await boardCache.invalidate(queryParams.boardPublicId);
+    if (opens || !createsAnother) closeModal();
+    else {
+      const next = {
+        title: "",
+        description: "",
+        listPublicId: data.listPublicId,
+        labelPublicIds: [],
+        memberPublicIds: [],
+        agentPublicIds: [],
+        isCreateAnotherEnabled: true,
+        position,
+        dueDate: null,
+      };
+      reset(next);
+      saveFormState(next);
+      saveFiles({ files: [] });
+      titleRef.current?.focus();
     }
-  };
+    if (opens) onOpenCard(newCard.publicId);
 
-  const handleToggleCreateAnother = (): void => {
-    setValue("isCreateAnotherEnabled", !isCreateAnotherEnabled);
-  };
+    await boardCache.invalidate(queryParams.boardPublicId);
+    if (files.length === 0) return;
 
-  const handleSelectList = (listPublicId: string): void => {
-    setValue("listPublicId", listPublicId);
-  };
-
-  const handleSelectMembers = (memberPublicId: string): void => {
-    const currentIndex = memberPublicIds.indexOf(memberPublicId);
-    if (currentIndex === -1) {
-      setValue("memberPublicIds", [...memberPublicIds, memberPublicId]);
-    } else {
-      const newMemberPublicIds = [...memberPublicIds];
-      newMemberPublicIds.splice(currentIndex, 1);
-      setValue("memberPublicIds", newMemberPublicIds);
+    const failedCount = await uploadAttachments(newCard.publicId, files);
+    if (failedCount > 0) {
+      showPopup({
+        header: t`Some attachments failed`,
+        message: t`The card was created, but ${failedCount} of ${files.length} attachments could not be uploaded.`,
+        icon: "error",
+      });
     }
+    await Promise.all([
+      invalidateCard(cardCache, newCard.publicId),
+      boardCache.invalidate(queryParams.boardPublicId),
+    ]);
   };
 
-  const handleSelectLabels = (labelPublicId: string): void => {
-    const currentIndex = labelPublicIds.indexOf(labelPublicId);
-    if (currentIndex === -1) {
-      setValue("labelPublicIds", [...labelPublicIds, labelPublicId]);
-    } else {
-      const newLabelPublicIds = [...labelPublicIds];
-      newLabelPublicIds.splice(currentIndex, 1);
-      setValue("labelPublicIds", newLabelPublicIds);
-    }
-  };
+  const submit = (opens = false) =>
+    void handleSubmit((data) => onSubmit(data, opens))();
 
-  const selectedList = formattedLists.find((item) => item.selected);
+  const { ref: registerTitle, ...titleProps } = register("title");
+  const isUnready = !title.trim() || createCard.isPending;
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
-      onDragOver={(e) => {
-        if (e.dataTransfer.types.includes("Files")) {
-          e.preventDefault();
-          setIsDraggingFiles(true);
-        }
-      }}
-      onDragLeave={(e) => {
+      {...dropProps}
+      onSubmit={(e) => {
         e.preventDefault();
-        setIsDraggingFiles(false);
+        submit();
       }}
-      onDrop={(e) => {
-        if (e.dataTransfer.files.length > 0) {
-          e.preventDefault();
-          setIsDraggingFiles(false);
-          addFiles(Array.from(e.dataTransfer.files));
-        }
+      onKeyDown={(e) => {
+        if (e.key !== "Enter" || !(e.metaKey || e.ctrlKey)) return;
+        // The description submits it by itself.
+        if (e.defaultPrevented) return;
+        e.preventDefault();
+        submit();
       }}
-      className={
-        isDraggingFiles
-          ? "rounded-lg ring-2 ring-light-700 ring-inset dark:ring-dark-700"
-          : undefined
-      }
+      className="relative"
     >
       <input
         ref={fileInputRef}
         type="file"
         multiple
-        className="hidden"
+        hidden
         onChange={(e) => {
           addFiles(Array.from(e.target.files ?? []));
           e.target.value = "";
         }}
       />
-      <div className="px-5 pt-5">
+      <div className="px-5 pt-4">
         <h2 className="sr-only">{t`New card`}</h2>
-        <div className="flex w-full items-center gap-3">
-          <Input
-            id="title"
-            className="p-0 text-base font-medium ring-0 focus:ring-0"
-            placeholder={t`Card title`}
-            {...register("title")}
-            onKeyDown={async (e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                await handleSubmit(onSubmit)();
-              }
+        <div className="flex items-start gap-3">
+          <textarea
+            {...titleProps}
+            ref={(element) => {
+              registerTitle(element);
+              titleRef.current = element;
             }}
+            rows={1}
+            aria-label={t`Card title`}
+            placeholder={t`Card title`}
+            maxLength={2000}
+            onKeyDown={(e) => {
+              if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+              e.preventDefault();
+              submit();
+            }}
+            className="block min-w-0 flex-1 resize-none overflow-hidden border-0 bg-transparent p-0 text-[20px] leading-[28px] font-bold tracking-tight wrap-anywhere text-light-1000 placeholder:text-light-800 focus:ring-0 dark:text-dark-1000 dark:placeholder:text-dark-800"
           />
           <button
             type="button"
             aria-label={t`Close`}
-            className="rounded-md p-1 hover:bg-light-200 focus:outline-hidden dark:hover:bg-dark-300"
-            onClick={(e) => {
-              closeModal();
-              e.preventDefault();
-            }}
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[5px] text-light-900 hover:bg-light-200 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-light-700 dark:text-dark-900 dark:hover:bg-dark-300 dark:focus-visible:ring-dark-700"
+            onClick={() => closeModal()}
           >
-            <HiXMark size={16} className="text-light-900 dark:text-dark-900" />
+            <HiXMark className="h-5 w-5" />
           </button>
         </div>
-        <div className="mt-2">
-          <div className="block max-h-48 min-h-16 w-full overflow-y-auto [&_.tiptap_p]:text-xs!">
-            <Editor
-              content={description}
-              onChange={(value) => {
-                setValue("description", value);
-                saveFormState({ ...formState, description: value });
-              }}
-              workspaceMembers={assignableMembers.map(
-                (member): WorkspaceMember => ({
-                  publicId: member.publicId,
-                  email: member.email,
-                  user: member.user
-                    ? {
-                        id: member.publicId,
-                        name: member.user.name,
-                        image: member.user.image ?? null,
-                      }
-                    : null,
-                }),
-              )}
-              enableYouTubeEmbed={false}
-            />
-          </div>
-        </div>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          <div className="w-fit">
-            <CheckboxDropdown
-              items={formattedLists}
-              handleSelect={(_groupKey, item) => handleSelectList(item.key)}
-            >
-              <div className="flex h-full w-full items-center rounded-md px-2 py-1 text-left text-xs text-light-900 ring-1 ring-light-500 ring-inset hover:bg-light-200 hover:text-light-1000 dark:text-dark-950 dark:ring-dark-600 dark:hover:bg-dark-300">
-                {selectedList?.value}
-              </div>
-            </CheckboxDropdown>
-          </div>
-          {!isTemplate && (
-            <div className="w-fit">
-              <CheckboxDropdown
-                items={formattedMembers}
-                handleSelect={(_groupKey, item) =>
-                  handleSelectMembers(item.key)
-                }
-              >
-                <div className="flex h-full w-full items-center rounded-md px-2 py-1 text-left text-xs text-light-900 ring-1 ring-light-500 ring-inset hover:bg-light-200 hover:text-light-1000 dark:text-dark-950 dark:ring-dark-600 dark:hover:bg-dark-300">
-                  {!memberPublicIds.length ? (
-                    t`Members`
-                  ) : (
-                    <div className="flex -space-x-1 overflow-hidden">
-                      {memberPublicIds.map((memberPublicId) => {
-                        const member = formattedMembers.find(
-                          (member) => member.key === memberPublicId,
-                        );
 
-                        return (
-                          <span
-                            key={member?.key}
-                            className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-gray-400 ring-1 ring-light-200 dark:ring-dark-500"
-                          >
-                            <span className="text-[8px] leading-none font-medium text-white">
-                              {member?.value
-                                .split(" ")
-                                .map((namePart) =>
-                                  namePart.charAt(0).toUpperCase(),
-                                )
-                                .join("")}
-                            </span>
-                          </span>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              </CheckboxDropdown>
-            </div>
-          )}
-          {!isTemplate && agentOptions.length > 0 && (
-            <div className="w-fit">
-              <CheckboxDropdown
-                items={agentOptions}
-                handleSelect={(_groupKey, { key }) =>
-                  setValue(
-                    "agentPublicIds",
-                    agentPublicIds.includes(key)
-                      ? agentPublicIds.filter((id) => id !== key)
-                      : [...agentPublicIds, key],
-                  )
+        <div className="mt-3 flex flex-col gap-0.5">
+          <PropertyRow label={t`List`}>
+            <div className="flex items-center gap-1">
+              <div className="min-w-0 flex-1">
+                <ListField
+                  lists={
+                    boardData?.lists.map((list) => ({
+                      key: list.publicId,
+                      value: list.name,
+                      selected: list.publicId === selectedListPublicId,
+                    })) ?? []
+                  }
+                  onSelect={(key) => setValue("listPublicId", key)}
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setValue("position", position === "start" ? "end" : "start")
                 }
+                className="flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2 text-[13px] text-light-900 hover:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-200"
               >
-                <div className="flex h-full w-full items-center rounded-md px-2 py-1 text-left text-xs text-light-900 ring-1 ring-light-500 ring-inset hover:bg-light-200 hover:text-light-1000 dark:text-dark-950 dark:ring-dark-600 dark:hover:bg-dark-300">
-                  {!agentPublicIds.length ? (
-                    t`Agents`
-                  ) : (
-                    <div className="flex -space-x-1">
-                      {agentOptions
-                        .filter(({ selected }) => selected)
-                        .map(({ key, agent }) => (
-                          <AgentAvatar key={key} size="2xs" agent={agent} />
-                        ))}
-                    </div>
-                  )}
-                </div>
-              </CheckboxDropdown>
-            </div>
-          )}
-          <div className="w-fit">
-            <CheckboxDropdown
-              items={formattedLabels}
-              handleSelect={(_groupKey, item) => handleSelectLabels(item.key)}
-              handleEdit={(labelPublicId) =>
-                openModal("EDIT_LABEL", labelPublicId)
-              }
-              handleCreate={() => openModal("NEW_LABEL")}
-              createNewItemLabel={t`Create new label`}
-            >
-              <div className="flex h-full w-full items-center rounded-md px-2 py-1 text-left text-xs text-light-900 ring-1 ring-light-500 ring-inset hover:bg-light-200 hover:text-light-1000 dark:text-dark-950 dark:ring-dark-600 dark:hover:bg-dark-300">
-                {!labelPublicIds.length ? (
-                  t`Labels`
+                {position === "start" ? (
+                  <>
+                    <HiOutlineBarsArrowUp className="h-4 w-4" />
+                    {t`Top of list`}
+                  </>
                 ) : (
                   <>
-                    <div
-                      className={
-                        labelPublicIds.length > 1
-                          ? "flex space-x-[-2px] overflow-hidden"
-                          : "flex items-center"
-                      }
-                    >
-                      {labelPublicIds.map((labelPublicId) => {
-                        const label = boardData?.labels.find(
-                          (label) => label.publicId === labelPublicId,
-                        );
-
-                        return (
-                          <>
-                            <svg
-                              fill={label?.colourCode ?? "#3730a3"}
-                              className="h-2 w-2"
-                              viewBox="0 0 6 6"
-                              aria-hidden="true"
-                            >
-                              <circle cx={3} cy={3} r={3} />
-                            </svg>
-                            {labelPublicIds.length === 1 && (
-                              <div className="ml-1">{label?.name}</div>
-                            )}
-                          </>
-                        );
-                      })}
-                    </div>
-                    {labelPublicIds.length > 1 && (
-                      <div className="ml-1">
-                        <Trans>{`${labelPublicIds.length} labels`}</Trans>
-                      </div>
-                    )}
+                    <HiOutlineBarsArrowDown className="h-4 w-4" />
+                    {t`Bottom of list`}
                   </>
                 )}
-              </div>
-            </CheckboxDropdown>
-          </div>
-          <div className="relative w-fit">
+              </button>
+            </div>
+          </PropertyRow>
+          {!isTemplate && (
+            <PropertyRow label={t`Assignees`}>
+              <AssigneeField
+                options={[...members, ...agents]}
+                onToggle={(key, on) =>
+                  agents.some((option) => option.key === key)
+                    ? setValue(
+                        "agentPublicIds",
+                        toggled(agentPublicIds, key, on),
+                      )
+                    : setValue(
+                        "memberPublicIds",
+                        toggled(memberPublicIds, key, on),
+                      )
+                }
+              />
+            </PropertyRow>
+          )}
+          <PropertyRow label={t`Due date`}>
+            <DueDateField
+              dueDate={dueDate ?? null}
+              onChange={(date) => setValue("dueDate", date)}
+            />
+          </PropertyRow>
+          <PropertyRow label={t`Labels`}>
+            <LabelField
+              options={
+                boardData?.labels.map((label) => ({
+                  key: label.publicId,
+                  value: label.name,
+                  selected: labelPublicIds.includes(label.publicId),
+                  leftIcon: <LabelIcon colourCode={label.colourCode} />,
+                })) ?? []
+              }
+              onToggle={(key, on) =>
+                setValue("labelPublicIds", toggled(labelPublicIds, key, on))
+              }
+              onCreate={() => openModal("NEW_LABEL")}
+              onEdit={(labelPublicId) => openModal("EDIT_LABEL", labelPublicId)}
+            />
+          </PropertyRow>
+        </div>
+
+        <h3 className="mt-4 mb-1.5 text-[13px] text-light-900 dark:text-dark-900">
+          {t`Description`}
+        </h3>
+        <div
+          className={twMerge(
+            cardTextClass,
+            "max-h-56 min-h-24 overflow-y-auto rounded-md border border-light-600 px-3 py-2 focus-within:border-light-800 dark:border-dark-600 dark:focus-within:border-dark-800",
+          )}
+        >
+          <Editor
+            content={description}
+            onChange={(value) => setValue("description", value)}
+            onSubmit={() => submit()}
+            workspaceMembers={assignableMembers.map((member) => ({
+              publicId: member.publicId,
+              email: member.email,
+              user: member.user
+                ? {
+                    id: member.publicId,
+                    name: member.user.name,
+                    image: member.user.image ?? null,
+                  }
+                : null,
+            }))}
+            enableYouTubeEmbed={false}
+          />
+        </div>
+
+        {!isTemplate && (
+          <div className="mt-3">
+            {files.length > 0 && (
+              <ul className="mb-1 max-h-40 overflow-y-auto">
+                {files.map((file, index) => (
+                  <li
+                    key={`${file.name}-${index}`}
+                    className="flex h-8 items-center gap-2 text-[13px] text-light-1000 dark:text-dark-1000"
+                  >
+                    <HiOutlinePaperClip className="h-4 w-4 shrink-0 text-light-900 dark:text-dark-900" />
+                    <span className="min-w-0 flex-1 truncate">{file.name}</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        saveFiles({
+                          files: files.filter((_, other) => other !== index),
+                        })
+                      }
+                      aria-label={t`Remove file`}
+                      className="rounded-md p-1 text-light-900 hover:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-300"
+                    >
+                      <HiXMark size={16} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
             <button
               type="button"
-              onClick={() => setIsDateSelectorOpen(!isDateSelectorOpen)}
-              className="flex h-full w-full items-center rounded-md px-2 py-1 text-left text-xs text-light-900 ring-1 ring-light-500 ring-inset hover:bg-light-200 hover:text-light-1000 dark:text-dark-950 dark:ring-dark-600 dark:hover:bg-dark-300"
+              onClick={() => fileInputRef.current?.click()}
+              className="-ml-2 flex h-8 items-center gap-2 rounded-md px-2 text-[13px] text-light-900 hover:bg-light-200 hover:text-light-1000 dark:text-dark-900 dark:hover:bg-dark-200 dark:hover:text-dark-1000"
             >
-              {dueDate ? (
-                <span>{format(dueDate, "MMM d, yyyy")}</span>
-              ) : (
-                <>{t`Due date`}</>
-              )}
+              <HiOutlinePaperClip className="h-4 w-4" />
+              {t`Attach files, or drop them here`}
             </button>
-            {isDateSelectorOpen && (
-              <>
-                <div
-                  className="fixed inset-0 z-10"
-                  onClick={() => setIsDateSelectorOpen(false)}
-                />
-                <div
-                  className="absolute top-full left-0 z-20 mt-2 rounded-md border border-light-200 bg-light-50 shadow-lg dark:border-dark-200 dark:bg-dark-100"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                  }}
-                  onMouseDown={(e) => {
-                    e.stopPropagation();
-                  }}
-                >
-                  <DateSelector
-                    selectedDate={dueDate ?? undefined}
-                    onDateSelect={(date) => {
-                      setValue("dueDate", date ?? null);
-                      setIsDateSelectorOpen(false);
-                    }}
-                    weekStartsOn={workspace.weekStartDay}
-                  />
-                </div>
-              </>
-            )}
-          </div>
-          <button
-            onClick={(e) => {
-              e.preventDefault();
-              setValue("position", position === "start" ? "end" : "start");
-            }}
-            className="flex h-auto items-center rounded-md px-1.5 py-1 text-left text-xs text-light-900 ring-1 ring-light-500 ring-inset hover:bg-light-200 hover:text-light-1000 dark:text-dark-950 dark:ring-dark-600 dark:hover:bg-dark-300"
-          >
-            {position === "start" ? (
-              <HiOutlineBarsArrowUp size={14} />
-            ) : (
-              <HiOutlineBarsArrowDown size={14} />
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            aria-label={t`Attach files`}
-            title={t`Attach files`}
-            className="flex h-auto items-center rounded-md px-1.5 py-1 text-left text-xs text-light-900 ring-1 ring-light-500 ring-inset hover:bg-light-200 hover:text-light-1000 dark:text-dark-950 dark:ring-dark-600 dark:hover:bg-dark-300"
-          >
-            <HiOutlinePaperClip size={14} />
-          </button>
-        </div>
-        {pendingFiles.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-1">
-            {pendingFiles.map((file, index) => (
-              <span
-                key={`${file.name}-${index}`}
-                className="flex items-center gap-1 rounded-md px-2 py-1 text-xs text-light-900 ring-1 ring-light-500 ring-inset dark:text-dark-950 dark:ring-dark-600"
-              >
-                <HiOutlinePaperClip size={12} />
-                <span className="max-w-[180px] truncate">{file.name}</span>
-                <button
-                  type="button"
-                  onClick={() => removeFile(index)}
-                  aria-label={t`Remove file`}
-                  className="rounded-sm p-0.5 hover:bg-light-300 focus:outline-hidden dark:hover:bg-dark-500"
-                >
-                  <HiXMark size={12} />
-                </button>
-              </span>
-            ))}
           </div>
         )}
       </div>
 
-      <div className="mt-4 flex items-center justify-end space-x-4 border-t border-light-400 px-5 py-4 dark:border-dark-400">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-light-400 px-5 py-4 dark:border-dark-400">
         <Toggle
           label={t`Create another`}
           isChecked={isCreateAnotherEnabled}
-          onChange={handleToggleCreateAnother}
+          onChange={() =>
+            setValue("isCreateAnotherEnabled", !isCreateAnotherEnabled)
+          }
         />
-
-        <div>
+        <div className="ml-auto flex items-center gap-2">
           <Button
             size="sm"
-            type="submit"
-            disabled={title.length === 0 || createCard.isPending}
+            variant="secondary"
+            type="button"
+            onClick={() => submit(true)}
+            disabled={isUnready}
           >
+            {t`Create and open`}
+          </Button>
+          <Button size="sm" type="submit" disabled={isUnready}>
             {t`Create card`}
           </Button>
         </div>
       </div>
+
+      {isOver && <FileDropOverlay />}
     </form>
   );
 }

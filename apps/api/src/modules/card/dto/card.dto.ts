@@ -119,6 +119,18 @@ export const UpdateCardSchema = z.object({
   dueDate: dueDateInput.describe(
     "Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null to clear it.",
   ),
+  completed: z
+    .boolean()
+    .optional()
+    .describe("Mark the card done, or not done. It stays in its list."),
+  coverAttachmentPublicId: z
+    .string()
+    .min(12)
+    .nullable()
+    .optional()
+    .describe(
+      "Public ID of one of the card's image attachments to show as its cover, or null for none.",
+    ),
 });
 
 export class UpdateCardDto extends createZodDto(UpdateCardSchema) {}
@@ -197,6 +209,22 @@ export const CardDetailSchema = z.object({
   cardNumber: z.number().nullable(),
   index: z.number(),
   dueDate: isoDate.nullable(),
+  completedAt: isoDate
+    .nullable()
+    .describe("When the card was marked done. Null if it isn't."),
+  completedBy: z
+    .object({
+      name: z.string().nullable(),
+      agent: z
+        .object({ name: z.string().nullable(), tool: z.enum(agentTools) })
+        .nullable()
+        .describe("The agent that did this for the user, if one did."),
+    })
+    .nullable(),
+  cover: z
+    .object({ attachmentPublicId: z.string(), url: z.string().nullable() })
+    .nullable()
+    .describe("The image attachment shown across the top of the card."),
   createdBy: z.string().nullable(),
   archivedAt: isoDate.nullable(),
   labels: z.array(labelSchema),
@@ -206,6 +234,7 @@ export const CardDetailSchema = z.object({
       contentType: z.string(),
       originalFilename: z.string().nullable(),
       size: z.number().nullable(),
+      createdAt: isoDate,
       url: z.string().nullable(),
       downloadUrl: z.string().nullable(),
     }),
@@ -221,6 +250,26 @@ export const CardDetailSchema = z.object({
           title: z.string(),
           completed: z.boolean(),
           index: z.number(),
+          dueDate: isoDate.nullable(),
+          member: z
+            .object({
+              publicId: z.string(),
+              email: z
+                .string()
+                .optional()
+                .describe("Only returned to members of the card's workspace."),
+              user: z
+                .object({
+                  name: z.string().nullable(),
+                  image: z.string().nullable(),
+                })
+                .nullable(),
+            })
+            .nullable()
+            .describe("The person whose item it is, if it is a person's."),
+          agent: boardAgentSchema
+            .nullable()
+            .describe("The agent whose item it is, if it is an agent's."),
         }),
       ),
     }),
@@ -266,6 +315,11 @@ export const ActivitiesQuerySchema = z.object({
     .optional()
     .default("oldest")
     .describe("Return the oldest or newest activities first."),
+  onlyComments: z
+    .enum(["true", "false"])
+    .transform((value) => value === "true")
+    .optional()
+    .describe('"true" returns the comments and leaves out the rest.'),
 });
 
 export class ActivitiesQueryDto extends createZodDto(ActivitiesQuerySchema) {}
@@ -291,7 +345,11 @@ export const ActivitiesResponseSchema = z.object({
         .nullable(),
       user: activityUserSchema,
       agent: z
-        .object({ name: z.string().nullable(), tool: z.enum(agentTools) })
+        .object({
+          name: z.string().nullable(),
+          tool: z.enum(agentTools),
+          image: z.string().nullable(),
+        })
         .nullable()
         .describe("The agent that did this for the user, if one did."),
       assignedAgent: z
@@ -304,7 +362,7 @@ export const ActivitiesResponseSchema = z.object({
         })
         .nullable()
         .describe(
-          "Set when the member added to or removed from the card was an agent.",
+          "Set when the member added to or removed from the card, or from one of its checklist items, was an agent.",
         ),
       attachment: z
         .object({

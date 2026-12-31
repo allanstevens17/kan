@@ -15,6 +15,8 @@ export interface UpdateCardInput {
   beforeCardPublicId?: string;
   listPublicId?: string;
   dueDate?: Date | null;
+  completed?: boolean;
+  coverAttachmentPublicId?: string | null;
 }
 
 export const updateCardFromInput = async ({

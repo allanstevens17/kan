@@ -30,6 +30,7 @@ import {
 import { colours } from "@kan/shared/constants";
 import {
   convertDueDateFiltersToRanges,
+  generateCoverUrl,
   generateSlug,
   generateUID,
 } from "@kan/shared/utils";
@@ -48,31 +49,51 @@ import {
   toStoredBackground,
 } from "../board-background/background.util.js";
 
-type WithIsoDueDates<B> = B extends { lists: (infer L)[] }
+interface StoredCard {
+  dueDate: Date | null;
+  completedAt: Date | null;
+  coverAttachment: { s3Key: string; deletedAt: Date | null } | null;
+}
+
+type CardForResponse<C> = Omit<C, keyof StoredCard> & {
+  dueDate: string | null;
+  completedAt: string | null;
+  coverUrl: string | null;
+};
+
+type WithCardsForResponse<B> = B extends { lists: (infer L)[] }
   ? Omit<B, "lists"> & {
       lists: (L extends { cards: (infer C)[] }
-        ? Omit<L, "cards"> & {
-            cards: (Omit<C, "dueDate"> & { dueDate: string | null })[];
-          }
+        ? Omit<L, "cards"> & { cards: CardForResponse<C>[] }
         : never)[];
     }
   : never;
 
-const withIsoDueDates = <
-  B extends { lists: { cards: { dueDate: Date | null }[] }[] },
+/** Dates as text, and covers as addresses the browser can open. */
+const withCardsForResponse = async <
+  B extends { lists: { cards: StoredCard[] }[] },
 >(
   board: B,
 ) =>
   ({
     ...board,
-    lists: board.lists.map((list) => ({
-      ...list,
-      cards: list.cards.map((card) => ({
-        ...card,
-        dueDate: card.dueDate?.toISOString() ?? null,
+    lists: await Promise.all(
+      board.lists.map(async (list) => ({
+        ...list,
+        cards: await Promise.all(
+          list.cards.map(async ({ coverAttachment, ...card }) => ({
+            ...card,
+            dueDate: card.dueDate?.toISOString() ?? null,
+            completedAt: card.completedAt?.toISOString() ?? null,
+            coverUrl:
+              coverAttachment && !coverAttachment.deletedAt
+                ? await generateCoverUrl(coverAttachment.s3Key)
+                : null,
+          })),
+        ),
       })),
-    })),
-  }) as unknown as WithIsoDueDates<B>;
+    ),
+  }) as unknown as WithCardsForResponse<B>;
 
 @Injectable()
 export class BoardService {
@@ -205,7 +226,7 @@ export class BoardService {
     );
 
     if (!(await canSeeMemberEmails(db, userId, board.workspaceId)))
-      return withIsoDueDates({
+      return withCardsForResponse({
         ...result,
         background,
         agents,
@@ -216,7 +237,7 @@ export class BoardService {
         },
       });
 
-    return withIsoDueDates({
+    return withCardsForResponse({
       ...result,
       background,
       agents,
@@ -271,7 +292,7 @@ export class BoardService {
         `Board with slug ${input.boardSlug} not found`,
       );
 
-    return withIsoDueDates({
+    return withCardsForResponse({
       ...result,
       background: await toBackgroundResponse(result.background),
     });

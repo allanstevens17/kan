@@ -211,6 +211,16 @@ export interface AgentSetupResponseDtoOutput {
   tool: AgentSetupResponseDtoOutputTool;
 }
 
+export type AssignedCardsResponseDtoOutputResultsItemStepsItem = {
+  publicId: string;
+  title: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+};
+
 export type AssignedCardsResponseDtoOutputResultsItemList = {
   publicId: string;
   name: string;
@@ -239,8 +249,14 @@ export type AssignedCardsResponseDtoOutputResultsItem = {
   dueDate: string | null;
   /** @nullable */
   assignedBy: string | null;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  assignedAt: string;
+  /**
+     * Null when only steps on the card are yours.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  assignedAt: string | null;
+  /** The checklist items on it that are yours and not done. */
+  steps: AssignedCardsResponseDtoOutputResultsItemStepsItem[];
   list: AssignedCardsResponseDtoOutputResultsItemList;
   board: AssignedCardsResponseDtoOutputResultsItemBoard;
   workspace: AssignedCardsResponseDtoOutputResultsItemWorkspace;
@@ -747,6 +763,17 @@ export type BoardDetailDtoOutputListsItemCardsItem = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   dueDate: string | null;
+  /**
+     * When the card was marked done. Null if it isn't.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  completedAt: string | null;
+  /**
+     * The image shown across the top of the card.
+     * @nullable
+     */
+  coverUrl: string | null;
   /** The card's labels, found in the board's labels. */
   labelPublicIds: string[];
   /** The card's members, found in the board's members. */
@@ -1023,6 +1050,17 @@ export type BoardBySlugDtoOutputListsItemCardsItem = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   dueDate: string | null;
+  /**
+     * When the card was marked done. Null if it isn't.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  completedAt: string | null;
+  /**
+     * The image shown across the top of the card.
+     * @nullable
+     */
+  coverUrl: string | null;
   /** The card's labels, found in the board's labels. */
   labelPublicIds: string[];
   attachments: BoardBySlugDtoOutputListsItemCardsItemAttachmentsItem[];
@@ -1266,6 +1304,49 @@ export interface CreateCardDto {
   dueDate?: string | null;
 }
 
+export type CardDetailDtoOutputCompletedByAgentTool = typeof CardDetailDtoOutputCompletedByAgentTool[keyof typeof CardDetailDtoOutputCompletedByAgentTool];
+
+
+export const CardDetailDtoOutputCompletedByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * The agent that did this for the user, if one did.
+ * @nullable
+ */
+export type CardDetailDtoOutputCompletedByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: CardDetailDtoOutputCompletedByAgentTool;
+} | null;
+
+/**
+ * @nullable
+ */
+export type CardDetailDtoOutputCompletedBy = {
+  /** @nullable */
+  name: string | null;
+  /**
+     * The agent that did this for the user, if one did.
+     * @nullable
+     */
+  agent: CardDetailDtoOutputCompletedByAgent;
+} | null;
+
+/**
+ * The image attachment shown across the top of the card.
+ * @nullable
+ */
+export type CardDetailDtoOutputCover = {
+  attachmentPublicId: string;
+  /** @nullable */
+  url: string | null;
+} | null;
+
 export type CardDetailDtoOutputLabelsItem = {
   publicId: string;
   name: string;
@@ -1280,17 +1361,105 @@ export type CardDetailDtoOutputAttachmentsItem = {
   originalFilename: string | null;
   /** @nullable */
   size: number | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
   /** @nullable */
   url: string | null;
   /** @nullable */
   downloadUrl: string | null;
 };
 
+/**
+ * @nullable
+ */
+export type CardDetailDtoOutputChecklistsItemItemsItemMemberUser = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+/**
+ * The person whose item it is, if it is a person's.
+ * @nullable
+ */
+export type CardDetailDtoOutputChecklistsItemItemsItemMember = {
+  publicId: string;
+  /** Only returned to members of the card's workspace. */
+  email?: string;
+  /** @nullable */
+  user: CardDetailDtoOutputChecklistsItemItemsItemMemberUser;
+} | null;
+
+export type CardDetailDtoOutputChecklistsItemItemsItemAgentToolsItem = typeof CardDetailDtoOutputChecklistsItemItemsItemAgentToolsItem[keyof typeof CardDetailDtoOutputChecklistsItemItemsItemAgentToolsItem];
+
+
+export const CardDetailDtoOutputChecklistsItemItemsItemAgentToolsItem = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * "gone" was removed, or can no longer open this board.
+ */
+export type CardDetailDtoOutputChecklistsItemItemsItemAgentStatus = typeof CardDetailDtoOutputChecklistsItemItemsItemAgentStatus[keyof typeof CardDetailDtoOutputChecklistsItemItemsItemAgentStatus];
+
+
+export const CardDetailDtoOutputChecklistsItemItemsItemAgentStatus = {
+  active: 'active',
+  paused: 'paused',
+  gone: 'gone',
+} as const;
+
+/**
+ * The agent whose item it is, if it is an agent's.
+ * @nullable
+ */
+export type CardDetailDtoOutputChecklistsItemItemsItemAgent = {
+  publicId: string;
+  /** @nullable */
+  name: string | null;
+  /** What it goes by when it has no name. */
+  tools: CardDetailDtoOutputChecklistsItemItemsItemAgentToolsItem[];
+  /** @nullable */
+  image: string | null;
+  /**
+     * Whose agent it is.
+     * @nullable
+     */
+  ownerName: string | null;
+  /** Whether it is yours. */
+  isOwn: boolean;
+  /** "gone" was removed, or can no longer open this board. */
+  status: CardDetailDtoOutputChecklistsItemItemsItemAgentStatus;
+  /** Whether you may assign cards to it. */
+  canAssign: boolean;
+  /** Whether it has a card on this board. */
+  isAssigned: boolean;
+} | null;
+
 export type CardDetailDtoOutputChecklistsItemItemsItem = {
   publicId: string;
   title: string;
   completed: boolean;
   index: number;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  /**
+     * The person whose item it is, if it is a person's.
+     * @nullable
+     */
+  member: CardDetailDtoOutputChecklistsItemItemsItemMember;
+  /**
+     * The agent whose item it is, if it is an agent's.
+     * @nullable
+     */
+  agent: CardDetailDtoOutputChecklistsItemItemsItemAgent;
 };
 
 export type CardDetailDtoOutputChecklistsItem = {
@@ -1420,6 +1589,19 @@ export interface CardDetailDtoOutput {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   dueDate: string | null;
+  /**
+     * When the card was marked done. Null if it isn't.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  completedAt: string | null;
+  /** @nullable */
+  completedBy: CardDetailDtoOutputCompletedBy;
+  /**
+     * The image attachment shown across the top of the card.
+     * @nullable
+     */
+  cover: CardDetailDtoOutputCover;
   /** @nullable */
   createdBy: string | null;
   /**
@@ -1468,6 +1650,14 @@ export interface UpdateCardDto {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   dueDate?: string | null;
+  /** Mark the card done, or not done. It stays in its list. */
+  completed?: boolean;
+  /**
+     * Public ID of one of the card's image attachments to show as its cover, or null for none.
+     * @minLength 12
+     * @nullable
+     */
+  coverAttachmentPublicId?: string | null;
 }
 
 export interface DuplicateCardDto {
@@ -1632,6 +1822,8 @@ export type ActivitiesResponseDtoOutputResultsItemAgent = {
   /** @nullable */
   name: string | null;
   tool: ActivitiesResponseDtoOutputResultsItemAgentTool;
+  /** @nullable */
+  image: string | null;
 } | null;
 
 export type ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem = typeof ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem[keyof typeof ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem];
@@ -1645,7 +1837,7 @@ export const ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem = {
 } as const;
 
 /**
- * Set when the member added to or removed from the card was an agent.
+ * Set when the member added to or removed from the card, or from one of its checklist items, was an agent.
  * @nullable
  */
 export type ActivitiesResponseDtoOutputResultsItemAssignedAgent = {
@@ -1713,7 +1905,7 @@ export type ActivitiesResponseDtoOutputResultsItem = {
      */
   agent: ActivitiesResponseDtoOutputResultsItemAgent;
   /**
-     * Set when the member added to or removed from the card was an agent.
+     * Set when the member added to or removed from the card, or from one of its checklist items, was an agent.
      * @nullable
      */
   assignedAgent: ActivitiesResponseDtoOutputResultsItemAssignedAgent;
@@ -1737,6 +1929,21 @@ export type ChecklistDetailResponseDtoOutputItemsItem = {
   publicId: string;
   title: string;
   completed: boolean;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  /**
+     * The workspace member whose item it is, if it is a person's.
+     * @nullable
+     */
+  memberPublicId: string | null;
+  /**
+     * The agent whose item it is, if it is an agent's.
+     * @nullable
+     */
+  agentPublicId: string | null;
   /** Zero-based position in the checklist. */
   index: number;
 };
@@ -1764,12 +1971,45 @@ export interface CreateChecklistItemDto {
      * @maxLength 500
      */
   title: string;
+  /**
+     * Public ID of the workspace member (not user ID) whose item it is, or null for nobody's. Replaces an agent.
+     * @minLength 12
+     * @nullable
+     */
+  memberPublicId?: string | null;
+  /**
+     * Public ID of the agent whose item it is, from the board's agents, or null for nobody's. Replaces a member.
+     * @minLength 12
+     * @nullable
+     */
+  agentPublicId?: string | null;
+  /**
+     * Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null for none.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate?: string | null;
 }
 
 export interface ChecklistItemResponseDtoOutput {
   publicId: string;
   title: string;
   completed: boolean;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  /**
+     * The workspace member whose item it is, if it is a person's.
+     * @nullable
+     */
+  memberPublicId: string | null;
+  /**
+     * The agent whose item it is, if it is an agent's.
+     * @nullable
+     */
+  agentPublicId: string | null;
 }
 
 export interface UpdateChecklistItemDto {
@@ -1797,6 +2037,24 @@ export interface UpdateChecklistItemDto {
      * @minLength 12
      */
   beforeItemPublicId?: string;
+  /**
+     * Public ID of the workspace member (not user ID) whose item it is, or null for nobody's. Replaces an agent.
+     * @minLength 12
+     * @nullable
+     */
+  memberPublicId?: string | null;
+  /**
+     * Public ID of the agent whose item it is, from the board's agents, or null for nobody's. Replaces a member.
+     * @minLength 12
+     * @nullable
+     */
+  agentPublicId?: string | null;
+  /**
+     * Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null for none.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate?: string | null;
 }
 
 export interface CreateChecklistDto {
@@ -2911,6 +3169,8 @@ export type GetCardActivitiesParams = {
   cursor?: string;
   /** Return the oldest or newest activities first. */
   order?: GetCardActivitiesOrder;
+  /** "true" returns the comments and leaves out the rest. */
+  onlyComments?: GetCardActivitiesOnlyComments;
 };
 
 export type GetCardActivitiesOrder = typeof GetCardActivitiesOrder[keyof typeof GetCardActivitiesOrder];
@@ -2919,6 +3179,14 @@ export type GetCardActivitiesOrder = typeof GetCardActivitiesOrder[keyof typeof 
 export const GetCardActivitiesOrder = {
   oldest: 'oldest',
   newest: 'newest',
+} as const;
+
+export type GetCardActivitiesOnlyComments = typeof GetCardActivitiesOnlyComments[keyof typeof GetCardActivitiesOnlyComments];
+
+
+export const GetCardActivitiesOnlyComments = {
+  true: 'true',
+  false: 'false',
 } as const;
 
 export type GetIntegrationAuthorizationUrlParams = {

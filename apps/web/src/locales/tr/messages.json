@@ -17,7 +17,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        164
+        184
       ]
     ],
     "translation": " (düzenlendi)"
@@ -103,7 +103,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        389
+        76
       ]
     ],
     "translation": "{0} | {1}"
@@ -135,7 +135,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        476
+        489
       ]
     ],
     "translation": "Son tarihi gelen {0} kart"
@@ -186,7 +186,8 @@
         596
       ]
     ],
-    "translation": "{0} etiket"
+    "translation": "{0} etiket",
+    "obsolete": true
   },
   "9x4DAL": {
     "message": "{0} not found",
@@ -199,7 +200,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        898
+        964
       ]
     ],
     "translation": "{0} bulunamadı"
@@ -345,7 +346,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        411
+        424
       ]
     ],
     "translation": "+ {overflowCount} tane daha"
@@ -485,7 +486,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        568
+        590
       ]
     ],
     "translation": "14 günlük ücretsiz deneme · istediğiniz zaman iptal edin"
@@ -716,12 +717,16 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/index.tsx",
-        573
+        "src/views/card/CardDetail.tsx",
+        437
+      ],
+      [
+        "src/views/card/CardDetail.tsx",
+        723
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        223
+        239
       ]
     ],
     "translation": "Etkinlik"
@@ -785,7 +790,20 @@
         95
       ]
     ],
-    "translation": "Ajan ekle"
+    "translation": "Ajan ekle",
+    "obsolete": true
+  },
+  "RsBnST": {
+    "message": "Add an item",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/Checklists.tsx",
+        257
+      ]
+    ],
+    "translation": "Öğe ekle"
   },
   "qtE5nt": {
     "message": "Add an item...",
@@ -794,7 +812,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
-        158
+        161
       ]
     ],
     "translation": "Öğe ekle..."
@@ -818,7 +836,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        507
+        520
       ],
       [
         "src/views/board/components/List.tsx",
@@ -853,12 +871,12 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/AttachmentUpload.tsx",
-        116
+        "src/views/card/CardDetail.tsx",
+        664
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        129
+        125
       ]
     ],
     "translation": "Kontrol listesi ekle"
@@ -873,7 +891,8 @@
         202
       ]
     ],
-    "translation": "Kontrol listesi öğesi ekle"
+    "translation": "Kontrol listesi öğesi ekle",
+    "obsolete": true
   },
   "Uc1bn2": {
     "message": "Add comment...",
@@ -882,11 +901,11 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        196
+        222
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
-        94
+        117
       ]
     ],
     "translation": "Yorum ekle..."
@@ -907,6 +926,18 @@
     ],
     "translation": "Yorum ekle... (komutları açmak için '/' veya bahsetmek için '@' yazın)",
     "obsolete": true
+  },
+  "wPCO7a": {
+    "message": "Add cover image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/Dropdown.tsx",
+        136
+      ]
+    ],
+    "translation": "Kapak resmi ekle"
   },
   "tsqtLt": {
     "message": "Add description...",
@@ -940,7 +971,7 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        179
+        298
       ]
     ],
     "translation": "Ayrıntı ekle..."
@@ -959,7 +990,8 @@
         135
       ]
     ],
-    "translation": "Etiket ekle"
+    "translation": "Etiket ekle",
+    "obsolete": true
   },
   "PCIlOO": {
     "message": "Add member",
@@ -973,10 +1005,6 @@
       [
         "src/views/board/members/index.tsx",
         245
-      ],
-      [
-        "src/views/card/components/MemberSelector.tsx",
-        140
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
@@ -1023,7 +1051,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        102
+        105
       ]
     ],
     "translation": "{0} etiket ekledi: <0>{labelList}</0>"
@@ -1047,7 +1075,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        132
+        135
       ]
     ],
     "translation": "bir kontrol listesi ekledi"
@@ -1059,7 +1087,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        135
+        138
       ]
     ],
     "translation": "bir kontrol listesi öğesi ekledi"
@@ -1071,7 +1099,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        128
+        131
       ]
     ],
     "translation": "karta bir etiket ekledi"
@@ -1083,7 +1111,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        130
+        133
       ]
     ],
     "translation": "karta bir üye ekledi"
@@ -1095,7 +1123,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        140
+        143
       ]
     ],
     "translation": "bir ek ekledi"
@@ -1111,7 +1139,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        280
+        339
       ]
     ],
     "translation": "<0>{0}</0> ekini ekledi"
@@ -1127,7 +1155,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        210
+        221
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesini ekledi"
@@ -1143,7 +1171,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        234
+        245
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesi öğesini ekledi"
@@ -1159,7 +1187,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        194
+        205
       ]
     ],
     "translation": "<0>{0}</0> etiketini ekledi"
@@ -1322,23 +1350,11 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        302
+        317
       ],
       [
         "src/views/board/components/Filters.tsx",
         191
-      ],
-      [
-        "src/views/board/components/NewCardForm.tsx",
-        536
-      ],
-      [
-        "src/views/card/components/AgentSelector.tsx",
-        74
-      ],
-      [
-        "src/views/card/index.tsx",
-        173
       ]
     ],
     "translation": "Ajanlar"
@@ -1382,6 +1398,18 @@
       ]
     ],
     "translation": "MCP üzerinden yapay zeka ajanları"
+  },
+  "ch3HHR": {
+    "message": "All activity",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/CardDetail.tsx",
+        443
+      ]
+    ],
+    "translation": "Tüm etkinlik"
   },
   "me3LEG": {
     "message": "All boards",
@@ -1706,11 +1734,11 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        463
+        478
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        164
+        182
       ]
     ],
     "translation": "Kartı arşivle"
@@ -1782,7 +1810,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        145
+        148
       ]
     ],
     "translation": "kartı arşivledi"
@@ -1939,6 +1967,18 @@
     ],
     "translation": "Ajanınıza sorun…"
   },
+  "y6kg_Z": {
+    "message": "Assign item",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        232
+      ]
+    ],
+    "translation": "Öğeyi ata"
+  },
   "PyYD_v": {
     "message": "assigned <0>{0}</0> to the card",
     "placeholders": {
@@ -1950,16 +1990,75 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        174
+        185
       ]
     ],
     "translation": "<0>{0}</0> adlı üyeyi karta atadı"
+  },
+  "B8YQwA": {
+    "message": "assigned a checklist item",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        153
+      ]
+    ],
+    "translation": "bir kontrol listesi öğesi atadı"
+  },
+  "Iqy6Om": {
+    "message": "assigned checklist item <0>{0}</0> to <1>{1}</1>",
+    "placeholders": {
+      "0": [
+        "truncate(toTitle)"
+      ],
+      "1": [
+        "truncate(displayName)"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        295
+      ]
+    ],
+    "translation": "<0>{0}</0> kontrol listesi öğesini <1>{1}</1> adlı kişiye atadı"
+  },
+  "0jqKCx": {
+    "message": "Assigned to {ownerName}",
+    "placeholders": {
+      "ownerName": [
+        "ownerName"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        232
+      ]
+    ],
+    "translation": "Atanan: {ownerName}"
   },
   "JUce1S": {
     "message": "Assignees",
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        441
+      ],
+      [
+        "src/views/card/components/CardProperties.tsx",
+        72
+      ],
+      [
+        "src/views/card/components/fields.tsx",
+        120
+      ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
         254
@@ -1973,15 +2072,23 @@
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/NewCardForm.tsx",
-        659
-      ],
-      [
-        "src/views/board/components/NewCardForm.tsx",
-        660
+        "src/views/card/CardDetail.tsx",
+        690
       ]
     ],
     "translation": "Dosya ekle"
+  },
+  "GBxzGB": {
+    "message": "Attach files, or drop them here",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        544
+      ]
+    ],
+    "translation": "Dosya ekleyin veya buraya bırakın"
   },
   "iVIGZb": {
     "message": "Attachment uploaded",
@@ -1993,7 +2100,20 @@
         38
       ]
     ],
-    "translation": "Ek yüklendi"
+    "translation": "Ek yüklendi",
+    "obsolete": true
+  },
+  "w_Sphq": {
+    "message": "Attachments",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/CardDetail.tsx",
+        689
+      ]
+    ],
+    "translation": "Ekler"
   },
   "1rWxEw": {
     "message": "Awaiting Customer",
@@ -2227,7 +2347,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        849
+        912
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2235,7 +2355,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        389
+        76
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2331,7 +2451,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        888
+        954
       ]
     ],
     "translation": "Pano adı"
@@ -2555,6 +2675,18 @@
       ]
     ],
     "translation": "Panolar, listeler, kartlar ve yorumlar, kalıcı olarak."
+  },
+  "uMhwNP": {
+    "message": "Bottom of list",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        434
+      ]
+    ],
+    "translation": "Listenin sonu"
   },
   "ZDo4HN": {
     "message": "Brainstorming",
@@ -3128,7 +3260,7 @@
       ],
       [
         "src/views/card/components/Comment.tsx",
-        206
+        232
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -3192,7 +3324,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        569
+        591
       ]
     ],
     "translation": ""
@@ -3219,8 +3351,16 @@
         230
       ],
       [
+        "src/views/card/CardDetail.tsx",
+        519
+      ],
+      [
+        "src/views/card/CardPanel.tsx",
+        97
+      ],
+      [
         "src/views/card/index.tsx",
-        389
+        76
       ]
     ],
     "translation": "Kart"
@@ -3244,11 +3384,11 @@
     "origin": [
       [
         "src/views/board/useCardQuickActions.ts",
-        159
+        171
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        51
+        75
       ]
     ],
     "translation": "Kart çoğaltıldı"
@@ -3260,11 +3400,11 @@
     "origin": [
       [
         "src/views/board/useCardQuickActions.ts",
-        160
+        172
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        53
+        77
       ]
     ],
     "translation": "Kart başarıyla çoğaltıldı."
@@ -3288,7 +3428,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        994
+        1060
       ]
     ],
     "translation": "Kart taşındı"
@@ -3299,12 +3439,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/index.tsx",
-        452
-      ],
-      [
-        "src/views/card/index.tsx",
-        514
+        "src/views/card/CardDetail.tsx",
+        597
       ]
     ],
     "translation": "Kart bulunamadı"
@@ -3324,7 +3460,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        192
+        210
       ]
     ],
     "translation": "Kart seçenekleri"
@@ -3336,7 +3472,15 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        424
+        384
+      ],
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        385
+      ],
+      [
+        "src/views/card/CardDetail.tsx",
+        154
       ]
     ],
     "translation": "Kart başlığı"
@@ -3360,15 +3504,15 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        415
+        430
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        80
+        30
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        42
+        44
       ]
     ],
     "translation": "Kart URL'si kopyalandı"
@@ -3416,6 +3560,18 @@
       ]
     ],
     "translation": "Arka planı değiştir"
+  },
+  "9zPPmU": {
+    "message": "Change cover image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/Dropdown.tsx",
+        136
+      ]
+    ],
+    "translation": "Kapak resmini değiştir"
   },
   "VhMDMg": {
     "message": "Change Password",
@@ -3488,11 +3644,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        305
+        364
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        319
+        378
       ]
     ],
     "translation": "son tarihi <0>{formattedDate}</0> olarak değiştirdi"
@@ -3574,7 +3730,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        134
+        128
       ]
     ],
     "translation": "Kontrol listesi adı"
@@ -3584,6 +3740,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/card/CardDetail.tsx",
+        663
+      ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
         188
@@ -3730,15 +3890,19 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        435
+        396
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
         268
       ],
       [
-        "src/views/card/index.tsx",
-        443
+        "src/views/card/CardDetail.tsx",
+        569
+      ],
+      [
+        "src/views/card/CardDetail.tsx",
+        570
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -3746,7 +3910,7 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        135
+        140
       ],
       [
         "src/views/settings/components/AgentForm.tsx",
@@ -3843,7 +4007,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        172
+        191
       ]
     ],
     "translation": "Yorum seçenekleri"
@@ -3856,6 +4020,10 @@
       [
         "src/utils/permission-category-label.ts",
         18
+      ],
+      [
+        "src/views/card/CardDetail.tsx",
+        442
       ],
       [
         "src/views/home/components/Features.tsx",
@@ -3899,7 +4067,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        137
+        140
       ]
     ],
     "translation": "bir kontrol listesi öğesini tamamladı"
@@ -3915,7 +4083,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        251
+        262
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesi öğesini tamamladı"
@@ -4248,11 +4416,15 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        422
+        437
       ],
       [
-        "src/views/card/components/Dropdown.tsx",
-        113
+        "src/views/card/CardDetail.tsx",
+        530
+      ],
+      [
+        "src/views/card/CardDetail.tsx",
+        531
       ]
     ],
     "translation": "Kart bağlantısını kopyala"
@@ -4340,11 +4512,11 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        439
+        454
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        120
+        116
       ]
     ],
     "translation": "Destek talebi kimliğini kopyala"
@@ -4405,6 +4577,18 @@
     ],
     "translation": "Kaydedilemedi"
   },
+  "IF7RiR": {
+    "message": "Cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        445
+      ]
+    ],
+    "translation": "Kapak"
+  },
   "b9XOHo": {
     "message": "Create {0}",
     "placeholders": {
@@ -4433,6 +4617,18 @@
     ],
     "translation": "Ajan oluştur"
   },
+  "WbhqPD": {
+    "message": "Create and open",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        566
+      ]
+    ],
+    "translation": "Oluştur ve aç"
+  },
   "vgdzLf": {
     "message": "Create another",
     "placeholders": {},
@@ -4444,7 +4640,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        691
+        552
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -4472,7 +4668,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        702
+        569
       ]
     ],
     "translation": "Kart oluştur"
@@ -4484,7 +4680,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        151
+        145
       ]
     ],
     "translation": "Kontrol listesi oluştur"
@@ -4584,15 +4780,11 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        270
+        285
       ],
       [
-        "src/views/board/components/NewCardForm.tsx",
-        558
-      ],
-      [
-        "src/views/card/components/LabelSelector.tsx",
-        114
+        "src/views/card/components/fields.tsx",
+        212
       ]
     ],
     "translation": "Yeni etiket oluştur"
@@ -4604,11 +4796,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        163
+        173
       ],
       [
         "src/views/board/index.tsx",
-        1074
+        1140
       ]
     ],
     "translation": "Yeni liste oluştur"
@@ -4672,7 +4864,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        124
+        127
       ]
     ],
     "translation": "kartı oluşturdu"
@@ -4727,8 +4919,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/ListSelector.tsx",
-        90
+        "src/views/card/components/fields.tsx",
+        75
       ]
     ],
     "translation": "Geçerli liste"
@@ -4938,6 +5130,10 @@
         51
       ],
       [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        501
+      ],
+      [
         "src/views/card/components/DeleteCardConfirmation.tsx",
         99
       ],
@@ -5007,11 +5203,11 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        472
+        487
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        177
+        195
       ]
     ],
     "translation": "Kartı sil"
@@ -5023,7 +5219,11 @@
     "origin": [
       [
         "src/views/card/components/Checklists.tsx",
-        193
+        185
+      ],
+      [
+        "src/views/card/components/Checklists.tsx",
+        186
       ]
     ],
     "translation": "Kontrol listesini sil"
@@ -5035,10 +5235,22 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        125
+        133
       ]
     ],
     "translation": "Yorumu sil"
+  },
+  "ZatbPe": {
+    "message": "Delete item",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        350
+      ]
+    ],
+    "translation": "Öğeyi sil"
   },
   "lYT7pQ": {
     "message": "Delete list",
@@ -5103,7 +5315,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        134
+        137
       ]
     ],
     "translation": "bir kontrol listesini sildi"
@@ -5115,7 +5327,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        139
+        142
       ]
     ],
     "translation": "bir kontrol listesi öğesini sildi"
@@ -5131,7 +5343,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        226
+        237
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesini sildi"
@@ -5147,7 +5359,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        269
+        280
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesi öğesini sildi"
@@ -5163,6 +5375,22 @@
       ]
     ],
     "translation": "silme"
+  },
+  "Nu4oKW": {
+    "message": "Description",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        484
+      ],
+      [
+        "src/views/card/CardDetail.tsx",
+        649
+      ]
+    ],
+    "translation": "Açıklama"
   },
   "f8fH8W": {
     "message": "Design",
@@ -5431,6 +5659,10 @@
     "comments": [],
     "origin": [
       [
+        "src/components/DoneCheck.tsx",
+        42
+      ],
+      [
         "src/views/boards/components/TemplateBoards.tsx",
         17
       ],
@@ -5455,11 +5687,78 @@
         68
       ],
       [
+        "src/views/card/components/fields.tsx",
+        150
+      ],
+      [
         "src/views/settings/components/AgentSetupMessage.tsx",
         42
       ]
     ],
     "translation": "Bitti"
+  },
+  "8gtNyw": {
+    "message": "Done {doneOn}",
+    "placeholders": {
+      "doneOn": [
+        "doneOn"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/CardDetail.tsx",
+        418
+      ]
+    ],
+    "translation": "Tamamlandı: {doneOn}"
+  },
+  "pvfbHq": {
+    "message": "Done {doneOn} by {doneBy}",
+    "placeholders": {
+      "doneOn": [
+        "doneOn"
+      ],
+      "doneBy": [
+        "doneBy"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/CardDetail.tsx",
+        417
+      ]
+    ],
+    "translation": "Tamamlandı: {doneOn}, {doneBy}"
+  },
+  "mzI_c-": {
+    "message": "Download",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        486
+      ]
+    ],
+    "translation": "İndir"
+  },
+  "wWYCUL": {
+    "message": "Download {name}",
+    "placeholders": {
+      "name": [
+        "name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        453
+      ]
+    ],
+    "translation": "İndir: {name}"
   },
   "R3FsF4": {
     "message": "Download failed",
@@ -5468,10 +5767,22 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        144
+        168
       ]
     ],
     "translation": "İndirme başarısız oldu"
+  },
+  "SLORB4": {
+    "message": "Drop files to attach them",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/FileDropOverlay.tsx",
+        9
+      ]
+    ],
+    "translation": "Eklemek için dosyaları bırakın"
   },
   "XicmhT": {
     "message": "Due date",
@@ -5480,7 +5791,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        323
+        338
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -5488,11 +5799,19 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        613
+        458
       ],
       [
-        "src/views/card/index.tsx",
-        182
+        "src/views/card/components/CardProperties.tsx",
+        85
+      ],
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        325
+      ],
+      [
+        "src/views/card/components/fields.tsx",
+        163
       ]
     ],
     "translation": "Son tarih"
@@ -5565,11 +5884,11 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        454
+        469
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        140
+        158
       ]
     ],
     "translation": "Kartı çoğalt"
@@ -5723,7 +6042,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        116
+        124
       ]
     ],
     "translation": "Yorumu düzenle"
@@ -6508,7 +6827,8 @@
         45
       ]
     ],
-    "translation": "Ek yüklenemedi. Lütfen tekrar deneyin."
+    "translation": "Ek yüklenemedi. Lütfen tekrar deneyin.",
+    "obsolete": true
   },
   "_lDBHm": {
     "message": "FAQ",
@@ -6617,6 +6937,18 @@
       ]
     ],
     "translation": "Geri bildirim gönderildi"
+  },
+  "J2eKUI": {
+    "message": "File",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        436
+      ]
+    ],
+    "translation": "Dosya"
   },
   "F6m23G": {
     "message": "File uploads",
@@ -6964,7 +7296,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1056
+        1122
       ]
     ],
     "translation": "Yeni bir liste oluşturarak başlayın"
@@ -7344,6 +7676,18 @@
     ],
     "translation": "Gizle"
   },
+  "_iIdzV": {
+    "message": "Hide done",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/Checklists.tsx",
+        179
+      ]
+    ],
+    "translation": "Tamamlananları gizle"
+  },
   "CB_NpV": {
     "message": "High Priority",
     "placeholders": {},
@@ -7534,11 +7878,11 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        431
+        446
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        97
+        98
       ]
     ],
     "translation": "Kimlik kopyalandı"
@@ -7883,8 +8227,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/MemberSelector.tsx",
-        116
+        "src/views/card/components/fields.tsx",
+        119
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
@@ -8297,7 +8641,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        244
+        259
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -8305,7 +8649,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        562
+        464
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -8316,12 +8660,12 @@
         330
       ],
       [
-        "src/views/card/components/LabelSelector.tsx",
-        115
+        "src/views/card/components/CardProperties.tsx",
+        93
       ],
       [
-        "src/views/card/index.tsx",
-        152
+        "src/views/card/components/fields.tsx",
+        213
       ]
     ],
     "translation": "Etiketler"
@@ -8604,15 +8948,15 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        414
+        429
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        78
+        28
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        40
+        42
       ],
       [
         "src/views/public/board/index.tsx",
@@ -8722,8 +9066,12 @@
         234
       ],
       [
-        "src/views/card/index.tsx",
-        143
+        "src/views/board/components/NewCardForm.tsx",
+        405
+      ],
+      [
+        "src/views/card/components/CardProperties.tsx",
+        58
       ]
     ],
     "translation": "Liste"
@@ -8832,7 +9180,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        668
+        769
       ]
     ],
     "translation": "Daha fazla etkinlik yükle"
@@ -8856,7 +9204,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        668
+        769
       ]
     ],
     "translation": "Yükleniyor..."
@@ -9024,6 +9372,46 @@
     ],
     "translation": "kişileri yönetme"
   },
+  "RcvbJN": {
+    "message": "Mark done",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DoneCheck.tsx",
+        55
+      ],
+      [
+        "src/components/DoneCheck.tsx",
+        56
+      ],
+      [
+        "src/views/board/components/CardContextMenu.tsx",
+        254
+      ]
+    ],
+    "translation": "Tamamlandı olarak işaretle"
+  },
+  "oGubwd": {
+    "message": "Mark not done",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DoneCheck.tsx",
+        55
+      ],
+      [
+        "src/components/DoneCheck.tsx",
+        56
+      ],
+      [
+        "src/views/board/components/CardContextMenu.tsx",
+        254
+      ]
+    ],
+    "translation": "Tamamlanmadı olarak işaretle"
+  },
   "IDvohQ": {
     "message": "marked a checklist item as incomplete",
     "placeholders": {},
@@ -9031,7 +9419,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        138
+        141
       ]
     ],
     "translation": "bir kontrol listesi öğesini tamamlanmadı olarak işaretledi"
@@ -9047,10 +9435,34 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        260
+        271
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesi öğesini tamamlanmadı olarak işaretledi"
+  },
+  "rLHTCg": {
+    "message": "marked the card done",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        149
+      ]
+    ],
+    "translation": "kartı tamamlandı olarak işaretledi"
+  },
+  "Sc4dSF": {
+    "message": "marked the card not done",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        150
+      ]
+    ],
+    "translation": "kartı tamamlanmadı olarak işaretledi"
   },
   "vo2a-a": {
     "message": "Marketing",
@@ -9147,11 +9559,11 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        55
+        58
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        88
+        91
       ],
       [
         "src/views/members/index.tsx",
@@ -9203,23 +9615,11 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        277
+        292
       ],
       [
         "src/views/board/components/Filters.tsx",
         180
-      ],
-      [
-        "src/views/board/components/NewCardForm.tsx",
-        491
-      ],
-      [
-        "src/views/card/components/MemberSelector.tsx",
-        117
-      ],
-      [
-        "src/views/card/index.tsx",
-        162
       ],
       [
         "src/views/members/index.tsx",
@@ -9343,7 +9743,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        371
+        386
       ]
     ],
     "translation": "Şuraya taşı"
@@ -9412,7 +9812,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        162
+        173
       ]
     ],
     "translation": "kartı <0>{0}</0> listesinden <1>{1}</1> listesine taşıdı"
@@ -9424,7 +9824,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        127
+        130
       ]
     ],
     "translation": "kartı başka bir listeye taşıdı"
@@ -9512,7 +9912,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        558
+        580
       ]
     ],
     "translation": "Son tarihi yaklaşan işleri asla gözden kaçırmayın"
@@ -9612,7 +10012,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        419
+        375
       ]
     ],
     "translation": "Yeni kart"
@@ -9624,7 +10024,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        118
+        112
       ]
     ],
     "translation": "Yeni kontrol listesi"
@@ -9676,7 +10076,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        958
+        1024
       ]
     ],
     "translation": "Yeni liste"
@@ -9796,7 +10196,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        327
+        338
       ]
     ],
     "translation": "Gelecek ay"
@@ -9819,8 +10219,12 @@
     "comments": [],
     "origin": [
       [
+        "src/components/DateMenu.tsx",
+        44
+      ],
+      [
         "src/views/board/components/CardContextMenu.tsx",
-        195
+        196
       ]
     ],
     "translation": "Gelecek hafta"
@@ -9889,6 +10293,18 @@
     ],
     "translation": "Arşivlenmiş kart yok"
   },
+  "3bvkPk": {
+    "message": "No assignee",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/fields.tsx",
+        107
+      ]
+    ],
+    "translation": "Atanan yok"
+  },
   "Eg99Sc": {
     "message": "No authentication methods are currently available",
     "placeholders": {},
@@ -9932,7 +10348,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        513
+        526
       ]
     ],
     "translation": "Son tarihi gelen kart yok"
@@ -9961,6 +10377,18 @@
     ],
     "translation": "",
     "obsolete": true
+  },
+  "Mm72la": {
+    "message": "No comments yet",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        750
+      ]
+    ],
+    "translation": "Henüz yorum yok"
   },
   "OpNhRn": {
     "message": "No credit card required",
@@ -9994,10 +10422,22 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        145
+        169
       ]
     ],
     "translation": "Bu ek için indirme URL'si mevcut değil."
+  },
+  "VXh9CK": {
+    "message": "No due date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/fields.tsx",
+        154
+      ]
+    ],
+    "translation": "Son tarih yok"
   },
   "dejGov": {
     "message": "No items",
@@ -10023,6 +10463,18 @@
     ],
     "translation": "Kayıtlı klavye kısayolu yok."
   },
+  "GKu3m4": {
+    "message": "No labels",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/fields.tsx",
+        199
+      ]
+    ],
+    "translation": "Etiket yok"
+  },
   "hXMFoN": {
     "message": "No lists",
     "placeholders": {},
@@ -10030,7 +10482,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1052
+        1118
       ]
     ],
     "translation": "Liste yok"
@@ -10042,7 +10494,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1057
+        1123
       ]
     ],
     "translation": "Henüz hiç liste oluşturulmadı"
@@ -10347,6 +10799,30 @@
     ],
     "translation": "Çalışma alanını yalnızca sahibi silebilir."
   },
+  "rDvLRM": {
+    "message": "Open as a full page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/CardDetail.tsx",
+        484
+      ]
+    ],
+    "translation": "Tam sayfa olarak aç"
+  },
+  "JdsEib": {
+    "message": "Open beside board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/CardDetail.tsx",
+        484
+      ]
+    ],
+    "translation": "Panonun yanında aç"
+  },
   "69b7aE": {
     "message": "Open command menu",
     "placeholders": {},
@@ -10366,7 +10842,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        236
+        237
       ]
     ],
     "translation": "Yeni sekmede aç"
@@ -10431,6 +10907,22 @@
     ],
     "translation": "Açık Kaynak Dostları",
     "obsolete": true
+  },
+  "jgjMgx": {
+    "message": "Options for {name}",
+    "placeholders": {
+      "name": [
+        "name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        483
+      ]
+    ],
+    "translation": "Seçenekler: {name}"
   },
   "BzEFor": {
     "message": "or",
@@ -10802,11 +11294,11 @@
       ],
       [
         "src/views/card/components/Comment.tsx",
-        153
+        173
       ],
       [
         "src/views/card/components/memberOptions.tsx",
-        56
+        66
       ],
       [
         "src/views/members/index.tsx",
@@ -11046,7 +11538,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        350
+        365
       ]
     ],
     "translation": "Bir tarih seçin..."
@@ -11266,7 +11758,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        206
+        229
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -11286,11 +11778,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        320
+        335
       ],
       [
         "src/views/board/index.tsx",
-        385
+        400
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -11318,23 +11810,19 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        494
-      ],
-      [
-        "src/views/card/components/AgentSelector.tsx",
-        53
+        570
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        77
+        101
       ],
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        80
+        118
       ],
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        110
+        148
       ],
       [
         "src/views/card/components/ChecklistNameInput.tsx",
@@ -11342,11 +11830,11 @@
       ],
       [
         "src/views/card/components/Checklists.tsx",
-        97
+        94
       ],
       [
         "src/views/card/components/Comment.tsx",
-        95
+        103
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -11361,40 +11849,20 @@
         30
       ],
       [
-        "src/views/card/components/DueDateSelector.tsx",
-        79
-      ],
-      [
-        "src/views/card/components/LabelSelector.tsx",
-        81
-      ],
-      [
-        "src/views/card/components/ListSelector.tsx",
-        60
-      ],
-      [
-        "src/views/card/components/MemberSelector.tsx",
-        83
-      ],
-      [
         "src/views/card/components/NewChecklistForm.tsx",
-        85
+        80
       ],
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
-        108
+        111
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
-        46
+        56
       ],
       [
-        "src/views/card/index.tsx",
-        273
-      ],
-      [
-        "src/views/card/index.tsx",
-        287
+        "src/views/card/useCardFields.ts",
+        51
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -11498,23 +11966,23 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        184
+        185
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        60
+        36
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        87
+        84
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        106
+        107
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        49
+        51
       ],
       [
         "src/views/public/board/index.tsx",
@@ -11559,7 +12027,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        310
+        321
       ]
     ],
     "translation": "Önceki ay"
@@ -12007,14 +12475,42 @@
     ],
     "translation": "Arka planı kaldır"
   },
+  "xhcj8E": {
+    "message": "Remove cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        493
+      ]
+    ],
+    "translation": "Kapağı kaldır"
+  },
+  "V841Vl": {
+    "message": "Remove cover image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/Dropdown.tsx",
+        147
+      ]
+    ],
+    "translation": "Kapak resmini kaldır"
+  },
   "WliI9l": {
     "message": "Remove due date",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
+        "src/components/DateMenu.tsx",
+        99
+      ],
+      [
         "src/views/board/components/CardContextMenu.tsx",
-        364
+        379
       ]
     ],
     "translation": "Son tarihi kaldır"
@@ -12026,7 +12522,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        678
+        529
       ]
     ],
     "translation": "Dosyayı kaldır"
@@ -12109,10 +12605,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        116
+        119
       ]
     ],
     "translation": "{0} etiketi kaldırdı: <0>{labelList}</0>"
+  },
+  "x7VVsW": {
+    "message": "removed a checklist item's due date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        156
+      ]
+    ],
+    "translation": "bir kontrol listesi öğesinin son tarihini kaldırdı"
   },
   "kQwvU8": {
     "message": "removed a label from the card",
@@ -12121,7 +12629,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        129
+        132
       ]
     ],
     "translation": "karttan bir etiketi kaldırdı"
@@ -12133,7 +12641,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        131
+        134
       ]
     ],
     "translation": "karttan bir üyeyi kaldırdı"
@@ -12145,7 +12653,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        141
+        144
       ]
     ],
     "translation": "bir ek kaldırdı"
@@ -12161,7 +12669,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        290
+        349
       ]
     ],
     "translation": "<0>{0}</0> ekini kaldırdı"
@@ -12189,10 +12697,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        202
+        213
       ]
     ],
     "translation": "<0>{0}</0> etiketini kaldırdı"
+  },
+  "dRKJLn": {
+    "message": "removed the cover image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        152
+      ]
+    ],
+    "translation": "kapak resmini kaldırdı"
   },
   "aHRWVI": {
     "message": "removed the due date",
@@ -12201,14 +12721,30 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        144
+        147
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        326
+        385
       ]
     ],
     "translation": "son tarihi kaldırdı"
+  },
+  "HnFh87": {
+    "message": "removed the due date of checklist item <0>{0}</0>",
+    "placeholders": {
+      "0": [
+        "truncate(toTitle)"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        328
+      ]
+    ],
+    "translation": "<0>{0}</0> kontrol listesi öğesinin son tarihini kaldırdı"
   },
   "NypLoL": {
     "message": "renamed a checklist",
@@ -12217,7 +12753,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        133
+        136
       ]
     ],
     "translation": "bir kontrol listesini yeniden adlandırdı"
@@ -12233,7 +12769,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        218
+        229
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesini yeniden adlandırdı"
@@ -12249,7 +12785,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        242
+        253
       ]
     ],
     "translation": "kontrol listesi öğesini <0>{0}</0> olarak yeniden adlandırdı"
@@ -12483,7 +13019,7 @@
       ],
       [
         "src/views/card/components/Comment.tsx",
-        213
+        239
       ],
       [
         "src/views/settings/components/AgentGuideEditor.tsx",
@@ -12683,7 +13219,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        561
+        583
       ]
     ],
     "translation": "Tüm kartlarınızı ay boyunca görüntüleyin, ardından yeniden planlamak için sürükleyip bırakın. Ücretli planlarda kullanılabilir."
@@ -12826,7 +13362,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        171
+        182
       ]
     ],
     "translation": "kartı kendine atadı"
@@ -12935,6 +13471,18 @@
     ],
     "translation": "Kıdemli"
   },
+  "E-vYfv": {
+    "message": "set a checklist item's due date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        155
+      ]
+    ],
+    "translation": "bir kontrol listesi öğesinin son tarihini belirledi"
+  },
   "-DlsTY": {
     "message": "Set a new password",
     "placeholders": {},
@@ -12959,6 +13507,25 @@
     ],
     "translation": "Parola ile girişi etkinleştirmek için bir parola belirleyin."
   },
+  "0FXvF6": {
+    "message": "set checklist item <0>{0}</0> due <1>{formattedDate}</1>",
+    "placeholders": {
+      "0": [
+        "truncate(toTitle)"
+      ],
+      "formattedDate": [
+        "formattedDate"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        319
+      ]
+    ],
+    "translation": "<0>{0}</0> kontrol listesi öğesinin son tarihini <1>{formattedDate}</1> olarak belirledi"
+  },
   "8AbRER": {
     "message": "Set due date",
     "placeholders": {},
@@ -12967,10 +13534,6 @@
       [
         "src/views/board/components/CardDueDateModal.tsx",
         20
-      ],
-      [
-        "src/views/card/components/DueDateSelector.tsx",
-        133
       ]
     ],
     "translation": "Son tarihi belirle"
@@ -12999,6 +13562,18 @@
     ],
     "translation": "Parola Belirle"
   },
+  "zZ1snF": {
+    "message": "set the cover image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        151
+      ]
+    ],
+    "translation": "kapak resmini belirledi"
+  },
   "Eit43O": {
     "message": "set the due date",
     "placeholders": {},
@@ -13006,7 +13581,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        142
+        145
       ]
     ],
     "translation": "son tarihi belirledi"
@@ -13183,6 +13758,22 @@
     ],
     "translation": "Göster"
   },
+  "kbXNcZ": {
+    "message": "Show all {0} attachments",
+    "placeholders": {
+      "0": [
+        "files.length"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        242
+      ]
+    ],
+    "translation": "{0} ekin tümünü göster"
+  },
   "WxWdoH": {
     "message": "Show card ID",
     "placeholders": {},
@@ -13194,6 +13785,22 @@
       ]
     ],
     "translation": "Kart kimliğini göster"
+  },
+  "ZxCO2f": {
+    "message": "Show done ({done})",
+    "placeholders": {
+      "done": [
+        "done"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/Checklists.tsx",
+        179
+      ]
+    ],
+    "translation": "Tamamlananları göster ({done})"
   },
   "fMPkxb": {
     "message": "Show more",
@@ -13556,7 +14163,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        341
+        331
       ]
     ],
     "translation": "Bazı ekler yüklenemedi"
@@ -13723,7 +14330,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        69
+        74
       ]
     ],
     "translation": "Gönder"
@@ -13735,7 +14342,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        101
+        124
       ]
     ],
     "translation": "Yorumu gönder"
@@ -13904,11 +14511,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        849
+        912
       ],
       [
         "src/views/board/index.tsx",
-        907
+        973
       ]
     ],
     "translation": "Şablon"
@@ -14186,7 +14793,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        995
+        1061
       ]
     ],
     "translation": "Kart artık {listName} listesinde."
@@ -14195,7 +14802,7 @@
     "message": "The card was created, but {failedCount} of {0} attachments could not be uploaded.",
     "placeholders": {
       "0": [
-        "filesToUpload.length"
+        "files.length"
       ],
       "failedCount": [
         "failedCount"
@@ -14205,7 +14812,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        342
+        332
       ]
     ],
     "translation": "Kart oluşturuldu, ancak {0} ekten {failedCount} tanesi yüklenemedi."
@@ -14345,6 +14952,22 @@
     ],
     "translation": "Tema"
   },
+  "ZKZpDD": {
+    "message": "These files could not be attached: {names}",
+    "placeholders": {
+      "names": [
+        "names"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/useCardUploads.ts",
+        45
+      ]
+    ],
+    "translation": "Bu dosyalar eklenemedi: {names}"
+  },
   "Yf9FAx": {
     "message": "They won't be able to access this workspace.",
     "placeholders": {},
@@ -14439,8 +15062,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/index.tsx",
-        458
+        "src/views/card/CardDetail.tsx",
+        580
       ]
     ],
     "translation": "Bu kart arşivlendi."
@@ -14612,11 +15235,11 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        432
+        447
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        99
+        100
       ]
     ],
     "translation": "Destek talebi kimliği kopyalandı"
@@ -14632,7 +15255,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        205
+        228
       ]
     ],
     "translation": "Başlık"
@@ -14672,12 +15295,16 @@
     "comments": [],
     "origin": [
       [
+        "src/components/DateMenu.tsx",
+        41
+      ],
+      [
         "src/views/board/components/CalendarView.tsx",
-        322
+        333
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        192
+        193
       ]
     ],
     "translation": "Bugün"
@@ -14712,11 +15339,31 @@
     "comments": [],
     "origin": [
       [
+        "src/components/DateMenu.tsx",
+        42
+      ],
+      [
         "src/views/board/components/CardContextMenu.tsx",
-        193
+        194
       ]
     ],
     "translation": "Yarın"
+  },
+  "MKfRT5": {
+    "message": "took checklist item <0>{0}</0>",
+    "placeholders": {
+      "0": [
+        "truncate(toTitle)"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        290
+      ]
+    ],
+    "translation": "<0>{0}</0> kontrol listesi öğesini üstlendi"
   },
   "LYzbQ2": {
     "message": "Tool",
@@ -14741,6 +15388,18 @@
       ]
     ],
     "translation": "Araç seçenekleri"
+  },
+  "aKcOAG": {
+    "message": "Top of list",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        429
+      ]
+    ],
+    "translation": "Listenin başı"
   },
   "eEQyz-": {
     "message": "Track all card changes with detailed activity history.",
@@ -14944,7 +15603,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
-        107
+        110
       ]
     ],
     "translation": "Kontrol listesi öğesi eklenemiyor"
@@ -14956,7 +15615,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        45
+        55
       ]
     ],
     "translation": "Yorum eklenemiyor"
@@ -14971,7 +15630,8 @@
         286
       ]
     ],
-    "translation": "Etiket eklenemiyor"
+    "translation": "Etiket eklenemiyor",
+    "obsolete": true
   },
   "RHGJpb": {
     "message": "Unable to add member",
@@ -15016,11 +15676,11 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        434
+        449
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        104
+        105
       ]
     ],
     "translation": "Kimlik kopyalanamıyor"
@@ -15036,15 +15696,15 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        417
+        432
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        85
+        34
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        47
+        49
       ],
       [
         "src/views/public/board/index.tsx",
@@ -15060,7 +15720,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        203
+        226
       ]
     ],
     "translation": "Kart oluşturulamıyor"
@@ -15072,7 +15732,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistForm.tsx",
-        84
+        79
       ]
     ],
     "translation": "Kontrol listesi oluşturulamıyor"
@@ -15136,7 +15796,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        76
+        100
       ]
     ],
     "translation": "Ek silinemiyor"
@@ -15172,7 +15832,7 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        109
+        147
       ]
     ],
     "translation": "Kontrol listesi öğesi silinemedi"
@@ -15208,7 +15868,7 @@
     "origin": [
       [
         "src/views/card/components/Dropdown.tsx",
-        58
+        82
       ]
     ],
     "translation": "Kart çoğaltılamadı"
@@ -15220,7 +15880,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        493
+        569
       ]
     ],
     "translation": "Etkinlikler yüklenemedi"
@@ -15297,7 +15957,7 @@
     "origin": [
       [
         "src/views/card/components/Checklists.tsx",
-        96
+        93
       ]
     ],
     "translation": "Kontrol listesi öğesi yeniden sıralanamadı"
@@ -15364,7 +16024,8 @@
         52
       ]
     ],
-    "translation": "Ajanlar güncellenemedi"
+    "translation": "Ajanlar güncellenemedi",
+    "obsolete": true
   },
   "T7Mywq": {
     "message": "Unable to update board",
@@ -15413,15 +16074,15 @@
       ],
       [
         "src/views/board/index.tsx",
-        384
+        399
       ],
       [
         "src/views/board/useCardQuickActions.ts",
         50
       ],
       [
-        "src/views/card/index.tsx",
-        272
+        "src/views/card/useCardFields.ts",
+        50
       ]
     ],
     "translation": "Kart güncellenemedi"
@@ -15445,7 +16106,7 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        79
+        117
       ]
     ],
     "translation": "Kontrol listesi öğesi güncellenemedi"
@@ -15457,7 +16118,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        94
+        102
       ]
     ],
     "translation": "Yorum güncellenemedi"
@@ -15472,7 +16133,8 @@
         78
       ]
     ],
-    "translation": "Son tarih güncellenemedi"
+    "translation": "Son tarih güncellenemedi",
+    "obsolete": true
   },
   "delOXn": {
     "message": "Unable to update labels",
@@ -15484,7 +16146,8 @@
         80
       ]
     ],
-    "translation": "Etiketler güncellenemedi"
+    "translation": "Etiketler güncellenemedi",
+    "obsolete": true
   },
   "I0gAKM": {
     "message": "Unable to update list",
@@ -15493,11 +16156,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        319
-      ],
-      [
-        "src/views/card/components/ListSelector.tsx",
-        59
+        334
       ]
     ],
     "translation": "Liste güncellenemedi"
@@ -15512,7 +16171,8 @@
         82
       ]
     ],
-    "translation": "Üyeler güncellenemedi"
+    "translation": "Üyeler güncellenemedi",
+    "obsolete": true
   },
   "GYv20o": {
     "message": "Unable to update permissions",
@@ -15576,8 +16236,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/index.tsx",
-        466
+        "src/views/card/CardDetail.tsx",
+        588
       ]
     ],
     "translation": "Arşivden çıkar"
@@ -15605,7 +16265,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        164
+        182
       ]
     ],
     "translation": "Kartı arşivden çıkar"
@@ -15617,10 +16277,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        146
+        157
       ]
     ],
     "translation": "kartı arşivden çıkardı"
+  },
+  "KfagfW": {
+    "message": "Unassign",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ChecklistItemRow.tsx",
+        249
+      ]
+    ],
+    "translation": "Atamayı kaldır"
   },
   "E8zYtd": {
     "message": "unassigned <0>{0}</0> from the card",
@@ -15633,10 +16305,38 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        185
+        196
       ]
     ],
     "translation": "<0>{0}</0> adlı üyenin karttaki atamasını kaldırdı"
+  },
+  "1THFKO": {
+    "message": "unassigned a checklist item",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        154
+      ]
+    ],
+    "translation": "bir kontrol listesi öğesinin atamasını kaldırdı"
+  },
+  "BCCpvR": {
+    "message": "unassigned checklist item <0>{0}</0>",
+    "placeholders": {
+      "0": [
+        "truncate(toTitle)"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        305
+      ]
+    ],
+    "translation": "<0>{0}</0> kontrol listesi öğesinin atamasını kaldırdı"
   },
   "hAMddS": {
     "message": "unassigned themselves from the card",
@@ -15645,7 +16345,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        182
+        193
       ]
     ],
     "translation": "kendi atamasını karttan kaldırdı"
@@ -15826,7 +16526,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        136
+        139
       ]
     ],
     "translation": "bir kontrol listesi öğesini güncelledi"
@@ -15838,7 +16538,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        126
+        129
       ]
     ],
     "translation": "açıklamayı güncelledi"
@@ -15850,7 +16550,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        143
+        146
       ]
     ],
     "translation": "son tarihi güncelledi"
@@ -15862,7 +16562,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        125
+        128
       ]
     ],
     "translation": "başlığı güncelledi"
@@ -15878,7 +16578,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        154
+        165
       ]
     ],
     "translation": "başlığı <0>{0}</0> olarak güncelledi"
@@ -15890,7 +16590,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        564
+        586
       ],
       [
         "src/views/members/index.tsx",
@@ -15953,7 +16653,7 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/AttachmentUpload.tsx",
+        "src/views/card/useCardUploads.ts",
         44
       ]
     ],
@@ -15970,6 +16670,18 @@
       ]
     ],
     "translation": "Yüklenen resim"
+  },
+  "GxkJXS": {
+    "message": "Uploading...",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        231
+      ]
+    ],
+    "translation": "Yükleniyor..."
   },
   "BBUDfW": {
     "message": "Urgent",
@@ -16062,6 +16774,18 @@
       ]
     ],
     "translation": "URL en az 3 karakter uzunluğunda olmalıdır"
+  },
+  "xUpH52": {
+    "message": "Use as cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        493
+      ]
+    ],
+    "translation": "Kapak olarak kullan"
   },
   "QNtP5M": {
     "message": "Use template",
@@ -16165,6 +16889,22 @@
       ]
     ],
     "translation": "Video"
+  },
+  "9_euHO": {
+    "message": "View {name}",
+    "placeholders": {
+      "name": [
+        "name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        453
+      ]
+    ],
+    "translation": "Görüntüle: {name}"
   },
   "v9jGPH": {
     "message": "View all boards",
@@ -17157,11 +17897,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        942
+        1008
       ],
       [
         "src/views/board/index.tsx",
-        1063
+        1129
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -17373,7 +18113,8 @@
         39
       ]
     ],
-    "translation": "Dosyanız başarıyla yüklendi."
+    "translation": "Dosyanız başarıyla yüklendi.",
+    "obsolete": true
   },
   "HcT8J4": {
     "message": "Your GitHub account has been connected.",

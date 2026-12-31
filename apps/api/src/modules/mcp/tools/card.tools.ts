@@ -117,7 +117,7 @@ export class CardTools {
   @Tool({
     name: "update_card",
     description:
-      "Update a card's title, description or due date, or move it (listPublicId, plus index, afterCardPublicId or beforeCardPublicId).",
+      "Update a card's title, description or due date, mark it done (completed), set its cover, or move it (listPublicId, plus index, afterCardPublicId or beforeCardPublicId).",
     parameters: UpdateCardWithIdSchema,
   })
   @McpResponse(CardDetailDto)

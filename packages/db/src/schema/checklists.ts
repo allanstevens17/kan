@@ -11,9 +11,11 @@ import {
   varchar,
 } from "drizzle-orm/pg-core";
 
+import { agents } from "./agents";
 import { cards } from "./cards";
 import { positionKey } from "./position";
 import { users } from "./users";
+import { workspaceMembers } from "./workspaces";
 
 export const checklists = pgTable(
   "card_checklist",
@@ -70,6 +72,15 @@ export const checklistItems = pgTable(
     publicId: varchar("publicId", { length: 12 }).notNull().unique(),
     title: varchar("title", { length: 500 }).notNull(),
     completed: boolean("completed").notNull().default(false),
+    // Fork additions: whose step it is, a member or an agent but never both,
+    // and when it is due.
+    workspaceMemberId: bigint("workspaceMemberId", {
+      mode: "number",
+    }).references(() => workspaceMembers.id, { onDelete: "set null" }),
+    agentId: bigint("agentId", { mode: "number" }).references(() => agents.id, {
+      onDelete: "set null",
+    }),
+    dueDate: timestamp("dueDate"),
     index: integer("index").notNull().default(0),
     position: positionKey("position"),
     checklistId: bigint("checklistId", { mode: "number" })
@@ -93,6 +104,12 @@ export const checklistItems = pgTable(
     index("card_checklist_item_checklist_position_idx")
       .on(table.checklistId, table.position)
       .where(sql`${table.deletedAt} is null`),
+    index("card_checklist_item_agent_idx")
+      .on(table.agentId)
+      .where(sql`${table.agentId} is not null`),
+    index("card_checklist_item_member_idx")
+      .on(table.workspaceMemberId)
+      .where(sql`${table.workspaceMemberId} is not null`),
   ],
 ).enableRLS();
 
@@ -101,6 +118,16 @@ export const checklistItemsRelations = relations(checklistItems, ({ one }) => ({
     fields: [checklistItems.checklistId],
     references: [checklists.id],
     relationName: "checklistItemsChecklist",
+  }),
+  member: one(workspaceMembers, {
+    fields: [checklistItems.workspaceMemberId],
+    references: [workspaceMembers.id],
+    relationName: "checklistItemsMember",
+  }),
+  agent: one(agents, {
+    fields: [checklistItems.agentId],
+    references: [agents.id],
+    relationName: "checklistItemsAgent",
   }),
   createdBy: one(users, {
     fields: [checklistItems.createdBy],

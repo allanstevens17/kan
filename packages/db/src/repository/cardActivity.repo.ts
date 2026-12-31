@@ -37,6 +37,7 @@ export const create = async (
     toDueDate?: Date;
     sourceBoardId?: number;
     attachmentId?: number;
+    assignedAgentId?: number;
   },
 ) => {
   const [result] = await db
@@ -63,6 +64,7 @@ export const create = async (
       toDueDate: activityInput.toDueDate,
       sourceBoardId: activityInput.sourceBoardId,
       attachmentId: activityInput.attachmentId,
+      assignedAgentId: activityInput.assignedAgentId,
     })
     .returning({ id: cardActivities.id });
 
@@ -89,6 +91,7 @@ export const bulkCreate = async (
     toDueDate?: Date;
     sourceBoardId?: number;
     attachmentId?: number;
+    assignedAgentId?: number;
   }[],
 ) => {
   const activitiesWithPublicIds = activityInputs.map((activity) => ({
@@ -111,6 +114,8 @@ export const getPaginatedActivities = async (
     limit: number;
     cursor?: string;
     order: "oldest" | "newest";
+    /** Fork addition: leave out everything that isn't a comment. */
+    onlyComments?: boolean;
   },
 ) => {
   const { limit, order } = options;
@@ -151,6 +156,9 @@ export const getPaginatedActivities = async (
     where: and(
       eq(cardActivities.cardId, cardId),
       cursorCondition,
+      options.onlyComments
+        ? eq(cardActivities.type, "card.updated.comment.added")
+        : undefined,
       or(
         isNull(cardActivities.commentId),
         inArray(cardActivities.commentId, validCommentIds),
@@ -202,7 +210,9 @@ export const getPaginatedActivities = async (
       },
       agentConnection: {
         columns: { tool: true },
-        with: { agent: { columns: { publicId: true, name: true } } },
+        with: {
+          agent: { columns: { publicId: true, name: true, image: true } },
+        },
       },
       assignedAgent: {
         columns: { publicId: true, name: true, userId: true },

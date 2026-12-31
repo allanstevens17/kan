@@ -15,7 +15,7 @@ set -u
 # So a refused request fails the command, even when jq reads its answer.
 set -o pipefail
 
-KAN_VERSION=3
+KAN_VERSION=4
 KAN_HOME="${KAN_HOME:-$HOME/.config/kan}"
 MAX_UPLOAD=52428800 # Kan's 50 MB cap per attachment
 UPDATE_EVERY=60     # minutes between looks for a newer version
@@ -325,13 +325,19 @@ Look around
   kan board BOARD_ID                  lists and cards on a board or template
   kan card CARD_ID                    one card as JSON, attachments included
   kan mine                            the cards assigned to you, newest first,
-                                      with who assigned each
+                                      with who assigned each, and the steps
+                                      on them that are yours. Done ones are
+                                      left out.
 
 Change things
   kan add-card LIST_ID "Title" [TEXT | @file | -]
                                       new card at the end of a list; the
                                       description is plain text, markdown or
                                       HTML ("-" reads it from stdin)
+  kan done CARD_ID                    mark a card done; it stays in its list
+  kan undone CARD_ID                  mark it not done
+  kan tick STEP_ID                    tick off a checklist item
+  kan untick STEP_ID                  untick it
   kan upload CARD_ID FILE [NAME]      attach a file (50 MB cap)
   kan attachments CARD_ID             id, size, type, name of each attachment
   kan download CARD_ID ATTACHMENT [DEST]
@@ -391,7 +397,7 @@ cmd_board() {
     (.lists[]
       | "LIST\t\(.publicId)\t\(.name)\t\((.cards // []) | length) cards",
         ((.cards // [])[]
-          | "  CARD\t\(.publicId)\t#\(.cardNumber // "-")\t\(.title)")),
+          | "  CARD\t\(.publicId)\t#\(.cardNumber // "-")\t\(.title)\(if .completedAt then "\tdone" else "" end)")),
     ((.labels // [])[] | "LABEL\t\(.publicId)\t\(.name)")'
 }
 
@@ -406,8 +412,41 @@ cmd_mine() {
   printf '%s' "$_mine" | jq -r '.results[]
     | [.publicId, "\(.workspace.cardPrefix)-\(.cardNumber // "")",
         .workspace.name, .board.name, .list.name, (.dueDate // "-")[0:10],
-        (.assignedBy // "-"), .title]
+        (.assignedBy // "-"), .title],
+      ((.steps // [])[] | ["  STEP", .publicId, "due " + (.dueDate // "-")[0:10], .title])
     | @tsv'
+}
+
+# set_done CARD_ID true|false
+set_done() {
+  req PATCH "/cards/$1" "{\"completed\": $2}" |
+    jq -r '"CARD\t\(.publicId)\t#\(.cardNumber // "-")\t\(.title)\t\(if .completedAt then "done" else "not done" end)"'
+}
+
+cmd_done() {
+  [ $# -eq 1 ] || die "usage: kan done CARD_ID"
+  set_done "$1" true
+}
+
+cmd_undone() {
+  [ $# -eq 1 ] || die "usage: kan undone CARD_ID"
+  set_done "$1" false
+}
+
+# set_ticked STEP_ID true|false
+set_ticked() {
+  req PATCH "/checklist-items/$1" "{\"completed\": $2}" |
+    jq -r '"STEP\t\(.publicId)\t\(.title)\t\(if .completed then "done" else "not done" end)"'
+}
+
+cmd_tick() {
+  [ $# -eq 1 ] || die "usage: kan tick STEP_ID"
+  set_ticked "$1" true
+}
+
+cmd_untick() {
+  [ $# -eq 1 ] || die "usage: kan untick STEP_ID"
+  set_ticked "$1" false
 }
 
 cmd_start() {
@@ -709,6 +748,10 @@ main() {
     mine) cmd_mine "$@" ;;
     start) cmd_start "$@" ;;
     add-card) cmd_add_card "$@" ;;
+    done) cmd_done "$@" ;;
+    undone) cmd_undone "$@" ;;
+    tick) cmd_tick "$@" ;;
+    untick) cmd_untick "$@" ;;
     upload) cmd_upload "$@" ;;
     attachments) cmd_attachments "$@" ;;
     download) cmd_download "$@" ;;

@@ -25,6 +25,7 @@ export interface WebhookPayload {
       title: string;
       description?: string | null;
       dueDate?: string | null; // ISO string after JSON serialization
+      completedAt?: string | null; // Fork addition: null until it is done
       listPublicId: string;
       boardPublicId: string;
     };
@@ -361,6 +362,7 @@ export function createCardWebhookPayload(
     title: string;
     description?: string | null;
     dueDate?: Date | null;
+    completedAt?: Date | null;
     listPublicId: string;
   },
   context: {
@@ -384,6 +386,7 @@ export function createCardWebhookPayload(
         title: card.title,
         description: card.description,
         dueDate: card.dueDate?.toISOString() ?? null,
+        completedAt: card.completedAt?.toISOString() ?? null,
         listPublicId: card.listPublicId,
         boardPublicId: context.boardPublicId,
       },

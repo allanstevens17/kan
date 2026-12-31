@@ -19,6 +19,7 @@ export const getCardAgentOptions = (
         selected,
         agent,
         leftIcon: <AgentAvatar size="2xs" agent={agent} />,
+        valueIcon: <AgentAvatar agent={agent} />,
       },
     ];
   });

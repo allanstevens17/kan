@@ -48,6 +48,16 @@ export const getCardMemberOptions = (
       ? getAvatarUrl(member.user.image)
       : undefined;
 
+    const avatar = (size: "2xs" | "sm") => (
+      <Avatar
+        size={size}
+        name={member.user?.name ?? ""}
+        imageUrl={imageUrl}
+        email={email ?? ""}
+        paused={member.status === "paused"}
+      />
+    );
+
     return [
       {
         key: member.publicId,
@@ -61,15 +71,8 @@ export const getCardMemberOptions = (
         userId: member.user?.id ?? null,
         name: member.user?.name ?? null,
         status: member.status,
-        leftIcon: (
-          <Avatar
-            size="2xs"
-            name={member.user?.name ?? ""}
-            imageUrl={imageUrl}
-            email={email ?? ""}
-            paused={member.status === "paused"}
-          />
-        ),
+        leftIcon: avatar("2xs"),
+        valueIcon: avatar("sm"),
       },
     ];
   });

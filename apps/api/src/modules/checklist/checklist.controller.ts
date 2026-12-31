@@ -107,8 +107,8 @@ export class ChecklistController {
     @Body() input: CreateChecklistItemDto,
   ): Promise<ChecklistItemResponseDto> {
     return this.checklistService.createItem({
+      ...input,
       checklistPublicId,
-      title: input.title,
       userId: user.id,
     });
   }

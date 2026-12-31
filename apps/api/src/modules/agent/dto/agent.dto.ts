@@ -65,7 +65,19 @@ export const AssignedCardsSchema = z.object({
       cardNumber: z.number().nullable(),
       dueDate: z.iso.datetime().nullable(),
       assignedBy: z.string().nullable(),
-      assignedAt: z.iso.datetime(),
+      assignedAt: z.iso
+        .datetime()
+        .nullable()
+        .describe("Null when only steps on the card are yours."),
+      steps: z
+        .array(
+          z.object({
+            publicId: z.string(),
+            title: z.string(),
+            dueDate: z.iso.datetime().nullable(),
+          }),
+        )
+        .describe("The checklist items on it that are yours and not done."),
       list: z.object({ publicId: z.string(), name: z.string() }),
       board: z.object({ publicId: z.string(), name: z.string() }),
       workspace: z.object({

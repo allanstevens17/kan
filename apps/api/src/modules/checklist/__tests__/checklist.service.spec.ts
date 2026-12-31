@@ -31,6 +31,12 @@ const item = {
   id: 1,
   publicId: "item_12345",
   title: "Do the thing",
+  completed: false,
+  dueDate: null,
+  workspaceMemberId: null,
+  agentId: null,
+  member: null,
+  agent: null,
   checklist: {
     cardId: 1,
     card: {
@@ -176,6 +182,11 @@ describe("ChecklistService.createItem", () => {
       completed: false,
     });
 
+    vi.spyOn(
+      checklistRepo,
+      "getChecklistItemByPublicIdWithChecklist",
+    ).mockResolvedValue(item as never);
+
     const result = await service.createItem({
       checklistPublicId: "checklist_12345",
       title: "Do the thing",
@@ -183,10 +194,12 @@ describe("ChecklistService.createItem", () => {
     });
 
     expect(result).toEqual({
-      id: 1,
       publicId: "item_12345",
       title: "Do the thing",
       completed: false,
+      dueDate: null,
+      memberPublicId: null,
+      agentPublicId: null,
     });
   });
 });
@@ -198,14 +211,13 @@ describe("ChecklistService.updateItem", () => {
         checklistItemPublicId: "item_12345",
         userId: "user_1",
       }),
-    ).rejects.toThrow("At least one of title, completed, index");
+    ).rejects.toThrow("At least one of title, completed, memberPublicId");
   });
 
   it("updates the item's completed state and logs it", async () => {
-    vi.spyOn(
-      checklistRepo,
-      "getChecklistItemByPublicIdWithChecklist",
-    ).mockResolvedValue(item as never);
+    vi.spyOn(checklistRepo, "getChecklistItemByPublicIdWithChecklist")
+      .mockResolvedValueOnce(item as never)
+      .mockResolvedValue({ ...item, completed: true } as never);
     vi.spyOn(checklistRepo, "updateItemById").mockResolvedValue({
       publicId: "item_12345",
       title: "Do the thing",
@@ -223,6 +235,9 @@ describe("ChecklistService.updateItem", () => {
       publicId: "item_12345",
       title: "Do the thing",
       completed: true,
+      dueDate: null,
+      memberPublicId: null,
+      agentPublicId: null,
     });
     expect(logActivity).toHaveBeenCalledWith(
       expect.anything(),
@@ -322,8 +337,22 @@ describe("ChecklistService.get", () => {
       card: { ...checklist.card, publicId: "card_1234567" },
     } as never);
     vi.spyOn(checklistRepo, "getItemsByChecklistId").mockResolvedValue([
-      { publicId: "item_1234567", title: "First", completed: true },
-      { publicId: "item_7654321", title: "Second", completed: false },
+      {
+        publicId: "item_1234567",
+        title: "First",
+        completed: true,
+        dueDate: new Date("2026-04-01T00:00:00.000Z"),
+        member: { publicId: "member_12345" },
+        agent: null,
+      },
+      {
+        publicId: "item_7654321",
+        title: "Second",
+        completed: false,
+        dueDate: null,
+        member: null,
+        agent: { publicId: "agent_123456" },
+      },
     ]);
 
     const result = await service.get({
@@ -336,12 +365,23 @@ describe("ChecklistService.get", () => {
       name: "Steps",
       cardPublicId: "card_1234567",
       items: [
-        { publicId: "item_1234567", title: "First", completed: true, index: 0 },
+        {
+          publicId: "item_1234567",
+          title: "First",
+          completed: true,
+          index: 0,
+          dueDate: "2026-04-01T00:00:00.000Z",
+          memberPublicId: "member_12345",
+          agentPublicId: null,
+        },
         {
           publicId: "item_7654321",
           title: "Second",
           completed: false,
           index: 1,
+          dueDate: null,
+          memberPublicId: null,
+          agentPublicId: "agent_123456",
         },
       ],
     });

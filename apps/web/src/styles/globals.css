@@ -159,3 +159,22 @@ html:has(.marketing) {
   scroll-behavior: smooth;
   overflow: auto;
 }
+
+/* A card opening beside its board. No fill: a transform that stays would trap
+   the menus inside the panel. */
+@keyframes card-panel-in {
+  from {
+    transform: translateX(2rem);
+    opacity: 0;
+  }
+}
+
+.card-panel {
+  animation: card-panel-in 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-panel {
+    animation: none;
+  }
+}

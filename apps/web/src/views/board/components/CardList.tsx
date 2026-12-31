@@ -19,6 +19,9 @@ interface CardListProps {
   canEditCard: boolean;
   freezeHeight: boolean;
   getCardHref: (cardPublicId: string) => string;
+  onOpenCard: (cardPublicId: string) => void;
+  openCardId: string | null;
+  onToggleDone?: (card: BoardCard) => void;
 }
 
 export default function CardList({
@@ -29,6 +32,9 @@ export default function CardList({
   canEditCard,
   freezeHeight,
   getCardHref,
+  onOpenCard,
+  openCardId,
+  onToggleDone,
 }: CardListProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
@@ -91,6 +97,9 @@ export default function CardList({
               showCardId={showCardId}
               cardHref={getCardHref(card.publicId)}
               canEditCard={canEditCard}
+              onOpen={onOpenCard}
+              isOpen={card.publicId === openCardId}
+              onToggleDone={onToggleDone}
             />
           ))}
         </SortableContext>
