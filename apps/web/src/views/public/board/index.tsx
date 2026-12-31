@@ -158,7 +158,7 @@ export default function PublicBoardView() {
           <div className={background ? "board-chrome dark" : "contents"}>
             <div
               className={twMerge(
-                "z-10 flex w-full justify-between p-8 pl-[calc(10px+1.25rem)] md:pl-13",
+                "z-10 flex w-full justify-between px-[calc(10px+0.5rem)] py-8 md:px-10",
                 background && "relative mb-4 bg-black/40 py-4 backdrop-blur-sm",
               )}
             >

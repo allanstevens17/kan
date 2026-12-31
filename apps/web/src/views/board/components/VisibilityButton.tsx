@@ -70,7 +70,7 @@ const VisibilityButton = ({
   const canEdit = canEditBoard || isAdmin;
 
   return (
-    <div className="relative">
+    <div className="relative hidden md:block">
       <Tooltip
         content={
           !canEdit && !isLoading ? t`You don't have permission` : undefined

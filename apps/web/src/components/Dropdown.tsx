@@ -20,6 +20,7 @@ export default function Dropdown({
     action?: () => void;
     icon?: React.ReactNode;
     disabled?: boolean;
+    className?: string;
   }[];
   children: React.ReactNode;
   disabled?: boolean;
@@ -54,7 +55,7 @@ export default function Dropdown({
               key={item.label}
               disabled={item.disabled ?? !item.action}
               onSelect={item.action}
-              className={menuItemClass}
+              className={twMerge(menuItemClass, item.className)}
             >
               {item.icon && (
                 <span className={menuIconSlotClass}>{item.icon}</span>

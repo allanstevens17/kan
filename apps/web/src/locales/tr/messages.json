@@ -151,7 +151,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        79
+        88
       ]
     ],
     "translation": "{0} favorilerinize eklendi."
@@ -167,7 +167,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        80
+        89
       ]
     ],
     "translation": "{0} favorilerinizden kaldırıldı."
@@ -199,7 +199,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        897
+        899
       ]
     ],
     "translation": "{0} bulunamadı"
@@ -961,7 +961,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        230
+        282
       ]
     ],
     "translation": "Favorilere ekle"
@@ -1140,7 +1140,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        76
+        85
       ]
     ],
     "translation": "Favorilere eklendi"
@@ -1571,7 +1571,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        210
+        262
       ]
     ],
     "translation": "Panoyu arşivle"
@@ -1619,7 +1619,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        163
+        215
       ]
     ],
     "translation": "Arşivlenmiş kartlar"
@@ -2128,7 +2128,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        65
+        74
       ]
     ],
     "translation": "Pano arşivlendi"
@@ -2164,7 +2164,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        152
+        204
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2208,7 +2208,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        887
+        889
       ]
     ],
     "translation": "Pano adı"
@@ -2256,7 +2256,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        259
+        311
       ]
     ],
     "translation": "Pano seçenekleri"
@@ -2280,7 +2280,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        66
+        75
       ]
     ],
     "translation": "Pano arşivden çıkarıldı"
@@ -2292,7 +2292,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        52
+        53
       ]
     ],
     "translation": "Pano URL'si yalnızca harf, rakam ve tire içerebilir"
@@ -2304,7 +2304,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        50
+        51
       ]
     ],
     "translation": "Pano URL'si 60 karakteri aşamaz"
@@ -2316,7 +2316,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        125
+        140
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2332,7 +2332,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        48
+        49
       ]
     ],
     "translation": "Pano URL'si gereklidir"
@@ -2358,6 +2358,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        94
+      ],
       [
         "src/views/board/components/VisibilityButton.tsx",
         52
@@ -2537,6 +2541,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        156
+      ],
       [
         "src/views/board/components/ViewToggle.tsx",
         42
@@ -3137,7 +3145,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        990
+        994
       ]
     ],
     "translation": "Kart taşındı"
@@ -3261,7 +3269,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        185
+        237
       ]
     ],
     "translation": "Arka planı değiştir"
@@ -4021,7 +4029,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        136
+        188
       ]
     ],
     "translation": "Pano bağlantısını kopyala"
@@ -4101,7 +4109,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        143
+        195
       ]
     ],
     "translation": "Herkese açık bağlantıyı kopyala"
@@ -4325,7 +4333,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1070
+        1074
       ]
     ],
     "translation": "Yeni liste oluştur"
@@ -4361,7 +4369,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        233
+        234
       ],
       [
         "src/components/WorkspaceMenu.tsx",
@@ -4704,7 +4712,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        241
+        293
       ]
     ],
     "translation": "Panoyu sil"
@@ -4772,7 +4780,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        241
+        293
       ]
     ],
     "translation": "Şablonu sil"
@@ -5316,11 +5324,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        201
+        253
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        122
+        123
       ]
     ],
     "translation": "Pano URL'sini düzenle"
@@ -5388,7 +5396,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        170
+        171
       ]
     ],
     "translation": "Çalışma alanı URL'sini düzenle"
@@ -5853,7 +5861,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        85
+        86
       ]
     ],
     "translation": "Çalışma alanı URL'si güncellenirken hata oluştu"
@@ -6497,7 +6505,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1052
+        1056
       ]
     ],
     "translation": "Yeni bir liste oluşturarak başlayın"
@@ -7674,7 +7682,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        196
+        248
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7901,7 +7909,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        109
+        124
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -8100,6 +8108,10 @@
         14
       ],
       [
+        "src/views/board/components/BoardDropdown.tsx",
+        156
+      ],
+      [
         "src/views/board/components/Filters.tsx",
         181
       ],
@@ -8244,6 +8256,30 @@
     ],
     "translation": "giriş bağlantısı"
   },
+  "icpEdc": {
+    "message": "Make private",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        172
+      ]
+    ],
+    "translation": "Özel yap"
+  },
+  "QQn_s4": {
+    "message": "Make public",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        172
+      ]
+    ],
+    "translation": "Herkese açık yap"
+  },
   "DbZgsJ": {
     "message": "Make template",
     "placeholders": {},
@@ -8251,7 +8287,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        174
+        226
       ]
     ],
     "translation": "Şablon oluştur"
@@ -8618,7 +8654,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        221
+        273
       ]
     ],
     "translation": "Çalışma alanına taşı"
@@ -8869,7 +8905,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        956
+        958
       ]
     ],
     "translation": "Yeni liste"
@@ -8941,7 +8977,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        151
+        152
       ]
     ],
     "translation": "Yeni çalışma alanı"
@@ -9187,7 +9223,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1048
+        1052
       ]
     ],
     "translation": "Liste yok"
@@ -9199,7 +9235,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1053
+        1057
       ]
     ],
     "translation": "Henüz hiç liste oluşturulmadı"
@@ -10255,7 +10291,7 @@
       ],
       [
         "src/components/NewWorkspaceForm.tsx",
-        116
+        117
       ],
       [
         "src/hooks/useCardArchive.ts",
@@ -10263,7 +10299,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        88
+        103
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -10279,7 +10315,7 @@
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        80
+        81
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -10451,7 +10487,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        86
+        87
       ],
       [
         "src/views/settings/PermissionsSettings.tsx",
@@ -10491,7 +10527,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        114
+        129
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -10766,7 +10802,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        131
+        146
       ]
     ],
     "translation": "Herkese açık pano URL'si kopyalandı"
@@ -10999,7 +11035,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        230
+        282
       ]
     ],
     "translation": "Favorilerden kaldır"
@@ -11110,7 +11146,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        77
+        86
       ]
     ],
     "translation": "Favorilerden kaldırıldı"
@@ -12737,7 +12773,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        906
+        908
       ]
     ],
     "translation": "Şablon"
@@ -12797,7 +12833,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        124
+        139
       ]
     ],
     "translation": "Şablon URL'si kopyalandı"
@@ -12942,7 +12978,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        68
+        77
       ]
     ],
     "translation": "Pano arşivlendi."
@@ -12970,7 +13006,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        69
+        78
       ]
     ],
     "translation": "Pano arşivden çıkarıldı."
@@ -13015,7 +13051,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        991
+        995
       ]
     ],
     "translation": "Kart artık {listName} listesinde."
@@ -13121,11 +13157,16 @@
     "message": "The visibility of your board has been set to {0}.",
     "placeholders": {
       "0": [
-        "isPublic ? \"public\" : \"private\""
+        "isPublic ? \"public\" : \"private\"",
+        "variables.visibility"
       ]
     },
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        95
+      ],
       [
         "src/views/board/components/VisibilityButton.tsx",
         53
@@ -13228,7 +13269,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        142
+        143
       ]
     ],
     "translation": "Bu pano URL'si zaten alınmış"
@@ -13364,7 +13405,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        195
+        196
       ]
     ],
     "translation": "Bu çalışma alanı URL'si zaten alınmış"
@@ -13376,7 +13417,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        197
+        198
       ]
     ],
     "translation": "Bu çalışma alanı URL'si ayrılmış"
@@ -13388,7 +13429,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        133
+        134
       ]
     ],
     "translation": "Bu çalışma alanı kullanıcı adı zaten alınmış"
@@ -13796,7 +13837,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        113
+        128
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -13884,7 +13925,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        115
+        116
       ],
       [
         "src/views/onboarding/workspace-details/index.tsx",
@@ -14125,7 +14166,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        87
+        102
       ]
     ],
     "translation": "Pano güncellenemedi"
@@ -14137,7 +14178,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        79
+        80
       ]
     ],
     "translation": "Pano URL'si güncellenemedi"
@@ -14341,7 +14382,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        210
+        262
       ]
     ],
     "translation": "Panoyu arşivden çıkar"
@@ -14538,7 +14579,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        184
+        185
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -14554,7 +14595,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        160
+        161
       ]
     ],
     "translation": "Güncelle"
@@ -14750,7 +14791,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        45
+        46
       ]
     ],
     "translation": "URL yalnızca harf, rakam ve tire içerebilir"
@@ -14778,7 +14819,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        43
+        44
       ]
     ],
     "translation": "URL 64 karakteri aşamaz"
@@ -14794,7 +14835,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        41
+        42
       ]
     ],
     "translation": "URL en az 3 karakter uzunluğunda olmalıdır"
@@ -15455,7 +15496,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        170
+        171
       ],
       [
         "src/views/onboarding/workspace-details/index.tsx",
@@ -15543,7 +15584,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        70
+        71
       ]
     ],
     "translation": "Çalışma alanı slug'ı güncellendi"
@@ -15555,7 +15596,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        128
+        129
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
@@ -15584,7 +15625,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        184
+        185
       ]
     ],
     "translation": "workspace-url"
@@ -15765,11 +15806,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        940
+        942
       ],
       [
         "src/views/board/index.tsx",
-        1059
+        1063
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -16170,7 +16211,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        71
+        72
       ]
     ],
     "translation": "Çalışma alanı slug'ınız güncellendi."

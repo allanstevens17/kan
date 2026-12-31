@@ -2,9 +2,12 @@ import { useRouter } from "next/router";
 import { t } from "@lingui/core/macro";
 import {
   HiArrowRightOnRectangle,
+  HiCalendarDays,
   HiEllipsisHorizontal,
   HiLink,
   HiOutlineDocumentDuplicate,
+  HiOutlineEye,
+  HiOutlineEyeSlash,
   HiOutlineInboxStack,
   HiOutlineLink,
   HiOutlinePhoto,
@@ -12,12 +15,14 @@ import {
   HiOutlineTag,
   HiOutlineTrash,
   HiOutlineUserGroup,
+  HiOutlineViewColumns,
   HiStar,
 } from "react-icons/hi2";
 import { IoArchiveOutline } from "react-icons/io5";
 
 import { useUpdateBoard } from "@kan/api-client/hooks";
 
+import type { BoardView } from "./ViewToggle";
 import Dropdown from "~/components/Dropdown";
 import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
@@ -34,6 +39,8 @@ export default function BoardDropdown({
   workspaceSlug,
   boardSlug,
   visibility,
+  view,
+  onViewChange,
   onChangeBackground,
 }: {
   isTemplate: boolean;
@@ -45,6 +52,8 @@ export default function BoardDropdown({
   workspaceSlug?: string;
   boardSlug?: string;
   visibility?: string;
+  view: BoardView;
+  onViewChange: (view: BoardView) => void;
   onChangeBackground: () => void;
 }) {
   const router = useRouter();
@@ -78,6 +87,12 @@ export default function BoardDropdown({
             message: variables.favorite
               ? t`${boardName ?? "Board"} has been added to your favorites.`
               : t`${boardName ?? "Board"} has been removed from your favorites.`,
+            icon: "success",
+          });
+        } else if (variables.visibility !== undefined) {
+          showPopup({
+            header: t`Board visibility updated`,
+            message: t`The visibility of your board has been set to ${variables.visibility}.`,
             icon: "success",
           });
         }
@@ -131,7 +146,44 @@ export default function BoardDropdown({
       t`Public board URL copied to clipboard`,
     );
 
+  const isPublic = visibility === "public";
+
   const items = [
+    // Phones have no room for these two in the board header
+    ...(!isTemplate
+      ? [
+          {
+            label: view === "calendar" ? t`Lists` : t`Calendar`,
+            action: () =>
+              onViewChange(view === "calendar" ? "board" : "calendar"),
+            icon:
+              view === "calendar" ? (
+                <HiOutlineViewColumns className="h-[16px] w-[16px] text-dark-900" />
+              ) : (
+                <HiCalendarDays className="h-[16px] w-[16px] text-dark-900" />
+              ),
+            className: "md:hidden",
+          },
+        ]
+      : []),
+    ...(!isTemplate && canEditBoard
+      ? [
+          {
+            label: isPublic ? t`Make private` : t`Make public`,
+            action: () =>
+              updateBoard.mutate({
+                boardPublicId,
+                data: { visibility: isPublic ? "private" : "public" },
+              }),
+            icon: isPublic ? (
+              <HiOutlineEyeSlash className="h-[16px] w-[16px] text-dark-900" />
+            ) : (
+              <HiOutlineEye className="h-[16px] w-[16px] text-dark-900" />
+            ),
+            className: "md:hidden",
+          },
+        ]
+      : []),
     {
       label: t`Copy board link`,
       action: handleCopyBoardLink,
@@ -258,6 +310,7 @@ export default function BoardDropdown({
       items={items}
       ariaLabel={t`Board options`}
       menuGap="md"
+      buttonClassName="-mr-2"
     >
       <HiEllipsisHorizontal className="h-5 w-5 text-dark-900" />
     </Dropdown>

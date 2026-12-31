@@ -866,11 +866,9 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
         >
           <div
             className={twMerge(
-              "flex w-full flex-col justify-between p-6 md:flex-row md:gap-4 md:p-8",
-              background &&
-                "mb-4 bg-black/40 px-6 py-4 backdrop-blur-sm md:px-8 md:py-4",
-              // Lines the board name up with the text in the first list
-              view === "board" && "pl-[calc(10px+1.25rem)] md:pl-13",
+              // Side margins match the left edge of the first list's cards
+              "flex w-full items-center justify-between gap-3 px-[calc(10px+0.5rem)] py-4 md:items-stretch md:gap-4 md:px-10 md:py-8",
+              background && "mb-4 bg-black/40 py-2.5 backdrop-blur-sm md:py-4",
             )}
           >
             {isLoading && !boardData && (
@@ -881,7 +879,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
             {boardData && (
               <form
                 onSubmit={handleSubmit(onSubmit)}
-                className="order-2 min-w-0 focus-visible:outline-hidden md:order-1 md:flex-1"
+                className="min-w-0 flex-1 focus-visible:outline-hidden"
               >
                 <input
                   id="name"
@@ -895,11 +893,11 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
               </form>
             )}
             {!boardData && !isLoading && (
-              <p className="order-2 block p-0 py-0 text-[21px] leading-[2.3rem] font-black tracking-tight text-neutral-900 md:order-1 md:text-[24px] dark:text-dark-1000">
+              <p className="block p-0 py-0 text-[21px] leading-[2.3rem] font-black tracking-tight text-neutral-900 md:text-[24px] dark:text-dark-1000">
                 {t`${isTemplate ? "Template" : "Board"} not found`}
               </p>
             )}
-            <div className="order-1 mb-4 flex shrink-0 items-center justify-end space-x-1.5 sm:space-x-2 md:order-2 md:mb-0">
+            <div className="flex shrink-0 items-center justify-end space-x-1.5 sm:space-x-2">
               {isTemplate && (
                 <div className="inline-flex cursor-default items-center justify-center rounded-md border border-light-300 bg-light-50 px-3 py-2 text-xs font-semibold whitespace-nowrap text-light-950 shadow-xs dark:border-dark-300 dark:bg-dark-50 dark:text-dark-950">
                   <span className="mr-2">
@@ -969,6 +967,8 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                 workspaceSlug={workspace.slug ?? ""}
                 boardSlug={boardData?.slug ?? ""}
                 visibility={boardData?.visibility ?? "private"}
+                view={view}
+                onViewChange={handleViewChange}
                 onChangeBackground={() => setIsBackgroundPickerOpen(true)}
               />
             </div>

@@ -298,7 +298,7 @@ const CalendarView = ({
 
   return (
     <div className="z-0 flex min-h-0 flex-1 flex-col">
-      <header className="flex items-center justify-between border-b border-light-300 px-6 pb-4 md:px-8 dark:border-dark-300">
+      <header className="flex items-center justify-between border-b border-light-300 px-[calc(10px+0.5rem)] pb-4 md:px-10 dark:border-dark-300">
         <h2 className="text-sm font-semibold text-light-1000 dark:text-dark-1000">
           <time dateTime={format(currentMonth, "yyyy-MM")}>
             {format(currentMonth, "MMMM yyyy", { locale: dateLocale })}
@@ -489,7 +489,7 @@ const CalendarView = ({
               </div>
             </div>
 
-            <div className="border-t border-light-300 px-6 py-4 lg:hidden dark:border-dark-300">
+            <div className="border-t border-light-300 px-[calc(10px+0.5rem)] py-4 md:px-10 lg:hidden dark:border-dark-300">
               <div className="mb-3 flex items-center justify-between">
                 <h3 className="text-xs font-semibold text-light-900 dark:text-dark-900">
                   {format(selectedDate, "EEEE d MMMM", { locale: dateLocale })}

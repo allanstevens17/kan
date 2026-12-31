@@ -140,7 +140,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        79
+        88
       ]
     ],
     "translation": "{0} er føjet til dine favoritter."
@@ -156,7 +156,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        80
+        89
       ]
     ],
     "translation": "{0} er fjernet fra dine favoritter."
@@ -188,7 +188,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        897
+        899
       ]
     ],
     "translation": "{0} blev ikke fundet"
@@ -834,7 +834,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        230
+        282
       ]
     ],
     "translation": "Føj til favoritter"
@@ -1013,7 +1013,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        76
+        85
       ]
     ],
     "translation": "Føjet til favoritter"
@@ -1457,7 +1457,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        210
+        262
       ]
     ],
     "translation": "Arkivér tavle"
@@ -1505,7 +1505,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        163
+        215
       ]
     ],
     "translation": ""
@@ -2053,7 +2053,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        65
+        74
       ]
     ],
     "translation": "Tavle arkiveret"
@@ -2089,7 +2089,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        152
+        204
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2133,7 +2133,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        887
+        889
       ]
     ],
     "translation": ""
@@ -2181,7 +2181,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        259
+        311
       ]
     ],
     "translation": ""
@@ -2205,7 +2205,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        66
+        75
       ]
     ],
     "translation": "Tavle fjernet fra arkivet"
@@ -2217,7 +2217,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        52
+        53
       ]
     ],
     "translation": "Tavlens URL må kun indeholde bogstaver, tal og bindestreger"
@@ -2229,7 +2229,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        50
+        51
       ]
     ],
     "translation": "Tavlens URL må højst være 60 tegn"
@@ -2241,7 +2241,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        125
+        140
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2257,7 +2257,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        48
+        49
       ]
     ],
     "translation": ""
@@ -2296,6 +2296,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        94
+      ],
       [
         "src/views/board/components/VisibilityButton.tsx",
         52
@@ -2436,6 +2440,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        156
+      ],
       [
         "src/views/board/components/ViewToggle.tsx",
         42
@@ -3010,7 +3018,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        990
+        994
       ]
     ],
     "translation": ""
@@ -3134,7 +3142,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        185
+        237
       ]
     ],
     "translation": "Skift baggrund"
@@ -3920,7 +3928,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        136
+        188
       ]
     ],
     "translation": "Kopiér link til tavle"
@@ -4000,7 +4008,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        143
+        195
       ]
     ],
     "translation": ""
@@ -4224,7 +4232,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1070
+        1074
       ]
     ],
     "translation": "Opret ny liste"
@@ -4260,7 +4268,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        233
+        234
       ],
       [
         "src/components/WorkspaceMenu.tsx",
@@ -4646,7 +4654,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        241
+        293
       ]
     ],
     "translation": "Slet tavle"
@@ -4714,7 +4722,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        241
+        293
       ]
     ],
     "translation": "Slet skabelon"
@@ -5232,11 +5240,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        201
+        253
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        122
+        123
       ]
     ],
     "translation": "Rediger tavlens URL"
@@ -5304,7 +5312,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        170
+        171
       ]
     ],
     "translation": "Rediger URL til arbejdsområde"
@@ -5769,7 +5777,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        85
+        86
       ]
     ],
     "translation": "Fejl ved opdatering af URL til arbejdsområde"
@@ -6469,7 +6477,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1052
+        1056
       ]
     ],
     "translation": "Kom i gang ved at oprette en ny liste"
@@ -7590,7 +7598,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        196
+        248
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7830,7 +7838,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        109
+        124
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7936,6 +7944,10 @@
       [
         "src/utils/permission-category-label.ts",
         14
+      ],
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        156
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -8082,6 +8094,30 @@
     ],
     "translation": "magisk link"
   },
+  "icpEdc": {
+    "message": "Make private",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        172
+      ]
+    ],
+    "translation": "Gør privat"
+  },
+  "QQn_s4": {
+    "message": "Make public",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        172
+      ]
+    ],
+    "translation": "Gør offentlig"
+  },
   "DbZgsJ": {
     "message": "Make template",
     "placeholders": {},
@@ -8089,7 +8125,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        174
+        226
       ]
     ],
     "translation": "Gør til skabelon"
@@ -8456,7 +8492,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        221
+        273
       ]
     ],
     "translation": "Flyt til arbejdsområde"
@@ -8707,7 +8743,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        956
+        958
       ]
     ],
     "translation": "Ny liste"
@@ -8779,7 +8815,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        151
+        152
       ]
     ],
     "translation": "Nyt arbejdsområde"
@@ -9038,7 +9074,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1048
+        1052
       ]
     ],
     "translation": "Ingen lister"
@@ -9050,7 +9086,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1053
+        1057
       ]
     ],
     "translation": "Der er endnu ikke oprettet nogen lister"
@@ -10037,7 +10073,7 @@
       ],
       [
         "src/components/NewWorkspaceForm.tsx",
-        116
+        117
       ],
       [
         "src/hooks/useCardArchive.ts",
@@ -10045,7 +10081,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        88
+        103
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -10061,7 +10097,7 @@
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        80
+        81
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -10233,7 +10269,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        86
+        87
       ],
       [
         "src/views/settings/PermissionsSettings.tsx",
@@ -10273,7 +10309,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        114
+        129
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -10483,7 +10519,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        131
+        146
       ]
     ],
     "translation": ""
@@ -10716,7 +10752,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        230
+        282
       ]
     ],
     "translation": "Fjern fra favoritter"
@@ -10827,7 +10863,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        77
+        86
       ]
     ],
     "translation": "Fjernet fra favoritter"
@@ -12497,7 +12533,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        906
+        908
       ]
     ],
     "translation": "Skabelon"
@@ -12557,7 +12593,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        124
+        139
       ]
     ],
     "translation": ""
@@ -12702,7 +12738,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        68
+        77
       ]
     ],
     "translation": "Tavlen er blevet arkiveret."
@@ -12730,7 +12766,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        69
+        78
       ]
     ],
     "translation": "Tavlen er fjernet fra arkivet."
@@ -12775,7 +12811,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        991
+        995
       ]
     ],
     "translation": ""
@@ -12881,11 +12917,16 @@
     "message": "The visibility of your board has been set to {0}.",
     "placeholders": {
       "0": [
-        "isPublic ? \"public\" : \"private\""
+        "isPublic ? \"public\" : \"private\"",
+        "variables.visibility"
       ]
     },
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        95
+      ],
       [
         "src/views/board/components/VisibilityButton.tsx",
         53
@@ -12988,7 +13029,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        142
+        143
       ]
     ],
     "translation": "Denne tavle-URL er allerede taget"
@@ -13124,7 +13165,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        195
+        196
       ]
     ],
     "translation": "Denne URL til arbejdsområdet er allerede taget"
@@ -13136,7 +13177,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        197
+        198
       ]
     ],
     "translation": "Denne URL til arbejdsområdet er reserveret"
@@ -13148,7 +13189,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        133
+        134
       ]
     ],
     "translation": "Dette brugernavn til arbejdsområdet er allerede taget"
@@ -13530,7 +13571,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        113
+        128
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -13618,7 +13659,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        115
+        116
       ],
       [
         "src/views/onboarding/workspace-details/index.tsx",
@@ -13859,7 +13900,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        87
+        102
       ]
     ],
     "translation": "Kunne ikke opdatere tavle"
@@ -13871,7 +13912,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        79
+        80
       ]
     ],
     "translation": "Kunne ikke opdatere tavlens URL"
@@ -14075,7 +14116,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        210
+        262
       ]
     ],
     "translation": "Fjern tavle fra arkiv"
@@ -14337,7 +14378,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        184
+        185
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -14353,7 +14394,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        160
+        161
       ]
     ],
     "translation": "Opdater"
@@ -14575,7 +14616,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        45
+        46
       ]
     ],
     "translation": "URL må kun indeholde bogstaver, tal og bindestreger"
@@ -14603,7 +14644,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        43
+        44
       ]
     ],
     "translation": "URL må højst være 64 tegn"
@@ -14619,7 +14660,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        41
+        42
       ]
     ],
     "translation": "URL skal være mindst 3 tegn lang"
@@ -15271,7 +15312,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        170
+        171
       ],
       [
         "src/views/onboarding/workspace-details/index.tsx",
@@ -15359,7 +15400,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        70
+        71
       ]
     ],
     "translation": "Arbejdsområdets slug er opdateret"
@@ -15371,7 +15412,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        128
+        129
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
@@ -15400,7 +15441,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        184
+        185
       ]
     ],
     "translation": "arbejdsområde-url"
@@ -15581,11 +15622,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        940
+        942
       ],
       [
         "src/views/board/index.tsx",
-        1059
+        1063
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -16012,7 +16053,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        71
+        72
       ]
     ],
     "translation": "Dit arbejdsområdes slug er blevet opdateret."

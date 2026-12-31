@@ -140,7 +140,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        79
+        88
       ]
     ],
     "translation": "{0} è stato aggiunto ai tuoi preferiti."
@@ -156,7 +156,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        80
+        89
       ]
     ],
     "translation": "{0} è stato rimosso dai tuoi preferiti."
@@ -188,7 +188,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        897
+        899
       ]
     ],
     "translation": "{0} non trovato"
@@ -834,7 +834,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        230
+        282
       ]
     ],
     "translation": "Aggiungi ai preferiti"
@@ -1013,7 +1013,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        76
+        85
       ]
     ],
     "translation": "Aggiunto ai preferiti"
@@ -1457,7 +1457,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        210
+        262
       ]
     ],
     "translation": "Archivia bacheca"
@@ -1505,7 +1505,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        163
+        215
       ]
     ],
     "translation": "Schede archiviate"
@@ -2053,7 +2053,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        65
+        74
       ]
     ],
     "translation": "Bacheca archiviata"
@@ -2089,7 +2089,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        152
+        204
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2133,7 +2133,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        887
+        889
       ]
     ],
     "translation": "Nome bacheca"
@@ -2181,7 +2181,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        259
+        311
       ]
     ],
     "translation": "Opzioni bacheca"
@@ -2205,7 +2205,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        66
+        75
       ]
     ],
     "translation": "Bacheca ripristinata"
@@ -2217,7 +2217,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        52
+        53
       ]
     ],
     "translation": "L'URL della board può contenere solo lettere, numeri e trattini"
@@ -2229,7 +2229,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        50
+        51
       ]
     ],
     "translation": "L'URL della board non può superare i 60 caratteri"
@@ -2241,7 +2241,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        125
+        140
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2257,7 +2257,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        48
+        49
       ]
     ],
     "translation": "L'URL della bacheca è obbligatorio"
@@ -2296,6 +2296,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        94
+      ],
       [
         "src/views/board/components/VisibilityButton.tsx",
         52
@@ -2436,6 +2440,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        156
+      ],
       [
         "src/views/board/components/ViewToggle.tsx",
         42
@@ -3010,7 +3018,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        990
+        994
       ]
     ],
     "translation": "Scheda spostata"
@@ -3134,7 +3142,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        185
+        237
       ]
     ],
     "translation": "Cambia sfondo"
@@ -3933,7 +3941,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        136
+        188
       ]
     ],
     "translation": "Copia link board"
@@ -4013,7 +4021,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        143
+        195
       ]
     ],
     "translation": "Copia link pubblico"
@@ -4237,7 +4245,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1070
+        1074
       ]
     ],
     "translation": "Crea nuova lista"
@@ -4273,7 +4281,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        233
+        234
       ],
       [
         "src/components/WorkspaceMenu.tsx",
@@ -4672,7 +4680,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        241
+        293
       ]
     ],
     "translation": "Elimina board"
@@ -4740,7 +4748,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        241
+        293
       ]
     ],
     "translation": "Elimina template"
@@ -5271,11 +5279,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        201
+        253
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        122
+        123
       ]
     ],
     "translation": "Modifica URL bacheca"
@@ -5343,7 +5351,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        170
+        171
       ]
     ],
     "translation": "Modifica URL workspace"
@@ -5808,7 +5816,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        85
+        86
       ]
     ],
     "translation": "Errore durante l'aggiornamento dell'URL dello workspace"
@@ -6521,7 +6529,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1052
+        1056
       ]
     ],
     "translation": "Inizia creando una nuova lista"
@@ -7655,7 +7663,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        196
+        248
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7908,7 +7916,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        109
+        124
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -8014,6 +8022,10 @@
       [
         "src/utils/permission-category-label.ts",
         14
+      ],
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        156
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -8160,6 +8172,30 @@
     ],
     "translation": "magic link"
   },
+  "icpEdc": {
+    "message": "Make private",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        172
+      ]
+    ],
+    "translation": "Rendi privata"
+  },
+  "QQn_s4": {
+    "message": "Make public",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        172
+      ]
+    ],
+    "translation": "Rendi pubblica"
+  },
   "DbZgsJ": {
     "message": "Make template",
     "placeholders": {},
@@ -8167,7 +8203,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        174
+        226
       ]
     ],
     "translation": "Crea template"
@@ -8534,7 +8570,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        221
+        273
       ]
     ],
     "translation": "Sposta nell'area di lavoro"
@@ -8785,7 +8821,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        956
+        958
       ]
     ],
     "translation": "Nuova lista"
@@ -8857,7 +8893,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        151
+        152
       ]
     ],
     "translation": "Nuovo workspace"
@@ -9116,7 +9152,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1048
+        1052
       ]
     ],
     "translation": "Nessuna lista"
@@ -9128,7 +9164,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1053
+        1057
       ]
     ],
     "translation": "Nessuna lista è stata ancora creata"
@@ -10115,7 +10151,7 @@
       ],
       [
         "src/components/NewWorkspaceForm.tsx",
-        116
+        117
       ],
       [
         "src/hooks/useCardArchive.ts",
@@ -10123,7 +10159,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        88
+        103
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -10139,7 +10175,7 @@
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        80
+        81
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -10311,7 +10347,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        86
+        87
       ],
       [
         "src/views/settings/PermissionsSettings.tsx",
@@ -10351,7 +10387,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        114
+        129
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -10561,7 +10597,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        131
+        146
       ]
     ],
     "translation": "URL della bacheca pubblica copiato negli appunti"
@@ -10794,7 +10830,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        230
+        282
       ]
     ],
     "translation": "Rimuovi dai preferiti"
@@ -10905,7 +10941,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        77
+        86
       ]
     ],
     "translation": "Rimosso dai preferiti"
@@ -12575,7 +12611,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        906
+        908
       ]
     ],
     "translation": "Template"
@@ -12635,7 +12671,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        124
+        139
       ]
     ],
     "translation": "URL del modello copiato negli appunti"
@@ -12780,7 +12816,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        68
+        77
       ]
     ],
     "translation": "La bacheca è stata archiviata."
@@ -12808,7 +12844,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        69
+        78
       ]
     ],
     "translation": "La bacheca è stata ripristinata."
@@ -12853,7 +12889,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        991
+        995
       ]
     ],
     "translation": "La scheda è ora in {listName}."
@@ -12959,11 +12995,16 @@
     "message": "The visibility of your board has been set to {0}.",
     "placeholders": {
       "0": [
-        "isPublic ? \"public\" : \"private\""
+        "isPublic ? \"public\" : \"private\"",
+        "variables.visibility"
       ]
     },
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        95
+      ],
       [
         "src/views/board/components/VisibilityButton.tsx",
         53
@@ -13066,7 +13107,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        142
+        143
       ]
     ],
     "translation": "Questo URL della bacheca è già stato utilizzato"
@@ -13202,7 +13243,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        195
+        196
       ]
     ],
     "translation": "Questo URL del workspace è già stato utilizzato"
@@ -13214,7 +13255,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        197
+        198
       ]
     ],
     "translation": "Questo URL dello workspace è riservato"
@@ -13226,7 +13267,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        133
+        134
       ]
     ],
     "translation": "Questo nome utente dello workspace è già stato utilizzato"
@@ -13608,7 +13649,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        113
+        128
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -13696,7 +13737,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        115
+        116
       ],
       [
         "src/views/onboarding/workspace-details/index.tsx",
@@ -13937,7 +13978,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        87
+        102
       ]
     ],
     "translation": "Impossibile aggiornare la board"
@@ -13949,7 +13990,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        79
+        80
       ]
     ],
     "translation": "Impossibile aggiornare l'URL della board"
@@ -14153,7 +14194,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        210
+        262
       ]
     ],
     "translation": "Ripristina bacheca"
@@ -14432,7 +14473,7 @@
     "origin": [
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
-        184
+        185
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -14448,7 +14489,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        160
+        161
       ]
     ],
     "translation": "Aggiorna"
@@ -14670,7 +14711,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        45
+        46
       ]
     ],
     "translation": "L'URL può contenere solo lettere, numeri e trattini"
@@ -14698,7 +14739,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        43
+        44
       ]
     ],
     "translation": "L'URL non può superare i 64 caratteri"
@@ -14714,7 +14755,7 @@
       ],
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        41
+        42
       ]
     ],
     "translation": "L'URL deve contenere almeno 3 caratteri"
@@ -15392,7 +15433,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        170
+        171
       ],
       [
         "src/views/onboarding/workspace-details/index.tsx",
@@ -15480,7 +15521,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        70
+        71
       ]
     ],
     "translation": "Slug del workspace aggiornato"
@@ -15492,7 +15533,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        128
+        129
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
@@ -15521,7 +15562,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        184
+        185
       ]
     ],
     "translation": "workspace-url"
@@ -15702,11 +15743,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        940
+        942
       ],
       [
         "src/views/board/index.tsx",
-        1059
+        1063
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -16172,7 +16213,7 @@
     "origin": [
       [
         "src/views/settings/components/UpdateWorkspaceUrlForm.tsx",
-        71
+        72
       ]
     ],
     "translation": "Lo slug del tuo workspace è stato aggiornato."
