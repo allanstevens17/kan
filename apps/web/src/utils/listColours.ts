@@ -63,9 +63,7 @@ export const listColourStyles: Record<
   },
 };
 
-// A list with no colour keeps its gray body and gets a dark gray cap, so every
-// list on a board has the same outline.
-const plainListColumnClass = "border-[#9a9fa2] dark:border-[#677074]";
-
+// A list with no colour has no cap to see, but keeps its height, so the names of
+// plain and coloured lists line up.
 export const listColumnClass = (colour: ListColour | null | undefined) =>
-  colour ? listColourStyles[colour].column : plainListColumnClass;
+  colour ? listColourStyles[colour].column : "border-transparent";
