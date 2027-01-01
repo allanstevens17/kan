@@ -3,8 +3,7 @@ import { useState } from "react";
 import { HiOutlineArrowUp } from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
 
-import { useAddCardComment } from "@kan/api-client/hooks";
-import { authClient } from "@kan/auth/client";
+import { useAddCardComment, useGetUser } from "@kan/api-client/hooks";
 
 import type { WorkspaceMember } from "~/components/Editor";
 import Avatar from "~/components/Avatar";
@@ -35,7 +34,10 @@ const NewCommentForm = ({
   const cardCache = useCardCache();
   const { showPopup } = usePopup();
   const { canCreateComment } = usePermissions();
-  const { data: session } = authClient.useSession();
+  // Not from the session: its photo isn't a signed link, so it wouldn't load.
+  const { data: user } = useGetUser({
+    query: { select: (res) => res.data },
+  });
   const [comment, setComment] = useState(() => drafts.get(cardPublicId) ?? "");
 
   const change = (value: string) => {
@@ -96,9 +98,9 @@ const NewCommentForm = ({
       <span className="mt-2 flex shrink-0">
         <Avatar
           size="sm"
-          name={session?.user.name ?? ""}
-          email={session?.user.email ?? ""}
-          imageUrl={getAvatarUrl(session?.user.image ?? null) || undefined}
+          name={user?.name ?? ""}
+          email={user?.email ?? ""}
+          imageUrl={getAvatarUrl(user?.image ?? null) || undefined}
         />
       </span>
       <div className="flex min-w-0 flex-1 items-end gap-2 rounded-lg border border-light-600 bg-white py-1 pr-1 pl-3 focus-within:border-light-800 dark:border-dark-600 dark:bg-dark-100 dark:focus-within:border-dark-800">
