@@ -759,6 +759,7 @@ describe("assigning cards to an agent", () => {
     await call(key)("POST", `/v1/cards/${card.publicId}/comments`, {
       comment: "Done",
     });
+    await call(key)("PATCH", `/v1/cards/${card.publicId}`, { completed: true });
     await boards.update({
       boardPublicId: board.publicId,
       visibility: "public",
@@ -776,6 +777,8 @@ describe("assigning cards to an agent", () => {
     expect(detail?.text).toContain("Seen step");
     expect(detail?.text).not.toContain("Hush");
     expect(history?.text).not.toContain("Hush");
+    expect(history?.text).not.toContain("card.completed");
+    expect(history?.text).not.toContain("item.assigned");
     // Members still see both.
     const { results } = await cards.getActivities({
       cardPublicId: card.publicId,
@@ -784,6 +787,7 @@ describe("assigning cards to an agent", () => {
       userId: mate,
     });
     expect(JSON.stringify(results)).toContain("Hush");
+    expect(JSON.stringify(results)).toContain("card.completed");
   });
 
   it("keeps shared background images from an agent with some boards", async () => {

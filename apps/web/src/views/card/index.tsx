@@ -16,6 +16,8 @@ import { useWorkspace } from "~/providers/workspace";
 import { getApiErrorStatus } from "~/utils/apiError";
 import { boardUrlWithCard, getBoardReturnUrl } from "~/utils/board-return-url";
 import { useCardCache } from "~/utils/cardCache";
+import { formatToArray } from "~/utils/helpers";
+import { isPublicId } from "~/utils/publicId";
 import { DeleteLabelConfirmation } from "../../components/DeleteLabelConfirmation";
 import CardDetail from "./CardDetail";
 import { DeleteCardConfirmation } from "./components/DeleteCardConfirmation";
@@ -27,9 +29,8 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
   const { modalContentType, entityId, isOpen } = useModal();
   const { workspace, selectWorkspaceById } = useWorkspace();
 
-  const cardId = Array.isArray(router.query.cardId)
-    ? router.query.cardId[0]
-    : router.query.cardId;
+  const [cardInUrl] = formatToArray(router.query.cardId);
+  const cardId = isPublicId(cardInUrl) ? cardInUrl : undefined;
 
   const {
     data: card,
@@ -37,18 +38,18 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
     error,
   } = useGetCard(cardId ?? "", {
     query: {
-      enabled: !!cardId && cardId.length >= 12,
+      enabled: !!cardId,
       select: (res) => res.data,
     },
   });
 
   useEffect(() => {
-    if (router.isReady && cardId && !isLoading) {
+    if (router.isReady && cardInUrl && !isLoading) {
       if (getApiErrorStatus(error) === 404 || !card) {
         void router.replace("/404");
       }
     }
-  }, [router, cardId, isLoading, error, card]);
+  }, [router, cardInUrl, isLoading, error, card]);
 
   const cardWorkspacePublicId = card?.list.board.workspace.publicId;
   useEffect(() => {

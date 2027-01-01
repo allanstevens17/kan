@@ -320,6 +320,7 @@ describe("CardService.getActivities", () => {
       limit: 5,
       cursor: "activity_999",
       order: "oldest",
+      without: expect.arrayContaining(["card.completed"]) as unknown,
     });
     expect(result).toMatchObject({ nextCursor: "activity_123" });
   });

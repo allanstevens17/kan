@@ -1,4 +1,14 @@
-import { and, asc, count, desc, eq, inArray, isNull, or } from "drizzle-orm";
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  inArray,
+  isNull,
+  notInArray,
+  or,
+} from "drizzle-orm";
 
 import type { dbClient } from "@kan/db/client";
 import type { ActivityType } from "@kan/db/schema";
@@ -116,6 +126,8 @@ export const getPaginatedActivities = async (
     order: "oldest" | "newest";
     /** Fork addition: leave out everything that isn't a comment. */
     onlyComments?: boolean;
+    /** Fork addition: leave these out. */
+    without?: ActivityType[];
   },
 ) => {
   const { limit, order } = options;
@@ -158,6 +170,9 @@ export const getPaginatedActivities = async (
       cursorCondition,
       options.onlyComments
         ? eq(cardActivities.type, "card.updated.comment.added")
+        : undefined,
+      options.without?.length
+        ? notInArray(cardActivities.type, options.without)
         : undefined,
       or(
         isNull(cardActivities.commentId),

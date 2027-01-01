@@ -909,6 +909,15 @@ export class CardService {
         cursor: input.cursor,
         order: input.order,
         onlyComments: input.onlyComments,
+        // Who did the work is nothing for visitors of a public board.
+        without: isMember
+          ? undefined
+          : [
+              "card.completed",
+              "card.uncompleted",
+              "card.updated.checklist.item.assigned",
+              "card.updated.checklist.item.unassigned",
+            ],
       })
       .catch(badCursorAs400);
 
