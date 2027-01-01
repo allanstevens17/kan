@@ -15,7 +15,7 @@ set -u
 # So a refused request fails the command, even when jq reads its answer.
 set -o pipefail
 
-KAN_VERSION=5
+KAN_VERSION=6
 KAN_HOME="${KAN_HOME:-$HOME/.config/kan}"
 MAX_UPLOAD=52428800 # Kan's 50 MB cap per attachment
 UPDATE_EVERY=60     # minutes between looks for a newer version
@@ -325,7 +325,11 @@ Look around
   kan board BOARD_ID                  lists and cards on a board or template;
                                       cards in a list marked "information,
                                       not tasks" are there to read, not to do
+                                      and the board's pages
   kan card CARD_ID                    one card as JSON, attachments included
+  kan page PAGE_ID                    a page's text, as markdown. Its name and
+                                      version go to stderr; saving needs the
+                                      version
   kan mine                            the cards assigned to you, newest first,
                                       with who assigned each, and the steps
                                       on them that are yours. Done ones are
@@ -340,6 +344,13 @@ Change things
   kan undone CARD_ID                  mark it not done
   kan tick STEP_ID                    tick off a checklist item
   kan untick STEP_ID                  untick it
+  kan add-page BOARD_ID "Name" [TEXT | @file | -]
+                                      new page on a board, for things to look
+                                      up; markdown with tables and links
+  kan save-page PAGE_ID VERSION TEXT | @file | -
+                                      replace the whole page. VERSION is the
+                                      one "kan page" gave you; if the page has
+                                      changed since, nothing is saved
   kan upload CARD_ID FILE [NAME]      attach a file (50 MB cap)
   kan attachments CARD_ID             id, size, type, name of each attachment
   kan download CARD_ID ATTACHMENT [DEST]
@@ -396,6 +407,7 @@ cmd_board() {
   [ $# -ge 1 ] || die "usage: kan board BOARD_ID"
   get_board "$1" | jq -r '
     "BOARD\t\(.publicId)\t\(.name)",
+    ((.tabs // [])[] | select(.type == "page") | "PAGE\t\(.publicId)\t\(.name)"),
     (.lists[]
       | "LIST\t\(.publicId)\t\(.name)\t\((.cards // []) | length) cards\(if .showDone == false then "\tinformation, not tasks" else "" end)",
         ((.cards // [])[]
@@ -406,6 +418,47 @@ cmd_board() {
 cmd_card() {
   [ $# -ge 1 ] || die "usage: kan card CARD_ID"
   req GET "/cards/$1" | jq .
+}
+
+cmd_page() {
+  [ $# -eq 1 ] || die "usage: kan page PAGE_ID"
+  _page=$(req GET "/pages/$1") || return 1
+  printf '%s' "$_page" | page_line >&2
+  printf '%s' "$_page" | jq -r .content
+}
+
+# One line about the page on stdin.
+page_line() {
+  jq -r '"PAGE\t\(.publicId)\t\(.name)\tversion \(.version.publicId // "none")"'
+}
+
+# text_from TEXT|@file|-: the text itself
+text_from() {
+  case "$1" in
+    -) cat ;;
+    @*)
+      [ -r "${1#@}" ] || die "cannot read ${1#@}"
+      cat "${1#@}"
+      ;;
+    *) printf '%s' "$1" ;;
+  esac
+}
+
+cmd_add_page() {
+  [ $# -ge 2 ] || die "usage: kan add-page BOARD_ID \"Name\" [TEXT | @file | -]"
+  _text=$(text_from "${3:-}") || exit 1
+  _body=$(jq -nc --arg n "$2" --arg c "$_text" '{name: $n, content: $c}')
+  req POST "/boards/$1/pages" "$_body" | page_line
+}
+
+cmd_save_page() {
+  [ $# -eq 3 ] || die "usage: kan save-page PAGE_ID VERSION TEXT | @file | - (run: kan page PAGE_ID)"
+  _text=$(text_from "$3") || exit 1
+  # An empty file is more often a mistake than a page to clear.
+  [ -n "$_text" ] || die "there is no text to save"
+  _body=$(jq -nc --arg v "$2" --arg c "$_text" \
+    '{content: $c, basedOn: (if $v == "none" then null else $v end)}')
+  req PUT "/pages/$1" "$_body" | page_line
 }
 
 cmd_mine() {
@@ -516,14 +569,7 @@ cmd_add_card() {
   [ $# -ge 2 ] || die "usage: kan add-card LIST_ID \"Title\" [TEXT | @file | -]"
   _list="$1"
   _title="$2"
-  _desc="${3:-}"
-  case "$_desc" in
-    -) _desc=$(cat) ;;
-    @*)
-      [ -r "${_desc#@}" ] || die "cannot read ${_desc#@}"
-      _desc=$(cat "${_desc#@}")
-      ;;
-  esac
+  _desc=$(text_from "${3:-}") || exit 1
   _body=$(jq -nc --arg l "$_list" --arg t "$_title" --arg d "$_desc" \
     '{listPublicId: $l, title: $t, description: $d, position: "end",
       labelPublicIds: [], memberPublicIds: []}')
@@ -747,6 +793,9 @@ main() {
     boards) cmd_boards "$@" ;;
     board) cmd_board "$@" ;;
     card) cmd_card "$@" ;;
+    page) cmd_page "$@" ;;
+    add-page) cmd_add_page "$@" ;;
+    save-page) cmd_save_page "$@" ;;
     mine) cmd_mine "$@" ;;
     start) cmd_start "$@" ;;
     add-card) cmd_add_card "$@" ;;

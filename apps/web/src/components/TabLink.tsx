@@ -1,0 +1,66 @@
+import Link from "next/link";
+import { t } from "@lingui/core/macro";
+import {
+  HiOutlineCalendarDays,
+  HiOutlineDocumentText,
+  HiOutlineViewColumns,
+} from "react-icons/hi2";
+import { twMerge } from "tailwind-merge";
+
+const icons = {
+  board: HiOutlineViewColumns,
+  calendar: HiOutlineCalendarDays,
+  page: HiOutlineDocumentText,
+};
+
+/** Board and Calendar have no name of their own until they are renamed. */
+export const tabName = (tab: {
+  type: keyof typeof icons;
+  name: string | null;
+}) => tab.name ?? (tab.type === "calendar" ? t`Calendar` : t`Board`);
+
+export function TabIcon({
+  type,
+  className = "h-4 w-4 shrink-0",
+}: {
+  type: keyof typeof icons;
+  className?: string;
+}) {
+  const Icon = icons[type];
+  return <Icon className={className} aria-hidden="true" />;
+}
+
+export const tabClass = (isOpen: boolean) =>
+  twMerge(
+    "flex h-8 shrink-0 items-center rounded-md text-sm font-medium whitespace-nowrap",
+    isOpen
+      ? "bg-light-300 text-light-1000 dark:bg-dark-200 dark:text-dark-1000"
+      : "text-light-900 hover:bg-light-200 hover:text-light-1000 dark:text-dark-900 dark:hover:bg-dark-200 dark:hover:text-dark-1000",
+  );
+
+/** Fork addition. One tab of a board. */
+export default function TabLink({
+  type,
+  name,
+  href,
+  isOpen,
+}: {
+  type: keyof typeof icons;
+  name: string;
+  href: string;
+  isOpen: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      shallow
+      draggable={false}
+      aria-current={isOpen ? "page" : undefined}
+      className="flex h-full items-center gap-1.5 rounded-md px-2.5 outline-hidden focus-visible:ring-2 focus-visible:ring-light-700 dark:focus-visible:ring-dark-700"
+    >
+      {/* A board can have many pages, and icons would use up the row. */}
+      {type !== "page" && <TabIcon type={type} />}
+      <span className="max-w-[16rem] truncate">{name}</span>
+    </Link>
+  );
+}

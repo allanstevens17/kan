@@ -245,6 +245,57 @@ describe("an agent with everything", () => {
     });
   });
 
+  it("reads and writes pages, each time as a version of its own", async () => {
+    const { key } = await addAgent({ name: "Bo" });
+    const bo = call(key);
+    const created = await bo("POST", `/v1/boards/${open.publicId}/pages`, {
+      name: "Links",
+      content: "One",
+    });
+    expect(created.status).toBe(201);
+    interface Page {
+      publicId: string;
+      version: { publicId: string };
+    }
+    const page = created.body as unknown as Page;
+    const path = `/v1/pages/${page.publicId}`;
+    const save = (content: string, basedOn = page.version.publicId) =>
+      bo("PUT", path, { content, basedOn });
+
+    expect((await save("One two")).status).toBe(200);
+    const stale = await save("One three");
+    expect([stale.status, stale.body.code]).toEqual([409, "page_changed"]);
+
+    const { body } = await bo("GET", `${path}/versions`);
+    expect(body.results).toMatchObject(
+      [1, 2].map(() => ({
+        savedBy: { name: "Olive", agent: { name: "Bo", tool: "claude-code" } },
+      })),
+    );
+    const read = await tool(key, "get_page", { pagePublicId: page.publicId });
+    expect(read.text).toContain("One two");
+    expect(
+      (await bo("GET", `/v1/agents/workspaces-of?ids=${page.publicId}`)).text,
+    ).toContain(home);
+
+    // Another agent, kept to the other board.
+    const { key: kept } = await addAgent({
+      otherWorkspaces: "none",
+      workspaces: [
+        { publicId: home, access: "boards", boardPublicIds: [closed.publicId] },
+      ],
+    });
+    expect((await call(kept)("GET", path)).status).toBe(404);
+    expect(
+      (
+        await call(kept)("PUT", path, {
+          content: "No",
+          basedOn: page.version.publicId,
+        })
+      ).status,
+    ).toBe(404);
+  });
+
   it("can't delete, manage people or change settings unless allowed", async () => {
     const { key, publicId } = await addAgent();
     const it = call(key);

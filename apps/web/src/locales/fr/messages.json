@@ -5,8 +5,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/Comment.tsx",
-        184
+        "src/components/Comments/CommentItem.tsx",
+        130
       ]
     ],
     "translation": " (modifié)"
@@ -34,7 +34,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        212
+        214
       ]
     ],
     "translation": "{0, plural, one {# étiquette} many {# d’étiquettes} other {# étiquettes}}"
@@ -50,7 +50,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        166
+        168
       ]
     ],
     "translation": "{0, plural, one {# liste} many {# de listes} other {# listes}}"
@@ -71,6 +71,22 @@
     ],
     "translation": "{0}",
     "obsolete": true
+  },
+  "wqtZLy": {
+    "message": "{0} (copy)",
+    "placeholders": {
+      "0": [
+        "tabName(tab)"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/useTabActions.ts",
+        152
+      ]
+    ],
+    "translation": "{0} (copie)"
   },
   "JArWcF": {
     "message": "{0} | {1}",
@@ -140,7 +156,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        92
+        89
       ]
     ],
     "translation": "{0} a été ajouté à vos favoris."
@@ -156,10 +172,26 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        93
+        90
       ]
     ],
     "translation": "{0} a été retiré de vos favoris."
+  },
+  "7RGk3c": {
+    "message": "{0} is back",
+    "placeholders": {
+      "0": [
+        "name ?? \"\""
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/useRemovedPages.ts",
+        47
+      ]
+    ],
+    "translation": "{0} est de retour"
   },
   "CJukzS": {
     "message": "{0} labels",
@@ -189,10 +221,26 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        982
+        978
       ]
     ],
     "translation": "{0} introuvable"
+  },
+  "MduiZo": {
+    "message": "{0} removed",
+    "placeholders": {
+      "0": [
+        "tabName(tab)"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/useTabActions.ts",
+        175
+      ]
+    ],
+    "translation": "{0} : onglet retiré"
   },
   "UPYBKg": {
     "message": "{board} couldn't be found in Trello.",
@@ -664,7 +712,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        178
+        179
       ]
     ],
     "translation": "Ajouter une carte"
@@ -676,10 +724,26 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1031
+        1034
       ]
     ],
     "translation": "Ajoutez d'abord une liste"
+  },
+  "7bik_v": {
+    "message": "Add a tab",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        258
+      ],
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        259
+      ]
+    ],
+    "translation": "Ajouter un onglet"
   },
   "eFX17T": {
     "message": "Add agent",
@@ -741,15 +805,15 @@
       ],
       [
         "src/views/board/components/List.tsx",
-        201
+        209
       ],
       [
         "src/views/board/components/List.tsx",
-        239
+        247
       ],
       [
         "src/views/board/index.tsx",
-        463
+        486
       ],
       [
         "src/views/board/index.tsx",
@@ -769,7 +833,7 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        234
+        242
       ]
     ],
     "translation": "Ajouter une carte à {0}"
@@ -803,18 +867,42 @@
     "translation": "Ajouter un élément de liste de contrôle",
     "obsolete": true
   },
+  "7ibPpM": {
+    "message": "Add column after",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        161
+      ]
+    ],
+    "translation": "Ajouter une colonne après"
+  },
+  "bZ9ges": {
+    "message": "Add column before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        160
+      ]
+    ],
+    "translation": "Ajouter une colonne avant"
+  },
   "Uc1bn2": {
     "message": "Add comment...",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/Comment.tsx",
-        222
+        "src/components/Comments/CommentForm.tsx",
+        113
       ],
       [
-        "src/views/card/components/NewCommentForm.tsx",
-        119
+        "src/components/Comments/CommentItem.tsx",
+        177
       ]
     ],
     "translation": "Ajouter un commentaire..."
@@ -855,7 +943,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        492
+        497
       ]
     ],
     "translation": "Ajouter une description..."
@@ -922,6 +1010,30 @@
     ],
     "translation": "Ajouter un membre"
   },
+  "tT_bSk": {
+    "message": "Add row above",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        155
+      ]
+    ],
+    "translation": "Ajouter une ligne au-dessus"
+  },
+  "6QCZMo": {
+    "message": "Add row below",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        159
+      ]
+    ],
+    "translation": "Ajouter une ligne en dessous"
+  },
   "pBsoKL": {
     "message": "Add to favorites",
     "placeholders": {},
@@ -929,7 +1041,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        296
+        141
       ]
     ],
     "translation": "Ajouter aux favoris"
@@ -1108,7 +1220,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        89
+        86
       ]
     ],
     "translation": "Ajouté aux favoris"
@@ -1259,7 +1371,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        317
+        318
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -1644,7 +1756,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        276
+        266
       ]
     ],
     "translation": "Archiver le tableau"
@@ -1656,7 +1768,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        478
+        479
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -1672,7 +1784,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        235
+        216
       ],
       [
         "src/views/boards/index.tsx",
@@ -1688,11 +1800,11 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        194
+        175
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        212
+        223
       ]
     ],
     "translation": "Cartes archivées"
@@ -1711,7 +1823,8 @@
         183
       ]
     ],
-    "translation": "Cartes archivées | {0}"
+    "translation": "Cartes archivées | {0}",
+    "obsolete": true
   },
   "T5_ohn": {
     "message": "Archived lists and cards aren't imported.",
@@ -1831,8 +1944,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/DeleteCommentConfirmation.tsx",
-        51
+        "src/components/Comments/DeleteComment.tsx",
+        9
       ]
     ],
     "translation": "Êtes-vous sûr de vouloir supprimer ce commentaire ?"
@@ -2056,7 +2169,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        444
+        448
       ],
       [
         "src/views/onboarding/workspace-details/index.tsx",
@@ -2251,7 +2364,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        411
+        416
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        346
       ]
     ],
     "translation": "Citation"
@@ -2279,7 +2396,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        40
+        41
       ]
     ],
     "translation": "Bleu"
@@ -2290,12 +2407,16 @@
     "comments": [],
     "origin": [
       [
-        "src/views/board/archived/index.tsx",
-        183
+        "src/components/TabLink.tsx",
+        20
+      ],
+      [
+        "src/views/board/components/ArchivePage.tsx",
+        28
       ],
       [
         "src/views/board/index.tsx",
-        930
+        1088
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2307,7 +2428,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        137
+        165
       ]
     ],
     "translation": "Tableau"
@@ -2332,7 +2453,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        78
+        75
       ]
     ],
     "translation": "Tableau archivé"
@@ -2368,7 +2489,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        201
+        176
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2412,7 +2533,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        972
+        966
       ]
     ],
     "translation": "Nom du tableau"
@@ -2448,7 +2569,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        209
+        284
       ]
     ],
     "translation": "Tableau introuvable"
@@ -2460,7 +2581,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        325
+        289
       ]
     ],
     "translation": "Options du tableau"
@@ -2484,7 +2605,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        79
+        76
       ]
     ],
     "translation": "Tableau désarchivé"
@@ -2520,11 +2641,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        144
+        156
       ],
       [
         "src/views/public/board/index.tsx",
-        102
+        130
       ]
     ],
     "translation": "URL du tableau copiée dans le presse-papiers"
@@ -2577,7 +2698,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        98
+        95
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -2593,15 +2714,15 @@
     "origin": [
       [
         "src/components/BoardMenu.tsx",
-        111
+        112
       ],
       [
         "src/components/BoardMenu.tsx",
-        206
+        208
       ],
       [
         "src/components/BoardMenu.tsx",
-        207
+        209
       ],
       [
         "src/components/SideNavigation.tsx",
@@ -2633,7 +2754,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        103
+        104
       ]
     ],
     "translation": "Les tableaux que vous archivez apparaîtront ici."
@@ -2649,6 +2770,18 @@
       ]
     ],
     "translation": "Tableaux, listes, cartes et commentaires, définitivement."
+  },
+  "KmydK6": {
+    "message": "Bold",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        284
+      ]
+    ],
+    "translation": "Gras"
   },
   "uMhwNP": {
     "message": "Bottom of list",
@@ -2674,6 +2807,43 @@
     ],
     "translation": "Brainstorming"
   },
+  "X4SpWq": {
+    "message": "Bring back",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        89
+      ]
+    ],
+    "translation": "Rétablir"
+  },
+  "BZPYAP": {
+    "message": "Bring back a removed page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        357
+      ]
+    ],
+    "translation": "Rétablir une page retirée",
+    "obsolete": true
+  },
+  "vzW3aG": {
+    "message": "Bring this version back",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        182
+      ]
+    ],
+    "translation": "Rétablir cette version"
+  },
   "JLxwQS": {
     "message": "Brown",
     "placeholders": {},
@@ -2681,7 +2851,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        46
+        47
       ]
     ],
     "translation": "Marron"
@@ -2717,7 +2887,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        401
+        406
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        325
       ]
     ],
     "translation": "Liste à puces"
@@ -2738,22 +2912,30 @@
     ],
     "translation": "par {archivedByName}"
   },
+  "eYw_da": {
+    "message": "by {removedBy}",
+    "placeholders": {
+      "removedBy": [
+        "removedBy"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        63
+      ]
+    ],
+    "translation": "par {removedBy}"
+  },
   "AjVXBS": {
     "message": "Calendar",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/BoardDropdown.tsx",
-        171
-      ],
-      [
-        "src/views/board/components/ViewToggle.tsx",
-        38
-      ],
-      [
-        "src/views/board/components/ViewToggle.tsx",
-        41
+        "src/components/TabLink.tsx",
+        20
       ]
     ],
     "translation": "Calendrier"
@@ -3148,6 +3330,14 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Comments/CommentItem.tsx",
+        183
+      ],
+      [
+        "src/components/ConfirmDelete.tsx",
+        31
+      ],
+      [
         "src/components/DeleteLabelConfirmation.tsx",
         56
       ],
@@ -3172,20 +3362,12 @@
         66
       ],
       [
-        "src/views/card/components/Comment.tsx",
-        232
-      ],
-      [
         "src/views/card/components/DeleteCardConfirmation.tsx",
         92
       ],
       [
         "src/views/card/components/DeleteChecklistConfirmation.tsx",
         68
-      ],
-      [
-        "src/views/card/components/DeleteCommentConfirmation.tsx",
-        62
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -3261,7 +3443,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        230
+        208
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -3353,7 +3535,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1085
+        1118
       ]
     ],
     "translation": "Carte déplacée"
@@ -3381,11 +3563,11 @@
       ],
       [
         "src/views/board/archived/index.tsx",
-        237
+        218
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        210
+        211
       ]
     ],
     "translation": "Options de la carte"
@@ -3429,7 +3611,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        430
+        431
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -3454,6 +3636,19 @@
     ],
     "translation": "Cartes"
   },
+  "8EraqS": {
+    "message": "Cards by due date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        378
+      ]
+    ],
+    "translation": "Cartes par date d'échéance",
+    "obsolete": true
+  },
   "VrQM2Q": {
     "message": "Cards by person",
     "placeholders": {},
@@ -3473,7 +3668,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        221
+        200
       ]
     ],
     "translation": "Les cartes que vous archivez apparaîtront ici."
@@ -3485,15 +3680,15 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        423
+        427
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        429
+        433
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        234
+        205
       ]
     ],
     "translation": "Changer l'arrière-plan"
@@ -3635,7 +3830,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        401
+        405
       ]
     ],
     "translation": "Vérifiez que le fichier est une image, puis réessayez."
@@ -3659,6 +3854,22 @@
       ]
     ],
     "translation": "Consultez votre boîte de réception"
+  },
+  "ANtE4t": {
+    "message": "Checklist",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/index.tsx",
+        29
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        339
+      ]
+    ],
+    "translation": "Checklist"
   },
   "GnRmu4": {
     "message": "Checklist name",
@@ -3783,7 +3994,7 @@
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
-        114
+        115
       ]
     ],
     "translation": "Effacer les filtres"
@@ -3815,7 +4026,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        313
+        315
       ],
       [
         "src/components/WhatsNew.tsx",
@@ -3823,11 +4034,19 @@
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        457
+        461
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
         404
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        164
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        509
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -3860,6 +4079,18 @@
     ],
     "translation": "Fermer"
   },
+  "EWPtMO": {
+    "message": "Code",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        305
+      ]
+    ],
+    "translation": "Code"
+  },
   "N2eHWq": {
     "message": "Code Block",
     "placeholders": {},
@@ -3867,7 +4098,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        416
+        421
       ]
     ],
     "translation": "Bloc de code"
@@ -3915,11 +4146,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        422
+        426
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        521
+        525
       ]
     ],
     "translation": "Couleurs"
@@ -3943,8 +4174,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/Comment.tsx",
-        191
+        "src/components/Comments/CommentItem.tsx",
+        137
       ]
     ],
     "translation": "Options du commentaire"
@@ -3957,6 +4188,18 @@
       [
         "src/utils/permission-category-label.ts",
         18
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        404
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        500
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        505
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -4037,6 +4280,18 @@
       ]
     ],
     "translation": "a terminé l'élément de checklist <0>{0}</0>"
+  },
+  "6Yd2oz": {
+    "message": "Condense header",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardHeader.tsx",
+        60
+      ]
+    ],
+    "translation": "Réduire l’en-tête"
   },
   "tOZp9v": {
     "message": "Configurable user roles and permissions",
@@ -4373,6 +4628,18 @@
     ],
     "translation": "Copier"
   },
+  "D-jkjv": {
+    "message": "Copy as Markdown",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        336
+      ]
+    ],
+    "translation": "Copier en Markdown"
+  },
   "5RkSzq": {
     "message": "Copy board link",
     "placeholders": {},
@@ -4380,7 +4647,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        185
+        148
       ]
     ],
     "translation": "Copier le lien du tableau"
@@ -4392,7 +4659,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        437
+        438
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -4430,6 +4697,22 @@
     ],
     "translation": "Copier les étiquettes",
     "obsolete": true
+  },
+  "y1eoq1": {
+    "message": "Copy link",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        223
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        331
+      ]
+    ],
+    "translation": "Copier le lien"
   },
   "1bJKhj": {
     "message": "Copy link to card",
@@ -4476,7 +4759,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        192
+        163
       ]
     ],
     "translation": "Copier le lien public"
@@ -4488,7 +4771,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        454
+        455
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -4728,7 +5011,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        127
+        128
       ],
       [
         "src/views/boards/index.tsx",
@@ -4756,7 +5039,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        285
+        286
       ],
       [
         "src/views/card/components/fields.tsx",
@@ -4772,7 +5055,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1165
+        1211
       ]
     ],
     "translation": "Créer une nouvelle liste"
@@ -4916,7 +5199,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        545
+        549
       ]
     ],
     "translation": "Personnalisé"
@@ -5142,6 +5425,10 @@
     "comments": [],
     "origin": [
       [
+        "src/components/ConfirmDelete.tsx",
+        40
+      ],
+      [
         "src/components/DeleteLabelConfirmation.tsx",
         58
       ],
@@ -5159,7 +5446,7 @@
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        501
+        503
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -5168,10 +5455,6 @@
       [
         "src/views/card/components/DeleteChecklistConfirmation.tsx",
         75
-      ],
-      [
-        "src/views/card/components/DeleteCommentConfirmation.tsx",
-        69
       ],
       [
         "src/views/settings/components/AgentRights.tsx",
@@ -5187,6 +5470,22 @@
       ]
     ],
     "translation": "Supprimer"
+  },
+  "-RqCEu": {
+    "message": "Delete {0} forever?",
+    "placeholders": {
+      "0": [
+        "toDelete.name ?? \"\""
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        155
+      ]
+    ],
+    "translation": "Supprimer {0} définitivement ?"
   },
   "ZDGm40": {
     "message": "Delete account",
@@ -5215,7 +5514,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        307
+        275
       ]
     ],
     "translation": "Supprimer le tableau"
@@ -5227,11 +5526,11 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        106
+        109
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        487
+        488
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -5256,17 +5555,41 @@
     ],
     "translation": "Supprimer la liste de contrôle"
   },
+  "GAohqx": {
+    "message": "Delete column",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        165
+      ]
+    ],
+    "translation": "Supprimer la colonne"
+  },
   "njJFtc": {
     "message": "Delete comment",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/Comment.tsx",
-        133
+        "src/components/Comments/CommentItem.tsx",
+        78
       ]
     ],
     "translation": "Supprimer le commentaire"
+  },
+  "bsEIUp": {
+    "message": "Delete forever",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        98
+      ]
+    ],
+    "translation": "Supprimer définitivement"
   },
   "ZatbPe": {
     "message": "Delete item",
@@ -5287,10 +5610,34 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        206
+        208
       ]
     ],
     "translation": "Supprimer la liste"
+  },
+  "0cspe_": {
+    "message": "Delete row",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        164
+      ]
+    ],
+    "translation": "Supprimer la ligne"
+  },
+  "HSI88F": {
+    "message": "Delete table",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        166
+      ]
+    ],
+    "translation": "Supprimer le tableau"
   },
   "DFjdv0": {
     "message": "Delete template",
@@ -5299,7 +5646,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        307
+        275
       ]
     ],
     "translation": "Supprimer le modèle"
@@ -5588,6 +5935,18 @@
     ],
     "translation": "Nom d'affichage mis à jour"
   },
+  "R8AthW": {
+    "message": "Divider",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/index.tsx",
+        34
+      ]
+    ],
+    "translation": "Séparateur"
+  },
   "evj0lK": {
     "message": "Do you offer a free plan?",
     "placeholders": {},
@@ -5788,6 +6147,18 @@
     ],
     "translation": "Télécharger {name}"
   },
+  "Eel2D2": {
+    "message": "Download as Markdown",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        345
+      ]
+    ],
+    "translation": "Télécharger en Markdown"
+  },
   "R3FsF4": {
     "message": "Download failed",
     "placeholders": {},
@@ -5819,7 +6190,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        338
+        339
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -5912,7 +6283,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        469
+        470
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -5920,6 +6291,18 @@
       ]
     ],
     "translation": "Dupliquer la carte"
+  },
+  "IVskn1": {
+    "message": "Duplicate page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        324
+      ]
+    ],
+    "translation": "Dupliquer la page"
   },
   "06EQqT": {
     "message": "Duplicating…",
@@ -5957,6 +6340,18 @@
       ]
     ],
     "translation": "Chaque outil reçoit sa propre clé. Vous pourrez en connecter d'autres au même agent plus tard."
+  },
+  "Jaj1Pz": {
+    "message": "Earlier tabs",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/TabRow.tsx",
+        58
+      ]
+    ],
+    "translation": "Onglets précédents"
   },
   "-_DUES": {
     "message": "Earlier versions",
@@ -6041,7 +6436,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        250
+        194
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
@@ -6056,8 +6451,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/Comment.tsx",
-        124
+        "src/components/Comments/CommentItem.tsx",
+        69
       ]
     ],
     "translation": "Modifier le commentaire"
@@ -6209,6 +6604,18 @@
       ]
     ],
     "translation": "Visibilité de l'e-mail"
+  },
+  "orFTdB": {
+    "message": "Empty page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        71
+      ]
+    ],
+    "translation": "Page vide"
   },
   "bFREhu": {
     "message": "End of list",
@@ -6743,6 +7150,18 @@
     ],
     "translation": "Exécution"
   },
+  "qers8S": {
+    "message": "Expand header",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardHeader.tsx",
+        60
+      ]
+    ],
+    "translation": "Développer l’en-tête"
+  },
   "GwNIE2": {
     "message": "Extended Roadmap",
     "placeholders": {},
@@ -7187,6 +7606,18 @@
     ],
     "translation": "Vous avez oublié votre mot de passe ?"
   },
+  "fxmZBN": {
+    "message": "Formatting",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        250
+      ]
+    ],
+    "translation": "Mise en forme"
+  },
   "2POOFK": {
     "message": "Free",
     "placeholders": {},
@@ -7368,7 +7799,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        104
+        105
       ]
     ],
     "translation": "Commencez en créant un nouveau {0}"
@@ -7380,7 +7811,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1147
+        1193
       ]
     ],
     "translation": "Commencez en créant une nouvelle liste"
@@ -7655,7 +8086,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        44
+        45
       ]
     ],
     "translation": "Vert"
@@ -7715,7 +8146,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        379
+        384
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        260
       ]
     ],
     "translation": "Titre 1"
@@ -7727,7 +8162,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        385
+        390
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        267
       ]
     ],
     "translation": "Titre 2"
@@ -7739,10 +8178,26 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        391
+        396
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        274
       ]
     ],
     "translation": "Titre 3"
+  },
+  "Qvd3He": {
+    "message": "Headings you add to the page are listed here.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageOutline.tsx",
+        38
+      ]
+    ],
+    "translation": "Les titres que vous ajoutez à la page apparaissent ici."
   },
   "vLyv1R": {
     "message": "Hide",
@@ -7772,6 +8227,22 @@
     ],
     "translation": "Masquer les terminés"
   },
+  "lDbf2w": {
+    "message": "Hide from visitors",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        231
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        361
+      ]
+    ],
+    "translation": "Masquer aux visiteurs"
+  },
   "CB_NpV": {
     "message": "High Priority",
     "placeholders": {},
@@ -7795,6 +8266,26 @@
       ]
     ],
     "translation": "Embauché"
+  },
+  "0caMy7": {
+    "message": "History",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        413
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        500
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        505
+      ]
+    ],
+    "translation": "Historique"
   },
   "SRvxId": {
     "message": "HMAC secret for signature verification",
@@ -7975,7 +8466,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        446
+        447
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -8124,7 +8615,11 @@
     "origin": [
       [
         "src/components/CommandPallette.tsx",
-        152
+        154
+      ],
+      [
+        "src/components/CommandPallette.tsx",
+        159
       ]
     ],
     "translation": "dans"
@@ -8456,6 +8951,30 @@
     ],
     "translation": "Il reçoit le même accès, les mêmes limites et sa propre clé."
   },
+  "_TnNB7": {
+    "message": "It is the last tab on the board.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/useRemovedPages.ts",
+        48
+      ]
+    ],
+    "translation": "C’est le dernier onglet du tableau."
+  },
+  "pzutoc": {
+    "message": "Italic",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        291
+      ]
+    ],
+    "translation": "Italique"
+  },
   "9CEX-7": {
     "message": "Its key stops working right away. The agent's other tools keep theirs.",
     "placeholders": {},
@@ -8479,6 +8998,18 @@
       ]
     ],
     "translation": "Ses clés cessent aussitôt de fonctionner, sur tous les outils. Ce qu'il a fait sur vos tableaux reste, et il reste sur ses cartes, grisé, jusqu'à ce que quelqu'un l'enlève."
+  },
+  "-II-jM": {
+    "message": "Its text, history and comments go with it. This can't be undone.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        156
+      ]
+    ],
+    "translation": "Son texte, son historique et ses commentaires seront aussi supprimés. Cette action est irréversible."
   },
   "c9AJhn": {
     "message": "Join workspace",
@@ -8663,6 +9194,18 @@
     ],
     "translation": "Laisser désactivé"
   },
+  "Tq3pcs": {
+    "message": "Keep mine",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        456
+      ]
+    ],
+    "translation": "Garder la mienne"
+  },
   "h7MgpO": {
     "message": "Keyboard Shortcuts",
     "placeholders": {},
@@ -8682,11 +9225,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        245
+        214
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        259
+        260
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -9008,6 +9551,34 @@
     ],
     "translation": "Accès API limité"
   },
+  "yzF66j": {
+    "message": "Link",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        124
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        312
+      ]
+    ],
+    "translation": "Lien"
+  },
+  "8Ntmm5": {
+    "message": "Link address",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        107
+      ]
+    ],
+    "translation": "Adresse du lien"
+  },
   "edWbV6": {
     "message": "Link copied",
     "placeholders": {},
@@ -9015,11 +9586,15 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        128
+        123
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        429
+        430
+      ],
+      [
+        "src/views/board/useTabActions.ts",
+        163
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -9031,7 +9606,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        100
+        128
       ]
     ],
     "translation": "Lien copié"
@@ -9043,7 +9618,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        234
+        212
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -9063,11 +9638,11 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        125
+        126
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        128
+        129
       ]
     ],
     "translation": "Couleur de la liste"
@@ -9096,7 +9671,7 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        177
+        185
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -9112,7 +9687,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        109
+        110
       ]
     ],
     "translation": "Options de la liste"
@@ -9127,23 +9702,24 @@
         14
       ],
       [
-        "src/views/board/components/BoardDropdown.tsx",
-        171
-      ],
-      [
         "src/views/board/components/Filters.tsx",
         216
-      ],
-      [
-        "src/views/board/components/ViewToggle.tsx",
-        24
-      ],
-      [
-        "src/views/board/components/ViewToggle.tsx",
-        27
       ]
     ],
     "translation": "Listes"
+  },
+  "UdiD8j": {
+    "message": "Lists of cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        379
+      ]
+    ],
+    "translation": "Listes de cartes",
+    "obsolete": true
   },
   "yQ2kGp": {
     "message": "Load more",
@@ -9152,7 +9728,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        255
+        238
       ]
     ],
     "translation": "Charger plus"
@@ -9279,6 +9855,18 @@
     ],
     "translation": "lien magique"
   },
+  "S2sLVM": {
+    "message": "Make a copy",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        216
+      ]
+    ],
+    "translation": "Créer une copie"
+  },
   "icpEdc": {
     "message": "Make private",
     "placeholders": {},
@@ -9286,7 +9874,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        259
+        185
       ]
     ],
     "translation": "Rendre privé"
@@ -9298,7 +9886,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        259
+        185
       ]
     ],
     "translation": "Rendre public"
@@ -9310,7 +9898,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        223
+        246
       ]
     ],
     "translation": "Créer un modèle"
@@ -9371,7 +9959,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        254
+        255
       ]
     ],
     "translation": "Marquer comme terminée"
@@ -9391,7 +9979,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        254
+        255
       ]
     ],
     "translation": "Marquer comme non terminée"
@@ -9599,7 +10187,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        292
+        293
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -9696,6 +10284,18 @@
     ],
     "translation": "facturation mensuelle"
   },
+  "IG1VEv": {
+    "message": "More tabs",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/TabRow.tsx",
+        58
+      ]
+    ],
+    "translation": "Plus d’onglets"
+  },
   "sZ_WDz": {
     "message": "Move board",
     "placeholders": {},
@@ -9720,6 +10320,32 @@
     ],
     "translation": "Déplacer le tableau vers un autre espace de travail"
   },
+  "iSLA_r": {
+    "message": "Move left",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        338
+      ]
+    ],
+    "translation": "Déplacer vers la gauche",
+    "obsolete": true
+  },
+  "Ubl2by": {
+    "message": "Move right",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        345
+      ]
+    ],
+    "translation": "Déplacer vers la droite",
+    "obsolete": true
+  },
   "mcfB2A": {
     "message": "Move to",
     "placeholders": {},
@@ -9727,7 +10353,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        386
+        387
       ]
     ],
     "translation": "Déplacer vers"
@@ -9765,7 +10391,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        287
+        255
       ]
     ],
     "translation": "Déplacer vers l'espace de travail"
@@ -9980,11 +10606,11 @@
     "origin": [
       [
         "src/components/BoardMenu.tsx",
-        195
+        197
       ],
       [
         "src/components/BoardMenu.tsx",
-        285
+        288
       ]
     ],
     "translation": "Nouveau tableau"
@@ -10056,7 +10682,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        159
+        134
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -10064,10 +10690,22 @@
       ],
       [
         "src/views/board/index.tsx",
-        1229
+        1275
       ]
     ],
     "translation": "Nouvelle liste"
+  },
+  "fos4db": {
+    "message": "New page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/useTabActions.ts",
+        136
+      ]
+    ],
+    "translation": "Nouvelle page"
   },
   "-MdEsf": {
     "message": "New password is required",
@@ -10212,7 +10850,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        196
+        197
       ]
     ],
     "translation": "Semaine prochaine"
@@ -10228,7 +10866,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        98
+        99
       ]
     ],
     "translation": "Aucun {0}"
@@ -10264,7 +10902,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        97
+        98
       ]
     ],
     "translation": "Aucun tableau archivé"
@@ -10276,7 +10914,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        217
+        198
       ]
     ],
     "translation": "Aucune carte archivée"
@@ -10324,7 +10962,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        95
+        96
       ]
     ],
     "translation": "Aucun tableau ne correspond à ces étiquettes"
@@ -10348,7 +10986,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        132
+        133
       ]
     ],
     "translation": "Aucune couleur"
@@ -10377,6 +11015,18 @@
       ]
     ],
     "translation": "Aucun commentaire pour l'instant"
+  },
+  "Q8eIK_": {
+    "message": "No comments yet.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageComments.tsx",
+        89
+      ]
+    ],
+    "translation": "Aucun commentaire pour le moment."
   },
   "OpNhRn": {
     "message": "No credit card required",
@@ -10483,7 +11133,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1143
+        1189
       ]
     ],
     "translation": "Aucune liste"
@@ -10495,7 +11145,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1148
+        1194
       ]
     ],
     "translation": "Aucune liste n'a encore été créée"
@@ -10519,7 +11169,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        217
+        198
       ]
     ],
     "translation": "Aucune carte correspondante"
@@ -10548,6 +11198,18 @@
     ],
     "translation": "Aucun projet trouvé"
   },
+  "qxuzUR": {
+    "message": "No removed pages",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        120
+      ]
+    ],
+    "translation": "Aucune page retirée"
+  },
   "ERpq2P": {
     "message": "No results found for \"{debouncedQuery}\".",
     "placeholders": {
@@ -10559,7 +11221,7 @@
     "origin": [
       [
         "src/components/CommandPallette.tsx",
-        168
+        175
       ]
     ],
     "translation": "Aucun résultat trouvé pour « {debouncedQuery} »."
@@ -10616,6 +11278,42 @@
     ],
     "translation": "Non autorisé : {kept}"
   },
+  "qzsXzo": {
+    "message": "Not saved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        309
+      ]
+    ],
+    "translation": "Non enregistré"
+  },
+  "IoFW34": {
+    "message": "Not saved yet. Trying again...",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        308
+      ]
+    ],
+    "translation": "Pas encore enregistré. Nouvel essai..."
+  },
+  "lScj4z": {
+    "message": "Nothing written yet",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        83
+      ]
+    ],
+    "translation": "Rien d'écrit pour l'instant"
+  },
   "JZKT9y": {
     "message": "Nothing written yet. This workspace's admins can add it.",
     "placeholders": {},
@@ -10627,6 +11325,18 @@
       ]
     ],
     "translation": "Rien d'écrit pour l'instant. Les administrateurs de cet espace de travail peuvent l'ajouter."
+  },
+  "eJsUSs": {
+    "message": "Now on the page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        101
+      ]
+    ],
+    "translation": "Actuellement sur la page"
   },
   "pnKdXp": {
     "message": "Nowhere",
@@ -10859,7 +11569,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        237
+        238
       ]
     ],
     "translation": "Ouvrir dans un nouvel onglet"
@@ -10964,7 +11674,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        32
+        33
       ]
     ],
     "translation": "Orange"
@@ -10976,7 +11686,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        406
+        411
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        332
       ]
     ],
     "translation": "Liste numérotée"
@@ -11034,6 +11748,26 @@
     ],
     "translation": "D'autres personnes sur ses tableaux peuvent lui attribuer des cartes"
   },
+  "dD7NPy": {
+    "message": "Outline",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageOutline.tsx",
+        32
+      ],
+      [
+        "src/components/PageEditor/PageOutline.tsx",
+        34
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        386
+      ]
+    ],
+    "translation": "Plan"
+  },
   "ddrz1m": {
     "message": "Overdue",
     "placeholders": {},
@@ -11083,6 +11817,34 @@
     ],
     "translation": "Propriétaire"
   },
+  "6WdDG7": {
+    "message": "Page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        283
+      ],
+      [
+        "src/views/board/removed-pages/index.tsx",
+        128
+      ]
+    ],
+    "translation": "Page"
+  },
+  "PdfyLu": {
+    "message": "Page copied",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        340
+      ]
+    ],
+    "translation": "Page copiée"
+  },
   "8F1i42": {
     "message": "Page not found",
     "placeholders": {},
@@ -11094,6 +11856,34 @@
       ]
     ],
     "translation": "Page introuvable"
+  },
+  "20fqc-": {
+    "message": "Page options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        421
+      ],
+      [
+        "src/views/board/removed-pages/index.tsx",
+        134
+      ]
+    ],
+    "translation": "Options de la page"
+  },
+  "J19rLw": {
+    "message": "Pages you remove stay here until you bring them back or delete them.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        121
+      ]
+    ],
+    "translation": "Les pages que vous retirez restent ici jusqu’à ce que vous les rétablissiez ou les supprimiez."
   },
   "Uworke": {
     "message": "Part-time",
@@ -11114,7 +11904,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        303
+        305
       ]
     ],
     "translation": "Mot de passe déjà défini"
@@ -11199,6 +11989,30 @@
     ],
     "translation": "Les mots de passe ne correspondent pas"
   },
+  "cCsQ1X": {
+    "message": "Paste a link",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        108
+      ]
+    ],
+    "translation": "Coller un lien"
+  },
+  "RfXnW3": {
+    "message": "Paste it anywhere that reads Markdown.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        341
+      ]
+    ],
+    "translation": "Collez-la partout où le Markdown est pris en charge."
+  },
   "jsl5EQ": {
     "message": "Paste it as a message. It holds a one-time code, not a key, so it is worth nothing once used. It works on Mac and Linux.",
     "placeholders": {},
@@ -11237,12 +12051,12 @@
         23
       ],
       [
-        "src/views/board/components/Filters.tsx",
-        100
+        "src/components/Comments/CommentItem.tsx",
+        119
       ],
       [
-        "src/views/card/components/Comment.tsx",
-        173
+        "src/views/board/components/Filters.tsx",
+        100
       ],
       [
         "src/views/card/components/memberOptions.tsx",
@@ -11406,7 +12220,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        539
+        543
       ]
     ],
     "translation": "Photo de"
@@ -11446,11 +12260,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        420
+        424
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        508
+        512
       ]
     ],
     "translation": "Photos"
@@ -11486,7 +12300,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        365
+        366
       ]
     ],
     "translation": "Choisir une date…"
@@ -11526,7 +12340,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        36
+        37
       ]
     ],
     "translation": "Rose"
@@ -11685,6 +12499,10 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Comments/CommentForm.tsx",
+        58
+      ],
+      [
         "src/components/DeleteLabelConfirmation.tsx",
         30
       ],
@@ -11702,7 +12520,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        107
+        104
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -11717,6 +12535,10 @@
         71
       ],
       [
+        "src/views/board/components/PageComments.tsx",
+        58
+      ],
+      [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
         81
       ],
@@ -11726,11 +12548,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        331
+        354
       ],
       [
         "src/views/board/index.tsx",
-        396
+        419
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -11782,7 +12604,7 @@
       ],
       [
         "src/views/card/components/Comment.tsx",
-        103
+        65
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -11794,7 +12616,7 @@
       ],
       [
         "src/views/card/components/DeleteCommentConfirmation.tsx",
-        30
+        27
       ],
       [
         "src/views/card/components/NewChecklistForm.tsx",
@@ -11803,10 +12625,6 @@
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
         111
-      ],
-      [
-        "src/views/card/components/NewCommentForm.tsx",
-        58
       ],
       [
         "src/views/card/useCardFields.ts",
@@ -11890,7 +12708,7 @@
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        412
+        416
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
@@ -11909,12 +12727,28 @@
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/BoardDropdown.tsx",
-        133
+        "src/hooks/useCopy.ts",
+        17
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        185
+        186
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        176
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        299
+      ],
+      [
+        "src/views/board/removed-pages/useRemovedPages.ts",
+        28
+      ],
+      [
+        "src/views/board/useTabActions.ts",
+        46
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -11934,7 +12768,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        109
+        137
       ],
       [
         "src/views/settings/components/AgentList.tsx",
@@ -12128,7 +12962,7 @@
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
-        111
+        107
       ]
     ],
     "translation": "Public"
@@ -12140,7 +12974,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        150
+        167
       ]
     ],
     "translation": "URL du tableau public copiée dans le presse-papiers"
@@ -12168,7 +13002,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        38
+        39
       ]
     ],
     "translation": "Violet"
@@ -12257,7 +13091,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        34
+        35
       ]
     ],
     "translation": "Rouge"
@@ -12308,6 +13142,10 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BoardTabs.tsx",
+        242
+      ],
+      [
         "src/views/board/members/components/RemoveBoardMemberConfirmation.tsx",
         73
       ],
@@ -12357,7 +13195,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        617
+        621
       ]
     ],
     "translation": "Supprimer l'arrière-plan"
@@ -12397,7 +13235,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        379
+        380
       ]
     ],
     "translation": "Supprimer la date d'échéance"
@@ -12433,7 +13271,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        296
+        141
       ]
     ],
     "translation": "Retirer des favoris"
@@ -12445,14 +13283,26 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        594
+        598
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        595
+        599
       ]
     ],
     "translation": "Retirer des images importées"
+  },
+  "484LKL": {
+    "message": "Remove link",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        120
+      ]
+    ],
+    "translation": "Retirer le lien"
   },
   "99VIgC": {
     "message": "Remove member",
@@ -12477,6 +13327,30 @@
       ]
     ],
     "translation": "Supprimer la photo"
+  },
+  "wd9NOB": {
+    "message": "Remove tab",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        373
+      ]
+    ],
+    "translation": "Retirer l'onglet"
+  },
+  "eps54V": {
+    "message": "Removed",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        132
+      ]
+    ],
+    "translation": "Retirée"
   },
   "BZkYSt": {
     "message": "removed {0} labels: <0>{labelList}</0>",
@@ -12568,7 +13442,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        90
+        87
       ]
     ],
     "translation": "Retiré des favoris"
@@ -12588,6 +13462,22 @@
       ]
     ],
     "translation": "a retiré l'étiquette <0>{0}</0>"
+  },
+  "6O-Dni": {
+    "message": "Removed pages",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        232
+      ],
+      [
+        "src/views/board/removed-pages/index.tsx",
+        109
+      ]
+    ],
+    "translation": "Pages retirées"
   },
   "dRKJLn": {
     "message": "removed the cover image",
@@ -12632,6 +13522,18 @@
       ]
     ],
     "translation": "a retiré la date d'échéance de l'élément de checklist <0>{0}</0>"
+  },
+  "2wxgft": {
+    "message": "Rename",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        203
+      ]
+    ],
+    "translation": "Renommer"
   },
   "NypLoL": {
     "message": "renamed a checklist",
@@ -12914,12 +13816,12 @@
     "comments": [],
     "origin": [
       [
-        "src/components/YouTubeEmbed/EditYouTubeModal.tsx",
-        177
+        "src/components/Comments/CommentItem.tsx",
+        186
       ],
       [
-        "src/views/card/components/Comment.tsx",
-        239
+        "src/components/YouTubeEmbed/EditYouTubeModal.tsx",
+        177
       ],
       [
         "src/views/settings/components/AgentGuideEditor.tsx",
@@ -12972,6 +13874,37 @@
     ],
     "translation": "Gagnez du temps avec des modèles de tableaux réutilisables."
   },
+  "rQMq90": {
+    "message": "Saved {ago} by {0}",
+    "placeholders": {
+      "0": [
+        "savedBy(page.version)"
+      ],
+      "ago": [
+        "ago"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        315
+      ]
+    ],
+    "translation": "Enregistré {ago} par {0}"
+  },
+  "XvjC4F": {
+    "message": "Saving...",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        307
+      ]
+    ],
+    "translation": "Enregistrement..."
+  },
   "cOh-MI": {
     "message": "Screening",
     "placeholders": {},
@@ -13003,7 +13936,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        203
+        185
       ]
     ],
     "translation": "Rechercher des cartes archivées"
@@ -13015,7 +13948,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        202
+        184
       ]
     ],
     "translation": "Rechercher des cartes archivées..."
@@ -13030,7 +13963,20 @@
         81
       ]
     ],
-    "translation": "Rechercher des tableaux et des cartes..."
+    "translation": "Rechercher des tableaux et des cartes...",
+    "obsolete": true
+  },
+  "uA7I1U": {
+    "message": "Search boards, cards and pages...",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CommandPallette.tsx",
+        81
+      ]
+    ],
+    "translation": "Rechercher des tableaux, des cartes et des pages..."
   },
   "-T3JJI": {
     "message": "Search photos",
@@ -13420,6 +14366,18 @@
     ],
     "translation": "Définissez un mot de passe pour activer la connexion par mot de passe."
   },
+  "PPcets": {
+    "message": "Set as default",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        208
+      ]
+    ],
+    "translation": "Définir par défaut"
+  },
   "0FXvF6": {
     "message": "set checklist item <0>{0}</0> due <1>{formattedDate}</1>",
     "placeholders": {
@@ -13694,7 +14652,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        191
+        192
       ]
     ],
     "translation": "Afficher l'ID de la carte"
@@ -13706,7 +14664,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        185
+        186
       ]
     ],
     "translation": "Afficher le cercle à cocher"
@@ -13774,6 +14732,22 @@
       ]
     ],
     "translation": "Afficher d'abord l'activité la plus ancienne"
+  },
+  "fnR0RU": {
+    "message": "Show to visitors of this board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        232
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        362
+      ]
+    ],
+    "translation": "Montrer aux visiteurs de ce tableau"
   },
   "di12tF": {
     "message": "Shown on its work, with your name. Without one, the tool's name is shown.",
@@ -14107,6 +15081,38 @@
     ],
     "translation": "Quelques-uns de nos projets open source préférés."
   },
+  "C6-ZRl": {
+    "message": "Someone",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageComments.tsx",
+        99
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        56
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        57
+      ]
+    ],
+    "translation": "Quelqu'un"
+  },
+  "m8OiGT": {
+    "message": "Someone else changed this page while you were writing.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        462
+      ]
+    ],
+    "translation": "Quelqu'un d'autre a modifié cette page pendant que vous écriviez."
+  },
   "aQyGJc": {
     "message": "Something else",
     "placeholders": {},
@@ -14264,14 +15270,26 @@
     ],
     "translation": "Statut"
   },
+  "WhOsNE": {
+    "message": "Strikethrough",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        298
+      ]
+    ],
+    "translation": "Barré"
+  },
   "hQRttt": {
     "message": "Submit",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/NewCommentForm.tsx",
-        76
+        "src/components/Comments/CommentForm.tsx",
+        70
       ]
     ],
     "translation": "Soumettre"
@@ -14282,8 +15300,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/NewCommentForm.tsx",
-        126
+        "src/components/Comments/CommentForm.tsx",
+        120
       ]
     ],
     "translation": "Soumettre le commentaire"
@@ -14386,6 +15404,67 @@
     ],
     "translation": "Système"
   },
+  "FFaDQL": {
+    "message": "Tab name",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        74
+      ]
+    ],
+    "translation": "Nom de l'onglet"
+  },
+  "DAeOti": {
+    "message": "Tab options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        317
+      ]
+    ],
+    "translation": "Options de l'onglet",
+    "obsolete": true
+  },
+  "4hJhzz": {
+    "message": "Table",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/index.tsx",
+        23
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        179
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        353
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        357
+      ]
+    ],
+    "translation": "Tableau de données"
+  },
+  "38Or-7": {
+    "message": "Tabs",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/TabRow.tsx",
+        78
+      ]
+    ],
+    "translation": "Onglets"
+  },
   "WFIEi5": {
     "message": "Teal",
     "placeholders": {},
@@ -14393,7 +15472,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        42
+        43
       ]
     ],
     "translation": "Sarcelle"
@@ -14465,11 +15544,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        930
+        988
       ],
       [
         "src/views/board/index.tsx",
-        991
+        1088
       ]
     ],
     "translation": "Modèle"
@@ -14529,7 +15608,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        143
+        155
       ]
     ],
     "translation": "URL du modèle copiée dans le presse-papiers"
@@ -14642,6 +15721,18 @@
     ],
     "translation": "Témoignages"
   },
+  "hJI-V1": {
+    "message": "Text, tables and links",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        285
+      ]
+    ],
+    "translation": "Texte, tableaux et liens"
+  },
   "nhMhRr": {
     "message": "Thank you for your feedback!",
     "placeholders": {},
@@ -14674,7 +15765,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        81
+        78
       ]
     ],
     "translation": "Le tableau a été archivé."
@@ -14702,7 +15793,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        82
+        79
       ]
     ],
     "translation": "Le tableau a été désarchivé."
@@ -14747,7 +15838,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1086
+        1119
       ]
     ],
     "translation": "La carte se trouve maintenant dans {listName}."
@@ -14861,6 +15952,25 @@
     "translation": "L'alternative open source <0/> à Trello",
     "obsolete": true
   },
+  "6hQO_v": {
+    "message": "The page as {0} saved it on {when}.",
+    "placeholders": {
+      "0": [
+        "savedBy(version)"
+      ],
+      "when": [
+        "when"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        188
+      ]
+    ],
+    "translation": "La page telle que {0} l'a enregistrée le {when}."
+  },
   "0xD8Of": {
     "message": "The page you're looking for doesn't exist or has been moved.",
     "placeholders": {},
@@ -14885,7 +15995,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        99
+        96
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -14952,6 +16062,10 @@
     "comments": [],
     "origin": [
       [
+        "src/components/ConfirmDelete.tsx",
+        9
+      ],
+      [
         "src/components/DeleteLabelConfirmation.tsx",
         51
       ],
@@ -14966,10 +16080,6 @@
       [
         "src/views/card/components/DeleteChecklistConfirmation.tsx",
         63
-      ],
-      [
-        "src/views/card/components/DeleteCommentConfirmation.tsx",
-        54
       ]
     ],
     "translation": "Cette action ne peut pas être annulée."
@@ -14993,7 +16103,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        212
+        287
       ]
     ],
     "translation": "Ce tableau est privé ou n'existe pas"
@@ -15045,6 +16155,42 @@
       ]
     ],
     "translation": "Les permissions de ce membre ont été réinitialisées aux valeurs par défaut de son rôle."
+  },
+  "X8XUNf": {
+    "message": "This page can't be saved. It may have been removed, or you may no longer be allowed to change it. Copy what you wrote before you leave.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        473
+      ]
+    ],
+    "translation": "Cette page ne peut pas être enregistrée. Elle a peut-être été retirée, ou vous n'avez plus le droit de la modifier. Copiez votre texte avant de quitter."
+  },
+  "NP9CDn": {
+    "message": "This page is too long to save. Move a part of it to another page.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        472
+      ]
+    ],
+    "translation": "Cette page est trop longue pour être enregistrée. Déplacez-en une partie vers une autre page."
+  },
+  "UvfuAZ": {
+    "message": "This page was removed.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        611
+      ]
+    ],
+    "translation": "Cette page a été retirée."
   },
   "ROcqIU": {
     "message": "This password reset link is invalid or has expired.",
@@ -15189,7 +16335,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        447
+        448
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -15258,7 +16404,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        193
+        194
       ]
     ],
     "translation": "Aujourd'hui"
@@ -15298,7 +16444,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        194
+        195
       ]
     ],
     "translation": "Demain"
@@ -15519,7 +16665,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        491
+        496
       ]
     ],
     "translation": "Saisissez / pour les commandes, @ pour mentionner"
@@ -15542,7 +16688,7 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/NewCommentForm.tsx",
+        "src/components/Comments/CommentForm.tsx",
         57
       ]
     ],
@@ -15573,6 +16719,18 @@
     ],
     "translation": "Impossible d'ajouter le membre"
   },
+  "cGiDUW": {
+    "message": "Unable to bring this version back",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        175
+      ]
+    ],
+    "translation": "Impossible de rétablir cette version"
+  },
   "82wVXk": {
     "message": "Unable to change background",
     "placeholders": {},
@@ -15584,6 +16742,30 @@
       ]
     ],
     "translation": "Impossible de changer l'arrière-plan"
+  },
+  "DkOLGp": {
+    "message": "Unable to change the page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/useRemovedPages.ts",
+        27
+      ]
+    ],
+    "translation": "Impossible de modifier la page"
+  },
+  "4ExyOP": {
+    "message": "Unable to change the tabs",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/useTabActions.ts",
+        45
+      ]
+    ],
+    "translation": "Impossible de modifier les onglets"
   },
   "LeM5RY": {
     "message": "Unable to clear overrides",
@@ -15597,6 +16779,18 @@
     ],
     "translation": "Impossible d'effacer les remplacements"
   },
+  "PeI8-4": {
+    "message": "Unable to copy",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/hooks/useCopy.ts",
+        16
+      ]
+    ],
+    "translation": "Impossible de copier"
+  },
   "5MPY04": {
     "message": "Unable to copy ID",
     "placeholders": {},
@@ -15604,7 +16798,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        449
+        450
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -15619,12 +16813,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/BoardDropdown.tsx",
-        132
-      ],
-      [
         "src/views/board/components/CardContextMenu.tsx",
-        432
+        433
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -15636,7 +16826,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        107
+        135
       ]
     ],
     "translation": "Impossible de copier le lien"
@@ -15771,8 +16961,12 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/PageComments.tsx",
+        66
+      ],
+      [
         "src/views/card/components/DeleteCommentConfirmation.tsx",
-        29
+        26
       ]
     ],
     "translation": "Impossible de supprimer le commentaire"
@@ -15820,10 +17014,46 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        211
+        193
       ]
     ],
     "translation": "Impossible de charger les cartes archivées."
+  },
+  "v1VHO7": {
+    "message": "Unable to load removed pages.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        115
+      ]
+    ],
+    "translation": "Impossible de charger les pages retirées."
+  },
+  "JD4zOW": {
+    "message": "Unable to load the comments. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageComments.tsx",
+        84
+      ]
+    ],
+    "translation": "Impossible de charger les commentaires. Veuillez réessayer."
+  },
+  "ZbEKaZ": {
+    "message": "Unable to load this page. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        612
+      ]
+    ],
+    "translation": "Impossible de charger cette page. Veuillez réessayer."
   },
   "d196_6": {
     "message": "Unable to move board",
@@ -15857,7 +17087,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        411
+        415
       ]
     ],
     "translation": "Impossible de retirer l'image"
@@ -15901,6 +17131,18 @@
       ]
     ],
     "translation": "Impossible de réinitialiser les permissions"
+  },
+  "xkFAg7": {
+    "message": "Unable to save the page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        298
+      ]
+    ],
+    "translation": "Impossible d'enregistrer la page"
   },
   "A8jqN7": {
     "message": "Unable to send feedback",
@@ -15962,7 +17204,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        106
+        103
       ]
     ],
     "translation": "Impossible de mettre à jour le tableau"
@@ -16002,7 +17244,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        395
+        418
       ],
       [
         "src/views/board/useCardQuickActions.ts",
@@ -16045,8 +17287,12 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/PageComments.tsx",
+        63
+      ],
+      [
         "src/views/card/components/Comment.tsx",
-        102
+        64
       ]
     ],
     "translation": "Impossible de mettre à jour le commentaire"
@@ -16084,7 +17330,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        330
+        353
       ]
     ],
     "translation": "Impossible de mettre à jour la liste"
@@ -16153,7 +17399,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        400
+        404
       ]
     ],
     "translation": "Impossible d'importer l'image"
@@ -16177,7 +17423,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        276
+        266
       ]
     ],
     "translation": "Désarchiver le tableau"
@@ -16189,7 +17435,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        98
+        101
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -16674,11 +17920,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        552
+        556
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        553
+        557
       ]
     ],
     "translation": "Importer une image"
@@ -16702,7 +17948,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        580
+        584
       ]
     ],
     "translation": "Image importée"
@@ -16811,6 +18057,18 @@
     ],
     "translation": "L'URL doit contenir au moins 3 caractères"
   },
+  "GUtGrT": {
+    "message": "Use a narrow width",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        353
+      ]
+    ],
+    "translation": "Utiliser une largeur réduite"
+  },
   "xUpH52": {
     "message": "Use as cover",
     "placeholders": {},
@@ -16834,6 +18092,30 @@
       ]
     ],
     "translation": "Utiliser le modèle"
+  },
+  "v9p35Y": {
+    "message": "Use the full width",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        353
+      ]
+    ],
+    "translation": "Utiliser toute la largeur"
+  },
+  "jks8sN": {
+    "message": "Use theirs",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        449
+      ]
+    ],
+    "translation": "Utiliser l'autre"
   },
   "n6EWYz": {
     "message": "Used to sign webhook payloads for verification. Leave blank to keep existing secret.",
@@ -16910,11 +18192,11 @@
     "origin": [
       [
         "src/components/BoardMenu.tsx",
-        183
+        185
       ],
       [
         "src/components/BoardMenu.tsx",
-        271
+        274
       ]
     ],
     "translation": "Voir tous les tableaux"
@@ -16963,7 +18245,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        180
+        204
       ]
     ],
     "translation": "Lecture seule"
@@ -16988,7 +18270,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        215
+        290
       ]
     ],
     "translation": "Voir l'espace de travail"
@@ -17476,7 +18758,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        137
+        165
       ],
       [
         "src/views/public/boards/index.tsx",
@@ -17763,6 +19045,18 @@
     ],
     "translation": "Espaces de travail que vous rejoindrez plus tard"
   },
+  "fuCd7E": {
+    "message": "Write something, or type / to add a table, heading or list",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/index.tsx",
+        73
+      ]
+    ],
+    "translation": "Écrivez quelque chose, ou tapez / pour ajouter un tableau, un titre ou une liste"
+  },
   "4kJRen": {
     "message": "Writing",
     "placeholders": {},
@@ -17794,7 +19088,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        30
+        31
       ]
     ],
     "translation": "Jaune"
@@ -17872,6 +19166,31 @@
     ],
     "translation": "Vous pourrez toujours modifier ces paramètres plus tard dans les réglages."
   },
+  "nJDDyz": {
+    "message": "You can bring it back from Removed pages in the board's menu.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/useTabActions.ts",
+        176
+      ]
+    ],
+    "translation": "Vous pouvez la rétablir depuis Pages retirées, dans le menu du tableau."
+  },
+  "ChDbwz": {
+    "message": "You can bring it back from the + next to the tabs.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/useTabActions.ts",
+        184
+      ]
+    ],
+    "translation": "Vous pouvez le rétablir avec le + à côté des onglets.",
+    "obsolete": true
+  },
   "aelko-": {
     "message": "You can get a custom workspace URL, like <0>kan.bn/kan</0>, by going into your <1>workspace settings</1> and purchasing a pro workspace subscription. All subscriptions help fund the development of the project!",
     "placeholders": {},
@@ -17910,6 +19229,18 @@
     ],
     "translation": "Vous pouvez inviter des membres de l'équipe en cliquant sur le bouton « Inviter » en haut à droite de la <0>page des membres</0> et en saisissant leur adresse e-mail. Ils recevront un e-mail avec un lien pour rejoindre l'espace de travail.",
     "obsolete": true
+  },
+  "v758oC": {
+    "message": "You can read theirs at the top of History. Whichever you choose, the other one stays there.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        465
+      ]
+    ],
+    "translation": "Vous pouvez lire l'autre en haut de l'historique. Quel que soit votre choix, l'autre y reste."
   },
   "vAj6xG": {
     "message": "You can self-host by following the instructions in our <0>repo</0>.",
@@ -17955,7 +19286,7 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        195
+        203
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -17963,15 +19294,15 @@
       ],
       [
         "src/views/board/index.tsx",
-        1028
+        1031
       ],
       [
         "src/views/board/index.tsx",
-        1154
+        1200
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
-        118
+        119
       ],
       [
         "src/views/boards/index.tsx",
@@ -18130,7 +19461,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        305
+        307
       ]
     ],
     "translation": "Votre compte possède déjà un mot de passe. Vous pouvez le modifier depuis les paramètres de votre compte."

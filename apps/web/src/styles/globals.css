@@ -178,3 +178,142 @@ html:has(.marketing) {
     animation: none;
   }
 }
+
+/* Fork addition: the text of a page. */
+.page-content .ProseMirror {
+  position: relative;
+  white-space: break-spaces;
+  overflow-wrap: break-word;
+}
+
+.page-content .ProseMirror > :first-child {
+  margin-top: 0;
+}
+
+.page-content :is(h1, h2, h3) {
+  scroll-margin-top: 1rem;
+}
+
+.page-content p {
+  margin: 0.6em 0;
+}
+
+.page-content li > p {
+  margin: 0.15em 0;
+}
+
+.page-content blockquote {
+  font-style: normal;
+  font-weight: inherit;
+}
+
+.page-content code::before,
+.page-content code::after,
+.page-content blockquote p::before,
+.page-content blockquote p::after {
+  content: none;
+}
+
+.page-content a {
+  color: var(--color-blue-600);
+  font-weight: 500;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.dark .page-content a {
+  color: var(--color-blue-400);
+}
+
+.page-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--color-light-900);
+}
+
+.dark .page-content p.is-editor-empty:first-child::before {
+  color: var(--color-dark-900);
+}
+
+.page-content .tableWrapper {
+  margin: 1em 0;
+  overflow-x: auto;
+}
+
+.page-content table {
+  margin: 0;
+  border-collapse: collapse;
+  font-size: inherit;
+}
+
+.page-content :is(th, td) {
+  position: relative;
+  min-width: 7rem;
+  border: 1px solid var(--color-light-500);
+  padding: 0.45rem 0.7rem !important;
+  text-align: start;
+  vertical-align: top;
+}
+
+.page-content th {
+  background-color: var(--color-light-200);
+}
+
+.dark .page-content :is(th, td) {
+  border-color: var(--color-dark-500);
+}
+
+.dark .page-content th {
+  background-color: var(--color-dark-300);
+}
+
+.page-content :is(th, td) > p {
+  margin: 0;
+}
+
+.page-content .selectedCell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: rgb(59 130 246 / 0.15);
+}
+
+.page-content ul[data-type="taskList"] {
+  padding-left: 0.2em;
+  list-style: none;
+}
+
+.page-content ul[data-type="taskList"] li {
+  display: flex;
+  gap: 0.6em;
+}
+
+.page-content ul[data-type="taskList"] li > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.page-content ul[data-type="taskList"] li p {
+  margin: 0;
+}
+
+.page-content ul[data-type="taskList"] input {
+  margin-top: 0.1em;
+  border-radius: 0.25rem;
+}
+
+.page-content .ProseMirror-selectednode {
+  outline: 2px solid rgb(59 130 246 / 0.5);
+}
+
+/* The editor's invisible spacer next to a mention. As a block, which images are
+   by default here, it put an empty line above a comment starting with one. */
+.tiptap img.ProseMirror-separator {
+  display: inline;
+  width: 0;
+  height: 0;
+  margin: 0;
+}

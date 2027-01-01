@@ -8,6 +8,7 @@ import {
 
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as boardLabelRepo from "@kan/db/repository/boardLabel.repo";
+import * as boardTabRepo from "@kan/db/repository/boardTab.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
 import * as activityRepo from "@kan/db/repository/cardActivity.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
@@ -197,6 +198,7 @@ export class BoardService {
     const resolveAvatarUrl = createAvatarUrlResolver();
     const background = await toBackgroundResponse(result.background);
     const agents = await getBoardAgents(db, userId, board);
+    const tabs = await boardTabRepo.getByBoardId(db, board.id);
 
     const workspaceWithAvatarUrls = {
       ...result.workspace,
@@ -240,6 +242,7 @@ export class BoardService {
         ...result,
         background,
         agents,
+        tabs,
         members: members.map(withoutEmails),
         workspace: {
           ...workspaceWithAvatarUrls,
@@ -251,6 +254,7 @@ export class BoardService {
       ...result,
       background,
       agents,
+      tabs,
       members,
       workspace: workspaceWithAvatarUrls,
     });
@@ -305,6 +309,7 @@ export class BoardService {
     return withCardsForResponse({
       ...result,
       background: await toBackgroundResponse(result.background),
+      pages: await boardTabRepo.getPublicPages(db, result.publicId),
     });
   }
 
@@ -392,6 +397,7 @@ export class BoardService {
         name: input.name,
         type: input.type ?? "regular",
         sourceBoardId: sourceBoardInfo.id,
+        tabs: await boardTabRepo.getForCopy(db, sourceBoardInfo.id),
       });
 
       return this.summary(result.publicId);

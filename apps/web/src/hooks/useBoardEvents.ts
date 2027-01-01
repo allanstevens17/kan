@@ -35,10 +35,18 @@ export function useBoardEvents(boardPublicId: string | undefined) {
       stop = watchBoard(`${baseUrl}/boards/${boardPublicId}/events`, {
         // Don't move things under a drag or undo a change being saved.
         isBusy: () => isPointerDown || queryClient.isMutating() > 0,
-        onChange: ({ cardPublicIds, everything }) => {
+        onChange: ({ cardPublicIds, pagePublicIds, everything }) => {
           const { boardCache, cardCache } = caches.current;
-          void boardCache.invalidate(boardPublicId);
+          if (everything || cardPublicIds.length)
+            void boardCache.invalidate(boardPublicId);
           if (everything) void cardCache.byId.invalidate();
+          void queryClient.invalidateQueries({
+            predicate: ({ queryKey: [url] }) =>
+              typeof url === "string" &&
+              (everything
+                ? url.startsWith("/pages/")
+                : pagePublicIds.some((id) => url.startsWith(`/pages/${id}`))),
+          });
           for (const cardPublicId of cardPublicIds)
             void invalidateCard(cardCache, cardPublicId);
         },

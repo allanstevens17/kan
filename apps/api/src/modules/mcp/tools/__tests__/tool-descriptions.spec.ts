@@ -5,6 +5,7 @@ import { z } from "zod";
 import { AgentGuideTools } from "../agent-guide.tools.js";
 import { AttachmentTools } from "../attachment.tools.js";
 import { BoardMemberTools } from "../board-member.tools.js";
+import { BoardTabTools } from "../board-tab.tools.js";
 import { BoardTools } from "../board.tools.js";
 import { CardTools } from "../card.tools.js";
 import { ChecklistTools } from "../checklist.tools.js";
@@ -21,6 +22,7 @@ const TOOL_CLASSES = [
   AgentGuideTools,
   AttachmentTools,
   BoardMemberTools,
+  BoardTabTools,
   BoardTools,
   CardTools,
   ChecklistTools,
@@ -51,7 +53,7 @@ const tools = TOOL_CLASSES.flatMap((cls) =>
 
 describe("MCP tool parameters", () => {
   it("finds every tool", () => {
-    expect(tools.length).toBe(86);
+    expect(tools.length).toBe(93);
   });
 
   it.each(tools.map((tool) => [tool.name, tool] as const))(

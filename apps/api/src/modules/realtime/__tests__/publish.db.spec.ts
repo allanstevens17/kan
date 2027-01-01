@@ -27,6 +27,7 @@ import * as sharedUtils from "@kan/shared/utils";
 import { openBoardStream } from "../../../common/realtime.js";
 import { db } from "../../../common/session.util.js";
 import { AttachmentService } from "../../attachment/attachment.service.js";
+import { BoardTabService } from "../../board-tab/board-tab.service.js";
 import { BoardService } from "../../board/board.service.js";
 import { CardService } from "../../card/card.service.js";
 import { ChecklistService } from "../../checklist/checklist.service.js";
@@ -34,6 +35,7 @@ import { LabelService } from "../../label/label.service.js";
 import { ListService } from "../../list/list.service.js";
 
 const board = new BoardService();
+const tab = new BoardTabService();
 const list = new ListService();
 const card = new CardService();
 const label = new LabelService();
@@ -52,6 +54,14 @@ const READS = {
     // Nobody is watching a board that doesn't exist yet.
     "create",
   ],
+  tab: [
+    "getTabs",
+    "getRemovedTabs",
+    "getPage",
+    "getPageVersions",
+    "getPageVersion",
+    "getComments",
+  ],
   list: ["get"],
   card: ["byId", "getActivities", "getComment"],
   label: ["byPublicId"],
@@ -60,6 +70,13 @@ const READS = {
 };
 const PRIVATE = [
   "constructor",
+  // Of the tab service
+  "board",
+  "editableBoard",
+  "page",
+  "comment",
+  "list",
+  "version",
   "getEditableCard",
   "getViewableCard",
   "summary",
@@ -222,6 +239,15 @@ const newItem = async () =>
     title: "Item",
     userId,
   });
+const newPage = () =>
+  tab.createPage({ boardPublicId, name: "Page", content: "One", userId });
+const newPageComment = (pagePublicId: string) =>
+  tab.addComment({ pagePublicId, comment: "Hi", userId });
+const commentOnPage = async () => {
+  const pagePublicId = (await newPage()).publicId;
+  const { publicId } = await newPageComment(pagePublicId);
+  return { pagePublicId, commentPublicId: publicId, userId };
+};
 const newComment = () => card.addComment({ comment: "Hi", ...byCard() });
 const file = {
   filename: "a.txt",
@@ -260,6 +286,57 @@ const WRITES: Record<
         board.move({
           boardPublicId,
           targetWorkspacePublicId: publicId,
+          userId,
+        });
+    },
+  },
+  tab: {
+    createPage: () => newPage,
+    updateTab: () => () =>
+      tab.updateTab({ boardPublicId, tab: "calendar", index: 0, userId }),
+    removeTab: async () => {
+      const page = await newPage();
+      return () => tab.removeTab({ boardPublicId, tab: page.publicId, userId });
+    },
+    restoreTab: async () => {
+      const on = { boardPublicId, tab: (await newPage()).publicId, userId };
+      await tab.removeTab(on);
+      return () => tab.restoreTab(on);
+    },
+    deleteRemovedPage: async () => {
+      const pagePublicId = (await newPage()).publicId;
+      await tab.removeTab({ boardPublicId, tab: pagePublicId, userId });
+      return () =>
+        tab.deleteRemovedPage({ boardPublicId, pagePublicId, userId });
+    },
+    addComment: async () => {
+      const page = await newPage();
+      return () => newPageComment(page.publicId);
+    },
+    updateComment: async () => {
+      const on = await commentOnPage();
+      return () => tab.updateComment({ ...on, comment: "Bye" });
+    },
+    deleteComment: async () => {
+      const on = await commentOnPage();
+      return () => tab.deleteComment(on);
+    },
+    savePage: async () => {
+      const page = await newPage();
+      return () =>
+        tab.savePage({
+          pagePublicId: page.publicId,
+          content: "Two",
+          basedOn: page.version?.publicId ?? null,
+          userId,
+        });
+    },
+    restorePageVersion: async () => {
+      const page = await newPage();
+      return () =>
+        tab.restorePageVersion({
+          pagePublicId: page.publicId,
+          versionPublicId: must(page.version).publicId,
           userId,
         });
     },
@@ -405,7 +482,7 @@ const WRITES: Record<
   },
 };
 
-const services = { board, list, card, label, checklist, attachment };
+const services = { board, tab, list, card, label, checklist, attachment };
 const serviceNames = Object.keys(services) as (keyof typeof services)[];
 
 it.each(serviceNames)("every %s method is listed here", (name) => {

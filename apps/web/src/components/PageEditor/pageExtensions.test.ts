@@ -1,0 +1,146 @@
+// @vitest-environment happy-dom
+import { Editor } from "@tiptap/core";
+import { describe, expect, it } from "vitest";
+
+import { pageExtensions, pageMarkdown } from "./pageExtensions";
+
+const open = (content: unknown) =>
+  new Editor({
+    element: document.createElement("div"),
+    extensions: pageExtensions(),
+    content: content as string,
+  });
+
+const reopened = (markdown: string) => pageMarkdown(open(markdown));
+
+describe("a page kept as markdown", () => {
+  it.each([
+    [
+      "headings and text",
+      "# One\n\nSome **bold**, *soft* and ~~old~~ text\n\n#### Four",
+    ],
+    ["lists", "- a\n- b\n  - c\n\n1. one\n2. two"],
+    ["a checklist", "- [ ] open\n- [x] done"],
+    [
+      "a quote, a line and code",
+      '> Said\n\n---\n\n```js\nif (a < b && "x|y") go();\n```',
+    ],
+    [
+      "links",
+      "[Kan](https://example.com/a_b?c=1) and <https://example.com/x*y*z>",
+    ],
+    ["a picture", "![A logo](https://example.com/logo.png)"],
+    [
+      "a table",
+      "| Name | Link |\n| --- | --- |\n| Logo | [Open](https://example.com) |\n| Shop |  |",
+    ],
+    [
+      "a table's alignment",
+      "| a | b | c |\n| :--- | :---: | ---: |\n| 1 | 2 | 3 |",
+    ],
+    ["pipes in a table", "| a | b |\n| --- | --- |\n| x \\| y | `p\\|q` |"],
+    ["new lines in a table", "| a |\n| --- |\n| one<br>**two** |"],
+    ["an empty header", "|  |  |\n| --- | --- |\n| a | b |"],
+    ["text in angle brackets", "Write to \\<name> or a < b"],
+  ])("keeps %s", (_what, markdown) => {
+    expect(reopened(markdown)).toBe(markdown);
+  });
+
+  it.each([
+    [
+      "<br>",
+      "&lt;",
+      "a | b",
+      "* not a list",
+      "# no heading",
+      "\\|",
+      "<https://x.co>",
+    ],
+  ])("keeps what was typed, whatever it looks like", (...typed) => {
+    const paragraph = (text: string) => ({
+      type: "paragraph",
+      content: [{ type: "text", text }],
+    });
+    const cells = (type: string) => ({
+      type: "tableRow",
+      content: typed.map((text) => ({ type, content: [paragraph(text)] })),
+    });
+    const editor = open({
+      type: "doc",
+      content: [
+        ...typed.map(paragraph),
+        { type: "table", content: [cells("tableHeader"), cells("tableCell")] },
+      ],
+    });
+    const again = open(pageMarkdown(editor));
+    const texts: string[] = [];
+    again.state.doc.descendants((node) => {
+      if (node.type.name === "paragraph" && node.textContent)
+        texts.push(node.textContent);
+    });
+    expect(texts).toEqual([...typed, ...typed, ...typed]);
+  });
+
+  it("makes a proper table of one with merged cells and no header", () => {
+    const editor = open("");
+    editor.commands.setContent({
+      type: "doc",
+      content: [
+        {
+          type: "table",
+          content: [
+            {
+              type: "tableRow",
+              content: [
+                {
+                  type: "tableCell",
+                  attrs: { colspan: 2 },
+                  content: [
+                    {
+                      type: "paragraph",
+                      content: [{ type: "text", text: "a" }],
+                    },
+                    {
+                      type: "paragraph",
+                      content: [{ type: "text", text: "b" }],
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              type: "tableRow",
+              content: ["c", "d"].map((text) => ({
+                type: "tableCell",
+                content: [
+                  { type: "paragraph", content: [{ type: "text", text }] },
+                ],
+              })),
+            },
+          ],
+        },
+      ],
+    });
+    const markdown = pageMarkdown(editor);
+    expect(markdown).toBe("| a<br>b |  |\n| --- | --- |\n| c | d |");
+    expect(reopened(markdown)).toBe(markdown);
+  });
+
+  it("links whole addresses only, and nothing that runs code", () => {
+    const html = open(
+      "https://example.com README.md [x](javascript:alert(1)) <img src=x onerror=alert(1)>",
+    ).getHTML();
+    expect(html.match(/<a /g)).toHaveLength(1);
+    expect(html).toContain("README.md");
+    expect(html).not.toContain("<img");
+  });
+
+  it("holds a table and a rule in a pasted text", () => {
+    const html = open("").storage as unknown as {
+      markdown: { parser: { parse: (text: string) => string } };
+    };
+    expect(html.markdown.parser.parse("| a |\n| --- |\n| b |")).toContain(
+      "<td>",
+    );
+  });
+});

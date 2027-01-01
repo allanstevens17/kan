@@ -7,13 +7,15 @@ import { HiLink, HiOutlineLockClosed } from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
 
 import { useGetPublicBoardBySlug } from "@kan/api-client/hooks";
-import { env } from "@kan/shared/env";
 
 import Button from "~/components/Button";
 import Modal from "~/components/modal";
+import PageEditor from "~/components/PageEditor";
 import { PageHead } from "~/components/PageHead";
 import PatternedBackground from "~/components/PatternedBackground";
 import Popup from "~/components/Popup";
+import TabLink, { tabClass, tabName } from "~/components/TabLink";
+import TabRow from "~/components/TabRow";
 import ThemeToggle from "~/components/ThemeToggle";
 import { useDragToScroll } from "~/hooks/useDragToScroll";
 import { useModal } from "~/providers/modal";
@@ -21,12 +23,18 @@ import { usePopup } from "~/providers/popup";
 import { backgroundStyle, photoWidthFor } from "~/utils/boardBackground";
 import { formatToArray } from "~/utils/helpers";
 import { listColumnClass } from "~/utils/listColours";
+import { tabUrl } from "~/views/board/boardTabs";
+import BoardHeader, {
+  headerBadgeClass,
+} from "~/views/board/components/BoardHeader";
 import Card from "~/views/board/components/Card";
 import Filters from "~/views/board/components/Filters";
+import {
+  PageSheet,
+  PageText,
+  PageTitle,
+} from "~/views/board/components/PageView";
 import { CardModal } from "./CardModal";
-
-const HIDE_POWERED_BY =
-  env("NEXT_PUBLIC_WHITE_LABEL_HIDE_POWERED_BY") === "true";
 
 export default function PublicBoardView() {
   const router = useRouter();
@@ -74,6 +82,22 @@ export default function PublicBoardView() {
         select: (res) => res.data,
       },
     },
+  );
+
+  // Fork addition: the pages visitors may read, next to the board itself.
+  const tabs = useMemo(
+    () => [
+      { publicId: "board", type: "board" as const, name: null },
+      ...(data?.pages ?? []).map(({ publicId, name }) => ({
+        publicId,
+        type: "page" as const,
+        name,
+      })),
+    ],
+    [data?.pages],
+  );
+  const openPage = data?.pages.find(
+    ({ publicId }) => publicId === router.query.view,
   );
 
   const background = data?.background ?? null;
@@ -155,42 +179,89 @@ export default function PublicBoardView() {
           )}
         >
           {!background && <PatternedBackground />}
-          <div className={background ? "board-chrome dark" : "contents"}>
-            <div
-              className={twMerge(
-                "z-10 flex w-full justify-between px-[calc(10px+0.5rem)] py-8 md:px-10",
-                background && "relative mb-4 bg-black/40 py-4 backdrop-blur-sm",
-              )}
-            >
-              {isLoading || !router.isReady ? (
-                <div className="flex h-[2.3rem] items-center">
+          <BoardHeader
+            hasBackground={!!background}
+            canExpand={false}
+            title={
+              isLoading || !router.isReady ? (
+                <div className="flex h-8 items-center">
                   <div className="h-4 w-32 animate-pulse rounded bg-light-300 dark:bg-dark-300" />
                 </div>
               ) : (
-                <h1 className="text-[21px] leading-[2.3rem] font-black tracking-tight text-neutral-900 focus:ring-0 focus-visible:outline-hidden md:text-[24px] dark:text-dark-1000">
+                <h1 title={data?.name} className="truncate">
                   {data?.name}
                 </h1>
-              )}
-              {data && (
-                <div className="z-10 flex items-center space-x-2">
-                  <div className="inline-flex cursor-default items-center justify-center rounded-md border border-light-300 bg-light-50 px-3 py-2 text-xs font-semibold whitespace-nowrap text-light-950 shadow-xs dark:border-dark-300 dark:bg-dark-50 dark:text-dark-950">
-                    <span className="mr-2">
-                      <HiOutlineLockClosed />
-                    </span>
-                    {t`View only`}
-                  </div>
-                  <Filters
-                    labels={data.labels}
-                    members={[]}
-                    lists={data.allLists}
-                    isLoading={isLoading}
-                  />
+              )
+            }
+            people={
+              data && (
+                <div className={headerBadgeClass}>
+                  <HiOutlineLockClosed />
+                  {t`View only`}
                 </div>
-              )}
+              )
+            }
+            tools={
+              data &&
+              !openPage && (
+                <Filters
+                  labels={data.labels}
+                  members={[]}
+                  lists={data.allLists}
+                  isLoading={isLoading}
+                />
+              )
+            }
+            tabs={
+              tabs.length > 1 && (
+                <TabRow openTabId={openPage?.publicId ?? "board"}>
+                  {tabs.map((tab) => {
+                    const isOpen =
+                      tab.publicId === (openPage?.publicId ?? "board");
+                    return (
+                      <div key={tab.publicId} className={tabClass(isOpen)}>
+                        <TabLink
+                          type={tab.type}
+                          name={tabName(tab)}
+                          href={tabUrl(
+                            `/${data?.workspace.slug}/${data?.slug}${
+                              router.asPath.includes("?")
+                                ? router.asPath.slice(
+                                    router.asPath.indexOf("?"),
+                                  )
+                                : ""
+                            }`,
+                            tabs,
+                            tab.publicId,
+                          )}
+                          isOpen={isOpen}
+                        />
+                      </div>
+                    );
+                  })}
+                </TabRow>
+              )
+            }
+          />
+
+          {openPage && (
+            <div className="relative flex h-full min-h-0 flex-col pb-28">
+              <PageSheet>
+                <PageText key={openPage.publicId} isNarrow={openPage.isNarrow}>
+                  <PageTitle>{openPage.name}</PageTitle>
+                  <div className="mt-5">
+                    <PageEditor
+                      content={openPage.content}
+                      label={openPage.name}
+                    />
+                  </div>
+                </PageText>
+              </PageSheet>
             </div>
-          </div>
+          )}
 
           <div
+            hidden={!!openPage}
             ref={scrollRef}
             onMouseDown={onMouseDown}
             className="scrollbar-w-none scrollbar-track-rounded-[4px] scrollbar-thumb-rounded-[4px] scrollbar-h-[8px] relative scrollbar h-full flex-1 snap-x snap-mandatory scroll-pl-[10px] scrollbar-thumb-light-400 scrollbar-track-light-200 overflow-x-scroll overflow-y-hidden overscroll-contain md:snap-none dark:scrollbar-thumb-dark-300 dark:scrollbar-track-dark-100"
@@ -290,17 +361,6 @@ export default function PublicBoardView() {
                 <HiLink className="h-4 w-4 text-light-900 dark:text-dark-900" />
               </button>
             </div>
-
-            {!HIDE_POWERED_BY && (
-              <a
-                href="https://kan.bn"
-                target="_blank"
-                rel="noreferrer noopener"
-                className="mr-1.5 ml-auto text-xs text-light-900 transition-colors hover:text-light-1000 dark:text-dark-900 dark:hover:text-dark-1000"
-              >
-                Powered by <span className="font-semibold">Kan</span>
-              </a>
-            )}
           </div>
         </div>
       </div>

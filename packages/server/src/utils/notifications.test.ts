@@ -2,14 +2,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { dbClient } from "@kan/db/client";
 
-import { sendMentionEmails } from "./notifications";
+import { sendMentionEmails, sendPageMentionEmails } from "./notifications";
 
 const mocks = vi.hoisted(() => ({
   getCard: vi.fn(),
   getMembers: vi.fn(),
   createNotification: vi.fn(),
   getUser: vi.fn(),
-  getWorkspace: vi.fn(),
   getBoard: vi.fn(),
   hasBoardAccess: vi.fn(),
   sendEmail: vi.fn(),
@@ -48,10 +47,6 @@ vi.mock("@kan/db/repository/user.repo", () => ({
   getById: mocks.getUser,
 }));
 
-vi.mock("@kan/db/repository/workspace.repo", () => ({
-  getByPublicId: mocks.getWorkspace,
-}));
-
 vi.mock("@kan/email", () => ({
   sendEmail: mocks.sendEmail,
 }));
@@ -83,7 +78,6 @@ describe("sendMentionEmails", () => {
         },
       },
     });
-    mocks.getWorkspace.mockResolvedValue({ id: 7 });
     mocks.getBoard.mockResolvedValue({
       id: 3,
       workspaceId: 7,
@@ -121,6 +115,38 @@ describe("sendMentionEmails", () => {
       7,
     );
     expect(mocks.sendEmail).toHaveBeenCalledOnce();
+  });
+
+  it("links to the page for a comment on one", async () => {
+    await sendPageMentionEmails({
+      db,
+      page: {
+        publicId: "page-public-id",
+        name: "How we work",
+        board: { publicId: "board-public-id", name: "A board" },
+      },
+      previousHtml: null,
+      nextHtml: mention(mentionedMemberPublicId),
+      commenterUserId: authorUserId,
+    });
+
+    expect(mocks.sendEmail).toHaveBeenCalledWith(
+      "member@example.com",
+      "Author mentioned you in a comment on How we work",
+      "MENTION",
+      {
+        commenterName: "Author",
+        boardName: "A board",
+        cardTitle: "How we work",
+        cardUrl:
+          "https://kan.example.com/boards/board-public-id?view=page-public-id#comments",
+        buttonLabel: "View page",
+      },
+    );
+    expect(mocks.createNotification).toHaveBeenCalledWith(db, {
+      type: "mention",
+      userId: "mentioned-user-id",
+    });
   });
 
   it("does not email members who can't access the board", async () => {
@@ -195,7 +221,7 @@ describe("sendMentionEmails", () => {
       {
         err: error,
         email: "member@example.com",
-        cardPublicId: "card-public-id",
+        path: "/cards/card-public-id",
       },
       "Failed to send mention email",
     );
@@ -218,7 +244,7 @@ describe("sendMentionEmails", () => {
       {
         err: error,
         email: "member@example.com",
-        cardPublicId: "card-public-id",
+        path: "/cards/card-public-id",
       },
       "Failed to record mention notification",
     );

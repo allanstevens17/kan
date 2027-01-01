@@ -39,7 +39,9 @@ import {
 } from "@kan/db/schema";
 import { generateUID, normalizeDescription } from "@kan/shared/utils";
 
+import type { CopiedTab } from "./boardTab.repo";
 import * as boardMemberRepo from "./boardMember.repo";
+import { addCopies } from "./boardTab.repo";
 import { activeCard } from "./card.repo";
 
 export const getCount = async (db: dbClient) => {
@@ -1070,6 +1072,7 @@ export const createFromSnapshot = async (
     name?: string;
     type: "regular" | "template";
     sourceBoardId?: number;
+    tabs?: CopiedTab[];
   },
 ) => {
   return db.transaction(async (tx) => {
@@ -1100,6 +1103,8 @@ export const createFromSnapshot = async (
         userId: args.createdBy,
       });
     }
+
+    if (args.tabs) await addCopies(tx, newBoard.id, args.tabs, args.createdBy);
 
     const srcLabels = args.source.labels;
     const labelMap = new Map<string, number>();

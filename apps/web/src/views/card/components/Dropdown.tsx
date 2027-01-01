@@ -193,6 +193,7 @@ export default function CardDropdown({
       ? [
           {
             label: t`Delete card`,
+            isDanger: true,
             action: () => openModal("DELETE_CARD", cardPublicId),
             icon: (
               <HiOutlineTrash className="h-[16px] w-[16px] text-dark-900" />

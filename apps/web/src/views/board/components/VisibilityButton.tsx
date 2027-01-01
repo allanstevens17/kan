@@ -101,11 +101,7 @@ const VisibilityButton = ({
             });
           }}
         >
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={isLoading || !canEdit}
-          >
+          <Button variant="quiet" size="sm" disabled={isLoading || !canEdit}>
             <span className="flex items-center gap-2">
               <HiOutlineGlobeAlt className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
               <span className="hidden sm:inline @max-[800px]/board-header:sr-only">{t`Public`}</span>

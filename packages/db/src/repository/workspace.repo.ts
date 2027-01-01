@@ -19,6 +19,7 @@ import type { Permission, Role } from "@kan/shared";
 import { agentActingAs, agentWorkspaceAccess } from "@kan/db/agent-context";
 import {
   boards,
+  boardTabs,
   cards,
   lists,
   workspaceMembers,
@@ -454,7 +455,7 @@ const parseTicketId = (
   return { prefix: prefix.toUpperCase(), number: parseInt(number, 10) };
 };
 
-export type SearchResultType = "board" | "card";
+export type SearchResultType = "board" | "card" | "page";
 
 export const searchBoardsAndCards = async (
   db: dbClient,
@@ -472,6 +473,7 @@ export const searchBoardsAndCards = async (
   },
 ) => {
   const text = query.trim();
+  if (!text) return [];
   const boardAccess = and(
     args.memberBoardIds
       ? or(eq(boards.type, "template"), inArray(boards.id, args.memberBoardIds))
@@ -490,13 +492,18 @@ export const searchBoardsAndCards = async (
     wordMatch(sql`to_tsvector('simple', ${title})`);
 
   // Lower tiers first: title word or prefix, title substring, description, typo.
-  const tier = (title: AnyPgColumn, vector?: AnyPgColumn) => sql<number>`
+  const tier = (title: AnyPgColumn, vector?: AnyPgColumn | SQL) => sql<number>`
     case when ${titleWords(title)} then 0
          when ${title} ilike ${like} then 1
          when ${vector ? wordMatch(sql`${vector}`) : sql`false`} then 2
          else 3 end`;
-  const score = (title: AnyPgColumn, vector?: AnyPgColumn) =>
+  const score = (title: AnyPgColumn, vector?: AnyPgColumn | SQL) =>
     sql<number>`${vector && tsq ? sql`ts_rank(${vector}, ${tsq})` : sql`0`} + word_similarity(${text}, ${title})`;
+
+  const has = (type: SearchResultType) =>
+    !args.type || args.type === type ? undefined : sql`false`;
+  // A ticket ID is looked up, not searched for.
+  const noTicket = ticketId ? sql`false` : undefined;
 
   const boardQuery = db
     .select({
@@ -516,6 +523,8 @@ export const searchBoardsAndCards = async (
     .from(boards)
     .where(
       and(
+        has("board"),
+        noTicket,
         eq(boards.workspaceId, workspaceId),
         isNull(boards.deletedAt),
         boardAccess,
@@ -551,6 +560,7 @@ export const searchBoardsAndCards = async (
     .innerJoin(workspaces, eq(boards.workspaceId, workspaces.id))
     .where(
       and(
+        has("card"),
         eq(boards.workspaceId, workspaceId),
         activeCard,
         isNull(lists.deletedAt),
@@ -569,17 +579,45 @@ export const searchBoardsAndCards = async (
       ),
     );
 
-  const withBoards = !ticketId && args.type !== "card";
-  const withCards = args.type !== "board";
-  if (!text || (!withBoards && !withCards)) return [];
-  const results =
-    withBoards && withCards
-      ? unionAll(boardQuery, cardQuery)
-      : withBoards
-        ? boardQuery
-        : cardQuery;
+  // Fork addition: a page's name and the words on it.
+  const pageVector = sql`to_tsvector('simple', coalesce((select pv."content" from "page_version" pv where pv."tabId" = ${boardTabs.id} order by pv."id" desc limit 1), ''))`;
+  const pageName = boardTabs.name;
+  const pageQuery = db
+    .select({
+      type: sql<SearchResultType>`'page'`.as("type"),
+      publicId: boardTabs.publicId,
+      title: sql<string>`${pageName}`,
+      slug: sql<string | null>`null::varchar`.as("slug"),
+      boardPublicId: sql<string | null>`${boards.publicId}`.as("boardPublicId"),
+      boardName: sql<string | null>`${boards.name}`.as("boardName"),
+      listName: sql<string | null>`null::varchar`.as("listName"),
+      cardNumber: sql<number | null>`null::integer`.as("cardNumber"),
+      updatedAt: sql<Date | null>`null::timestamp`.as("updatedAt"),
+      createdAt: boardTabs.createdAt,
+      tier: tier(pageName, pageVector).as("tier"),
+      score: score(pageName, pageVector).as("score"),
+    })
+    .from(boardTabs)
+    .innerJoin(boards, eq(boardTabs.boardId, boards.id))
+    .where(
+      and(
+        has("page"),
+        noTicket,
+        eq(boards.workspaceId, workspaceId),
+        eq(boardTabs.type, "page"),
+        isNull(boardTabs.deletedAt),
+        isNull(boards.deletedAt),
+        boardAccess,
+        or(
+          wordMatch(pageVector),
+          titleWords(pageName),
+          ilike(pageName, like),
+          sql`${text} <% ${pageName}`,
+        ),
+      ),
+    );
 
-  return results
+  return unionAll(boardQuery, cardQuery, pageQuery)
     .orderBy(
       sql`"tier"`,
       sql`"score" desc`,

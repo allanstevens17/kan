@@ -19,18 +19,21 @@ import Dropdown from "~/components/Dropdown";
 import Input from "~/components/Input";
 import LabelIcon from "~/components/LabelIcon";
 import Modal from "~/components/modal";
-import { PageHead } from "~/components/PageHead";
 import { useCardArchive } from "~/hooks/useCardArchive";
 import { useDebounce } from "~/hooks/useDebounce";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
 import { DeleteCardConfirmation } from "~/views/card/components/DeleteCardConfirmation";
+import {
+  ArchiveEmpty,
+  archiveHeaderClass,
+  ArchivePage,
+  archiveRowClass,
+  ArchiveSkeletonRows,
+} from "../components/ArchivePage";
 
 type ArchivedCard = ArchivedCardsDtoOutput["results"][number];
-
-const headerClass =
-  "px-2 pb-2 text-left text-xs font-medium whitespace-nowrap text-light-900 dark:text-dark-900";
 
 export default function ArchivedCardsView() {
   const params = useParams() as { boardId: string } | null;
@@ -111,10 +114,7 @@ export default function ArchivedCardsView() {
     ];
 
     return (
-      <tr
-        key={card.publicId}
-        className="group/row h-14 transition-colors hover:bg-light-200 dark:hover:bg-dark-100"
-      >
+      <tr key={card.publicId} className={archiveRowClass}>
         <td className="w-full max-w-0 px-2">
           <Link
             href={`/cards/${card.publicId}`}
@@ -170,106 +170,88 @@ export default function ArchivedCardsView() {
     );
   };
 
-  const renderSkeletonRow = (key: number) => (
-    <tr key={key} className="h-14">
-      <td className="w-full max-w-0 px-2" colSpan={4}>
-        <div className="h-3 w-[180px] animate-pulse rounded-xs bg-light-200 dark:bg-dark-200" />
-      </td>
-    </tr>
-  );
-
   return (
-    <>
-      <PageHead title={t`Archived cards | ${board?.name ?? t`Board`}`} />
-      <div className="m-auto h-full max-w-[1100px] p-6 px-5 md:px-28 md:py-12">
-        <div className="mb-8 flex w-full flex-wrap items-center justify-between gap-3">
-          <div className="min-w-0">
-            <Link
-              href={`/boards/${boardPublicId}`}
-              className="block h-5 truncate text-xs text-light-900 hover:text-light-1000 dark:text-dark-900 dark:hover:text-dark-1000"
-            >
-              {board?.name}
-            </Link>
-            <h1 className="font-bold tracking-tight text-neutral-900 sm:text-base dark:text-dark-1000">
-              {t`Archived cards`}
-            </h1>
-          </div>
-          <div className="w-full sm:w-56">
-            <Input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={t`Search archived cards...`}
-              aria-label={t`Search archived cards`}
-              maxLength={200}
-            />
-          </div>
-        </div>
-
-        {isError && cards.length === 0 ? (
-          <p className="text-sm text-light-900 dark:text-dark-900">
-            {t`Unable to load archived cards.`}
-          </p>
-        ) : !isLoading && cards.length === 0 ? (
-          <div className="flex flex-col items-center py-20">
-            <HiOutlineInboxStack className="h-7 w-7 text-light-800 dark:text-dark-800" />
-            <p className="mt-3 mb-1 text-sm font-medium text-light-1000 dark:text-dark-1000">
-              {debouncedSearch ? t`No matching cards` : t`No archived cards`}
-            </p>
-            {!debouncedSearch && (
-              <p className="text-xs text-light-900 dark:text-dark-900">
-                {t`Cards you archive will appear here.`}
-              </p>
-            )}
-          </div>
-        ) : (
-          <div className="-mx-2 pb-16">
-            <table className="min-w-full">
-              <thead className="border-b border-light-400 dark:border-dark-300">
-                <tr>
-                  <th scope="col" className={headerClass}>{t`Card`}</th>
-                  <th
-                    scope="col"
-                    className={`hidden sm:table-cell ${headerClass}`}
-                  >{t`List`}</th>
-                  <th scope="col" className={headerClass}>{t`Archived`}</th>
-                  <th scope="col" className={headerClass}>
-                    <span className="sr-only">{t`Card options`}</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-light-300 dark:divide-dark-200">
-                {isLoading
-                  ? [0, 1, 2].map(renderSkeletonRow)
-                  : cards.map(renderRow)}
-              </tbody>
-            </table>
-            {hasNextPage && (
-              <div className="mt-4 flex justify-center">
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onClick={() => void loadMore()}
-                  isLoading={isFetchingNextPage}
-                >
-                  {t`Load more`}
-                </Button>
-              </div>
-            )}
-          </div>
-        )}
-
-        <Modal
-          modalSize="sm"
-          isVisible={isOpen && modalContentType === "DELETE_CARD"}
-        >
-          <DeleteCardConfirmation
-            cardPublicId={entityId}
-            boardPublicId={boardPublicId}
-            returnUrl={`/boards/${boardPublicId}/archived`}
+    <ArchivePage
+      title={t`Archived cards`}
+      boardName={board?.name}
+      boardHref={`/boards/${boardPublicId}`}
+      aside={
+        <div className="w-full sm:w-56">
+          <Input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder={t`Search archived cards...`}
+            aria-label={t`Search archived cards`}
+            maxLength={200}
           />
-        </Modal>
-      </div>
-    </>
+        </div>
+      }
+    >
+      {isError && cards.length === 0 ? (
+        <p className="text-sm text-light-900 dark:text-dark-900">
+          {t`Unable to load archived cards.`}
+        </p>
+      ) : !isLoading && cards.length === 0 ? (
+        <ArchiveEmpty
+          icon={<HiOutlineInboxStack />}
+          title={debouncedSearch ? t`No matching cards` : t`No archived cards`}
+          hint={
+            debouncedSearch ? undefined : t`Cards you archive will appear here.`
+          }
+        />
+      ) : (
+        <div className="-mx-2 pb-16">
+          <table className="min-w-full">
+            <thead className="border-b border-light-400 dark:border-dark-300">
+              <tr>
+                <th scope="col" className={archiveHeaderClass}>{t`Card`}</th>
+                <th
+                  scope="col"
+                  className={`hidden sm:table-cell ${archiveHeaderClass}`}
+                >{t`List`}</th>
+                <th
+                  scope="col"
+                  className={archiveHeaderClass}
+                >{t`Archived`}</th>
+                <th scope="col" className={archiveHeaderClass}>
+                  <span className="sr-only">{t`Card options`}</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-light-300 dark:divide-dark-200">
+              {isLoading ? (
+                <ArchiveSkeletonRows columns={4} />
+              ) : (
+                cards.map(renderRow)
+              )}
+            </tbody>
+          </table>
+          {hasNextPage && (
+            <div className="mt-4 flex justify-center">
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => void loadMore()}
+                isLoading={isFetchingNextPage}
+              >
+                {t`Load more`}
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
+
+      <Modal
+        modalSize="sm"
+        isVisible={isOpen && modalContentType === "DELETE_CARD"}
+      >
+        <DeleteCardConfirmation
+          cardPublicId={entityId}
+          boardPublicId={boardPublicId}
+          returnUrl={`/boards/${boardPublicId}/archived`}
+        />
+      </Modal>
+    </ArchivePage>
   );
 }

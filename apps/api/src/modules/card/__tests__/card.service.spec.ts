@@ -1,6 +1,7 @@
 import { ForbiddenException } from "@nestjs/common";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import * as agentRepo from "@kan/db/repository/agent.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
 import { CardLabelBoardError } from "@kan/db/repository/card.repo";
 import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
@@ -918,6 +919,7 @@ describe("paused members", () => {
   });
 
   it("aren't copied onto a duplicated card", async () => {
+    vi.spyOn(agentRepo, "getCardAssignments").mockResolvedValue([]);
     vi.spyOn(cardRepo, "getWithListAndMembersByPublicId").mockResolvedValue({
       title: "Card",
       description: null,

@@ -1,0 +1,517 @@
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from "@nestjs/common";
+
+import type { AgentTool } from "@kan/db/schema";
+import * as boardRepo from "@kan/db/repository/board.repo";
+import * as boardTabRepo from "@kan/db/repository/boardTab.repo";
+import { createAvatarUrlResolver } from "@kan/server/utils/avatarUrls";
+import { assertNoNewPausedMentions } from "@kan/server/utils/mention-permissions";
+import { sendPageMentionEmails } from "@kan/server/utils/notifications";
+import {
+  assertBoardAccess,
+  assertCanDelete,
+  assertCanEdit,
+  assertNotRevoked,
+  assertPermission,
+} from "@kan/server/utils/permissions";
+
+import { assertFound } from "../../common/assert-found.util.js";
+import { publishBoardChange } from "../../common/realtime.js";
+import { db } from "../../common/session.util.js";
+
+const VERSIONS_SHOWN = 100;
+const EXCERPT_LENGTH = 160;
+
+/** The start of a page as plain words, to tell pages apart by. */
+const toExcerpt = (markdown: string) =>
+  markdown
+    .slice(0, EXCERPT_LENGTH * 5)
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/^[\s|:-]+$/gm, "")
+    .replace(/^\s*(?:#{1,6}|>|[-*+](?: \[[ xX]\])?|\d+\.)\s+/gm, "")
+    .replace(/[*_~`|\\]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, EXCERPT_LENGTH);
+
+interface StoredVersion {
+  publicId: string;
+  savedAt: Date;
+  author: { name: string | null } | null;
+  agentConnection: {
+    tool: AgentTool;
+    agent: { name: string | null };
+  } | null;
+}
+
+const toVersion = ({
+  publicId,
+  savedAt,
+  author,
+  agentConnection: by,
+}: StoredVersion) => ({
+  publicId,
+  savedAt: savedAt.toISOString(),
+  savedBy: author && {
+    name: author.name,
+    agent: by ? { name: by.agent.name, tool: by.tool } : null,
+  },
+});
+
+type StoredComment = Awaited<
+  ReturnType<typeof boardTabRepo.getComments>
+>[number];
+
+const toComment = async (
+  {
+    publicId,
+    comment,
+    createdAt,
+    updatedAt,
+    author,
+    agentConnection: by,
+  }: StoredComment,
+  resolveAvatarUrl: ReturnType<typeof createAvatarUrlResolver>,
+) => ({
+  publicId,
+  comment,
+  createdAt: createdAt.toISOString(),
+  updatedAt: updatedAt?.toISOString() ?? null,
+  createdBy: author && {
+    ...author,
+    image: author.image && (await resolveAvatarUrl(author.image)),
+  },
+  agent: by && {
+    name: by.agent.name,
+    tool: by.tool,
+    image: by.agent.image && (await resolveAvatarUrl(by.agent.image)),
+  },
+});
+
+/**
+ * Fork addition. Whoever can edit a board can change its tabs, and whoever can
+ * edit cards can write on its pages. Everyone else on the board can read them.
+ */
+@Injectable()
+export class BoardTabService {
+  private async board(boardPublicId: string, userId: string) {
+    const board = await assertFound(
+      boardRepo
+        .getWorkspaceAndBoardIdByBoardPublicId(db, boardPublicId)
+        .then((found) => (found?.deletedAt ? null : found)),
+      `Board with public ID ${boardPublicId} not found`,
+    );
+    await assertPermission(db, userId, board.workspaceId, "board:view");
+    await assertBoardAccess(db, userId, board);
+    return board;
+  }
+
+  private async editableBoard(boardPublicId: string, userId: string) {
+    const board = await this.board(boardPublicId, userId);
+    await assertCanEdit(
+      db,
+      userId,
+      board.workspaceId,
+      "board:edit",
+      board.createdBy ?? null,
+    );
+    return board;
+  }
+
+  private async page(
+    pagePublicId: string,
+    userId: string,
+    permission: "board:view" | "card:edit" | "comment:view" | "comment:create",
+  ) {
+    const page = await assertFound(
+      boardTabRepo.getPage(db, pagePublicId),
+      `Page with public ID ${pagePublicId} not found`,
+    );
+    await assertPermission(db, userId, page.board.workspaceId, permission);
+    await assertBoardAccess(db, userId, page.board);
+    return page;
+  }
+
+  private async list(boardId: number) {
+    return { results: await boardTabRepo.getByBoardId(db, boardId) };
+  }
+
+  async getTabs(input: { boardPublicId: string; userId: string }) {
+    const board = await this.board(input.boardPublicId, input.userId);
+    return this.list(board.id);
+  }
+
+  async getRemovedTabs(input: { boardPublicId: string; userId: string }) {
+    const board = await this.editableBoard(input.boardPublicId, input.userId);
+    const removed = await boardTabRepo.getRemoved(db, board.id);
+    return {
+      results: removed.map(({ content, ...tab }) => ({
+        ...tab,
+        excerpt: toExcerpt(content),
+        removedAt: tab.removedAt.toISOString(),
+      })),
+    };
+  }
+
+  async createPage(input: {
+    boardPublicId: string;
+    name: string;
+    content?: string;
+    copyOf?: string;
+    userId: string;
+  }) {
+    const board = await this.editableBoard(input.boardPublicId, input.userId);
+    const publicId = await boardTabRepo.createPage(db, {
+      boardId: board.id,
+      name: input.name,
+      content: input.content ?? "",
+      copyOf: input.copyOf,
+      createdBy: input.userId,
+    });
+    if (!publicId) throw new NotFoundException("Page to copy not found");
+    publishBoardChange(board.id);
+    return this.getPage({ pagePublicId: publicId, userId: input.userId });
+  }
+
+  async updateTab(input: {
+    boardPublicId: string;
+    tab: string;
+    name?: string;
+    isPublic?: boolean;
+    isDefault?: true;
+    isNarrow?: boolean;
+    index?: number;
+    afterTab?: string;
+    beforeTab?: string;
+    userId: string;
+  }) {
+    const { index, afterTab, beforeTab } = input;
+    const places = [index, afterTab, beforeTab].filter((v) => v !== undefined);
+    if (places.length > 1)
+      throw new BadRequestException(
+        "Pass only one of index, afterTab or beforeTab",
+      );
+    if (
+      !places.length &&
+      [input.name, input.isPublic, input.isDefault, input.isNarrow].every(
+        (value) => value === undefined,
+      )
+    )
+      throw new BadRequestException("Nothing to change");
+
+    const board = await this.editableBoard(input.boardPublicId, input.userId);
+    if (input.isNarrow !== undefined && boardTabRepo.isView(input.tab))
+      throw new BadRequestException("Only a page has a width");
+    if (input.isPublic) {
+      if (boardTabRepo.isView(input.tab))
+        throw new BadRequestException("Only a page can be shown to visitors");
+      // Like publishing a board, this lets outsiders in.
+      await assertNotRevoked(
+        db,
+        input.userId,
+        board.workspaceId,
+        "member:invite",
+      );
+    }
+
+    const result = await boardTabRepo.update(db, {
+      boardId: board.id,
+      key: input.tab,
+      name: input.name,
+      isPublic: input.isPublic,
+      isDefault: input.isDefault,
+      isNarrow: input.isNarrow,
+      place: places.length
+        ? { index, after: afterTab, before: beforeTab }
+        : undefined,
+      updatedBy: input.userId,
+    });
+    if (result === "missing") throw new NotFoundException("Tab not found");
+    if (result === "no-anchor")
+      throw new BadRequestException(
+        `${afterTab ?? beforeTab} must be another tab on the same board`,
+      );
+    publishBoardChange(board.id);
+    return this.list(board.id);
+  }
+
+  async removeTab(input: {
+    boardPublicId: string;
+    tab: string;
+    userId: string;
+  }) {
+    const board = await this.editableBoard(input.boardPublicId, input.userId);
+    if (boardTabRepo.isView(input.tab))
+      throw new BadRequestException("Only a page can be removed");
+    const isRemoved = await boardTabRepo.remove(db, {
+      boardId: board.id,
+      key: input.tab,
+      deletedBy: input.userId,
+    });
+    if (!isRemoved) throw new NotFoundException("Tab not found");
+    publishBoardChange(board.id);
+    return this.list(board.id);
+  }
+
+  async restoreTab(input: {
+    boardPublicId: string;
+    tab: string;
+    userId: string;
+  }) {
+    const board = await this.editableBoard(input.boardPublicId, input.userId);
+    const isRestored = await boardTabRepo.restore(db, {
+      boardId: board.id,
+      key: input.tab,
+      restoredBy: input.userId,
+    });
+    if (!isRestored) throw new NotFoundException("Tab not found");
+    publishBoardChange(board.id);
+    return this.list(board.id);
+  }
+
+  async deleteRemovedPage(input: {
+    boardPublicId: string;
+    pagePublicId: string;
+    userId: string;
+  }) {
+    const board = await this.board(input.boardPublicId, input.userId);
+    await assertCanDelete(
+      db,
+      input.userId,
+      board.workspaceId,
+      "board:delete",
+      board.createdBy ?? null,
+    );
+    const isDeleted = await boardTabRepo.deleteRemoved(db, {
+      boardId: board.id,
+      pagePublicId: input.pagePublicId,
+    });
+    if (!isDeleted) throw new NotFoundException("Removed page not found");
+    publishBoardChange(board.id);
+  }
+
+  async getPage(input: { pagePublicId: string; userId: string }) {
+    const page = await this.page(
+      input.pagePublicId,
+      input.userId,
+      "board:view",
+    );
+    return {
+      publicId: page.publicId,
+      name: page.name ?? "",
+      isPublic: page.isPublic,
+      isNarrow: page.isNarrow,
+      commentCount: await boardTabRepo.countComments(db, page.id),
+      content: page.version?.content ?? "",
+      version: page.version && toVersion(page.version),
+      board: { publicId: page.board.publicId, name: page.board.name },
+    };
+  }
+
+  async savePage(input: {
+    pagePublicId: string;
+    content: string;
+    basedOn: string | null;
+    keepPrevious?: boolean;
+    userId: string;
+  }) {
+    const page = await this.page(input.pagePublicId, input.userId, "card:edit");
+    const isSaved = await boardTabRepo.saveVersion(db, {
+      tabId: page.id,
+      content: input.content,
+      basedOn: input.basedOn,
+      keepPrevious: input.keepPrevious,
+      createdBy: input.userId,
+    });
+    if (!isSaved)
+      throw new ConflictException({
+        code: "page_changed",
+        message:
+          "Someone changed this page since you read it. Nothing was saved. Read it again and make your change on the new version.",
+      });
+    publishBoardChange(page.board.id, undefined, page.publicId);
+    return this.getPage(input);
+  }
+
+  async getPageVersions(input: { pagePublicId: string; userId: string }) {
+    const page = await this.page(
+      input.pagePublicId,
+      input.userId,
+      "board:view",
+    );
+    const versions = await boardTabRepo.getVersions(
+      db,
+      page.id,
+      VERSIONS_SHOWN,
+    );
+    return { results: versions.map(toVersion) };
+  }
+
+  private version(tabId: number, versionPublicId: string) {
+    return assertFound(
+      boardTabRepo.getVersion(db, tabId, versionPublicId),
+      "Version not found",
+    );
+  }
+
+  async getPageVersion(input: {
+    pagePublicId: string;
+    versionPublicId: string;
+    userId: string;
+  }) {
+    const page = await this.page(
+      input.pagePublicId,
+      input.userId,
+      "board:view",
+    );
+    const version = await this.version(page.id, input.versionPublicId);
+    return { ...toVersion(version), content: version.content };
+  }
+
+  /** Saves the old text as the newest version, so nothing leaves the history. */
+  async restorePageVersion(input: {
+    pagePublicId: string;
+    versionPublicId: string;
+    userId: string;
+  }) {
+    const page = await this.page(input.pagePublicId, input.userId, "card:edit");
+    const version = await this.version(page.id, input.versionPublicId);
+    await boardTabRepo.saveVersion(db, {
+      tabId: page.id,
+      content: version.content,
+      keepPrevious: true,
+      createdBy: input.userId,
+    });
+    publishBoardChange(page.board.id, undefined, page.publicId);
+    return this.getPage(input);
+  }
+
+  async getComments(input: { pagePublicId: string; userId: string }) {
+    const page = await this.page(
+      input.pagePublicId,
+      input.userId,
+      "comment:view",
+    );
+    const resolveAvatarUrl = createAvatarUrlResolver();
+    const comments = await boardTabRepo.getComments(db, page.id);
+    return {
+      results: await Promise.all(
+        comments.map((comment) => toComment(comment, resolveAvatarUrl)),
+      ),
+    };
+  }
+
+  private comment(tabId: number, commentPublicId: string) {
+    return assertFound(
+      boardTabRepo.getComment(db, tabId, commentPublicId),
+      "Comment not found",
+    );
+  }
+
+  async addComment(input: {
+    pagePublicId: string;
+    comment: string;
+    userId: string;
+  }) {
+    const page = await this.page(
+      input.pagePublicId,
+      input.userId,
+      "comment:create",
+    );
+    await assertNoNewPausedMentions(
+      db,
+      page.board.workspaceId,
+      null,
+      input.comment,
+    );
+    const publicId = await boardTabRepo.addComment(db, {
+      tabId: page.id,
+      comment: input.comment,
+      createdBy: input.userId,
+    });
+    void sendPageMentionEmails({
+      db,
+      page,
+      previousHtml: null,
+      nextHtml: input.comment,
+      commenterUserId: input.userId,
+    });
+    publishBoardChange(page.board.id, undefined, page.publicId);
+    return toComment(
+      await this.comment(page.id, publicId),
+      createAvatarUrlResolver(),
+    );
+  }
+
+  async updateComment(input: {
+    pagePublicId: string;
+    commentPublicId: string;
+    comment: string;
+    userId: string;
+  }) {
+    const page = await this.page(
+      input.pagePublicId,
+      input.userId,
+      "comment:view",
+    );
+    const existing = await this.comment(page.id, input.commentPublicId);
+    await assertCanEdit(
+      db,
+      input.userId,
+      page.board.workspaceId,
+      "comment:edit",
+      existing.createdBy,
+    );
+    await assertNoNewPausedMentions(
+      db,
+      page.board.workspaceId,
+      existing.comment,
+      input.comment,
+    );
+    await boardTabRepo.updateComment(db, {
+      id: existing.id,
+      comment: input.comment,
+    });
+    void sendPageMentionEmails({
+      db,
+      page,
+      previousHtml: existing.comment,
+      nextHtml: input.comment,
+      commenterUserId: input.userId,
+    });
+    publishBoardChange(page.board.id, undefined, page.publicId);
+    return toComment(
+      await this.comment(page.id, input.commentPublicId),
+      createAvatarUrlResolver(),
+    );
+  }
+
+  async deleteComment(input: {
+    pagePublicId: string;
+    commentPublicId: string;
+    userId: string;
+  }) {
+    const page = await this.page(
+      input.pagePublicId,
+      input.userId,
+      "comment:view",
+    );
+    const existing = await this.comment(page.id, input.commentPublicId);
+    await assertCanDelete(
+      db,
+      input.userId,
+      page.board.workspaceId,
+      "comment:delete",
+      existing.createdBy,
+    );
+    await boardTabRepo.removeComment(db, {
+      id: existing.id,
+      deletedBy: input.userId,
+    });
+    publishBoardChange(page.board.id, undefined, page.publicId);
+  }
+}

@@ -9,6 +9,8 @@ const MAX_RETRY_MS = 5 * 60_000;
 
 export interface BoardChanges {
   cardPublicIds: string[];
+  // Pages with other text on them. Nothing else on the board changed for it.
+  pagePublicIds: string[];
   // Something other than a card changed, or changes may have been missed.
   everything: boolean;
 }
@@ -29,6 +31,7 @@ export function watchBoard(
   let missed = false;
   let lastFlush = 0;
   let cards = new Set<string>();
+  let pages = new Set<string>();
   let everything = false;
 
   const flush = () => {
@@ -38,14 +41,20 @@ export function watchBoard(
     }
     flushTimer = undefined;
     lastFlush = Date.now();
-    const changes = { cardPublicIds: [...cards], everything };
+    const changes = {
+      cardPublicIds: [...cards],
+      pagePublicIds: [...pages],
+      everything,
+    };
     cards = new Set();
+    pages = new Set();
     everything = false;
     onChange(changes);
   };
 
-  const schedule = (cardPublicId?: string) => {
+  const schedule = (cardPublicId?: string, pagePublicId?: string) => {
     if (cardPublicId) cards.add(cardPublicId);
+    else if (pagePublicId) pages.add(pagePublicId);
     else everything = true;
     flushTimer ??= setTimeout(
       flush,
@@ -64,9 +73,11 @@ export function watchBoard(
     source.onmessage = (event: MessageEvent<string>) => {
       const change = JSON.parse(event.data) as {
         cardPublicId?: string;
+        pagePublicId?: string;
         tabId?: string;
       };
-      if (change.tabId !== tabId) schedule(change.cardPublicId);
+      if (change.tabId !== tabId)
+        schedule(change.cardPublicId, change.pagePublicId);
     };
     source.onerror = () => {
       missed = true;

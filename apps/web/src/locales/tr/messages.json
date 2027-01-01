@@ -16,8 +16,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/Comment.tsx",
-        184
+        "src/components/Comments/CommentItem.tsx",
+        130
       ]
     ],
     "translation": " (düzenlendi)"
@@ -45,7 +45,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        212
+        214
       ]
     ],
     "translation": "{0, plural, one {# etiket} other {# etiket}}"
@@ -61,7 +61,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        166
+        168
       ]
     ],
     "translation": "{0, plural, one {# liste} other {# liste}}"
@@ -82,6 +82,22 @@
     ],
     "translation": "{0}",
     "obsolete": true
+  },
+  "wqtZLy": {
+    "message": "{0} (copy)",
+    "placeholders": {
+      "0": [
+        "tabName(tab)"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/useTabActions.ts",
+        152
+      ]
+    ],
+    "translation": "{0} (kopya)"
   },
   "JArWcF": {
     "message": "{0} | {1}",
@@ -151,7 +167,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        92
+        89
       ]
     ],
     "translation": "{0} favorilerinize eklendi."
@@ -167,10 +183,26 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        93
+        90
       ]
     ],
     "translation": "{0} favorilerinizden kaldırıldı."
+  },
+  "7RGk3c": {
+    "message": "{0} is back",
+    "placeholders": {
+      "0": [
+        "name ?? \"\""
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/useRemovedPages.ts",
+        47
+      ]
+    ],
+    "translation": "{0} geri geldi"
   },
   "CJukzS": {
     "message": "{0} labels",
@@ -200,10 +232,26 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        982
+        978
       ]
     ],
     "translation": "{0} bulunamadı"
+  },
+  "MduiZo": {
+    "message": "{0} removed",
+    "placeholders": {
+      "0": [
+        "tabName(tab)"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/useTabActions.ts",
+        175
+      ]
+    ],
+    "translation": "{0} kaldırıldı"
   },
   "UPYBKg": {
     "message": "{board} couldn't be found in Trello.",
@@ -791,7 +839,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        178
+        179
       ]
     ],
     "translation": "Kart ekle"
@@ -803,10 +851,26 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1031
+        1034
       ]
     ],
     "translation": "Önce bir liste ekle"
+  },
+  "7bik_v": {
+    "message": "Add a tab",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        258
+      ],
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        259
+      ]
+    ],
+    "translation": "Sekme ekle"
   },
   "eFX17T": {
     "message": "Add agent",
@@ -868,15 +932,15 @@
       ],
       [
         "src/views/board/components/List.tsx",
-        201
+        209
       ],
       [
         "src/views/board/components/List.tsx",
-        239
+        247
       ],
       [
         "src/views/board/index.tsx",
-        463
+        486
       ],
       [
         "src/views/board/index.tsx",
@@ -896,7 +960,7 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        234
+        242
       ]
     ],
     "translation": "{0} listesine kart ekle"
@@ -930,18 +994,42 @@
     "translation": "Kontrol listesi öğesi ekle",
     "obsolete": true
   },
+  "7ibPpM": {
+    "message": "Add column after",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        161
+      ]
+    ],
+    "translation": "Sonrasına sütun ekle"
+  },
+  "bZ9ges": {
+    "message": "Add column before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        160
+      ]
+    ],
+    "translation": "Öncesine sütun ekle"
+  },
   "Uc1bn2": {
     "message": "Add comment...",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/Comment.tsx",
-        222
+        "src/components/Comments/CommentForm.tsx",
+        113
       ],
       [
-        "src/views/card/components/NewCommentForm.tsx",
-        119
+        "src/components/Comments/CommentItem.tsx",
+        177
       ]
     ],
     "translation": "Yorum ekle..."
@@ -982,7 +1070,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        492
+        497
       ]
     ],
     "translation": "Açıklama ekle..."
@@ -1049,6 +1137,30 @@
     ],
     "translation": "Üye ekle"
   },
+  "tT_bSk": {
+    "message": "Add row above",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        155
+      ]
+    ],
+    "translation": "Üste satır ekle"
+  },
+  "6QCZMo": {
+    "message": "Add row below",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        159
+      ]
+    ],
+    "translation": "Alta satır ekle"
+  },
   "pBsoKL": {
     "message": "Add to favorites",
     "placeholders": {},
@@ -1056,7 +1168,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        296
+        141
       ]
     ],
     "translation": "Favorilere ekle"
@@ -1235,7 +1347,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        89
+        86
       ]
     ],
     "translation": "Favorilere eklendi"
@@ -1386,7 +1498,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        317
+        318
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -1758,7 +1870,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        276
+        266
       ]
     ],
     "translation": "Panoyu arşivle"
@@ -1770,7 +1882,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        478
+        479
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -1786,7 +1898,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        235
+        216
       ],
       [
         "src/views/boards/index.tsx",
@@ -1802,11 +1914,11 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        194
+        175
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        212
+        223
       ]
     ],
     "translation": "Arşivlenmiş kartlar"
@@ -1825,7 +1937,8 @@
         183
       ]
     ],
-    "translation": "Arşivlenmiş kartlar | {0}"
+    "translation": "Arşivlenmiş kartlar | {0}",
+    "obsolete": true
   },
   "T5_ohn": {
     "message": "Archived lists and cards aren't imported.",
@@ -1945,8 +2058,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/DeleteCommentConfirmation.tsx",
-        51
+        "src/components/Comments/DeleteComment.tsx",
+        9
       ]
     ],
     "translation": "Bu yorumu silmek istediğinizden emin misiniz?"
@@ -2170,7 +2283,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        444
+        448
       ],
       [
         "src/views/onboarding/workspace-details/index.tsx",
@@ -2339,7 +2452,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        411
+        416
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        346
       ]
     ],
     "translation": "Alıntı bloğu"
@@ -2367,7 +2484,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        40
+        41
       ]
     ],
     "translation": "Mavi"
@@ -2378,12 +2495,16 @@
     "comments": [],
     "origin": [
       [
-        "src/views/board/archived/index.tsx",
-        183
+        "src/components/TabLink.tsx",
+        20
+      ],
+      [
+        "src/views/board/components/ArchivePage.tsx",
+        28
       ],
       [
         "src/views/board/index.tsx",
-        930
+        1088
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2395,7 +2516,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        137
+        165
       ]
     ],
     "translation": "Pano"
@@ -2407,7 +2528,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        78
+        75
       ]
     ],
     "translation": "Pano arşivlendi"
@@ -2443,7 +2564,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        201
+        176
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2487,7 +2608,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        972
+        966
       ]
     ],
     "translation": "Pano adı"
@@ -2523,7 +2644,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        209
+        284
       ]
     ],
     "translation": "Pano bulunamadı"
@@ -2535,7 +2656,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        325
+        289
       ]
     ],
     "translation": "Pano seçenekleri"
@@ -2559,7 +2680,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        79
+        76
       ]
     ],
     "translation": "Pano arşivden çıkarıldı"
@@ -2595,11 +2716,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        144
+        156
       ],
       [
         "src/views/public/board/index.tsx",
-        102
+        130
       ]
     ],
     "translation": "Pano URL'si kopyalandı"
@@ -2639,7 +2760,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        98
+        95
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -2655,15 +2776,15 @@
     "origin": [
       [
         "src/components/BoardMenu.tsx",
-        111
+        112
       ],
       [
         "src/components/BoardMenu.tsx",
-        206
+        208
       ],
       [
         "src/components/BoardMenu.tsx",
-        207
+        209
       ],
       [
         "src/components/SideNavigation.tsx",
@@ -2695,7 +2816,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        103
+        104
       ]
     ],
     "translation": "Arşivlediğiniz panolar burada görünecek."
@@ -2711,6 +2832,18 @@
       ]
     ],
     "translation": "Panolar, listeler, kartlar ve yorumlar, kalıcı olarak."
+  },
+  "KmydK6": {
+    "message": "Bold",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        284
+      ]
+    ],
+    "translation": "Kalın"
   },
   "uMhwNP": {
     "message": "Bottom of list",
@@ -2736,6 +2869,43 @@
     ],
     "translation": "Beyin fırtınası"
   },
+  "X4SpWq": {
+    "message": "Bring back",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        89
+      ]
+    ],
+    "translation": "Geri getir"
+  },
+  "BZPYAP": {
+    "message": "Bring back a removed page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        357
+      ]
+    ],
+    "translation": "Kaldırılan bir sayfayı geri getir",
+    "obsolete": true
+  },
+  "vzW3aG": {
+    "message": "Bring this version back",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        182
+      ]
+    ],
+    "translation": "Bu sürümü geri getir"
+  },
   "JLxwQS": {
     "message": "Brown",
     "placeholders": {},
@@ -2743,7 +2913,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        46
+        47
       ]
     ],
     "translation": "Kahverengi"
@@ -2792,7 +2962,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        401
+        406
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        325
       ]
     ],
     "translation": "Madde İşaretli Liste"
@@ -2839,22 +3013,30 @@
     ],
     "translation": "{archivedByName} tarafından"
   },
+  "eYw_da": {
+    "message": "by {removedBy}",
+    "placeholders": {
+      "removedBy": [
+        "removedBy"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        63
+      ]
+    ],
+    "translation": "{removedBy} tarafından"
+  },
   "AjVXBS": {
     "message": "Calendar",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/BoardDropdown.tsx",
-        171
-      ],
-      [
-        "src/views/board/components/ViewToggle.tsx",
-        38
-      ],
-      [
-        "src/views/board/components/ViewToggle.tsx",
-        41
+        "src/components/TabLink.tsx",
+        20
       ]
     ],
     "translation": "Takvim"
@@ -3275,6 +3457,14 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Comments/CommentItem.tsx",
+        183
+      ],
+      [
+        "src/components/ConfirmDelete.tsx",
+        31
+      ],
+      [
         "src/components/DeleteLabelConfirmation.tsx",
         56
       ],
@@ -3299,20 +3489,12 @@
         66
       ],
       [
-        "src/views/card/components/Comment.tsx",
-        232
-      ],
-      [
         "src/views/card/components/DeleteCardConfirmation.tsx",
         92
       ],
       [
         "src/views/card/components/DeleteChecklistConfirmation.tsx",
         68
-      ],
-      [
-        "src/views/card/components/DeleteCommentConfirmation.tsx",
-        62
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -3388,7 +3570,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        230
+        208
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -3480,7 +3662,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1085
+        1118
       ]
     ],
     "translation": "Kart taşındı"
@@ -3508,11 +3690,11 @@
       ],
       [
         "src/views/board/archived/index.tsx",
-        237
+        218
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        210
+        211
       ]
     ],
     "translation": "Kart seçenekleri"
@@ -3556,7 +3738,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        430
+        431
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -3581,6 +3763,19 @@
     ],
     "translation": "Kartlar"
   },
+  "8EraqS": {
+    "message": "Cards by due date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        378
+      ]
+    ],
+    "translation": "Bitiş tarihine göre kartlar",
+    "obsolete": true
+  },
   "VrQM2Q": {
     "message": "Cards by person",
     "placeholders": {},
@@ -3600,7 +3795,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        221
+        200
       ]
     ],
     "translation": "Arşivlediğiniz kartlar burada görünecek."
@@ -3612,15 +3807,15 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        423
+        427
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        429
+        433
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        234
+        205
       ]
     ],
     "translation": "Arka planı değiştir"
@@ -3762,7 +3957,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        401
+        405
       ]
     ],
     "translation": "Dosyanın bir resim olduğunu kontrol edip tekrar deneyin."
@@ -3786,6 +3981,22 @@
       ]
     ],
     "translation": "Gelen kutunuzu kontrol edin"
+  },
+  "ANtE4t": {
+    "message": "Checklist",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/index.tsx",
+        29
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        339
+      ]
+    ],
+    "translation": "Kontrol listesi"
   },
   "GnRmu4": {
     "message": "Checklist name",
@@ -3910,7 +4121,7 @@
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
-        114
+        115
       ]
     ],
     "translation": "Filtreleri temizle"
@@ -3942,7 +4153,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        313
+        315
       ],
       [
         "src/components/WhatsNew.tsx",
@@ -3950,11 +4161,19 @@
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        457
+        461
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
         404
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        164
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        509
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -3987,6 +4206,18 @@
     ],
     "translation": "Kapat"
   },
+  "EWPtMO": {
+    "message": "Code",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        305
+      ]
+    ],
+    "translation": "Kod"
+  },
   "N2eHWq": {
     "message": "Code Block",
     "placeholders": {},
@@ -3994,7 +4225,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        416
+        421
       ]
     ],
     "translation": "Kod Bloğu"
@@ -4042,11 +4273,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        422
+        426
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        521
+        525
       ]
     ],
     "translation": "Renkler"
@@ -4070,8 +4301,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/Comment.tsx",
-        191
+        "src/components/Comments/CommentItem.tsx",
+        137
       ]
     ],
     "translation": "Yorum seçenekleri"
@@ -4084,6 +4315,18 @@
       [
         "src/utils/permission-category-label.ts",
         18
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        404
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        500
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        505
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -4151,6 +4394,18 @@
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesi öğesini tamamladı"
+  },
+  "6Yd2oz": {
+    "message": "Condense header",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardHeader.tsx",
+        60
+      ]
+    ],
+    "translation": "Başlığı daralt"
   },
   "t0dTPm": {
     "message": "Configure webhooks to receive notifications when cards are created, updated, moved, or deleted.",
@@ -4461,6 +4716,18 @@
     ],
     "translation": "Kopyala"
   },
+  "D-jkjv": {
+    "message": "Copy as Markdown",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        336
+      ]
+    ],
+    "translation": "Markdown olarak kopyala"
+  },
   "5RkSzq": {
     "message": "Copy board link",
     "placeholders": {},
@@ -4468,7 +4735,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        185
+        148
       ]
     ],
     "translation": "Pano bağlantısını kopyala"
@@ -4480,7 +4747,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        437
+        438
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -4518,6 +4785,22 @@
     ],
     "translation": "Etiketleri kopyala",
     "obsolete": true
+  },
+  "y1eoq1": {
+    "message": "Copy link",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        223
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        331
+      ]
+    ],
+    "translation": "Bağlantıyı kopyala"
   },
   "1bJKhj": {
     "message": "Copy link to card",
@@ -4564,7 +4847,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        192
+        163
       ]
     ],
     "translation": "Herkese açık bağlantıyı kopyala"
@@ -4576,7 +4859,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        454
+        455
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -4816,7 +5099,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        127
+        128
       ],
       [
         "src/views/boards/index.tsx",
@@ -4844,7 +5127,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        285
+        286
       ],
       [
         "src/views/card/components/fields.tsx",
@@ -4860,7 +5143,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1165
+        1211
       ]
     ],
     "translation": "Yeni liste oluştur"
@@ -5004,7 +5287,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        545
+        549
       ]
     ],
     "translation": "Özel"
@@ -5174,6 +5457,10 @@
     "comments": [],
     "origin": [
       [
+        "src/components/ConfirmDelete.tsx",
+        40
+      ],
+      [
         "src/components/DeleteLabelConfirmation.tsx",
         58
       ],
@@ -5191,7 +5478,7 @@
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        501
+        503
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -5200,10 +5487,6 @@
       [
         "src/views/card/components/DeleteChecklistConfirmation.tsx",
         75
-      ],
-      [
-        "src/views/card/components/DeleteCommentConfirmation.tsx",
-        69
       ],
       [
         "src/views/settings/components/AgentRights.tsx",
@@ -5219,6 +5502,22 @@
       ]
     ],
     "translation": "Sil"
+  },
+  "-RqCEu": {
+    "message": "Delete {0} forever?",
+    "placeholders": {
+      "0": [
+        "toDelete.name ?? \"\""
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        155
+      ]
+    ],
+    "translation": "{0} kalıcı olarak silinsin mi?"
   },
   "ZDGm40": {
     "message": "Delete account",
@@ -5247,7 +5546,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        307
+        275
       ]
     ],
     "translation": "Panoyu sil"
@@ -5259,11 +5558,11 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        106
+        109
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        487
+        488
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -5288,17 +5587,41 @@
     ],
     "translation": "Kontrol listesini sil"
   },
+  "GAohqx": {
+    "message": "Delete column",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        165
+      ]
+    ],
+    "translation": "Sütunu sil"
+  },
   "njJFtc": {
     "message": "Delete comment",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/Comment.tsx",
-        133
+        "src/components/Comments/CommentItem.tsx",
+        78
       ]
     ],
     "translation": "Yorumu sil"
+  },
+  "bsEIUp": {
+    "message": "Delete forever",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        98
+      ]
+    ],
+    "translation": "Kalıcı olarak sil"
   },
   "ZatbPe": {
     "message": "Delete item",
@@ -5319,10 +5642,34 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        206
+        208
       ]
     ],
     "translation": "Listeyi sil"
+  },
+  "0cspe_": {
+    "message": "Delete row",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        164
+      ]
+    ],
+    "translation": "Satırı sil"
+  },
+  "HSI88F": {
+    "message": "Delete table",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        166
+      ]
+    ],
+    "translation": "Tabloyu sil"
   },
   "DFjdv0": {
     "message": "Delete template",
@@ -5331,7 +5678,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        307
+        275
       ]
     ],
     "translation": "Şablonu sil"
@@ -5620,6 +5967,18 @@
     ],
     "translation": "Görünen ad güncellendi"
   },
+  "R8AthW": {
+    "message": "Divider",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/index.tsx",
+        34
+      ]
+    ],
+    "translation": "Ayırıcı"
+  },
   "evj0lK": {
     "message": "Do you offer a free plan?",
     "placeholders": {},
@@ -5820,6 +6179,18 @@
     ],
     "translation": "İndir: {name}"
   },
+  "Eel2D2": {
+    "message": "Download as Markdown",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        345
+      ]
+    ],
+    "translation": "Markdown olarak indir"
+  },
   "R3FsF4": {
     "message": "Download failed",
     "placeholders": {},
@@ -5851,7 +6222,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        338
+        339
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -5944,7 +6315,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        469
+        470
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -5952,6 +6323,18 @@
       ]
     ],
     "translation": "Kartı çoğalt"
+  },
+  "IVskn1": {
+    "message": "Duplicate page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        324
+      ]
+    ],
+    "translation": "Sayfayı çoğalt"
   },
   "06EQqT": {
     "message": "Duplicating…",
@@ -6002,6 +6385,18 @@
       ]
     ],
     "translation": "Her araç kendi anahtarını alır. Aynı ajana daha sonra başkalarını da bağlayabilirsiniz."
+  },
+  "Jaj1Pz": {
+    "message": "Earlier tabs",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/TabRow.tsx",
+        58
+      ]
+    ],
+    "translation": "Önceki sekmeler"
   },
   "-_DUES": {
     "message": "Earlier versions",
@@ -6086,7 +6481,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        250
+        194
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
@@ -6101,8 +6496,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/Comment.tsx",
-        124
+        "src/components/Comments/CommentItem.tsx",
+        69
       ]
     ],
     "translation": "Yorumu düzenle"
@@ -6254,6 +6649,18 @@
       ]
     ],
     "translation": "E-posta görünürlüğü"
+  },
+  "orFTdB": {
+    "message": "Empty page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        71
+      ]
+    ],
+    "translation": "Boş sayfa"
   },
   "bFREhu": {
     "message": "End of list",
@@ -6749,6 +7156,18 @@
     ],
     "translation": "Yürütme"
   },
+  "qers8S": {
+    "message": "Expand header",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardHeader.tsx",
+        60
+      ]
+    ],
+    "translation": "Başlığı genişlet"
+  },
   "GwNIE2": {
     "message": "Extended Roadmap",
     "placeholders": {},
@@ -7193,6 +7612,18 @@
     ],
     "translation": "Parolanızı mı unuttunuz?"
   },
+  "fxmZBN": {
+    "message": "Formatting",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        250
+      ]
+    ],
+    "translation": "Biçimlendirme"
+  },
   "2POOFK": {
     "message": "Free",
     "placeholders": {},
@@ -7344,7 +7775,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        104
+        105
       ]
     ],
     "translation": "Yeni bir {0} oluşturarak başlayın"
@@ -7356,7 +7787,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1147
+        1193
       ]
     ],
     "translation": "Yeni bir liste oluşturarak başlayın"
@@ -7618,7 +8049,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        44
+        45
       ]
     ],
     "translation": "Yeşil"
@@ -7678,7 +8109,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        379
+        384
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        260
       ]
     ],
     "translation": "Başlık 1"
@@ -7690,7 +8125,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        385
+        390
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        267
       ]
     ],
     "translation": "Başlık 2"
@@ -7702,10 +8141,26 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        391
+        396
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        274
       ]
     ],
     "translation": "Başlık 3"
+  },
+  "Qvd3He": {
+    "message": "Headings you add to the page are listed here.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageOutline.tsx",
+        38
+      ]
+    ],
+    "translation": "Sayfaya eklediğiniz başlıklar burada listelenir."
   },
   "c3b0B0": {
     "message": "Hemen Başlayın",
@@ -7752,6 +8207,22 @@
     ],
     "translation": "Tamamlananları gizle"
   },
+  "lDbf2w": {
+    "message": "Hide from visitors",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        231
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        361
+      ]
+    ],
+    "translation": "Ziyaretçilerden gizle"
+  },
   "CB_NpV": {
     "message": "High Priority",
     "placeholders": {},
@@ -7775,6 +8246,26 @@
       ]
     ],
     "translation": "İşe alındı"
+  },
+  "0caMy7": {
+    "message": "History",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        413
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        500
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        505
+      ]
+    ],
+    "translation": "Geçmiş"
   },
   "SRvxId": {
     "message": "HMAC secret for signature verification",
@@ -7942,7 +8433,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        446
+        447
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -8104,7 +8595,11 @@
     "origin": [
       [
         "src/components/CommandPallette.tsx",
-        152
+        154
+      ],
+      [
+        "src/components/CommandPallette.tsx",
+        159
       ]
     ],
     "translation": "Konum:"
@@ -8423,6 +8918,30 @@
     ],
     "translation": "Aynı erişimi ve sınırları, bir de kendi anahtarını alır."
   },
+  "_TnNB7": {
+    "message": "It is the last tab on the board.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/useRemovedPages.ts",
+        48
+      ]
+    ],
+    "translation": "Panodaki son sekme."
+  },
+  "pzutoc": {
+    "message": "Italic",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        291
+      ]
+    ],
+    "translation": "İtalik"
+  },
   "9CEX-7": {
     "message": "Its key stops working right away. The agent's other tools keep theirs.",
     "placeholders": {},
@@ -8446,6 +8965,18 @@
       ]
     ],
     "translation": "Anahtarları her araçta hemen çalışmaz olur. Panolarınızda yaptıkları kalır, kendisi de biri çıkarana kadar kartlarında soluk olarak kalır."
+  },
+  "-II-jM": {
+    "message": "Its text, history and comments go with it. This can't be undone.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        156
+      ]
+    ],
+    "translation": "Metni, geçmişi ve yorumları da silinir. Bu işlem geri alınamaz."
   },
   "c9AJhn": {
     "message": "Join workspace",
@@ -8643,6 +9174,18 @@
     ],
     "translation": "Kapalı bırak"
   },
+  "Tq3pcs": {
+    "message": "Keep mine",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        456
+      ]
+    ],
+    "translation": "Benimkini koru"
+  },
   "vAR_I8": {
     "message": "Kendi altyapınızda çalıştırın",
     "placeholders": {},
@@ -8701,11 +9244,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        245
+        214
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        259
+        260
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -9001,6 +9544,34 @@
     ],
     "translation": "Sınırlı API erişimi"
   },
+  "yzF66j": {
+    "message": "Link",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        124
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        312
+      ]
+    ],
+    "translation": "Bağlantı"
+  },
+  "8Ntmm5": {
+    "message": "Link address",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        107
+      ]
+    ],
+    "translation": "Bağlantı adresi"
+  },
   "edWbV6": {
     "message": "Link copied",
     "placeholders": {},
@@ -9008,11 +9579,15 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        128
+        123
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        429
+        430
+      ],
+      [
+        "src/views/board/useTabActions.ts",
+        163
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -9024,7 +9599,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        100
+        128
       ]
     ],
     "translation": "Bağlantı kopyalandı"
@@ -9127,7 +9702,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        234
+        212
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -9147,11 +9722,11 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        125
+        126
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        128
+        129
       ]
     ],
     "translation": "Liste rengi"
@@ -9180,7 +9755,7 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        177
+        185
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -9196,7 +9771,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        109
+        110
       ]
     ],
     "translation": "Liste seçenekleri"
@@ -9211,23 +9786,24 @@
         14
       ],
       [
-        "src/views/board/components/BoardDropdown.tsx",
-        171
-      ],
-      [
         "src/views/board/components/Filters.tsx",
         216
-      ],
-      [
-        "src/views/board/components/ViewToggle.tsx",
-        24
-      ],
-      [
-        "src/views/board/components/ViewToggle.tsx",
-        27
       ]
     ],
     "translation": "Listeler"
+  },
+  "UdiD8j": {
+    "message": "Lists of cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        379
+      ]
+    ],
+    "translation": "Kart listeleri",
+    "obsolete": true
   },
   "yQ2kGp": {
     "message": "Load more",
@@ -9236,7 +9812,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        255
+        238
       ]
     ],
     "translation": "Daha fazla yükle"
@@ -9363,6 +9939,18 @@
     ],
     "translation": "giriş bağlantısı"
   },
+  "S2sLVM": {
+    "message": "Make a copy",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        216
+      ]
+    ],
+    "translation": "Kopya oluştur"
+  },
   "icpEdc": {
     "message": "Make private",
     "placeholders": {},
@@ -9370,7 +9958,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        259
+        185
       ]
     ],
     "translation": "Özel yap"
@@ -9382,7 +9970,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        259
+        185
       ]
     ],
     "translation": "Herkese açık yap"
@@ -9394,7 +9982,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        223
+        246
       ]
     ],
     "translation": "Şablon oluştur"
@@ -9455,7 +10043,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        254
+        255
       ]
     ],
     "translation": "Tamamlandı olarak işaretle"
@@ -9475,7 +10063,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        254
+        255
       ]
     ],
     "translation": "Tamamlanmadı olarak işaretle"
@@ -9683,7 +10271,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        292
+        293
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -9780,6 +10368,18 @@
     ],
     "translation": "aylık faturalandırma"
   },
+  "IG1VEv": {
+    "message": "More tabs",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/TabRow.tsx",
+        58
+      ]
+    ],
+    "translation": "Diğer sekmeler"
+  },
   "sZ_WDz": {
     "message": "Move board",
     "placeholders": {},
@@ -9804,6 +10404,32 @@
     ],
     "translation": "Panoyu başka bir çalışma alanına taşı"
   },
+  "iSLA_r": {
+    "message": "Move left",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        338
+      ]
+    ],
+    "translation": "Sola taşı",
+    "obsolete": true
+  },
+  "Ubl2by": {
+    "message": "Move right",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        345
+      ]
+    ],
+    "translation": "Sağa taşı",
+    "obsolete": true
+  },
   "mcfB2A": {
     "message": "Move to",
     "placeholders": {},
@@ -9811,7 +10437,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        386
+        387
       ]
     ],
     "translation": "Şuraya taşı"
@@ -9849,7 +10475,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        287
+        255
       ]
     ],
     "translation": "Çalışma alanına taşı"
@@ -10064,11 +10690,11 @@
     "origin": [
       [
         "src/components/BoardMenu.tsx",
-        195
+        197
       ],
       [
         "src/components/BoardMenu.tsx",
-        285
+        288
       ]
     ],
     "translation": "Yeni pano"
@@ -10140,7 +10766,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        159
+        134
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -10148,10 +10774,22 @@
       ],
       [
         "src/views/board/index.tsx",
-        1229
+        1275
       ]
     ],
     "translation": "Yeni liste"
+  },
+  "fos4db": {
+    "message": "New page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/useTabActions.ts",
+        136
+      ]
+    ],
+    "translation": "Yeni sayfa"
   },
   "-MdEsf": {
     "message": "New password is required",
@@ -10296,7 +10934,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        196
+        197
       ]
     ],
     "translation": "Gelecek hafta"
@@ -10312,7 +10950,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        98
+        99
       ]
     ],
     "translation": "{0} yok"
@@ -10348,7 +10986,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        97
+        98
       ]
     ],
     "translation": "Arşivlenmiş pano yok"
@@ -10360,7 +10998,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        217
+        198
       ]
     ],
     "translation": "Arşivlenmiş kart yok"
@@ -10408,7 +11046,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        95
+        96
       ]
     ],
     "translation": "Bu etiketlerle eşleşen pano yok"
@@ -10432,7 +11070,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        132
+        133
       ]
     ],
     "translation": "Renk yok"
@@ -10461,6 +11099,18 @@
       ]
     ],
     "translation": "Henüz yorum yok"
+  },
+  "Q8eIK_": {
+    "message": "No comments yet.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageComments.tsx",
+        89
+      ]
+    ],
+    "translation": "Henüz yorum yok."
   },
   "OpNhRn": {
     "message": "No credit card required",
@@ -10554,7 +11204,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1143
+        1189
       ]
     ],
     "translation": "Liste yok"
@@ -10566,7 +11216,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1148
+        1194
       ]
     ],
     "translation": "Henüz hiç liste oluşturulmadı"
@@ -10590,7 +11240,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        217
+        198
       ]
     ],
     "translation": "Eşleşen kart yok"
@@ -10619,6 +11269,18 @@
     ],
     "translation": "Proje bulunamadı"
   },
+  "qxuzUR": {
+    "message": "No removed pages",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        120
+      ]
+    ],
+    "translation": "Kaldırılan sayfa yok"
+  },
   "ERpq2P": {
     "message": "No results found for \"{debouncedQuery}\".",
     "placeholders": {
@@ -10630,7 +11292,7 @@
     "origin": [
       [
         "src/components/CommandPallette.tsx",
-        168
+        175
       ]
     ],
     "translation": "\"{debouncedQuery}\" için sonuç bulunamadı."
@@ -10687,6 +11349,42 @@
     ],
     "translation": "İzin verilmeyen: {kept}"
   },
+  "qzsXzo": {
+    "message": "Not saved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        309
+      ]
+    ],
+    "translation": "Kaydedilmedi"
+  },
+  "IoFW34": {
+    "message": "Not saved yet. Trying again...",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        308
+      ]
+    ],
+    "translation": "Henüz kaydedilmedi. Yeniden deneniyor..."
+  },
+  "lScj4z": {
+    "message": "Nothing written yet",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        83
+      ]
+    ],
+    "translation": "Henüz bir şey yazılmadı"
+  },
   "JZKT9y": {
     "message": "Nothing written yet. This workspace's admins can add it.",
     "placeholders": {},
@@ -10698,6 +11396,18 @@
       ]
     ],
     "translation": "Henüz bir şey yazılmamış. Bu çalışma alanının yöneticileri ekleyebilir."
+  },
+  "eJsUSs": {
+    "message": "Now on the page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        101
+      ]
+    ],
+    "translation": "Şu an sayfada"
   },
   "pnKdXp": {
     "message": "Nowhere",
@@ -10930,7 +11640,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        237
+        238
       ]
     ],
     "translation": "Yeni sekmede aç"
@@ -11035,7 +11745,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        32
+        33
       ]
     ],
     "translation": "Turuncu"
@@ -11047,7 +11757,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        406
+        411
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        332
       ]
     ],
     "translation": "Sıralı Liste"
@@ -11104,6 +11818,26 @@
       ]
     ],
     "translation": "Panolarındaki başkaları ona kart atayabilir"
+  },
+  "dD7NPy": {
+    "message": "Outline",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageOutline.tsx",
+        32
+      ],
+      [
+        "src/components/PageEditor/PageOutline.tsx",
+        34
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        386
+      ]
+    ],
+    "translation": "Ana hatlar"
   },
   "ddrz1m": {
     "message": "Overdue",
@@ -11197,6 +11931,34 @@
     "translation": "Özel URL'ler için Pro plana yükseltme yapmanız gerekir",
     "obsolete": true
   },
+  "6WdDG7": {
+    "message": "Page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        283
+      ],
+      [
+        "src/views/board/removed-pages/index.tsx",
+        128
+      ]
+    ],
+    "translation": "Sayfa"
+  },
+  "PdfyLu": {
+    "message": "Page copied",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        340
+      ]
+    ],
+    "translation": "Sayfa kopyalandı"
+  },
   "8F1i42": {
     "message": "Page not found",
     "placeholders": {},
@@ -11208,6 +11970,34 @@
       ]
     ],
     "translation": "Sayfa bulunamadı"
+  },
+  "20fqc-": {
+    "message": "Page options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        421
+      ],
+      [
+        "src/views/board/removed-pages/index.tsx",
+        134
+      ]
+    ],
+    "translation": "Sayfa seçenekleri"
+  },
+  "J19rLw": {
+    "message": "Pages you remove stay here until you bring them back or delete them.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        121
+      ]
+    ],
+    "translation": "Kaldırdığınız sayfalar, geri getirene veya silene kadar burada kalır."
   },
   "YhvWXb": {
     "message": "Pano analitiği",
@@ -11254,7 +12044,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        303
+        305
       ]
     ],
     "translation": "Parola zaten ayarlanmış"
@@ -11339,6 +12129,30 @@
     ],
     "translation": "Parolalar eşleşmiyor"
   },
+  "cCsQ1X": {
+    "message": "Paste a link",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        108
+      ]
+    ],
+    "translation": "Bağlantı yapıştırın"
+  },
+  "RfXnW3": {
+    "message": "Paste it anywhere that reads Markdown.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        341
+      ]
+    ],
+    "translation": "Markdown okuyabilen her yere yapıştırın."
+  },
   "jsl5EQ": {
     "message": "Paste it as a message. It holds a one-time code, not a key, so it is worth nothing once used. It works on Mac and Linux.",
     "placeholders": {},
@@ -11377,12 +12191,12 @@
         23
       ],
       [
-        "src/views/board/components/Filters.tsx",
-        100
+        "src/components/Comments/CommentItem.tsx",
+        119
       ],
       [
-        "src/views/card/components/Comment.tsx",
-        173
+        "src/views/board/components/Filters.tsx",
+        100
       ],
       [
         "src/views/card/components/memberOptions.tsx",
@@ -11546,7 +12360,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        539
+        543
       ]
     ],
     "translation": "Fotoğraf:"
@@ -11586,11 +12400,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        420
+        424
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        508
+        512
       ]
     ],
     "translation": "Fotoğraflar"
@@ -11626,7 +12440,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        365
+        366
       ]
     ],
     "translation": "Bir tarih seçin..."
@@ -11666,7 +12480,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        36
+        37
       ]
     ],
     "translation": "Pembe"
@@ -11825,6 +12639,10 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Comments/CommentForm.tsx",
+        58
+      ],
+      [
         "src/components/DeleteLabelConfirmation.tsx",
         30
       ],
@@ -11842,7 +12660,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        107
+        104
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -11857,6 +12675,10 @@
         71
       ],
       [
+        "src/views/board/components/PageComments.tsx",
+        58
+      ],
+      [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
         81
       ],
@@ -11866,11 +12688,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        331
+        354
       ],
       [
         "src/views/board/index.tsx",
-        396
+        419
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -11922,7 +12744,7 @@
       ],
       [
         "src/views/card/components/Comment.tsx",
-        103
+        65
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -11934,7 +12756,7 @@
       ],
       [
         "src/views/card/components/DeleteCommentConfirmation.tsx",
-        30
+        27
       ],
       [
         "src/views/card/components/NewChecklistForm.tsx",
@@ -11943,10 +12765,6 @@
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
         111
-      ],
-      [
-        "src/views/card/components/NewCommentForm.tsx",
-        58
       ],
       [
         "src/views/card/useCardFields.ts",
@@ -12030,7 +12848,7 @@
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        412
+        416
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
@@ -12049,12 +12867,28 @@
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/BoardDropdown.tsx",
-        133
+        "src/hooks/useCopy.ts",
+        17
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        185
+        186
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        176
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        299
+      ],
+      [
+        "src/views/board/removed-pages/useRemovedPages.ts",
+        28
+      ],
+      [
+        "src/views/board/useTabActions.ts",
+        46
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -12074,7 +12908,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        109
+        137
       ],
       [
         "src/views/settings/components/AgentList.tsx",
@@ -12333,7 +13167,7 @@
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
-        111
+        107
       ]
     ],
     "translation": "Herkese açık"
@@ -12345,7 +13179,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        150
+        167
       ]
     ],
     "translation": "Herkese açık pano URL'si kopyalandı"
@@ -12373,7 +13207,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        38
+        39
       ]
     ],
     "translation": "Mor"
@@ -12462,7 +13296,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        34
+        35
       ]
     ],
     "translation": "Kırmızı"
@@ -12513,6 +13347,10 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BoardTabs.tsx",
+        242
+      ],
+      [
         "src/views/board/members/components/RemoveBoardMemberConfirmation.tsx",
         73
       ],
@@ -12562,7 +13400,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        617
+        621
       ]
     ],
     "translation": "Arka planı kaldır"
@@ -12602,7 +13440,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        379
+        380
       ]
     ],
     "translation": "Son tarihi kaldır"
@@ -12638,7 +13476,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        296
+        141
       ]
     ],
     "translation": "Favorilerden kaldır"
@@ -12650,14 +13488,26 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        594
+        598
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        595
+        599
       ]
     ],
     "translation": "Yüklenenlerden kaldır"
+  },
+  "484LKL": {
+    "message": "Remove link",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        120
+      ]
+    ],
+    "translation": "Bağlantıyı kaldır"
   },
   "99VIgC": {
     "message": "Remove member",
@@ -12682,6 +13532,30 @@
       ]
     ],
     "translation": "Fotoğrafı kaldır"
+  },
+  "wd9NOB": {
+    "message": "Remove tab",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        373
+      ]
+    ],
+    "translation": "Sekmeyi kaldır"
+  },
+  "eps54V": {
+    "message": "Removed",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        132
+      ]
+    ],
+    "translation": "Kaldırıldı"
   },
   "BZkYSt": {
     "message": "removed {0} labels: <0>{labelList}</0>",
@@ -12773,7 +13647,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        90
+        87
       ]
     ],
     "translation": "Favorilerden kaldırıldı"
@@ -12793,6 +13667,22 @@
       ]
     ],
     "translation": "<0>{0}</0> etiketini kaldırdı"
+  },
+  "6O-Dni": {
+    "message": "Removed pages",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        232
+      ],
+      [
+        "src/views/board/removed-pages/index.tsx",
+        109
+      ]
+    ],
+    "translation": "Kaldırılan sayfalar"
   },
   "dRKJLn": {
     "message": "removed the cover image",
@@ -12837,6 +13727,18 @@
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesi öğesinin son tarihini kaldırdı"
+  },
+  "2wxgft": {
+    "message": "Rename",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        203
+      ]
+    ],
+    "translation": "Yeniden adlandır"
   },
   "NypLoL": {
     "message": "renamed a checklist",
@@ -13106,12 +14008,12 @@
     "comments": [],
     "origin": [
       [
-        "src/components/YouTubeEmbed/EditYouTubeModal.tsx",
-        177
+        "src/components/Comments/CommentItem.tsx",
+        186
       ],
       [
-        "src/views/card/components/Comment.tsx",
-        239
+        "src/components/YouTubeEmbed/EditYouTubeModal.tsx",
+        177
       ],
       [
         "src/views/settings/components/AgentGuideEditor.tsx",
@@ -13164,6 +14066,37 @@
     ],
     "translation": "Yeniden kullanılabilir pano şablonlarıyla zaman kazanın."
   },
+  "rQMq90": {
+    "message": "Saved {ago} by {0}",
+    "placeholders": {
+      "0": [
+        "savedBy(page.version)"
+      ],
+      "ago": [
+        "ago"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        315
+      ]
+    ],
+    "translation": "{ago} kaydedildi: {0}"
+  },
+  "XvjC4F": {
+    "message": "Saving...",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        307
+      ]
+    ],
+    "translation": "Kaydediliyor..."
+  },
   "cOh-MI": {
     "message": "Screening",
     "placeholders": {},
@@ -13195,7 +14128,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        203
+        185
       ]
     ],
     "translation": "Arşivlenmiş kartlarda ara"
@@ -13207,7 +14140,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        202
+        184
       ]
     ],
     "translation": "Arşivlenmiş kartlarda ara..."
@@ -13222,7 +14155,20 @@
         81
       ]
     ],
-    "translation": "Pano ve kartlarda ara..."
+    "translation": "Pano ve kartlarda ara...",
+    "obsolete": true
+  },
+  "uA7I1U": {
+    "message": "Search boards, cards and pages...",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/CommandPallette.tsx",
+        81
+      ]
+    ],
+    "translation": "Pano, kart ve sayfalarda ara..."
   },
   "-T3JJI": {
     "message": "Search photos",
@@ -13599,6 +14545,18 @@
     ],
     "translation": "Parola ile girişi etkinleştirmek için bir parola belirleyin."
   },
+  "PPcets": {
+    "message": "Set as default",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        208
+      ]
+    ],
+    "translation": "Varsayılan yap"
+  },
   "0FXvF6": {
     "message": "set checklist item <0>{0}</0> due <1>{formattedDate}</1>",
     "placeholders": {
@@ -13873,7 +14831,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        191
+        192
       ]
     ],
     "translation": "Kart kimliğini göster"
@@ -13885,7 +14843,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        185
+        186
       ]
     ],
     "translation": "İşaret dairesini göster"
@@ -13953,6 +14911,22 @@
       ]
     ],
     "translation": "En eski etkinliği önce göster"
+  },
+  "fnR0RU": {
+    "message": "Show to visitors of this board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        232
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        362
+      ]
+    ],
+    "translation": "Bu panonun ziyaretçilerine göster"
   },
   "di12tF": {
     "message": "Shown on its work, with your name. Without one, the tool's name is shown.",
@@ -14308,6 +15282,38 @@
     ],
     "translation": "En sevdiğimiz açık kaynak projelerinden bazıları."
   },
+  "C6-ZRl": {
+    "message": "Someone",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageComments.tsx",
+        99
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        56
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        57
+      ]
+    ],
+    "translation": "Birisi"
+  },
+  "m8OiGT": {
+    "message": "Someone else changed this page while you were writing.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        462
+      ]
+    ],
+    "translation": "Siz yazarken başka biri bu sayfayı değiştirdi."
+  },
   "aQyGJc": {
     "message": "Something else",
     "placeholders": {},
@@ -14439,14 +15445,26 @@
     ],
     "translation": "Durum"
   },
+  "WhOsNE": {
+    "message": "Strikethrough",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        298
+      ]
+    ],
+    "translation": "Üstü çizili"
+  },
   "hQRttt": {
     "message": "Submit",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/NewCommentForm.tsx",
-        76
+        "src/components/Comments/CommentForm.tsx",
+        70
       ]
     ],
     "translation": "Gönder"
@@ -14457,8 +15475,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/NewCommentForm.tsx",
-        126
+        "src/components/Comments/CommentForm.tsx",
+        120
       ]
     ],
     "translation": "Yorumu gönder"
@@ -14535,6 +15553,67 @@
     ],
     "translation": "Sistem"
   },
+  "FFaDQL": {
+    "message": "Tab name",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        74
+      ]
+    ],
+    "translation": "Sekme adı"
+  },
+  "DAeOti": {
+    "message": "Tab options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        317
+      ]
+    ],
+    "translation": "Sekme seçenekleri",
+    "obsolete": true
+  },
+  "4hJhzz": {
+    "message": "Table",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/index.tsx",
+        23
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        179
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        353
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        357
+      ]
+    ],
+    "translation": "Tablo"
+  },
+  "38Or-7": {
+    "message": "Tabs",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/TabRow.tsx",
+        78
+      ]
+    ],
+    "translation": "Sekmeler"
+  },
   "cAgBMh": {
     "message": "Tam kontrol ve sahiplik:",
     "placeholders": {},
@@ -14555,7 +15634,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        42
+        43
       ]
     ],
     "translation": "Turkuaz"
@@ -14627,11 +15706,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        930
+        988
       ],
       [
         "src/views/board/index.tsx",
-        991
+        1088
       ]
     ],
     "translation": "Şablon"
@@ -14691,7 +15770,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        143
+        155
       ]
     ],
     "translation": "Şablon URL'si kopyalandı"
@@ -14817,6 +15896,18 @@
     ],
     "translation": "Müşteri Yorumları"
   },
+  "hJI-V1": {
+    "message": "Text, tables and links",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        285
+      ]
+    ],
+    "translation": "Metin, tablo ve bağlantılar"
+  },
   "nhMhRr": {
     "message": "Thank you for your feedback!",
     "placeholders": {},
@@ -14836,7 +15927,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        81
+        78
       ]
     ],
     "translation": "Pano arşivlendi."
@@ -14864,7 +15955,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        82
+        79
       ]
     ],
     "translation": "Pano arşivden çıkarıldı."
@@ -14909,7 +16000,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1086
+        1119
       ]
     ],
     "translation": "Kart artık {listName} listesinde."
@@ -15023,6 +16114,25 @@
     "translation": "Trello'ya açık kaynaklı <0/> alternatifi",
     "obsolete": true
   },
+  "6hQO_v": {
+    "message": "The page as {0} saved it on {when}.",
+    "placeholders": {
+      "0": [
+        "savedBy(version)"
+      ],
+      "when": [
+        "when"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        188
+      ]
+    ],
+    "translation": "Sayfanın {when} tarihli hâli, kaydeden: {0}."
+  },
   "0xD8Of": {
     "message": "The page you're looking for doesn't exist or has been moved.",
     "placeholders": {},
@@ -15047,7 +16157,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        99
+        96
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -15114,6 +16224,10 @@
     "comments": [],
     "origin": [
       [
+        "src/components/ConfirmDelete.tsx",
+        9
+      ],
+      [
         "src/components/DeleteLabelConfirmation.tsx",
         51
       ],
@@ -15128,10 +16242,6 @@
       [
         "src/views/card/components/DeleteChecklistConfirmation.tsx",
         63
-      ],
-      [
-        "src/views/card/components/DeleteCommentConfirmation.tsx",
-        54
       ]
     ],
     "translation": "Bu işlem geri alınamaz."
@@ -15155,7 +16265,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        212
+        287
       ]
     ],
     "translation": "Bu pano özel veya mevcut değil"
@@ -15207,6 +16317,42 @@
       ]
     ],
     "translation": "Bu üyenin izinleri rolünün varsayılan değerlerine sıfırlandı."
+  },
+  "X8XUNf": {
+    "message": "This page can't be saved. It may have been removed, or you may no longer be allowed to change it. Copy what you wrote before you leave.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        473
+      ]
+    ],
+    "translation": "Bu sayfa kaydedilemiyor. Kaldırılmış olabilir veya artık değiştirme izniniz olmayabilir. Ayrılmadan önce yazdıklarınızı kopyalayın."
+  },
+  "NP9CDn": {
+    "message": "This page is too long to save. Move a part of it to another page.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        472
+      ]
+    ],
+    "translation": "Bu sayfa kaydedilemeyecek kadar uzun. Bir bölümünü başka bir sayfaya taşıyın."
+  },
+  "UvfuAZ": {
+    "message": "This page was removed.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        611
+      ]
+    ],
+    "translation": "Bu sayfa kaldırıldı."
   },
   "ROcqIU": {
     "message": "This password reset link is invalid or has expired.",
@@ -15351,7 +16497,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        447
+        448
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -15420,7 +16566,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        193
+        194
       ]
     ],
     "translation": "Bugün"
@@ -15460,7 +16606,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        194
+        195
       ]
     ],
     "translation": "Yarın"
@@ -15694,7 +16840,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        491
+        496
       ]
     ],
     "translation": "Komutlar için / yazın, bahsetmek için @ kullanın"
@@ -15730,7 +16876,7 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/NewCommentForm.tsx",
+        "src/components/Comments/CommentForm.tsx",
         57
       ]
     ],
@@ -15761,6 +16907,18 @@
     ],
     "translation": "Üye eklenemiyor"
   },
+  "cGiDUW": {
+    "message": "Unable to bring this version back",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        175
+      ]
+    ],
+    "translation": "Bu sürüm geri getirilemedi"
+  },
   "82wVXk": {
     "message": "Unable to change background",
     "placeholders": {},
@@ -15772,6 +16930,30 @@
       ]
     ],
     "translation": "Arka plan değiştirilemedi"
+  },
+  "DkOLGp": {
+    "message": "Unable to change the page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/useRemovedPages.ts",
+        27
+      ]
+    ],
+    "translation": "Sayfa değiştirilemedi"
+  },
+  "4ExyOP": {
+    "message": "Unable to change the tabs",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/useTabActions.ts",
+        45
+      ]
+    ],
+    "translation": "Sekmeler değiştirilemedi"
   },
   "LeM5RY": {
     "message": "Unable to clear overrides",
@@ -15785,6 +16967,18 @@
     ],
     "translation": "Geçersiz kılmalar temizlenemiyor"
   },
+  "PeI8-4": {
+    "message": "Unable to copy",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/hooks/useCopy.ts",
+        16
+      ]
+    ],
+    "translation": "Kopyalanamadı"
+  },
   "5MPY04": {
     "message": "Unable to copy ID",
     "placeholders": {},
@@ -15792,7 +16986,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        449
+        450
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -15807,12 +17001,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/BoardDropdown.tsx",
-        132
-      ],
-      [
         "src/views/board/components/CardContextMenu.tsx",
-        432
+        433
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -15824,7 +17014,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        107
+        135
       ]
     ],
     "translation": "Bağlantı kopyalanamıyor"
@@ -15959,8 +17149,12 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/PageComments.tsx",
+        66
+      ],
+      [
         "src/views/card/components/DeleteCommentConfirmation.tsx",
-        29
+        26
       ]
     ],
     "translation": "Yorum silinemedi"
@@ -16008,10 +17202,46 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        211
+        193
       ]
     ],
     "translation": "Arşivlenmiş kartlar yüklenemedi."
+  },
+  "v1VHO7": {
+    "message": "Unable to load removed pages.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/removed-pages/index.tsx",
+        115
+      ]
+    ],
+    "translation": "Kaldırılan sayfalar yüklenemedi."
+  },
+  "JD4zOW": {
+    "message": "Unable to load the comments. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageComments.tsx",
+        84
+      ]
+    ],
+    "translation": "Yorumlar yüklenemedi. Lütfen tekrar deneyin."
+  },
+  "ZbEKaZ": {
+    "message": "Unable to load this page. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        612
+      ]
+    ],
+    "translation": "Bu sayfa yüklenemedi. Lütfen tekrar deneyin."
   },
   "d196_6": {
     "message": "Unable to move board",
@@ -16045,7 +17275,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        411
+        415
       ]
     ],
     "translation": "Resim kaldırılamadı"
@@ -16089,6 +17319,18 @@
       ]
     ],
     "translation": "İzinler sıfırlanamadı"
+  },
+  "xkFAg7": {
+    "message": "Unable to save the page",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        298
+      ]
+    ],
+    "translation": "Sayfa kaydedilemedi"
   },
   "A8jqN7": {
     "message": "Unable to send feedback",
@@ -16150,7 +17392,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        106
+        103
       ]
     ],
     "translation": "Pano güncellenemedi"
@@ -16190,7 +17432,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        395
+        418
       ],
       [
         "src/views/board/useCardQuickActions.ts",
@@ -16233,8 +17475,12 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/PageComments.tsx",
+        63
+      ],
+      [
         "src/views/card/components/Comment.tsx",
-        102
+        64
       ]
     ],
     "translation": "Yorum güncellenemedi"
@@ -16272,7 +17518,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        330
+        353
       ]
     ],
     "translation": "Liste güncellenemedi"
@@ -16341,7 +17587,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        400
+        404
       ]
     ],
     "translation": "Resim yüklenemedi"
@@ -16365,7 +17611,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        276
+        266
       ]
     ],
     "translation": "Panoyu arşivden çıkar"
@@ -16377,7 +17623,7 @@
     "origin": [
       [
         "src/views/board/archived/index.tsx",
-        98
+        101
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -16754,11 +18000,11 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        552
+        556
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        553
+        557
       ]
     ],
     "translation": "Resim yükle"
@@ -16782,7 +18028,7 @@
     "origin": [
       [
         "src/views/board/components/BackgroundPicker.tsx",
-        580
+        584
       ]
     ],
     "translation": "Yüklenen resim"
@@ -16891,6 +18137,18 @@
     ],
     "translation": "URL en az 3 karakter uzunluğunda olmalıdır"
   },
+  "GUtGrT": {
+    "message": "Use a narrow width",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        353
+      ]
+    ],
+    "translation": "Dar genişlik kullan"
+  },
   "xUpH52": {
     "message": "Use as cover",
     "placeholders": {},
@@ -16914,6 +18172,30 @@
       ]
     ],
     "translation": "Şablonu kullan"
+  },
+  "v9p35Y": {
+    "message": "Use the full width",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        353
+      ]
+    ],
+    "translation": "Tam genişlik kullan"
+  },
+  "jks8sN": {
+    "message": "Use theirs",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        449
+      ]
+    ],
+    "translation": "Diğerini kullan"
   },
   "n6EWYz": {
     "message": "Used to sign webhook payloads for verification. Leave blank to keep existing secret.",
@@ -17029,11 +18311,11 @@
     "origin": [
       [
         "src/components/BoardMenu.tsx",
-        183
+        185
       ],
       [
         "src/components/BoardMenu.tsx",
-        271
+        274
       ]
     ],
     "translation": "Tüm panoları görüntüle"
@@ -17069,7 +18351,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        180
+        204
       ]
     ],
     "translation": "Yalnızca görüntüleme"
@@ -17094,7 +18376,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        215
+        290
       ]
     ],
     "translation": "Çalışma alanını görüntüle"
@@ -17552,7 +18834,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        137
+        165
       ],
       [
         "src/views/public/boards/index.tsx",
@@ -17826,6 +19108,18 @@
     ],
     "translation": "Daha sonra katılacağınız çalışma alanları"
   },
+  "fuCd7E": {
+    "message": "Write something, or type / to add a table, heading or list",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/index.tsx",
+        73
+      ]
+    ],
+    "translation": "Bir şeyler yazın veya tablo, başlık ya da liste eklemek için / yazın"
+  },
   "4kJRen": {
     "message": "Writing",
     "placeholders": {},
@@ -17870,7 +19164,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        30
+        31
       ]
     ],
     "translation": "Sarı"
@@ -17948,6 +19242,31 @@
     ],
     "translation": "Bunları daha sonra istediğiniz zaman ayarlardan değiştirebilirsiniz."
   },
+  "nJDDyz": {
+    "message": "You can bring it back from Removed pages in the board's menu.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/useTabActions.ts",
+        176
+      ]
+    ],
+    "translation": "Pano menüsündeki Kaldırılan sayfalar bölümünden geri getirebilirsiniz."
+  },
+  "ChDbwz": {
+    "message": "You can bring it back from the + next to the tabs.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/useTabActions.ts",
+        184
+      ]
+    ],
+    "translation": "Sekmelerin yanındaki + ile geri getirebilirsiniz.",
+    "obsolete": true
+  },
   "oRGf3Q": {
     "message": "You can get a custom workspace URL, like <0>kan.bn/kan</0>, by going into your <1>workspace settings</1> and upgrading to a Team workspace subscription. All subscriptions help fund the development of the project!",
     "placeholders": {},
@@ -17973,6 +19292,18 @@
     ],
     "translation": "<0>Üyeler sayfasının</0> sağ üst köşesindeki \"Davet Et\" düğmesine tıklayıp e-posta adreslerini girerek ekip üyelerini davet edebilirsiniz. Çalışma alanına katılmaları için bir bağlantı içeren bir e-posta alacaklardır.",
     "obsolete": true
+  },
+  "v758oC": {
+    "message": "You can read theirs at the top of History. Whichever you choose, the other one stays there.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        465
+      ]
+    ],
+    "translation": "Diğerini Geçmiş'in en üstünde okuyabilirsiniz. Hangisini seçerseniz seçin, öteki orada kalır."
   },
   "vAj6xG": {
     "message": "You can self-host by following the instructions in our <0>repo</0>.",
@@ -18018,7 +19349,7 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        195
+        203
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -18026,15 +19357,15 @@
       ],
       [
         "src/views/board/index.tsx",
-        1028
+        1031
       ],
       [
         "src/views/board/index.tsx",
-        1154
+        1200
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
-        118
+        119
       ],
       [
         "src/views/boards/index.tsx",
@@ -18167,7 +19498,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        305
+        307
       ]
     ],
     "translation": "Hesabınızda zaten bir parola var. Parolanızı hesap ayarlarınızdan değiştirebilirsiniz."

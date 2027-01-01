@@ -41,7 +41,6 @@ import {
 } from "@kan/api-client/hooks";
 import { env } from "@kan/shared/env";
 
-import type { BoardView } from "./components/ViewToggle";
 import type { DragData } from "./dnd/types";
 import type { BoardCard, BoardList } from "./types";
 import type { UpdateCardInput } from "~/utils/cardMutations";
@@ -77,10 +76,13 @@ import { isPublicId } from "~/utils/publicId";
 import { BoardLabelsModal } from "~/views/boards/components/BoardLabels";
 import CardPanel from "~/views/card/CardPanel";
 import { DeleteCardConfirmation } from "~/views/card/components/DeleteCardConfirmation";
+import { openTab } from "./boardTabs";
 import { findCardInList } from "./boardUpdates";
 import BackgroundPicker from "./components/BackgroundPicker";
 import BoardDropdown from "./components/BoardDropdown";
 import BoardFaces from "./components/BoardFaces";
+import BoardHeader, { headerBadgeClass } from "./components/BoardHeader";
+import BoardTabs from "./components/BoardTabs";
 import CalendarView from "./components/CalendarView";
 import { CardContextMenu } from "./components/CardContextMenu";
 import { CardDueDateModal } from "./components/CardDueDateModal";
@@ -94,8 +96,8 @@ import { MoveBoardForm } from "./components/MoveBoardForm";
 import { NewCardForm } from "./components/NewCardForm";
 import { NewListForm } from "./components/NewListForm";
 import { NewTemplateForm } from "./components/NewTemplateForm";
+import PageView, { PageSheet, PageSkeleton } from "./components/PageView";
 import { UpdateBoardSlugForm } from "./components/UpdateBoardSlugForm";
-import ViewToggle from "./components/ViewToggle";
 import VisibilityButton from "./components/VisibilityButton";
 import { createBoardCollisionDetection } from "./dnd/collision";
 import { isHidingDone } from "./hideDone";
@@ -202,27 +204,6 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
 
   const upgradeUrl = `/upgrade/select-plan?plan=team&workspacePublicId=${workspace.publicId}&returnUrl=${encodeURIComponent(router.asPath)}`;
 
-  const requestedView: BoardView =
-    router.query.view === "calendar" ? "calendar" : "board";
-
-  const view: BoardView = isTemplate ? "board" : requestedView;
-
-  const trialEligible = useTrialEligible(
-    workspace.publicId,
-    view === "calendar" && isFreeCloudPlan,
-  );
-
-  const handleViewChange = (nextView: BoardView) => {
-    const nextQuery = { ...router.query };
-    if (nextView === "calendar") {
-      nextQuery.view = "calendar";
-    } else {
-      delete nextQuery.view;
-    }
-
-    void router.push({ pathname: router.pathname, query: nextQuery });
-  };
-
   const queryParams = {
     boardPublicId: boardId ?? "",
     members: formatToArray(router.query.members),
@@ -255,6 +236,30 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   const boardData = useMemo(
     () => (wholeBoard && hidesDone ? withoutDone(wholeBoard) : wholeBoard),
     [wholeBoard, hidesDone],
+  );
+
+  // While a board loads, the last one's tabs are still here.
+  const tabs = useMemo(
+    () =>
+      boardData?.publicId === boardId
+        ? boardData?.tabs.filter(
+            ({ type }) => !(isTemplate && type === "calendar"),
+          )
+        : undefined,
+    [boardData, boardId, isTemplate],
+  );
+  const currentTab = tabs && openTab(tabs, router.query.view);
+  const view =
+    currentTab?.type ??
+    (isPublicId(formatToArray(router.query.view)[0])
+      ? "page"
+      : router.query.view === "calendar" && !isTemplate
+        ? "calendar"
+        : "board");
+
+  const trialEligible = useTrialEligible(
+    workspace.publicId,
+    view === "calendar" && isFreeCloudPlan,
   );
 
   useEffect(() => {
@@ -942,6 +947,141 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     );
   };
 
+  const header = {
+    title: (
+      <>
+        {isLoading && !boardData && (
+          <div className="flex h-8 items-center">
+            <div className="h-4 w-32 animate-pulse rounded bg-light-300 dark:bg-dark-300" />
+          </div>
+        )}
+        {boardData && (
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="min-w-0 flex-1 focus-visible:outline-hidden"
+          >
+            <input
+              id="name"
+              type="text"
+              aria-label={t`Board name`}
+              {...register("name")}
+              onBlur={canEditBoard ? handleSubmit(onSubmit) : undefined}
+              readOnly={!canEditBoard}
+              // As wide as the name, so the tabs can follow it.
+              size={Math.max(4, boardData.name.length)}
+              className="block field-sizing-content max-w-full truncate border-0 bg-transparent p-0 text-[length:inherit] leading-[inherit] tracking-[inherit] focus:ring-0 focus-visible:outline-hidden"
+            />
+          </form>
+        )}
+        {!boardData && !isLoading && (
+          <p className="truncate">
+            {t`${isTemplate ? "Template" : "Board"} not found`}
+          </p>
+        )}
+      </>
+    ),
+    people: (
+      <>
+        {isTemplate && (
+          <div className={headerBadgeClass}>
+            <HiOutlineRectangleStack />
+            {t`Template`}
+          </div>
+        )}
+        {!isTemplate && boardData && (
+          <>
+            <VisibilityButton
+              visibility={boardData.visibility}
+              boardPublicId={boardId ?? ""}
+              boardSlug={boardData.slug}
+              queryParams={queryParams}
+              isLoading={false}
+              isAdmin={workspace.role === "admin"}
+            />
+            <BoardFaces board={boardData} />
+          </>
+        )}
+      </>
+    ),
+    tools: (
+      <>
+        {!isTemplate && boardData && (
+          <>
+            {view !== "page" && (
+              <Filters
+                labels={boardData.labels}
+                members={boardData.workspace.members.filter(
+                  (member) => member.user !== null,
+                )}
+                agents={boardData.agents}
+                assignedMemberPublicIds={
+                  new Set(boardData.assignedMemberPublicIds)
+                }
+                lists={boardData.allLists}
+                canHideDone
+                isLoading={!boardData}
+              />
+            )}
+          </>
+        )}
+        {view !== "page" && (
+          <Tooltip
+            content={
+              !canCreateCard
+                ? t`You don't have permission`
+                : firstListId
+                  ? addCardTooltip
+                  : t`Add a list first`
+            }
+          >
+            <Button
+              size="sm"
+              onClick={() => openNewCard(null)}
+              disabled={!canAddCard}
+            >
+              <span className="flex items-center gap-2">
+                <HiOutlinePlusSmall className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline @max-[800px]/board-header:sr-only">{t`Add card`}</span>
+              </span>
+            </Button>
+          </Tooltip>
+        )}
+      </>
+    ),
+    menu: (
+      <>
+        <BoardDropdown
+          isTemplate={!!isTemplate}
+          isLoading={!boardData}
+          boardPublicId={boardId ?? ""}
+          isArchived={boardData?.isArchived ?? false}
+          isFavorite={boardData?.favorite}
+          boardName={boardData?.name}
+          workspaceSlug={workspace.slug ?? ""}
+          boardSlug={boardData?.slug ?? ""}
+          visibility={boardData?.visibility ?? "private"}
+          onChangeBackground={() => setIsBackgroundPickerOpen(true)}
+          onCreateList={
+            boardId && canCreateList
+              ? () => openNewListForm(boardId)
+              : undefined
+          }
+        />
+      </>
+    ),
+    tabs:
+      tabs && boardId && (canEditBoard || tabs.length > 1) ? (
+        <BoardTabs
+          boardPublicId={boardId}
+          tabs={tabs}
+          openTabId={currentTab?.publicId}
+          canEdit={canEditBoard}
+          isPublicBoard={boardData?.visibility === "public"}
+          isTemplate={!!isTemplate}
+        />
+      ) : null,
+  };
+
   return (
     <>
       <PageHead
@@ -959,132 +1099,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
             onClose={() => setIsBackgroundPickerOpen(false)}
           />
         )}
-        {/* Button labels hide by this container's width, not the window's,
-            since the side nav takes a varying share of the window. */}
-        <div
-          className={twMerge(
-            "@container/board-header z-10",
-            background && "board-chrome dark",
-          )}
-        >
-          <div
-            className={twMerge(
-              // Side margins match the left edge of the first list's cards
-              "flex w-full items-center justify-between gap-3 px-[calc(10px+0.5rem)] py-4 md:items-stretch md:gap-4 md:px-10 md:py-8",
-              background && "mb-4 bg-black/40 py-2.5 backdrop-blur-sm md:py-4",
-            )}
-          >
-            {isLoading && !boardData && (
-              <div className="flex h-[2.3rem] items-center">
-                <div className="h-4 w-32 animate-pulse rounded bg-light-300 dark:bg-dark-300" />
-              </div>
-            )}
-            {boardData && (
-              <form
-                onSubmit={handleSubmit(onSubmit)}
-                className="min-w-0 flex-1 focus-visible:outline-hidden"
-              >
-                <input
-                  id="name"
-                  type="text"
-                  aria-label={t`Board name`}
-                  {...register("name")}
-                  onBlur={canEditBoard ? handleSubmit(onSubmit) : undefined}
-                  readOnly={!canEditBoard}
-                  className="block w-full truncate border-0 bg-transparent p-0 py-0 text-[21px] leading-[2.3rem] font-black tracking-tight text-neutral-900 focus:ring-0 focus-visible:outline-hidden disabled:cursor-not-allowed md:text-[24px] dark:text-dark-1000"
-                />
-              </form>
-            )}
-            {!boardData && !isLoading && (
-              <p className="block p-0 py-0 text-[21px] leading-[2.3rem] font-black tracking-tight text-neutral-900 md:text-[24px] dark:text-dark-1000">
-                {t`${isTemplate ? "Template" : "Board"} not found`}
-              </p>
-            )}
-            <div className="flex shrink-0 items-center justify-end space-x-1.5 sm:space-x-2">
-              {isTemplate && (
-                <div className="inline-flex cursor-default items-center justify-center rounded-md border border-light-300 bg-light-50 px-3 py-2 text-xs font-semibold whitespace-nowrap text-light-950 shadow-xs dark:border-dark-300 dark:bg-dark-50 dark:text-dark-950">
-                  <span className="mr-2">
-                    <HiOutlineRectangleStack />
-                  </span>
-                  {t`Template`}
-                </div>
-              )}
-              {!isTemplate && (
-                <>
-                  {boardData && (
-                    <>
-                      <VisibilityButton
-                        visibility={boardData.visibility}
-                        boardPublicId={boardId ?? ""}
-                        boardSlug={boardData.slug}
-                        queryParams={queryParams}
-                        isLoading={false}
-                        isAdmin={workspace.role === "admin"}
-                      />
-                      <BoardFaces board={boardData} />
-                      <Filters
-                        labels={boardData.labels}
-                        members={boardData.workspace.members.filter(
-                          (member) => member.user !== null,
-                        )}
-                        agents={boardData.agents}
-                        assignedMemberPublicIds={
-                          new Set(boardData.assignedMemberPublicIds)
-                        }
-                        lists={boardData.allLists}
-                        canHideDone
-                        isLoading={!boardData}
-                      />
-                      <ViewToggle view={view} onChange={handleViewChange} />
-                    </>
-                  )}
-                </>
-              )}
-              <Tooltip
-                content={
-                  !canCreateCard
-                    ? t`You don't have permission`
-                    : firstListId
-                      ? addCardTooltip
-                      : t`Add a list first`
-                }
-              >
-                <Button
-                  size="sm"
-                  onClick={() => openNewCard(null)}
-                  disabled={!canAddCard}
-                >
-                  <span className="flex items-center gap-2">
-                    <HiOutlinePlusSmall
-                      className="h-4 w-4"
-                      aria-hidden="true"
-                    />
-                    <span className="hidden sm:inline @max-[800px]/board-header:sr-only">{t`Add card`}</span>
-                  </span>
-                </Button>
-              </Tooltip>
-              <BoardDropdown
-                isTemplate={!!isTemplate}
-                isLoading={!boardData}
-                boardPublicId={boardId ?? ""}
-                isArchived={boardData?.isArchived ?? false}
-                isFavorite={boardData?.favorite}
-                boardName={boardData?.name}
-                workspaceSlug={workspace.slug ?? ""}
-                boardSlug={boardData?.slug ?? ""}
-                visibility={boardData?.visibility ?? "private"}
-                view={view}
-                onViewChange={handleViewChange}
-                onChangeBackground={() => setIsBackgroundPickerOpen(true)}
-                onCreateList={
-                  boardId && canCreateList
-                    ? () => openNewListForm(boardId)
-                    : undefined
-                }
-              />
-            </div>
-          </div>
-        </div>
+        <BoardHeader {...header} hasBackground={!!background} canExpand />
 
         <CardContextMenu
           board={boardData}
@@ -1107,7 +1122,20 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
               : undefined
           }
         >
-          {view === "calendar" ? (
+          {view === "page" && !currentTab ? (
+            <PageSheet>
+              <PageSkeleton />
+            </PageSheet>
+          ) : tabs && currentTab && boardData && view === "page" ? (
+            <PageView
+              tab={currentTab}
+              tabs={tabs}
+              board={boardData}
+              canEdit={canEditCard}
+              canEditBoard={canEditBoard}
+              isTemplate={!!isTemplate}
+            />
+          ) : view === "calendar" ? (
             boardData && (
               <div
                 className={

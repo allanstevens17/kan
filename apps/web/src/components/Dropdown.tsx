@@ -1,11 +1,9 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { twMerge } from "tailwind-merge";
 
-import {
-  menuContentClass,
-  menuIconSlotClass,
-  menuItemClass,
-} from "~/components/menuStyles";
+import type { MenuEntry } from "~/components/MenuEntries";
+import MenuEntries from "~/components/MenuEntries";
+import { menuContentClass } from "~/components/menuStyles";
 
 export default function Dropdown({
   items,
@@ -16,13 +14,8 @@ export default function Dropdown({
   align = "end",
   buttonClassName,
 }: {
-  items: {
-    label: string;
-    action?: () => void;
-    icon?: React.ReactNode;
-    disabled?: boolean;
-    className?: string;
-  }[];
+  /** In groups, a line is drawn between them. */
+  items: MenuEntry[] | MenuEntry[][];
   children: React.ReactNode;
   disabled?: boolean;
   ariaLabel?: string;
@@ -52,19 +45,11 @@ export default function Dropdown({
           onKeyDown={(e) => e.stopPropagation()}
           onEscapeKeyDown={(e) => e.stopPropagation()}
         >
-          {items.map((item) => (
-            <DropdownMenu.Item
-              key={item.label}
-              disabled={item.disabled ?? !item.action}
-              onSelect={item.action}
-              className={twMerge(menuItemClass, item.className)}
-            >
-              {item.icon && (
-                <span className={menuIconSlotClass}>{item.icon}</span>
-              )}
-              {item.label}
-            </DropdownMenu.Item>
-          ))}
+          <MenuEntries
+            items={items}
+            Item={DropdownMenu.Item}
+            Separator={DropdownMenu.Separator}
+          />
         </DropdownMenu.Content>
       </DropdownMenu.Root>
     </div>

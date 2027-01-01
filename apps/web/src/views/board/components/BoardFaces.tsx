@@ -103,12 +103,6 @@ export default function BoardFaces({ board }: { board: ResolvedBoard }) {
           />,
         );
       })}
-      {people.length > 0 && agents.length > 0 && (
-        <span
-          aria-hidden
-          className="mx-1 h-4 w-px bg-light-600 dark:bg-dark-600"
-        />
-      )}
       {agents.map((agent) =>
         face(
           "agents",

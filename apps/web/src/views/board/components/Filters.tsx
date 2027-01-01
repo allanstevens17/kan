@@ -277,7 +277,7 @@ const Filters = ({
         position={position}
         onClear={numOfFilters > 0 ? clearFilters : undefined}
       >
-        <Button variant="secondary" size="sm" disabled={isLoading}>
+        <Button variant="quiet" size="sm" disabled={isLoading}>
           <span className="flex items-center gap-2">
             <IoFilterOutline />
             <span className="hidden sm:inline @max-[800px]/board-header:sr-only">{t`Filter`}</span>

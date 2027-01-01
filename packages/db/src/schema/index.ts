@@ -2,6 +2,7 @@ export * from "./agentGuides";
 export * from "./agents";
 export * from "./auth";
 export * from "./boards";
+export * from "./boardTabs";
 export * from "./boardLabels";
 export * from "./auth";
 export * from "./cards";

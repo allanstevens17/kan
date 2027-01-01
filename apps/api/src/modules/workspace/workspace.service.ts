@@ -388,7 +388,7 @@ export class WorkspaceService {
   async search(input: {
     workspacePublicId: string;
     query: string;
-    type?: "board" | "card";
+    type?: "board" | "card" | "page";
     limit: number;
     cursor?: string;
     userId: string;
@@ -442,16 +442,25 @@ export class WorkspaceService {
               slug: row.slug ?? "",
               ...dates,
             }
-          : {
-              type: "card" as const,
-              publicId: row.publicId,
-              title: row.title,
-              boardPublicId: row.boardPublicId ?? "",
-              boardName: row.boardName ?? "",
-              listName: row.listName ?? "",
-              cardNumber: row.cardNumber,
-              ...dates,
-            };
+          : row.type === "page"
+            ? {
+                type: "page" as const,
+                publicId: row.publicId,
+                title: row.title,
+                boardPublicId: row.boardPublicId ?? "",
+                boardName: row.boardName ?? "",
+                ...dates,
+              }
+            : {
+                type: "card" as const,
+                publicId: row.publicId,
+                title: row.title,
+                boardPublicId: row.boardPublicId ?? "",
+                boardName: row.boardName ?? "",
+                listName: row.listName ?? "",
+                cardNumber: row.cardNumber,
+                ...dates,
+              };
       }),
       nextCursor:
         rows.length > limit && next < MAX_SEARCH_RESULTS

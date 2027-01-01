@@ -19,6 +19,7 @@ import { BillingModule } from "./modules/billing/billing.module.js";
 import { BoardBackgroundModule } from "./modules/board-background/board-background.module.js";
 import { BoardLabelModule } from "./modules/board-label/board-label.module.js";
 import { BoardMemberModule } from "./modules/board-member/board-member.module.js";
+import { BoardTabModule } from "./modules/board-tab/board-tab.module.js";
 import { BoardModule } from "./modules/board/board.module.js";
 import { CardModule } from "./modules/card/card.module.js";
 import { ChecklistModule } from "./modules/checklist/checklist.module.js";
@@ -46,6 +47,7 @@ import { WorkspaceModule } from "./modules/workspace/workspace.module.js";
     BoardModule,
     BoardBackgroundModule,
     BoardMemberModule,
+    BoardTabModule,
     CardModule,
     ChecklistModule,
     FeedbackModule,

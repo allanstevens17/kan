@@ -252,12 +252,12 @@ export const SearchQuerySchema = z.object({
     .min(1)
     .max(100)
     .describe(
-      "Words to search for in board names and card titles and descriptions. Also matches the start of words, part of a title, a near spelling, or a ticket ID like KAN-12.",
+      "Words to search for in board names, card titles and descriptions, and pages. Also matches the start of words, part of a title, a near spelling, or a ticket ID like KAN-12.",
     ),
   type: z
-    .enum(["board", "card"])
+    .enum(["board", "card", "page"])
     .optional()
-    .describe("Only return boards or only cards. Omit for both."),
+    .describe("Only return boards, cards or pages. Omit for all of them."),
   limit: z.coerce
     .number()
     .int()
@@ -296,12 +296,24 @@ export const SearchCardResultSchema = z.object({
   createdAt: z.iso.datetime(),
 });
 
+// Fork addition
+export const SearchPageResultSchema = z.object({
+  type: z.literal("page"),
+  publicId: z.string(),
+  title: z.string(),
+  boardPublicId: z.string(),
+  boardName: z.string(),
+  updatedAt: z.iso.datetime().nullable(),
+  createdAt: z.iso.datetime(),
+});
+
 export const SearchResponseSchema = z.object({
   results: z
     .array(
       z.discriminatedUnion("type", [
         SearchBoardResultSchema,
         SearchCardResultSchema,
+        SearchPageResultSchema,
       ]),
     )
     .describe("Best matches first."),

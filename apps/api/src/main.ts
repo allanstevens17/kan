@@ -1,5 +1,6 @@
 import "reflect-metadata";
 
+import type { NestExpressApplication } from "@nestjs/platform-express";
 import type { Response } from "express";
 import { NestFactory } from "@nestjs/core";
 import { ZodValidationPipe } from "nestjs-zod";
@@ -21,6 +22,8 @@ async function bootstrap() {
     logger: new NestPinoLogger(),
     rawBody: true,
   });
+  // Room for a long page; the default is 100 KB.
+  (app as NestExpressApplication).useBodyParser("json", { limit: "1mb" });
   app.enableShutdownHooks(["SIGINT"]);
 
   app.enableCors({

@@ -1,0 +1,619 @@
+import type { Editor } from "@tiptap/react";
+import { t } from "@lingui/core/macro";
+import { format, formatDistanceToNow } from "date-fns";
+import { useRef, useState } from "react";
+import {
+  HiBars3BottomLeft,
+  HiEllipsisHorizontal,
+  HiOutlineArrowDownTray,
+  HiOutlineChatBubbleLeft,
+  HiOutlineClipboard,
+  HiOutlineClock,
+  HiOutlineDocumentDuplicate,
+  HiOutlineEye,
+  HiOutlineEyeSlash,
+  HiOutlineLink,
+  HiOutlineTrash,
+  HiXMark,
+} from "react-icons/hi2";
+import { TbViewportNarrow, TbViewportWide } from "react-icons/tb";
+import { twMerge } from "tailwind-merge";
+
+import {
+  useGetPage,
+  useGetPageVersion,
+  useGetPageVersions,
+} from "@kan/api-client/hooks";
+
+import type { BoardTab } from "../boardTabs";
+import type { MenuEntry } from "~/components/MenuEntries";
+import type { Page } from "~/hooks/usePageSaver";
+import Button from "~/components/Button";
+import Dropdown from "~/components/Dropdown";
+import PageEditor from "~/components/PageEditor";
+import PageOutline from "~/components/PageEditor/PageOutline";
+import PageToolbar from "~/components/PageEditor/PageToolbar";
+import { tabName } from "~/components/TabLink";
+import { useCopy } from "~/hooks/useCopy";
+import { useLocalisation } from "~/hooks/useLocalisation";
+import { usePageSaver } from "~/hooks/usePageSaver";
+import { useStoredFlag } from "~/hooks/useStoredFlag";
+import { usePopup } from "~/providers/popup";
+import { actorName } from "~/utils/agents";
+import { getApiErrorStatus } from "~/utils/apiError";
+import { fileName, pageAsMarkdown } from "../boardTabs";
+import { useTabActions } from "../useTabActions";
+import PageComments from "./PageComments";
+
+const MAX_LENGTH = 100_000;
+// As in the classes below: under this there is no room for a panel beside it.
+const PANEL_COVERS_PX = 800;
+
+type Version = NonNullable<Page["version"]>;
+
+const savedBy = (version: Version) =>
+  version.savedBy
+    ? actorName(version.savedBy.name ?? t`Someone`, version.savedBy.agent)
+    : t`Someone`;
+
+const mutedClass = "text-xs text-light-900 dark:text-dark-900";
+
+/** What was on the page before, newest first. */
+function History({
+  pagePublicId,
+  isNewestHere,
+  openVersion,
+  onChoose,
+}: {
+  pagePublicId: string;
+  /** Whether the newest version is the one on the page. */
+  isNewestHere: boolean;
+  openVersion: string | null;
+  onChoose: (versionPublicId: string | null) => void;
+}) {
+  const { dateLocale } = useLocalisation();
+  const { data: versions } = useGetPageVersions(pagePublicId, {
+    query: { select: (res) => res.data.results },
+  });
+
+  return (
+    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
+      {versions?.length === 0 && (
+        <p className={twMerge(mutedClass, "p-3 text-sm")}>
+          {t`Nothing written yet`}
+        </p>
+      )}
+      {versions?.map((version, index) => {
+        const isNow = index === 0 && isNewestHere;
+        const isOpen = isNow ? !openVersion : version.publicId === openVersion;
+        return (
+          <button
+            key={version.publicId}
+            type="button"
+            aria-pressed={isOpen}
+            onClick={() => onChoose(isNow ? null : version.publicId)}
+            className={twMerge(
+              "block w-full rounded-md px-3 py-2 text-left text-[13px] text-neutral-900 outline-hidden hover:bg-light-200 focus-visible:ring-2 focus-visible:ring-light-700 dark:text-dark-1000 dark:hover:bg-dark-300 dark:focus-visible:ring-dark-700",
+              isOpen && "bg-light-200 dark:bg-dark-300",
+            )}
+          >
+            {isNow
+              ? t`Now on the page`
+              : format(new Date(version.savedAt), "PP p", {
+                  locale: dateLocale,
+                })}
+            <span className={twMerge(mutedClass, "block truncate")}>
+              {savedBy(version)}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function Notice({
+  children,
+  actions,
+}: {
+  children: React.ReactNode;
+  actions?: React.ReactNode;
+}) {
+  return (
+    <div
+      role="alert"
+      className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-light-600 bg-light-200 px-3 py-2.5 text-sm text-neutral-900 dark:border-dark-500 dark:bg-dark-300 dark:text-dark-1000"
+    >
+      <div className="min-w-0 flex-1 basis-64">{children}</div>
+      {actions && <div className="flex gap-2">{actions}</div>}
+    </div>
+  );
+}
+
+function OldVersion({
+  page,
+  versionPublicId,
+  onRestore,
+  onClose,
+  onReady,
+}: {
+  page: Page;
+  versionPublicId: string;
+  /** Not there without the right to. */
+  onRestore?: () => Promise<unknown>;
+  onClose: () => void;
+  onReady: (editor: Editor | null) => void;
+}) {
+  const { dateLocale } = useLocalisation();
+  const { showPopup } = usePopup();
+  const [isRestoring, setIsRestoring] = useState(false);
+  const { data: version } = useGetPageVersion(page.publicId, versionPublicId, {
+    query: { select: (res) => res.data },
+  });
+  if (!version) return null;
+  const when = format(new Date(version.savedAt), "PP p", {
+    locale: dateLocale,
+  });
+
+  return (
+    <>
+      <Notice
+        actions={
+          <>
+            <Button size="sm" variant="secondary" onClick={onClose}>
+              {t`Close`}
+            </Button>
+            {onRestore && (
+              <Button
+                size="sm"
+                isLoading={isRestoring}
+                onClick={() => {
+                  setIsRestoring(true);
+                  onRestore().then(onClose, () => {
+                    setIsRestoring(false);
+                    showPopup({
+                      header: t`Unable to bring this version back`,
+                      message: t`Please try again.`,
+                      icon: "error",
+                    });
+                  });
+                }}
+              >
+                {t`Bring this version back`}
+              </Button>
+            )}
+          </>
+        }
+      >
+        {t`The page as ${savedBy(version)} saved it on ${when}.`}
+      </Notice>
+      <PageEditor
+        key={versionPublicId}
+        content={version.content}
+        label={page.name}
+        onReady={onReady}
+      />
+    </>
+  );
+}
+
+const barButtonClass =
+  "relative flex h-8 min-w-8 shrink-0 items-center justify-center gap-1.5 rounded-[5px] px-2 text-xs font-medium text-light-950 outline-hidden hover:bg-light-200 focus-visible:ring-2 focus-visible:ring-light-700 dark:text-dark-950 dark:hover:bg-dark-300 dark:focus-visible:ring-dark-700";
+const barButtonOnClass = "bg-light-300 text-light-1000 dark:bg-dark-400";
+
+function BarButton({
+  label,
+  icon,
+  isOn,
+  hasText,
+  count,
+  onClick,
+}: {
+  label: string;
+  icon: React.ReactNode;
+  isOn: boolean;
+  /** Where there is room for it. */
+  hasText?: boolean;
+  count?: number;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      aria-pressed={isOn}
+      title={label}
+      onClick={onClick}
+      className={twMerge(barButtonClass, isOn && barButtonOnClass)}
+    >
+      <span className="[&>svg]:h-4 [&>svg]:w-4">{icon}</span>
+      {hasText && (
+        <span className="@max-[800px]/page:hidden" aria-hidden="true">
+          {label}
+        </span>
+      )}
+      {!!count && <span className="tabular-nums">{count}</span>}
+    </button>
+  );
+}
+
+function LoadedPage({
+  page,
+  tab,
+  tabs,
+  board,
+  canEdit,
+  canEditBoard,
+  isTemplate,
+}: PageViewProps & { page: Page }) {
+  const { dateLocale } = useLocalisation();
+  const { showPopup } = usePopup();
+  const copy = useCopy();
+  const { text, status, saver } = usePageSaver(page);
+  const actions = useTabActions({
+    boardPublicId: board.publicId,
+    tabs,
+    openTabId: tab.publicId,
+    isTemplate,
+  });
+  const name = tabName(tab);
+  const [editor, setEditor] = useState<Editor | null>(null);
+  const [hasOutline, setHasOutline] = useStoredFlag("kan_page-outline");
+  const [panel, setPanel] = useState<"comments" | "history" | null>(() =>
+    // From the email to whoever was mentioned in one.
+    window.location.hash === "#comments" ? "comments" : null,
+  );
+  const [oldVersion, setOldVersion] = useState<string | null>(null);
+  const [isResolving, setIsResolving] = useState(false);
+
+  const togglePanel = (which: "comments" | "history") =>
+    setPanel((open) => (open === which ? null : which));
+
+  const chooseVersion = (versionPublicId: string | null) => {
+    setOldVersion(versionPublicId);
+    // There the panel covers the page.
+    if (sheet.current && sheet.current.offsetWidth <= PANEL_COVERS_PX)
+      setPanel(null);
+  };
+  const sheet = useRef<HTMLDivElement>(null);
+
+  const download = () => {
+    const url = URL.createObjectURL(
+      new Blob([pageAsMarkdown(name, text)], { type: "text/markdown" }),
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${fileName(name)}.md`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url));
+  };
+
+  const resolve = (keep: "mine" | "theirs") => {
+    setIsResolving(true);
+    saver
+      .resolve(keep)
+      .then(() => setOldVersion(null))
+      .catch(() =>
+        showPopup({
+          header: t`Unable to save the page`,
+          message: t`Please try again.`,
+          icon: "error",
+        }),
+      )
+      .finally(() => setIsResolving(false));
+  };
+
+  const statusText = () => {
+    if (status === "saving" || status === "unsaved") return t`Saving...`;
+    if (status === "failed") return t`Not saved yet. Trying again...`;
+    if (status !== "saved") return t`Not saved`;
+    if (!page.version) return null;
+    const ago = formatDistanceToNow(new Date(page.version.savedAt), {
+      addSuffix: true,
+      locale: dateLocale,
+    });
+    return t`Saved ${ago} by ${savedBy(page.version)}`;
+  };
+
+  const isPublicBoard = board.visibility === "public";
+  const menu: MenuEntry[][] = [
+    [
+      ...(canEditBoard
+        ? [
+            {
+              label: t`Duplicate page`,
+              icon: <HiOutlineDocumentDuplicate />,
+              action: () => void actions.duplicate(tab),
+            },
+          ]
+        : []),
+      {
+        label: t`Copy link`,
+        icon: <HiOutlineLink />,
+        action: () => void actions.copyLink(tab),
+      },
+      {
+        label: t`Copy as Markdown`,
+        icon: <HiOutlineClipboard />,
+        action: () =>
+          void copy(pageAsMarkdown(name, text), {
+            header: t`Page copied`,
+            message: t`Paste it anywhere that reads Markdown.`,
+          }),
+      },
+      {
+        label: t`Download as Markdown`,
+        icon: <HiOutlineArrowDownTray />,
+        action: download,
+      },
+    ],
+    canEditBoard
+      ? [
+          {
+            label: tab.isNarrow ? t`Use the full width` : t`Use a narrow width`,
+            icon: tab.isNarrow ? <TbViewportWide /> : <TbViewportNarrow />,
+            action: () => actions.setNarrow(tab, !tab.isNarrow),
+          },
+          ...(isPublicBoard || tab.isPublic
+            ? [
+                {
+                  label: tab.isPublic
+                    ? t`Hide from visitors`
+                    : t`Show to visitors of this board`,
+                  icon: tab.isPublic ? <HiOutlineEyeSlash /> : <HiOutlineEye />,
+                  action: () => actions.setPublic(tab, !tab.isPublic),
+                },
+              ]
+            : []),
+        ]
+      : [],
+    canEditBoard
+      ? [
+          {
+            label: t`Remove tab`,
+            icon: <HiOutlineTrash />,
+            isDanger: true,
+            action: () => actions.remove(tab),
+          },
+        ]
+      : [],
+  ];
+
+  return (
+    <div ref={sheet} className="flex min-h-0 flex-1 flex-col">
+      <div className="flex h-11 shrink-0 items-center gap-1 border-b border-light-300 px-2 dark:border-dark-300">
+        <BarButton
+          label={t`Outline`}
+          icon={<HiBars3BottomLeft />}
+          isOn={hasOutline}
+          onClick={() => setHasOutline(!hasOutline)}
+        />
+        {canEdit && editor && !oldVersion ? (
+          <>
+            <span
+              aria-hidden="true"
+              className="mx-1 h-5 w-px shrink-0 bg-light-500 dark:bg-dark-500"
+            />
+            <PageToolbar editor={editor} />
+          </>
+        ) : (
+          <span className="flex-1" />
+        )}
+        {!isTemplate && (
+          <BarButton
+            label={t`Comments`}
+            icon={<HiOutlineChatBubbleLeft />}
+            isOn={panel === "comments"}
+            hasText
+            count={page.commentCount}
+            onClick={() => togglePanel("comments")}
+          />
+        )}
+        <BarButton
+          label={t`History`}
+          icon={<HiOutlineClock />}
+          isOn={panel === "history"}
+          hasText
+          onClick={() => togglePanel("history")}
+        />
+        <Dropdown
+          items={menu}
+          ariaLabel={t`Page options`}
+          menuGap="md"
+          buttonClassName="h-8 w-8"
+        >
+          <HiEllipsisHorizontal className="h-5 w-5 text-light-950 dark:text-dark-950" />
+        </Dropdown>
+      </div>
+      <div className="relative flex min-h-0 flex-1 @max-[800px]/page:flex-col">
+        {hasOutline && editor && (
+          <div className="w-60 shrink-0 overflow-y-auto border-r border-light-300 px-2 py-4 @max-[800px]/page:max-h-44 @max-[800px]/page:w-full @max-[800px]/page:border-r-0 @max-[800px]/page:border-b @max-[800px]/page:py-3 dark:border-dark-300">
+            <PageOutline editor={editor} />
+          </div>
+        )}
+        <PageText isNarrow={tab.isNarrow}>
+          <PageTitle>{name}</PageTitle>
+          <p role="status" className={twMerge(mutedClass, "mt-1 mb-5 min-h-4")}>
+            {statusText()}
+          </p>
+          {status === "conflict" && (
+            <Notice
+              actions={
+                <>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    disabled={isResolving}
+                    onClick={() => resolve("theirs")}
+                  >
+                    {t`Use theirs`}
+                  </Button>
+                  <Button
+                    size="sm"
+                    disabled={isResolving}
+                    onClick={() => resolve("mine")}
+                  >
+                    {t`Keep mine`}
+                  </Button>
+                </>
+              }
+            >
+              <p className="font-medium">
+                {t`Someone else changed this page while you were writing.`}
+              </p>
+              <p className={mutedClass}>
+                {t`You can read theirs at the top of History. Whichever you choose, the other one stays there.`}
+              </p>
+            </Notice>
+          )}
+          {status === "refused" && (
+            <Notice>
+              {text.length > MAX_LENGTH
+                ? t`This page is too long to save. Move a part of it to another page.`
+                : t`This page can't be saved. It may have been removed, or you may no longer be allowed to change it. Copy what you wrote before you leave.`}
+            </Notice>
+          )}
+          {oldVersion ? (
+            <OldVersion
+              page={page}
+              versionPublicId={oldVersion}
+              onRestore={
+                canEdit && status !== "conflict"
+                  ? () => saver.restore(oldVersion)
+                  : undefined
+              }
+              onClose={() => setOldVersion(null)}
+              onReady={setEditor}
+            />
+          ) : (
+            <PageEditor
+              content={text}
+              label={name}
+              onChange={canEdit ? saver.change : undefined}
+              onBlur={() => void saver.flush()}
+              onReady={setEditor}
+            />
+          )}
+        </PageText>
+        {panel && (
+          <aside
+            aria-label={panel === "comments" ? t`Comments` : t`History`}
+            className="flex w-[22rem] shrink-0 flex-col border-l border-light-300 bg-light-50 @max-[800px]/page:absolute @max-[800px]/page:inset-0 @max-[800px]/page:z-20 @max-[800px]/page:w-full @max-[800px]/page:border-l-0 dark:border-dark-300 dark:bg-dark-100"
+          >
+            <div className="flex h-11 shrink-0 items-center justify-between pr-2 pl-5">
+              <h2 className="text-sm font-semibold text-neutral-900 dark:text-dark-1000">
+                {panel === "comments" ? t`Comments` : t`History`}
+              </h2>
+              <button
+                type="button"
+                aria-label={t`Close`}
+                onClick={() => setPanel(null)}
+                className={barButtonClass}
+              >
+                <HiXMark className="h-4 w-4" />
+              </button>
+            </div>
+            {panel === "comments" ? (
+              <PageComments pagePublicId={page.publicId} board={board} />
+            ) : (
+              <History
+                pagePublicId={page.publicId}
+                isNewestHere={status !== "conflict"}
+                openVersion={oldVersion}
+                onChoose={chooseVersion}
+              />
+            )}
+          </aside>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function PageTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <h1 className="text-2xl font-bold tracking-tight break-words text-neutral-900 dark:text-dark-1000">
+      {children}
+    </h1>
+  );
+}
+
+/** The part of a page that scrolls. */
+export function PageText({
+  isNarrow,
+  children,
+}: {
+  isNarrow: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-5 pb-10 md:px-8">
+      <div className={isNarrow ? "mx-auto max-w-[760px]" : undefined}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The sheet a page is on, over whatever the board is drawn on. It is as wide as
+ * the row of lists.
+ */
+export function PageSheet({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="z-0 flex min-h-0 flex-1 px-[10px] pb-[calc(10px+env(safe-area-inset-bottom))] md:px-8 md:pb-4">
+      <div className="@container/page flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-light-300 bg-light-50 dark:border-dark-300 dark:bg-dark-100">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export const PageSkeleton = () => (
+  <>
+    <div className="h-11 shrink-0 border-b border-light-300 dark:border-dark-300" />
+    <div className="animate-pulse space-y-4 px-4 pt-5 md:px-8">
+      <div className="h-7 w-48 rounded bg-light-300 dark:bg-dark-300" />
+      <div className="h-4 w-full max-w-3xl rounded bg-light-200 dark:bg-dark-200" />
+      <div className="h-4 w-2/3 max-w-xl rounded bg-light-200 dark:bg-dark-200" />
+    </div>
+  </>
+);
+
+interface PageViewProps {
+  tab: BoardTab;
+  tabs: BoardTab[];
+  board: {
+    publicId: string;
+    visibility: string;
+    workspace: { publicId: string };
+  };
+  /** The page's text. */
+  canEdit: boolean;
+  /** Its tab: the name, width and who sees it. */
+  canEditBoard: boolean;
+  isTemplate: boolean;
+}
+
+/** Fork addition. One page of a board: read it, write on it, look back. */
+export default function PageView(props: PageViewProps) {
+  const { data: page, error } = useGetPage(props.tab.publicId, {
+    query: { select: (res) => res.data, retry: false },
+  });
+
+  return (
+    <PageSheet>
+      {page ? (
+        <LoadedPage key={page.publicId} page={page} {...props} />
+      ) : error ? (
+        <p className="p-8 text-sm text-light-950 dark:text-dark-950">
+          {getApiErrorStatus(error) === 404
+            ? t`This page was removed.`
+            : t`Unable to load this page. Please try again.`}
+        </p>
+      ) : (
+        <PageSkeleton />
+      )}
+    </PageSheet>
+  );
+}

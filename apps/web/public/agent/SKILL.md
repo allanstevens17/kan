@@ -1,6 +1,6 @@
 ---
 name: kan
-description: Read and write Kanban boards in Kan with the `kan` command - list boards and cards, add or move cards, comment, mark cards done, archive, attach and download files, and see which cards are assigned to you. Use for "/kan", "what's assigned to you", "check your cards", "add a card", "put this on the board", "what's on the board", "kanban", "attach this to the card", or when a board or card is named.
+description: Read and write Kanban boards in Kan with the `kan` command - list boards and cards, add or move cards, read and write pages, comment, mark cards done, archive, attach and download files, and see which cards are assigned to you. Use for "/kan", "what's assigned to you", "check your cards", "add a card", "put this on the board", "what's on the board", "kanban", "attach this to the card", "what does the page say", or when a board, card or page is named.
 ---
 
 <!-- kan-agent-skill: installed and kept current by the kan command -->
@@ -15,9 +15,9 @@ key, so you never handle it.
 2. Before you create or change anything in a workspace, run
    `kan start WORKSPACE` for what its boards and lists mean. `kan` holds back
    your first change there until you have.
-3. Before you work on a board, run `kan board BOARD_ID`. If its first list holds
-   the board's instructions, read those cards with `kan card CARD_ID` and follow
-   them on that board, as `kan start` describes.
+3. Before you work on a board, run `kan board BOARD_ID`. If a page or its first
+   list holds the board's instructions, read them with `kan page PAGE_ID` or
+   `kan card CARD_ID` and follow them on that board, as `kan start` describes.
 4. Run `kan mine` for the cards and steps assigned to you.
 5. Run `kan help` for the commands, and `kan spec WORD` to look up anything that
    has no command of its own.

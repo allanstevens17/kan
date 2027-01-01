@@ -21,6 +21,10 @@ export const cardPublicId = publicId(
   "card",
   "Get it from get_board or search_workspace.",
 );
+export const pagePublicId = publicId(
+  "page",
+  "Get it from the tabs in get_board.",
+);
 export const labelPublicId = publicId("label", "Get it from get_board.");
 export const checklistPublicId = publicId("checklist", "Get it from get_card.");
 export const checklistItemPublicId = publicId(

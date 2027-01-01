@@ -10,6 +10,7 @@ import {
   boardBackgroundSchema,
 } from "../../board-background/dto/board-background.dto.js";
 import { EMAIL_VISIBILITY } from "../../board-member/dto/board-member.dto.js";
+import { boardTabSchema } from "../../board-tab/dto/board-tab.dto.js";
 import {
   listColourSchema,
   listShowCardIdSchema,
@@ -220,6 +221,11 @@ export const BoardDetailSchema = z.object({
     }),
   ),
   allLists: allListsSchema,
+  tabs: z
+    .array(boardTabSchema)
+    .describe(
+      "What the board can be looked at through, in order. Read a page's text by its public ID.",
+    ),
 });
 
 export class BoardDetailDto extends createZodDto(BoardDetailSchema) {}
@@ -299,6 +305,16 @@ export const BoardBySlugSchema = z.object({
     }),
   ),
   allLists: allListsSchema,
+  pages: z
+    .array(
+      z.object({
+        publicId: z.string(),
+        name: z.string(),
+        isNarrow: z.boolean(),
+        content: z.string().describe("The page's text as markdown."),
+      }),
+    )
+    .describe("The pages visitors may read."),
 });
 
 export class BoardBySlugDto extends createZodDto(BoardBySlugSchema) {}

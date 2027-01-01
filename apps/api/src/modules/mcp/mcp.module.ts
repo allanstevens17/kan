@@ -4,6 +4,7 @@ import { AgentGuideModule } from "../agent-guide/agent-guide.module.js";
 import { AgentModule } from "../agent/agent.module.js";
 import { AttachmentModule } from "../attachment/attachment.module.js";
 import { BoardMemberModule } from "../board-member/board-member.module.js";
+import { BoardTabModule } from "../board-tab/board-tab.module.js";
 import { BoardModule } from "../board/board.module.js";
 import { CardModule } from "../card/card.module.js";
 import { ChecklistModule } from "../checklist/checklist.module.js";
@@ -19,6 +20,7 @@ import { McpHttpController } from "./mcp.controller.js";
 import { AgentGuideTools } from "./tools/agent-guide.tools.js";
 import { AttachmentTools } from "./tools/attachment.tools.js";
 import { BoardMemberTools } from "./tools/board-member.tools.js";
+import { BoardTabTools } from "./tools/board-tab.tools.js";
 import { BoardTools } from "./tools/board.tools.js";
 import { CardTools } from "./tools/card.tools.js";
 import { ChecklistTools } from "./tools/checklist.tools.js";
@@ -38,6 +40,7 @@ import { WorkspaceTools } from "./tools/workspace.tools.js";
     AttachmentModule,
     BoardModule,
     BoardMemberModule,
+    BoardTabModule,
     CardModule,
     ChecklistModule,
     FeedbackModule,
@@ -55,6 +58,7 @@ import { WorkspaceTools } from "./tools/workspace.tools.js";
     AttachmentTools,
     BoardTools,
     BoardMemberTools,
+    BoardTabTools,
     CardTools,
     ChecklistTools,
     FeedbackTools,

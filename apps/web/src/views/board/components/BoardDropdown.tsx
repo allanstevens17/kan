@@ -2,10 +2,10 @@ import { useRouter } from "next/router";
 import { t } from "@lingui/core/macro";
 import {
   HiArrowRightOnRectangle,
-  HiCalendarDays,
   HiEllipsisHorizontal,
   HiLink,
   HiOutlineDocumentDuplicate,
+  HiOutlineDocumentMinus,
   HiOutlineEye,
   HiOutlineEyeSlash,
   HiOutlineInboxStack,
@@ -16,15 +16,15 @@ import {
   HiOutlineTag,
   HiOutlineTrash,
   HiOutlineUserGroup,
-  HiOutlineViewColumns,
   HiStar,
 } from "react-icons/hi2";
 import { IoArchiveOutline } from "react-icons/io5";
 
 import { useUpdateBoard } from "@kan/api-client/hooks";
 
-import type { BoardView } from "./ViewToggle";
+import type { MenuEntry } from "~/components/MenuEntries";
 import Dropdown from "~/components/Dropdown";
+import { useCopy } from "~/hooks/useCopy";
 import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
@@ -40,8 +40,6 @@ export default function BoardDropdown({
   workspaceSlug,
   boardSlug,
   visibility,
-  view,
-  onViewChange,
   onChangeBackground,
   onCreateList,
 }: {
@@ -54,8 +52,6 @@ export default function BoardDropdown({
   workspaceSlug?: string;
   boardSlug?: string;
   visibility?: string;
-  view: BoardView;
-  onViewChange: (view: BoardView) => void;
   onChangeBackground: () => void;
   /** Not there without the right to. */
   onCreateList?: () => void;
@@ -63,6 +59,7 @@ export default function BoardDropdown({
   const router = useRouter();
   const { openModal } = useModal();
   const { showPopup } = usePopup();
+  const copy = useCopy();
   const { canEditBoard, canDeleteBoard, canCreateBoard, canArchiveBoard } =
     usePermissions();
   const boardCache = useBoardCache();
@@ -121,202 +118,169 @@ export default function BoardDropdown({
 
   const isArchiveActionPending = updateBoard.isPending;
 
-  const copyLink = async (path: string, message: string) => {
-    const url = `${window.location.origin}${path}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      showPopup({ header: t`Link copied`, icon: "success", message });
-    } catch (error) {
-      console.error(error);
-      showPopup({
-        header: t`Unable to copy link`,
-        message: t`Please try again.`,
-        icon: "error",
-      });
-    }
-  };
-
-  const handleCopyBoardLink = () =>
-    copyLink(
-      isTemplate ? `/templates/${boardPublicId}` : `/boards/${boardPublicId}`,
-      isTemplate
-        ? t`Template URL copied to clipboard`
-        : t`Board URL copied to clipboard`,
-    );
-
-  const handleCopyPublicLink = () =>
-    copyLink(
-      `/${workspaceSlug}/${boardSlug}`,
-      t`Public board URL copied to clipboard`,
-    );
+  const copyLink = (path: string, message: string) =>
+    copy(`${window.location.origin}${path}`, {
+      header: t`Link copied`,
+      message,
+    });
 
   const isPublic = visibility === "public";
 
-  const items = [
-    ...(onCreateList
-      ? [
-          {
-            label: t`New list`,
-            action: onCreateList,
-            icon: (
-              <HiOutlinePlusSmall className="h-[16px] w-[16px] text-dark-900" />
-            ),
-          },
-        ]
-      : []),
-    // Phones have no room for this one in the board header
-    ...(!isTemplate
-      ? [
-          {
-            label: view === "calendar" ? t`Lists` : t`Calendar`,
-            action: () =>
-              onViewChange(view === "calendar" ? "board" : "calendar"),
-            icon:
-              view === "calendar" ? (
-                <HiOutlineViewColumns className="h-[16px] w-[16px] text-dark-900" />
-              ) : (
-                <HiCalendarDays className="h-[16px] w-[16px] text-dark-900" />
-              ),
-            className: "md:hidden",
-          },
-        ]
-      : []),
-    {
-      label: t`Copy board link`,
-      action: handleCopyBoardLink,
-      icon: <HiOutlineLink className="h-[16px] w-[16px] text-dark-900" />,
-    },
-    ...(!isTemplate && visibility === "public" && workspaceSlug && boardSlug
-      ? [
-          {
-            label: t`Copy public link`,
-            action: handleCopyPublicLink,
-            icon: <HiOutlineLink className="h-[16px] w-[16px] text-dark-900" />,
-          },
-        ]
-      : []),
-    ...(!isTemplate
-      ? [
-          {
-            label: t`Board members`,
-            action: () => router.push(`/boards/${boardPublicId}/members`),
-            icon: (
-              <HiOutlineUserGroup className="h-[16px] w-[16px] text-dark-900" />
-            ),
-          },
-        ]
-      : []),
-    ...(!isTemplate
-      ? [
-          {
-            label: t`Archived cards`,
-            action: () => router.push(`/boards/${boardPublicId}/archived`),
-            icon: (
-              <HiOutlineInboxStack className="h-[16px] w-[16px] text-dark-900" />
-            ),
-          },
-        ]
-      : []),
-    ...(!isTemplate && canCreateBoard
-      ? [
-          {
-            label: t`Make template`,
-            action: () => openModal("CREATE_TEMPLATE"),
-            icon: (
-              <HiOutlineDocumentDuplicate className="h-[16px] w-[16px] text-dark-900" />
-            ),
-          },
-        ]
-      : []),
-    ...(canEditBoard
-      ? [
-          {
-            label: t`Change background`,
-            action: onChangeBackground,
-            icon: (
-              <HiOutlinePhoto className="h-[16px] w-[16px] text-dark-900" />
-            ),
-          },
-        ]
-      : []),
-    ...(!isTemplate && canEditBoard
-      ? [
-          {
-            label: t`Labels`,
-            action: () => openModal("BOARD_LABELS"),
-            icon: <HiOutlineTag className="h-[16px] w-[16px] text-dark-900" />,
-          },
-          {
-            label: t`Edit board URL`,
-            action: () => openModal("UPDATE_BOARD_SLUG"),
-            icon: <HiLink className="h-[16px] w-[16px] text-dark-900" />,
-          },
-        ]
-      : []),
-    ...(!isTemplate && canEditBoard
-      ? [
-          {
-            label: isPublic ? t`Make private` : t`Make public`,
-            action: () =>
-              updateBoard.mutate({
-                boardPublicId,
-                data: { visibility: isPublic ? "private" : "public" },
-              }),
-            icon: isPublic ? (
-              <HiOutlineEyeSlash className="h-[16px] w-[16px] text-dark-900" />
-            ) : (
-              <HiOutlineEye className="h-[16px] w-[16px] text-dark-900" />
-            ),
-          },
-        ]
-      : []),
-    ...(!isTemplate && canArchiveBoard
-      ? [
-          {
-            label: isArchived ? t`Unarchive board` : t`Archive board`,
-            action: handleArchiveOrUnarchive,
-            icon: (
-              <IoArchiveOutline className="h-[16px] w-[16px] text-dark-900" />
-            ),
-          },
-        ]
-      : []),
-    ...(!isTemplate && canEditBoard
-      ? [
-          {
-            label: t`Move to workspace`,
-            action: () => openModal("MOVE_BOARD"),
-            icon: (
-              <HiArrowRightOnRectangle className="h-[16px] w-[16px] text-dark-900" />
-            ),
-          },
-        ]
-      : []),
-    {
-      label: isFavorite ? t`Remove from favorites` : t`Add to favorites`,
-      action: handleToggleFavorite,
-      icon: isFavorite ? (
-        <HiStar className="h-[16px] w-[16px] text-dark-900" />
-      ) : (
-        <HiOutlineStar className="h-[16px] w-[16px] text-dark-900" />
-      ),
-    },
-    ...(canDeleteBoard
-      ? [
-          {
-            label: isTemplate ? t`Delete template` : t`Delete board`,
-            action: () => openModal("DELETE_BOARD"),
-            icon: (
-              <HiOutlineTrash className="h-[16px] w-[16px] text-dark-900" />
-            ),
-          },
-        ]
-      : []),
+  const items: MenuEntry[][] = [
+    [
+      ...(onCreateList
+        ? [
+            {
+              label: t`New list`,
+              action: onCreateList,
+              icon: <HiOutlinePlusSmall />,
+            },
+          ]
+        : []),
+      {
+        label: isFavorite ? t`Remove from favorites` : t`Add to favorites`,
+        action: handleToggleFavorite,
+        icon: isFavorite ? <HiStar /> : <HiOutlineStar />,
+      },
+    ],
+    [
+      {
+        label: t`Copy board link`,
+        action: () =>
+          void copyLink(
+            isTemplate
+              ? `/templates/${boardPublicId}`
+              : `/boards/${boardPublicId}`,
+            isTemplate
+              ? t`Template URL copied to clipboard`
+              : t`Board URL copied to clipboard`,
+          ),
+        icon: <HiOutlineLink />,
+      },
+      ...(!isTemplate && isPublic && workspaceSlug && boardSlug
+        ? [
+            {
+              label: t`Copy public link`,
+              action: () =>
+                void copyLink(
+                  `/${workspaceSlug}/${boardSlug}`,
+                  t`Public board URL copied to clipboard`,
+                ),
+              icon: <HiOutlineLink />,
+            },
+          ]
+        : []),
+      ...(!isTemplate
+        ? [
+            {
+              label: t`Board members`,
+              action: () => router.push(`/boards/${boardPublicId}/members`),
+              icon: <HiOutlineUserGroup />,
+            },
+          ]
+        : []),
+      ...(!isTemplate && canEditBoard
+        ? [
+            {
+              label: isPublic ? t`Make private` : t`Make public`,
+              action: () =>
+                updateBoard.mutate({
+                  boardPublicId,
+                  data: { visibility: isPublic ? "private" : "public" },
+                }),
+              icon: isPublic ? <HiOutlineEyeSlash /> : <HiOutlineEye />,
+            },
+            {
+              label: t`Edit board URL`,
+              action: () => openModal("UPDATE_BOARD_SLUG"),
+              icon: <HiLink />,
+            },
+          ]
+        : []),
+    ],
+    [
+      ...(canEditBoard
+        ? [
+            {
+              label: t`Change background`,
+              action: onChangeBackground,
+              icon: <HiOutlinePhoto />,
+            },
+          ]
+        : []),
+      ...(!isTemplate && canEditBoard
+        ? [
+            {
+              label: t`Labels`,
+              action: () => openModal("BOARD_LABELS"),
+              icon: <HiOutlineTag />,
+            },
+          ]
+        : []),
+      ...(!isTemplate
+        ? [
+            {
+              label: t`Archived cards`,
+              action: () => router.push(`/boards/${boardPublicId}/archived`),
+              icon: <HiOutlineInboxStack />,
+            },
+          ]
+        : []),
+      ...(canEditBoard
+        ? [
+            {
+              label: t`Removed pages`,
+              action: () =>
+                router.push(
+                  `/${isTemplate ? "templates" : "boards"}/${boardPublicId}/removed-pages`,
+                ),
+              icon: <HiOutlineDocumentMinus />,
+            },
+          ]
+        : []),
+    ],
+    [
+      ...(!isTemplate && canCreateBoard
+        ? [
+            {
+              label: t`Make template`,
+              action: () => openModal("CREATE_TEMPLATE"),
+              icon: <HiOutlineDocumentDuplicate />,
+            },
+          ]
+        : []),
+      ...(!isTemplate && canEditBoard
+        ? [
+            {
+              label: t`Move to workspace`,
+              action: () => openModal("MOVE_BOARD"),
+              icon: <HiArrowRightOnRectangle />,
+            },
+          ]
+        : []),
+    ],
+    [
+      ...(!isTemplate && canArchiveBoard
+        ? [
+            {
+              label: isArchived ? t`Unarchive board` : t`Archive board`,
+              action: handleArchiveOrUnarchive,
+              icon: <IoArchiveOutline />,
+            },
+          ]
+        : []),
+      ...(canDeleteBoard
+        ? [
+            {
+              label: isTemplate ? t`Delete template` : t`Delete board`,
+              action: () => openModal("DELETE_BOARD"),
+              icon: <HiOutlineTrash />,
+              isDanger: true,
+            },
+          ]
+        : []),
+    ],
   ];
-
-  if (items.length === 0) {
-    return null;
-  }
 
   return (
     <Dropdown

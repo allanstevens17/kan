@@ -69,7 +69,10 @@ export interface SlashCommandsOptions {
   commandItems?: SlashCommandItem[];
 }
 
-function filterSlashCommandItems(items: SlashCommandItem[], query: string) {
+export function filterSlashCommandItems(
+  items: SlashCommandItem[],
+  query: string,
+) {
   return items.filter((item) =>
     item.title.toLowerCase().includes(query.toLowerCase()),
   );
@@ -332,7 +335,7 @@ const renderMentionSuggestions = () => {
   };
 };
 
-const SlashCommands = Extension.create<SlashCommandsOptions>({
+export const SlashCommands = Extension.create<SlashCommandsOptions>({
   name: "slash-commands",
   addOptions() {
     return {
@@ -371,7 +374,9 @@ const SlashCommands = Extension.create<SlashCommandsOptions>({
   },
 });
 
-const getCommandItems = (disableHeadings: boolean): SlashCommandItem[] => {
+export const getCommandItems = (
+  disableHeadings: boolean,
+): SlashCommandItem[] => {
   const headingCommands: SlashCommandItem[] = disableHeadings
     ? []
     : [
@@ -621,13 +626,13 @@ export default function Editor({
   return (
     <div ref={containerRef}>
       <style jsx global>{`
-        .tiptap p.is-empty::before {
+        .tiptap:where(:not(.page-content *)) p.is-empty::before {
           content: attr(data-placeholder);
           float: left;
           height: 0;
           pointer-events: none;
         }
-        .tiptap p {
+        .tiptap:where(:not(.page-content *)) p {
           margin: 0 0 1rem 0 !important;
         }
         .tiptap .mention {
@@ -651,7 +656,7 @@ export default function Editor({
   );
 }
 
-function EditorBubbleMenu({ editor }: { editor: TiptapEditor }) {
+export function EditorBubbleMenu({ editor }: { editor: TiptapEditor }) {
   const isMac = navigator.platform.includes("Mac");
 
   const bubbleMenuItems = [

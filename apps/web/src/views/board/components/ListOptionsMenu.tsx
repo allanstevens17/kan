@@ -16,6 +16,7 @@ import { listColours } from "@kan/shared/constants";
 
 import {
   menuContentClass,
+  menuDangerClass,
   menuIconSlotClass,
   menuItemClass,
   menuSeparatorClass,
@@ -197,7 +198,10 @@ export default function ListOptionsMenu({
           {onDelete && (
             <>
               {(canEdit || onAddCard) && <div className={menuSeparatorClass} />}
-              <DropdownMenu.Item onSelect={onDelete} className={menuItemClass}>
+              <DropdownMenu.Item
+                onSelect={onDelete}
+                className={twMerge(menuItemClass, menuDangerClass)}
+              >
                 <span className={menuIconSlotClass}>
                   <HiOutlineTrash />
                 </span>

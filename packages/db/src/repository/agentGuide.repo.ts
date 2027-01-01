@@ -6,6 +6,7 @@ import {
   agentGuides,
   boardLabels,
   boards,
+  boardTabs,
   cardAttachments,
   cards,
   checklistItems,
@@ -80,6 +81,12 @@ export const getWorkspacesHolding = async (
       .from(boards)
       .innerJoin(workspaces, inWorkspace)
       .where(holds(boards.publicId)),
+    db
+      .select(columns)
+      .from(boardTabs)
+      .innerJoin(boards, eq(boardTabs.boardId, boards.id))
+      .innerJoin(workspaces, inWorkspace)
+      .where(holds(boardTabs.publicId)),
     db
       .select(columns)
       .from(labels)

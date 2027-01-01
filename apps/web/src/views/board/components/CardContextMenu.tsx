@@ -31,6 +31,7 @@ import {
   menuContentClass as contentClass,
   menuIconClass as iconClass,
   menuItemClass as itemClass,
+  menuDangerClass,
   menuSeparatorClass,
 } from "~/components/menuStyles";
 import { useCardArchive } from "~/hooks/useCardArchive";
@@ -480,7 +481,7 @@ export function CardContextMenu({
             )}
             {canDeleteCard && (
               <ContextMenu.Item
-                className={itemClass}
+                className={twMerge(itemClass, menuDangerClass)}
                 onSelect={() => openCardModal("DELETE_CARD")}
               >
                 <HiOutlineTrash className={iconClass} />

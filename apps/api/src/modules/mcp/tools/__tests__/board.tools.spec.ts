@@ -133,6 +133,7 @@ describe("get_board", () => {
       agents: [],
       lists: [],
       allLists: [],
+      tabs: [],
     });
 
     const board = await boardTools.getBoard(

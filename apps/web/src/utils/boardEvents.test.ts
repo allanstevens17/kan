@@ -21,7 +21,11 @@ class FakeEventSource {
     this.onopen?.();
   }
 
-  change(change: { cardPublicId?: string; tabId?: string }) {
+  change(change: {
+    cardPublicId?: string;
+    pagePublicId?: string;
+    tabId?: string;
+  }) {
     this.onmessage?.({ data: JSON.stringify(change) });
   }
 
@@ -76,15 +80,16 @@ describe("watchBoard", () => {
     latest().change({ cardPublicId: "b" });
     latest().change({ cardPublicId: "c" });
     latest().change({ cardPublicId: "b" });
+    latest().change({ pagePublicId: "p" });
     latest().change({});
     vi.advanceTimersByTime(1_999);
 
     expect(onChange.mock.calls).toEqual([
-      [{ cardPublicIds: ["a"], everything: false }],
+      [{ cardPublicIds: ["a"], pagePublicIds: [], everything: false }],
     ]);
     vi.advanceTimersByTime(1);
     expect(onChange.mock.calls[1]).toEqual([
-      { cardPublicIds: ["b", "c"], everything: true },
+      { cardPublicIds: ["b", "c"], pagePublicIds: ["p"], everything: true },
     ]);
   });
 
@@ -98,6 +103,7 @@ describe("watchBoard", () => {
     vi.advanceTimersByTime(5_000);
     expect(onChange).toHaveBeenCalledExactlyOnceWith({
       cardPublicIds: ["b", "c"],
+      pagePublicIds: [],
       everything: false,
     });
   });
@@ -121,6 +127,7 @@ describe("watchBoard", () => {
     expect(FakeEventSource.all).toHaveLength(1);
     expect(onChange).toHaveBeenCalledExactlyOnceWith({
       cardPublicIds: [],
+      pagePublicIds: [],
       everything: true,
     });
   });

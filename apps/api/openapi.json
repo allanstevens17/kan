@@ -2236,6 +2236,850 @@
         "tags": ["Board Members"]
       }
     },
+    "/boards/{boardPublicId}/tabs": {
+      "get": {
+        "operationId": "getBoardTabs",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardTabsDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "List a board's tabs",
+        "tags": ["Boards"]
+      }
+    },
+    "/boards/{boardPublicId}/removed-tabs": {
+      "get": {
+        "operationId": "getRemovedBoardTabs",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RemovedBoardTabsDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "List pages that were removed from a board",
+        "tags": ["Boards"]
+      }
+    },
+    "/boards/{boardPublicId}/removed-tabs/{pagePublicId}": {
+      "delete": {
+        "operationId": "deleteRemovedPage",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Delete a removed page for good, with its history and comments. It can't be brought back",
+        "tags": ["Boards"]
+      }
+    },
+    "/boards/{boardPublicId}/pages": {
+      "post": {
+        "operationId": "createPage",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Add a page to a board's tabs",
+        "tags": ["Boards"]
+      }
+    },
+    "/boards/{boardPublicId}/tabs/{tab}": {
+      "patch": {
+        "operationId": "updateBoardTab",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateBoardTabDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardTabsDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Change a tab: its name, place, width or who sees it",
+        "tags": ["Boards"]
+      },
+      "delete": {
+        "operationId": "removeBoardTab",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardTabsDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Remove a page from a board. It can be brought back",
+        "tags": ["Boards"]
+      }
+    },
+    "/boards/{boardPublicId}/tabs/{tab}/restore": {
+      "post": {
+        "operationId": "restoreBoardTab",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardTabsDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Bring a removed page back",
+        "tags": ["Boards"]
+      }
+    },
+    "/pages/{pagePublicId}": {
+      "get": {
+        "operationId": "getPage",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Get a page",
+        "tags": ["Pages"]
+      },
+      "put": {
+        "operationId": "savePage",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavePageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Save a page's text",
+        "tags": ["Pages"]
+      }
+    },
+    "/pages/{pagePublicId}/versions": {
+      "get": {
+        "operationId": "getPageVersions",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageVersionsDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "List a page's saved versions",
+        "tags": ["Pages"]
+      }
+    },
+    "/pages/{pagePublicId}/versions/{versionPublicId}": {
+      "get": {
+        "operationId": "getPageVersion",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "versionPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageVersionDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Get a saved version of a page",
+        "tags": ["Pages"]
+      }
+    },
+    "/pages/{pagePublicId}/versions/{versionPublicId}/restore": {
+      "post": {
+        "operationId": "restorePageVersion",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "versionPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Go back to a saved version of a page",
+        "tags": ["Pages"]
+      }
+    },
+    "/pages/{pagePublicId}/comments": {
+      "get": {
+        "operationId": "getPageComments",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageCommentsDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "List the comments on a page",
+        "tags": ["Pages"]
+      },
+      "post": {
+        "operationId": "addPageComment",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageCommentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageCommentDetailDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Add a comment to a page",
+        "tags": ["Pages"]
+      }
+    },
+    "/pages/{pagePublicId}/comments/{commentPublicId}": {
+      "patch": {
+        "operationId": "updatePageComment",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "commentPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageCommentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageCommentDetailDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Update a comment on a page",
+        "tags": ["Pages"]
+      },
+      "delete": {
+        "operationId": "deletePageComment",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "commentPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Delete a comment on a page",
+        "tags": ["Pages"]
+      }
+    },
     "/cards": {
       "post": {
         "operationId": "createCard",
@@ -6558,7 +7402,7 @@
             "name": "query",
             "required": true,
             "in": "query",
-            "description": "Words to search for in board names and card titles and descriptions. Also matches the start of words, part of a title, a near spelling, or a ticket ID like KAN-12.",
+            "description": "Words to search for in board names, card titles and descriptions, and pages. Also matches the start of words, part of a title, a near spelling, or a ticket ID like KAN-12.",
             "schema": {
               "minLength": 1,
               "maxLength": 100,
@@ -6569,10 +7413,10 @@
             "name": "type",
             "required": false,
             "in": "query",
-            "description": "Only return boards or only cards. Omit for both.",
+            "description": "Only return boards, cards or pages. Omit for all of them.",
             "schema": {
               "type": "string",
-              "enum": ["board", "card"]
+              "enum": ["board", "card", "page"]
             }
           },
           {
@@ -8203,6 +9047,48 @@
               },
               "required": ["publicId", "name"]
             }
+          },
+          "tabs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string",
+                  "description": "A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of."
+                },
+                "type": {
+                  "type": "string",
+                  "enum": ["board", "calendar", "page"]
+                },
+                "name": {
+                  "description": "Null for Board and Calendar, unless they were renamed.",
+                  "type": "string",
+                  "nullable": true
+                },
+                "isPublic": {
+                  "type": "boolean",
+                  "description": "Whether visitors of a public board can read the page."
+                },
+                "isDefault": {
+                  "type": "boolean",
+                  "description": "Whether the board opens on this tab. When no tab says so, it opens on Board."
+                },
+                "isNarrow": {
+                  "type": "boolean",
+                  "description": "Whether the page keeps to a readable width."
+                }
+              },
+              "required": [
+                "publicId",
+                "type",
+                "name",
+                "isPublic",
+                "isDefault",
+                "isNarrow"
+              ]
+            },
+            "description": "What the board can be looked at through, in order. Read a page's text by its public ID."
           }
         },
         "required": [
@@ -8219,7 +9105,8 @@
           "members",
           "agents",
           "lists",
-          "allLists"
+          "allLists",
+          "tabs"
         ]
       },
       "ArchivedCardsDto_Output": {
@@ -8804,6 +9691,29 @@
               },
               "required": ["publicId", "name"]
             }
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "isNarrow": {
+                  "type": "boolean"
+                },
+                "content": {
+                  "type": "string",
+                  "description": "The page's text as markdown."
+                }
+              },
+              "required": ["publicId", "name", "isNarrow", "content"]
+            },
+            "description": "The pages visitors may read."
           }
         },
         "required": [
@@ -8815,7 +9725,8 @@
           "workspace",
           "labels",
           "lists",
-          "allLists"
+          "allLists",
+          "pages"
         ]
       },
       "BackgroundImagesDto_Output": {
@@ -9045,6 +9956,529 @@
           }
         },
         "required": ["role"]
+      },
+      "BoardTabsDto_Output": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string",
+                  "description": "A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of."
+                },
+                "type": {
+                  "type": "string",
+                  "enum": ["board", "calendar", "page"]
+                },
+                "name": {
+                  "description": "Null for Board and Calendar, unless they were renamed.",
+                  "type": "string",
+                  "nullable": true
+                },
+                "isPublic": {
+                  "type": "boolean",
+                  "description": "Whether visitors of a public board can read the page."
+                },
+                "isDefault": {
+                  "type": "boolean",
+                  "description": "Whether the board opens on this tab. When no tab says so, it opens on Board."
+                },
+                "isNarrow": {
+                  "type": "boolean",
+                  "description": "Whether the page keeps to a readable width."
+                }
+              },
+              "required": [
+                "publicId",
+                "type",
+                "name",
+                "isPublic",
+                "isDefault",
+                "isNarrow"
+              ]
+            },
+            "description": "The board's tabs, in order."
+          }
+        },
+        "required": ["results"]
+      },
+      "RemovedBoardTabsDto_Output": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string",
+                  "description": "A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of."
+                },
+                "type": {
+                  "type": "string",
+                  "enum": ["board", "calendar", "page"]
+                },
+                "name": {
+                  "description": "Null for Board and Calendar, unless they were renamed.",
+                  "type": "string",
+                  "nullable": true
+                },
+                "excerpt": {
+                  "type": "string",
+                  "description": "How the page's text starts."
+                },
+                "removedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "removedBy": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "publicId",
+                "type",
+                "name",
+                "excerpt",
+                "removedAt",
+                "removedBy"
+              ]
+            },
+            "description": "Pages that were removed, newest first."
+          }
+        },
+        "required": ["results"]
+      },
+      "CreatePageDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "The page's name, shown on its tab."
+          },
+          "content": {
+            "description": "The page's text as markdown. Tables and links work.",
+            "type": "string",
+            "maxLength": 100000
+          },
+          "copyOf": {
+            "description": "Public ID of a page on the same board to copy. Its text is used instead of content, and the new page goes right after it.",
+            "type": "string"
+          }
+        },
+        "required": ["name"]
+      },
+      "PageDto_Output": {
+        "type": "object",
+        "properties": {
+          "publicId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "isPublic": {
+            "type": "boolean"
+          },
+          "isNarrow": {
+            "type": "boolean"
+          },
+          "commentCount": {
+            "type": "number"
+          },
+          "content": {
+            "type": "string",
+            "description": "The page's text as markdown."
+          },
+          "version": {
+            "type": "object",
+            "properties": {
+              "publicId": {
+                "type": "string"
+              },
+              "savedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              "savedBy": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "agent": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "tool": {
+                        "type": "string",
+                        "enum": ["claude-code", "codex", "grokbot", "other"]
+                      }
+                    },
+                    "required": ["name", "tool"],
+                    "description": "Set when an agent saved it for that person.",
+                    "nullable": true
+                  }
+                },
+                "required": ["name", "agent"],
+                "nullable": true
+              }
+            },
+            "required": ["publicId", "savedAt", "savedBy"],
+            "description": "The newest version. Pass its public ID as basedOn when saving. Null for a page nobody wrote on yet.",
+            "nullable": true
+          },
+          "board": {
+            "type": "object",
+            "properties": {
+              "publicId": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": ["publicId", "name"]
+          }
+        },
+        "required": [
+          "publicId",
+          "name",
+          "isPublic",
+          "isNarrow",
+          "commentCount",
+          "content",
+          "version",
+          "board"
+        ]
+      },
+      "UpdateBoardTabDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "New name for the tab.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "isPublic": {
+            "description": "Show a page to visitors of a public board, or stop doing so.",
+            "type": "boolean"
+          },
+          "isDefault": {
+            "description": "Open the board on this tab from now on.",
+            "type": "boolean",
+            "enum": [true]
+          },
+          "isNarrow": {
+            "description": "Keep a page to a readable width, or let it fill the screen.",
+            "type": "boolean"
+          },
+          "index": {
+            "description": "Zero-based place in the row of tabs.",
+            "type": "number"
+          },
+          "afterTab": {
+            "description": "Put the tab straight after this one: a page's public ID, 'board' or 'calendar'. Use instead of index.",
+            "type": "string"
+          },
+          "beforeTab": {
+            "description": "Put the tab straight before this one: a page's public ID, 'board' or 'calendar'. Use instead of index.",
+            "type": "string"
+          }
+        }
+      },
+      "SavePageDto": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "maxLength": 100000,
+            "description": "The whole page as markdown. Replaces what is there."
+          },
+          "basedOn": {
+            "description": "Public ID of the version this was written from, as read with the page, or null if it had none. Refused with 409 if the page was changed since.",
+            "type": "string",
+            "nullable": true
+          },
+          "keepPrevious": {
+            "description": "Keep the version before this one in the history, even if it was just saved.",
+            "type": "boolean"
+          }
+        },
+        "required": ["content", "basedOn"]
+      },
+      "PageVersionsDto_Output": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "savedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "savedBy": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "agent": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "tool": {
+                          "type": "string",
+                          "enum": ["claude-code", "codex", "grokbot", "other"]
+                        }
+                      },
+                      "required": ["name", "tool"],
+                      "description": "Set when an agent saved it for that person.",
+                      "nullable": true
+                    }
+                  },
+                  "required": ["name", "agent"],
+                  "nullable": true
+                }
+              },
+              "required": ["publicId", "savedAt", "savedBy"]
+            },
+            "description": "Saved versions, newest first. The first one is the page."
+          }
+        },
+        "required": ["results"]
+      },
+      "PageVersionDto_Output": {
+        "type": "object",
+        "properties": {
+          "publicId": {
+            "type": "string"
+          },
+          "savedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "savedBy": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "nullable": true
+              },
+              "agent": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "tool": {
+                    "type": "string",
+                    "enum": ["claude-code", "codex", "grokbot", "other"]
+                  }
+                },
+                "required": ["name", "tool"],
+                "description": "Set when an agent saved it for that person.",
+                "nullable": true
+              }
+            },
+            "required": ["name", "agent"],
+            "nullable": true
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": ["publicId", "savedAt", "savedBy", "content"]
+      },
+      "PageCommentsDto_Output": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "comment": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "updatedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "nullable": true
+                },
+                "createdBy": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "image": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": ["id", "name", "email", "image"],
+                  "description": "Null if the user was deleted.",
+                  "nullable": true
+                },
+                "agent": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "tool": {
+                      "type": "string",
+                      "enum": ["claude-code", "codex", "grokbot", "other"]
+                    },
+                    "image": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": ["name", "tool", "image"],
+                  "description": "Set when an agent wrote it for that person.",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "publicId",
+                "comment",
+                "createdAt",
+                "updatedAt",
+                "createdBy",
+                "agent"
+              ]
+            },
+            "description": "Oldest first."
+          }
+        },
+        "required": ["results"]
+      },
+      "PageCommentDto": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Comment text. Plain text, or markdown or HTML for formatting."
+          }
+        },
+        "required": ["comment"]
+      },
+      "PageCommentDetailDto_Output": {
+        "type": "object",
+        "properties": {
+          "publicId": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "nullable": true
+          },
+          "createdBy": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string",
+                "nullable": true
+              },
+              "email": {
+                "type": "string"
+              },
+              "image": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": ["id", "name", "email", "image"],
+            "description": "Null if the user was deleted.",
+            "nullable": true
+          },
+          "agent": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "nullable": true
+              },
+              "tool": {
+                "type": "string",
+                "enum": ["claude-code", "codex", "grokbot", "other"]
+              },
+              "image": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": ["name", "tool", "image"],
+            "description": "Set when an agent wrote it for that person.",
+            "nullable": true
+          }
+        },
+        "required": [
+          "publicId",
+          "comment",
+          "createdAt",
+          "updatedAt",
+          "createdBy",
+          "agent"
+        ]
       },
       "CreateCardDto": {
         "type": "object",
@@ -11684,6 +13118,47 @@
                     "boardName",
                     "listName",
                     "cardNumber",
+                    "updatedAt",
+                    "createdAt"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": ["page"]
+                    },
+                    "publicId": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "boardPublicId": {
+                      "type": "string"
+                    },
+                    "boardName": {
+                      "type": "string"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                      "nullable": true
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "publicId",
+                    "title",
+                    "boardPublicId",
+                    "boardName",
                     "updatedAt",
                     "createdAt"
                   ]

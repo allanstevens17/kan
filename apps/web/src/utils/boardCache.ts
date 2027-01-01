@@ -1,3 +1,4 @@
+import type { QueryClient } from "@tanstack/react-query";
 import { useQueryClient } from "@tanstack/react-query";
 
 import type {
@@ -33,8 +34,30 @@ const boardLists = {
     /^\/workspaces\/[^/]+\/boards$/.test(query.queryKey[0]),
 };
 
+// Fork addition: change a board, or all of them, in every cached copy (each
+// filter and card view is cached separately).
+export const patchCachedBoards = (
+  queryClient: QueryClient,
+  change: (board: BoardDetail) => BoardDetail,
+  boardPublicId?: string,
+) =>
+  queryClient.setQueriesData<BoardResponse | { data?: undefined }>(
+    boardPrefix(boardPublicId),
+    // A board's archived cards are found too. They come in pages and have no
+    // `data`, so they stay as they are.
+    (old) =>
+      old?.data && Array.isArray(old.data.lists)
+        ? { ...old, data: change(old.data) }
+        : old,
+  );
+
 export function useBoardCache() {
   const queryClient = useQueryClient();
+
+  const patchBoards = (
+    change: (board: BoardDetail) => BoardDetail,
+    boardPublicId?: string,
+  ) => patchCachedBoards(queryClient, change, boardPublicId);
 
   return {
     getData: (params: BoardQueryParams) =>
@@ -53,66 +76,41 @@ export function useBoardCache() {
         return data === undefined ? old : { ...old, data };
       }),
 
-    // Fork addition: change how one list is drawn in every cached copy of its
-    // board (each filter and card view is cached separately).
+    // Fork addition: change how one list is drawn.
     patchList: (
       listPublicId: string,
       patch: Partial<
         Pick<BoardDetail["lists"][number], "colour" | "showCardId" | "showDone">
       >,
     ) =>
-      queryClient.setQueriesData<BoardResponse>(boardPrefix(), (old) => {
-        const lists = old?.data.lists;
-        if (!old || !Array.isArray(lists)) return old;
-        if (!lists.some((list) => list.publicId === listPublicId)) return old;
-        return {
-          ...old,
-          data: {
-            ...old.data,
-            lists: lists.map((list) =>
-              list.publicId === listPublicId ? { ...list, ...patch } : list,
-            ),
-          },
-        };
-      }),
+      patchBoards((board) => ({
+        ...board,
+        lists: board.lists.map((list) =>
+          list.publicId === listPublicId ? { ...list, ...patch } : list,
+        ),
+      })),
 
     // Fork addition: show a change to an open card on the board beside it.
     patchCard: (
       cardPublicId: string,
       patch: Partial<BoardDetail["lists"][number]["cards"][number]>,
     ) =>
-      queryClient.setQueriesData<BoardResponse>(boardPrefix(), (old) =>
-        old && Array.isArray(old.data.lists)
-          ? {
-              ...old,
-              data: {
-                ...old.data,
-                lists: old.data.lists.map((list) => ({
-                  ...list,
-                  cards: list.cards.map((card) =>
-                    card.publicId === cardPublicId
-                      ? { ...card, ...patch }
-                      : card,
-                  ),
-                })),
-              },
-            }
-          : old,
-      ),
+      patchBoards((board) => ({
+        ...board,
+        lists: board.lists.map((list) => ({
+          ...list,
+          cards: list.cards.map((card) =>
+            card.publicId === cardPublicId ? { ...card, ...patch } : card,
+          ),
+        })),
+      })),
 
-    // Fork addition: change what one board is drawn on in every cached copy.
+    // Fork addition: change what one board is drawn on.
     patchBoard: (
       boardPublicId: string,
       patch: Pick<BoardDetail, "background">,
     ) => {
-      queryClient.setQueriesData<BoardResponse>(
-        boardPrefix(boardPublicId),
-        (old) =>
-          // The archived cards share this prefix and aren't a board.
-          old && Array.isArray(old.data.lists)
-            ? { ...old, data: { ...old.data, ...patch } }
-            : old,
-      );
+      patchBoards((board) => ({ ...board, ...patch }), boardPublicId);
       // The list of boards has it too, to show it before the board loads.
       queryClient.setQueriesData<BoardListResponse>(
         boardLists,
@@ -130,6 +128,10 @@ export function useBoardCache() {
           },
       );
     },
+
+    // Fork addition: the row of tabs, as a change to it returns it.
+    patchTabs: (boardPublicId: string, tabs: BoardDetail["tabs"]) =>
+      patchBoards((board) => ({ ...board, tabs }), boardPublicId),
 
     cancel: (boardPublicId?: string) =>
       queryClient.cancelQueries(boardPrefix(boardPublicId)),

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as boardLabelRepo from "@kan/db/repository/boardLabel.repo";
+import * as boardTabRepo from "@kan/db/repository/boardTab.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
 import * as activityRepo from "@kan/db/repository/cardActivity.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
@@ -59,6 +60,9 @@ beforeEach(() => {
   vi.spyOn(avatarUrls, "createAvatarUrlResolver").mockReturnValue(
     vi.fn((key: string) => Promise.resolve(`signed:${key}`)),
   );
+  vi.spyOn(boardTabRepo, "getByBoardId").mockResolvedValue([]);
+  vi.spyOn(boardTabRepo, "getPublicPages").mockResolvedValue([]);
+  vi.spyOn(boardTabRepo, "getForCopy").mockResolvedValue([]);
   service = new BoardService();
 });
 

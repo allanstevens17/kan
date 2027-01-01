@@ -78,7 +78,7 @@ export default function CommandPallette({
                 <ComboboxInput
                   autoFocus
                   className="col-start-1 row-start-1 h-12 w-full border-0 bg-transparent pr-4 pl-11 text-sm text-light-900 placeholder:text-light-700 focus:ring-0 focus:outline-hidden dark:text-dark-900 dark:placeholder:text-dark-700"
-                  placeholder={t`Search boards and cards...`}
+                  placeholder={t`Search boards, cards and pages...`}
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   onKeyDown={(event) => {
@@ -113,7 +113,9 @@ export default function CommandPallette({
                     const url =
                       result.type === "board"
                         ? `/boards/${result.publicId}`
-                        : `/cards/${result.publicId}`;
+                        : result.type === "page"
+                          ? `/boards/${result.boardPublicId}?view=${result.publicId}`
+                          : `/cards/${result.publicId}`;
 
                     return (
                       <ComboboxOption
@@ -147,6 +149,11 @@ export default function CommandPallette({
                                   </span>
                                 )}
                             </div>
+                            {result.type === "page" && (
+                              <div className="truncate text-xs text-light-700 dark:text-dark-700">
+                                {`${t`in`} ${result.boardName}`}
+                              </div>
+                            )}
                             {result.type === "card" && (
                               <div className="truncate text-xs text-light-700 dark:text-dark-700">
                                 {`${t`in`} ${result.boardName} → ${result.listName}`}

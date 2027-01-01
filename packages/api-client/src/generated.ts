@@ -836,6 +836,32 @@ export type BoardDetailDtoOutputAllListsItem = {
   name: string;
 };
 
+export type BoardDetailDtoOutputTabsItemType = typeof BoardDetailDtoOutputTabsItemType[keyof typeof BoardDetailDtoOutputTabsItemType];
+
+
+export const BoardDetailDtoOutputTabsItemType = {
+  board: 'board',
+  calendar: 'calendar',
+  page: 'page',
+} as const;
+
+export type BoardDetailDtoOutputTabsItem = {
+  /** A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of. */
+  publicId: string;
+  type: BoardDetailDtoOutputTabsItemType;
+  /**
+     * Null for Board and Calendar, unless they were renamed.
+     * @nullable
+     */
+  name: string | null;
+  /** Whether visitors of a public board can read the page. */
+  isPublic: boolean;
+  /** Whether the board opens on this tab. When no tab says so, it opens on Board. */
+  isDefault: boolean;
+  /** Whether the page keeps to a readable width. */
+  isNarrow: boolean;
+};
+
 export interface BoardDetailDtoOutput {
   publicId: string;
   name: string;
@@ -855,6 +881,8 @@ export interface BoardDetailDtoOutput {
   agents: BoardDetailDtoOutputAgentsItem[];
   lists: BoardDetailDtoOutputListsItem[];
   allLists: BoardDetailDtoOutputAllListsItem[];
+  /** What the board can be looked at through, in order. Read a page's text by its public ID. */
+  tabs: BoardDetailDtoOutputTabsItem[];
 }
 
 /**
@@ -1120,6 +1148,14 @@ export type BoardBySlugDtoOutputAllListsItem = {
   name: string;
 };
 
+export type BoardBySlugDtoOutputPagesItem = {
+  publicId: string;
+  name: string;
+  isNarrow: boolean;
+  /** The page's text as markdown. */
+  content: string;
+};
+
 export interface BoardBySlugDtoOutput {
   publicId: string;
   name: string;
@@ -1131,6 +1167,8 @@ export interface BoardBySlugDtoOutput {
   labels: BoardBySlugDtoOutputLabelsItem[];
   lists: BoardBySlugDtoOutputListsItem[];
   allLists: BoardBySlugDtoOutputAllListsItem[];
+  /** The pages visitors may read. */
+  pages: BoardBySlugDtoOutputPagesItem[];
 }
 
 export type BackgroundImagesDtoOutputResultsItem = {
@@ -1282,6 +1320,401 @@ export const UpdateBoardMemberRoleDtoRole = {
 export interface UpdateBoardMemberRoleDto {
   /** New board role: 'admin' or 'member'. */
   role: UpdateBoardMemberRoleDtoRole;
+}
+
+export type BoardTabsDtoOutputResultsItemType = typeof BoardTabsDtoOutputResultsItemType[keyof typeof BoardTabsDtoOutputResultsItemType];
+
+
+export const BoardTabsDtoOutputResultsItemType = {
+  board: 'board',
+  calendar: 'calendar',
+  page: 'page',
+} as const;
+
+export type BoardTabsDtoOutputResultsItem = {
+  /** A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of. */
+  publicId: string;
+  type: BoardTabsDtoOutputResultsItemType;
+  /**
+     * Null for Board and Calendar, unless they were renamed.
+     * @nullable
+     */
+  name: string | null;
+  /** Whether visitors of a public board can read the page. */
+  isPublic: boolean;
+  /** Whether the board opens on this tab. When no tab says so, it opens on Board. */
+  isDefault: boolean;
+  /** Whether the page keeps to a readable width. */
+  isNarrow: boolean;
+};
+
+export interface BoardTabsDtoOutput {
+  /** The board's tabs, in order. */
+  results: BoardTabsDtoOutputResultsItem[];
+}
+
+export type RemovedBoardTabsDtoOutputResultsItemType = typeof RemovedBoardTabsDtoOutputResultsItemType[keyof typeof RemovedBoardTabsDtoOutputResultsItemType];
+
+
+export const RemovedBoardTabsDtoOutputResultsItemType = {
+  board: 'board',
+  calendar: 'calendar',
+  page: 'page',
+} as const;
+
+export type RemovedBoardTabsDtoOutputResultsItem = {
+  /** A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of. */
+  publicId: string;
+  type: RemovedBoardTabsDtoOutputResultsItemType;
+  /**
+     * Null for Board and Calendar, unless they were renamed.
+     * @nullable
+     */
+  name: string | null;
+  /** How the page's text starts. */
+  excerpt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  removedAt: string;
+  /** @nullable */
+  removedBy: string | null;
+};
+
+export interface RemovedBoardTabsDtoOutput {
+  /** Pages that were removed, newest first. */
+  results: RemovedBoardTabsDtoOutputResultsItem[];
+}
+
+export interface CreatePageDto {
+  /**
+     * The page's name, shown on its tab.
+     * @minLength 1
+     * @maxLength 100
+     */
+  name: string;
+  /**
+     * The page's text as markdown. Tables and links work.
+     * @maxLength 100000
+     */
+  content?: string;
+  /** Public ID of a page on the same board to copy. Its text is used instead of content, and the new page goes right after it. */
+  copyOf?: string;
+}
+
+export type PageDtoOutputVersionSavedByAgentTool = typeof PageDtoOutputVersionSavedByAgentTool[keyof typeof PageDtoOutputVersionSavedByAgentTool];
+
+
+export const PageDtoOutputVersionSavedByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent saved it for that person.
+ * @nullable
+ */
+export type PageDtoOutputVersionSavedByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: PageDtoOutputVersionSavedByAgentTool;
+} | null;
+
+/**
+ * @nullable
+ */
+export type PageDtoOutputVersionSavedBy = {
+  /** @nullable */
+  name: string | null;
+  /**
+     * Set when an agent saved it for that person.
+     * @nullable
+     */
+  agent: PageDtoOutputVersionSavedByAgent;
+} | null;
+
+/**
+ * The newest version. Pass its public ID as basedOn when saving. Null for a page nobody wrote on yet.
+ * @nullable
+ */
+export type PageDtoOutputVersion = {
+  publicId: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  savedAt: string;
+  /** @nullable */
+  savedBy: PageDtoOutputVersionSavedBy;
+} | null;
+
+export type PageDtoOutputBoard = {
+  publicId: string;
+  name: string;
+};
+
+export interface PageDtoOutput {
+  publicId: string;
+  name: string;
+  isPublic: boolean;
+  isNarrow: boolean;
+  commentCount: number;
+  /** The page's text as markdown. */
+  content: string;
+  /**
+     * The newest version. Pass its public ID as basedOn when saving. Null for a page nobody wrote on yet.
+     * @nullable
+     */
+  version: PageDtoOutputVersion;
+  board: PageDtoOutputBoard;
+}
+
+export interface UpdateBoardTabDto {
+  /**
+     * New name for the tab.
+     * @minLength 1
+     * @maxLength 100
+     */
+  name?: string;
+  /** Show a page to visitors of a public board, or stop doing so. */
+  isPublic?: boolean;
+  /** Open the board on this tab from now on. */
+  isDefault?: true;
+  /** Keep a page to a readable width, or let it fill the screen. */
+  isNarrow?: boolean;
+  /** Zero-based place in the row of tabs. */
+  index?: number;
+  /** Put the tab straight after this one: a page's public ID, 'board' or 'calendar'. Use instead of index. */
+  afterTab?: string;
+  /** Put the tab straight before this one: a page's public ID, 'board' or 'calendar'. Use instead of index. */
+  beforeTab?: string;
+}
+
+export interface SavePageDto {
+  /**
+     * The whole page as markdown. Replaces what is there.
+     * @maxLength 100000
+     */
+  content: string;
+  /**
+     * Public ID of the version this was written from, as read with the page, or null if it had none. Refused with 409 if the page was changed since.
+     * @nullable
+     */
+  basedOn: string | null;
+  /** Keep the version before this one in the history, even if it was just saved. */
+  keepPrevious?: boolean;
+}
+
+export type PageVersionsDtoOutputResultsItemSavedByAgentTool = typeof PageVersionsDtoOutputResultsItemSavedByAgentTool[keyof typeof PageVersionsDtoOutputResultsItemSavedByAgentTool];
+
+
+export const PageVersionsDtoOutputResultsItemSavedByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent saved it for that person.
+ * @nullable
+ */
+export type PageVersionsDtoOutputResultsItemSavedByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: PageVersionsDtoOutputResultsItemSavedByAgentTool;
+} | null;
+
+/**
+ * @nullable
+ */
+export type PageVersionsDtoOutputResultsItemSavedBy = {
+  /** @nullable */
+  name: string | null;
+  /**
+     * Set when an agent saved it for that person.
+     * @nullable
+     */
+  agent: PageVersionsDtoOutputResultsItemSavedByAgent;
+} | null;
+
+export type PageVersionsDtoOutputResultsItem = {
+  publicId: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  savedAt: string;
+  /** @nullable */
+  savedBy: PageVersionsDtoOutputResultsItemSavedBy;
+};
+
+export interface PageVersionsDtoOutput {
+  /** Saved versions, newest first. The first one is the page. */
+  results: PageVersionsDtoOutputResultsItem[];
+}
+
+export type PageVersionDtoOutputSavedByAgentTool = typeof PageVersionDtoOutputSavedByAgentTool[keyof typeof PageVersionDtoOutputSavedByAgentTool];
+
+
+export const PageVersionDtoOutputSavedByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent saved it for that person.
+ * @nullable
+ */
+export type PageVersionDtoOutputSavedByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: PageVersionDtoOutputSavedByAgentTool;
+} | null;
+
+/**
+ * @nullable
+ */
+export type PageVersionDtoOutputSavedBy = {
+  /** @nullable */
+  name: string | null;
+  /**
+     * Set when an agent saved it for that person.
+     * @nullable
+     */
+  agent: PageVersionDtoOutputSavedByAgent;
+} | null;
+
+export interface PageVersionDtoOutput {
+  publicId: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  savedAt: string;
+  /** @nullable */
+  savedBy: PageVersionDtoOutputSavedBy;
+  content: string;
+}
+
+/**
+ * Null if the user was deleted.
+ * @nullable
+ */
+export type PageCommentsDtoOutputResultsItemCreatedBy = {
+  id: string;
+  /** @nullable */
+  name: string | null;
+  email: string;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+export type PageCommentsDtoOutputResultsItemAgentTool = typeof PageCommentsDtoOutputResultsItemAgentTool[keyof typeof PageCommentsDtoOutputResultsItemAgentTool];
+
+
+export const PageCommentsDtoOutputResultsItemAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent wrote it for that person.
+ * @nullable
+ */
+export type PageCommentsDtoOutputResultsItemAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: PageCommentsDtoOutputResultsItemAgentTool;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+export type PageCommentsDtoOutputResultsItem = {
+  publicId: string;
+  comment: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+  /**
+     * Null if the user was deleted.
+     * @nullable
+     */
+  createdBy: PageCommentsDtoOutputResultsItemCreatedBy;
+  /**
+     * Set when an agent wrote it for that person.
+     * @nullable
+     */
+  agent: PageCommentsDtoOutputResultsItemAgent;
+};
+
+export interface PageCommentsDtoOutput {
+  /** Oldest first. */
+  results: PageCommentsDtoOutputResultsItem[];
+}
+
+export interface PageCommentDto {
+  /**
+     * Comment text. Plain text, or markdown or HTML for formatting.
+     * @minLength 1
+     */
+  comment: string;
+}
+
+/**
+ * Null if the user was deleted.
+ * @nullable
+ */
+export type PageCommentDetailDtoOutputCreatedBy = {
+  id: string;
+  /** @nullable */
+  name: string | null;
+  email: string;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+export type PageCommentDetailDtoOutputAgentTool = typeof PageCommentDetailDtoOutputAgentTool[keyof typeof PageCommentDetailDtoOutputAgentTool];
+
+
+export const PageCommentDetailDtoOutputAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent wrote it for that person.
+ * @nullable
+ */
+export type PageCommentDetailDtoOutputAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: PageCommentDetailDtoOutputAgentTool;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+export interface PageCommentDetailDtoOutput {
+  publicId: string;
+  comment: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+  /**
+     * Null if the user was deleted.
+     * @nullable
+     */
+  createdBy: PageCommentDetailDtoOutputCreatedBy;
+  /**
+     * Set when an agent wrote it for that person.
+     * @nullable
+     */
+  agent: PageCommentDetailDtoOutputAgent;
 }
 
 /**
@@ -2934,6 +3367,19 @@ export type SearchResponseDtoOutputResultsItem = {
   updatedAt: string | null;
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
   createdAt: string;
+} | {
+  type: 'page';
+  publicId: string;
+  title: string;
+  boardPublicId: string;
+  boardName: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
 };
 
 export interface SearchResponseDtoOutput {
@@ -3266,12 +3712,12 @@ export type GetWorkspaceMembersParams = {
 
 export type SearchWorkspaceParams = {
   /**
-   * Words to search for in board names and card titles and descriptions. Also matches the start of words, part of a title, a near spelling, or a ticket ID like KAN-12.
+   * Words to search for in board names, card titles and descriptions, and pages. Also matches the start of words, part of a title, a near spelling, or a ticket ID like KAN-12.
    * @minLength 1
    * @maxLength 100
    */
   query: string;
-  /** Only return boards or only cards. Omit for both. */
+  /** Only return boards, cards or pages. Omit for all of them. */
   type?: SearchWorkspaceType;
   /**
    * Maximum number of results.
@@ -3292,6 +3738,7 @@ export type SearchWorkspaceType = typeof SearchWorkspaceType[keyof typeof Search
 export const SearchWorkspaceType = {
   board: 'board',
   card: 'card',
+  page: 'page',
 } as const;
 
 export type HTTPStatusCode1xx = 100 | 101 | 102 | 103;
@@ -7743,6 +8190,1717 @@ export const useRemoveBoardMember = <TError = ApiError,
         TContext
       > => {
       return useMutation(getRemoveBoardMemberMutationOptions(options), queryClient);
+    }
+
+export type getBoardTabsResponse200 = {
+  data: BoardTabsDtoOutput
+  status: 200
+}
+
+export type getBoardTabsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getBoardTabsResponseSuccess = (getBoardTabsResponse200) & {
+  headers: Headers;
+};
+export type getBoardTabsResponseError = (getBoardTabsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetBoardTabsUrl = (boardPublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/tabs`
+}
+
+/**
+ * @summary List a board's tabs
+ */
+export const getBoardTabs = async (boardPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getBoardTabsResponseSuccess> => {
+
+  return customFetch<getBoardTabsResponseSuccess>(getGetBoardTabsUrl(boardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetBoardTabsQueryKey = (boardPublicId: string,) => {
+    return [
+    `/boards/${boardPublicId}/tabs`
+    ] as const;
+    }
+
+
+export const getGetBoardTabsQueryOptions = <TData = Awaited<ReturnType<typeof getBoardTabs>>, TError = ApiError>(boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetBoardTabsQueryKey(boardPublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getBoardTabs>>> = ({ signal }) => getBoardTabs(boardPublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: boardPublicId !== null && boardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetBoardTabsQueryResult = NonNullable<Awaited<ReturnType<typeof getBoardTabs>>>
+export type GetBoardTabsQueryError = ApiError
+
+
+/** @summary List a board's tabs */
+export function useGetBoardTabs<TData = Awaited<ReturnType<typeof getBoardTabs>>, TError = ApiError>(
+ boardPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBoardTabs>>,
+          TError,
+          Awaited<ReturnType<typeof getBoardTabs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List a board's tabs */
+export function useGetBoardTabs<TData = Awaited<ReturnType<typeof getBoardTabs>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBoardTabs>>,
+          TError,
+          Awaited<ReturnType<typeof getBoardTabs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List a board's tabs */
+export function useGetBoardTabs<TData = Awaited<ReturnType<typeof getBoardTabs>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List a board's tabs */
+export function useGetBoardTabs<TData = Awaited<ReturnType<typeof getBoardTabs>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetBoardTabsQueryOptions(boardPublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getRemovedBoardTabsResponse200 = {
+  data: RemovedBoardTabsDtoOutput
+  status: 200
+}
+
+export type getRemovedBoardTabsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getRemovedBoardTabsResponseSuccess = (getRemovedBoardTabsResponse200) & {
+  headers: Headers;
+};
+export type getRemovedBoardTabsResponseError = (getRemovedBoardTabsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetRemovedBoardTabsUrl = (boardPublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/removed-tabs`
+}
+
+/**
+ * @summary List pages that were removed from a board
+ */
+export const getRemovedBoardTabs = async (boardPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getRemovedBoardTabsResponseSuccess> => {
+
+  return customFetch<getRemovedBoardTabsResponseSuccess>(getGetRemovedBoardTabsUrl(boardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetRemovedBoardTabsQueryKey = (boardPublicId: string,) => {
+    return [
+    `/boards/${boardPublicId}/removed-tabs`
+    ] as const;
+    }
+
+
+export const getGetRemovedBoardTabsQueryOptions = <TData = Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError = ApiError>(boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetRemovedBoardTabsQueryKey(boardPublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getRemovedBoardTabs>>> = ({ signal }) => getRemovedBoardTabs(boardPublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: boardPublicId !== null && boardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetRemovedBoardTabsQueryResult = NonNullable<Awaited<ReturnType<typeof getRemovedBoardTabs>>>
+export type GetRemovedBoardTabsQueryError = ApiError
+
+
+/** @summary List pages that were removed from a board */
+export function useGetRemovedBoardTabs<TData = Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError = ApiError>(
+ boardPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getRemovedBoardTabs>>,
+          TError,
+          Awaited<ReturnType<typeof getRemovedBoardTabs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List pages that were removed from a board */
+export function useGetRemovedBoardTabs<TData = Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getRemovedBoardTabs>>,
+          TError,
+          Awaited<ReturnType<typeof getRemovedBoardTabs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List pages that were removed from a board */
+export function useGetRemovedBoardTabs<TData = Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List pages that were removed from a board */
+export function useGetRemovedBoardTabs<TData = Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetRemovedBoardTabsQueryOptions(boardPublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type deleteRemovedPageResponse204 = {
+  data: void
+  status: 204
+}
+
+export type deleteRemovedPageResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 204>
+}
+
+export type deleteRemovedPageResponseSuccess = (deleteRemovedPageResponse204) & {
+  headers: Headers;
+};
+export type deleteRemovedPageResponseError = (deleteRemovedPageResponseDefault) & {
+  headers: Headers;
+};
+
+export const getDeleteRemovedPageUrl = (boardPublicId: string,
+    pagePublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/removed-tabs/${pagePublicId}`
+}
+
+/**
+ * @summary Delete a removed page for good, with its history and comments. It can't be brought back
+ */
+export const deleteRemovedPage = async (boardPublicId: string,
+    pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<deleteRemovedPageResponseSuccess> => {
+
+  return customFetch<deleteRemovedPageResponseSuccess>(getDeleteRemovedPageUrl(boardPublicId,pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteRemovedPageMutationKey = () => ['deleteRemovedPage'] as const;
+
+export const getDeleteRemovedPageMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteRemovedPage>>, TError,DeleteRemovedPageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteRemovedPage>>, TError,DeleteRemovedPageMutationVariables, TContext> => {
+
+const mutationKey = getDeleteRemovedPageMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteRemovedPage>>, DeleteRemovedPageMutationVariables> = (props) => {
+          const {boardPublicId,pagePublicId} = props ?? {};
+
+          return  deleteRemovedPage(boardPublicId,pagePublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteRemovedPageMutationResult = NonNullable<Awaited<ReturnType<typeof deleteRemovedPage>>>
+
+    export type DeleteRemovedPageMutationError = ApiError
+    export type DeleteRemovedPageMutationVariables = {boardPublicId: string;pagePublicId: string}
+
+    /** @summary Delete a removed page for good, with its history and comments. It can't be brought back */
+export const useDeleteRemovedPage = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteRemovedPage>>, TError,DeleteRemovedPageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deleteRemovedPage>>,
+        TError,
+        DeleteRemovedPageMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeleteRemovedPageMutationOptions(options), queryClient);
+    }
+
+export type createPageResponse201 = {
+  data: PageDtoOutput
+  status: 201
+}
+
+export type createPageResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type createPageResponseSuccess = (createPageResponse201) & {
+  headers: Headers;
+};
+export type createPageResponseError = (createPageResponseDefault) & {
+  headers: Headers;
+};
+
+export const getCreatePageUrl = (boardPublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/pages`
+}
+
+/**
+ * @summary Add a page to a board's tabs
+ */
+export const createPage = async (boardPublicId: string,
+    createPageDto: CreatePageDto, options?: Parameters<typeof customFetch>[1]): Promise<createPageResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<createPageResponseSuccess>(getCreatePageUrl(boardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(createPageDto)
+  }
+);}
+
+
+
+
+
+export const getCreatePageMutationKey = () => ['createPage'] as const;
+
+export const getCreatePageMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPage>>, TError,CreatePageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createPage>>, TError,CreatePageMutationVariables, TContext> => {
+
+const mutationKey = getCreatePageMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createPage>>, CreatePageMutationVariables> = (props) => {
+          const {boardPublicId,data} = props ?? {};
+
+          return  createPage(boardPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreatePageMutationResult = NonNullable<Awaited<ReturnType<typeof createPage>>>
+    export type CreatePageMutationBody = CreatePageDto
+    export type CreatePageMutationError = ApiError
+    export type CreatePageMutationVariables = {boardPublicId: string;data: CreatePageDto}
+
+    /** @summary Add a page to a board's tabs */
+export const useCreatePage = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPage>>, TError,CreatePageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createPage>>,
+        TError,
+        CreatePageMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreatePageMutationOptions(options), queryClient);
+    }
+
+export type updateBoardTabResponse200 = {
+  data: BoardTabsDtoOutput
+  status: 200
+}
+
+export type updateBoardTabResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type updateBoardTabResponseSuccess = (updateBoardTabResponse200) & {
+  headers: Headers;
+};
+export type updateBoardTabResponseError = (updateBoardTabResponseDefault) & {
+  headers: Headers;
+};
+
+export const getUpdateBoardTabUrl = (boardPublicId: string,
+    tab: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/tabs/${tab}`
+}
+
+/**
+ * @summary Change a tab: its name, place, width or who sees it
+ */
+export const updateBoardTab = async (boardPublicId: string,
+    tab: string,
+    updateBoardTabDto: UpdateBoardTabDto, options?: Parameters<typeof customFetch>[1]): Promise<updateBoardTabResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<updateBoardTabResponseSuccess>(getUpdateBoardTabUrl(boardPublicId,tab),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(updateBoardTabDto)
+  }
+);}
+
+
+
+
+
+export const getUpdateBoardTabMutationKey = () => ['updateBoardTab'] as const;
+
+export const getUpdateBoardTabMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateBoardTab>>, TError,UpdateBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateBoardTab>>, TError,UpdateBoardTabMutationVariables, TContext> => {
+
+const mutationKey = getUpdateBoardTabMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateBoardTab>>, UpdateBoardTabMutationVariables> = (props) => {
+          const {boardPublicId,tab,data} = props ?? {};
+
+          return  updateBoardTab(boardPublicId,tab,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateBoardTabMutationResult = NonNullable<Awaited<ReturnType<typeof updateBoardTab>>>
+    export type UpdateBoardTabMutationBody = UpdateBoardTabDto
+    export type UpdateBoardTabMutationError = ApiError
+    export type UpdateBoardTabMutationVariables = {boardPublicId: string;tab: string;data: UpdateBoardTabDto}
+
+    /** @summary Change a tab: its name, place, width or who sees it */
+export const useUpdateBoardTab = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateBoardTab>>, TError,UpdateBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateBoardTab>>,
+        TError,
+        UpdateBoardTabMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateBoardTabMutationOptions(options), queryClient);
+    }
+
+export type removeBoardTabResponse200 = {
+  data: BoardTabsDtoOutput
+  status: 200
+}
+
+export type removeBoardTabResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type removeBoardTabResponseSuccess = (removeBoardTabResponse200) & {
+  headers: Headers;
+};
+export type removeBoardTabResponseError = (removeBoardTabResponseDefault) & {
+  headers: Headers;
+};
+
+export const getRemoveBoardTabUrl = (boardPublicId: string,
+    tab: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/tabs/${tab}`
+}
+
+/**
+ * @summary Remove a page from a board. It can be brought back
+ */
+export const removeBoardTab = async (boardPublicId: string,
+    tab: string, options?: Parameters<typeof customFetch>[1]): Promise<removeBoardTabResponseSuccess> => {
+
+  return customFetch<removeBoardTabResponseSuccess>(getRemoveBoardTabUrl(boardPublicId,tab),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getRemoveBoardTabMutationKey = () => ['removeBoardTab'] as const;
+
+export const getRemoveBoardTabMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeBoardTab>>, TError,RemoveBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof removeBoardTab>>, TError,RemoveBoardTabMutationVariables, TContext> => {
+
+const mutationKey = getRemoveBoardTabMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof removeBoardTab>>, RemoveBoardTabMutationVariables> = (props) => {
+          const {boardPublicId,tab} = props ?? {};
+
+          return  removeBoardTab(boardPublicId,tab,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RemoveBoardTabMutationResult = NonNullable<Awaited<ReturnType<typeof removeBoardTab>>>
+
+    export type RemoveBoardTabMutationError = ApiError
+    export type RemoveBoardTabMutationVariables = {boardPublicId: string;tab: string}
+
+    /** @summary Remove a page from a board. It can be brought back */
+export const useRemoveBoardTab = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeBoardTab>>, TError,RemoveBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof removeBoardTab>>,
+        TError,
+        RemoveBoardTabMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRemoveBoardTabMutationOptions(options), queryClient);
+    }
+
+export type restoreBoardTabResponse201 = {
+  data: BoardTabsDtoOutput
+  status: 201
+}
+
+export type restoreBoardTabResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type restoreBoardTabResponseSuccess = (restoreBoardTabResponse201) & {
+  headers: Headers;
+};
+export type restoreBoardTabResponseError = (restoreBoardTabResponseDefault) & {
+  headers: Headers;
+};
+
+export const getRestoreBoardTabUrl = (boardPublicId: string,
+    tab: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/tabs/${tab}/restore`
+}
+
+/**
+ * @summary Bring a removed page back
+ */
+export const restoreBoardTab = async (boardPublicId: string,
+    tab: string, options?: Parameters<typeof customFetch>[1]): Promise<restoreBoardTabResponseSuccess> => {
+
+  return customFetch<restoreBoardTabResponseSuccess>(getRestoreBoardTabUrl(boardPublicId,tab),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getRestoreBoardTabMutationKey = () => ['restoreBoardTab'] as const;
+
+export const getRestoreBoardTabMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restoreBoardTab>>, TError,RestoreBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof restoreBoardTab>>, TError,RestoreBoardTabMutationVariables, TContext> => {
+
+const mutationKey = getRestoreBoardTabMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof restoreBoardTab>>, RestoreBoardTabMutationVariables> = (props) => {
+          const {boardPublicId,tab} = props ?? {};
+
+          return  restoreBoardTab(boardPublicId,tab,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RestoreBoardTabMutationResult = NonNullable<Awaited<ReturnType<typeof restoreBoardTab>>>
+
+    export type RestoreBoardTabMutationError = ApiError
+    export type RestoreBoardTabMutationVariables = {boardPublicId: string;tab: string}
+
+    /** @summary Bring a removed page back */
+export const useRestoreBoardTab = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restoreBoardTab>>, TError,RestoreBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof restoreBoardTab>>,
+        TError,
+        RestoreBoardTabMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRestoreBoardTabMutationOptions(options), queryClient);
+    }
+
+export type getPageResponse200 = {
+  data: PageDtoOutput
+  status: 200
+}
+
+export type getPageResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getPageResponseSuccess = (getPageResponse200) & {
+  headers: Headers;
+};
+export type getPageResponseError = (getPageResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetPageUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}`
+}
+
+/**
+ * @summary Get a page
+ */
+export const getPage = async (pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPageResponseSuccess> => {
+
+  return customFetch<getPageResponseSuccess>(getGetPageUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPageQueryKey = (pagePublicId: string,) => {
+    return [
+    `/pages/${pagePublicId}`
+    ] as const;
+    }
+
+
+export const getGetPageQueryOptions = <TData = Awaited<ReturnType<typeof getPage>>, TError = ApiError>(pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPageQueryKey(pagePublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPage>>> = ({ signal }) => getPage(pagePublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPageQueryResult = NonNullable<Awaited<ReturnType<typeof getPage>>>
+export type GetPageQueryError = ApiError
+
+
+/** @summary Get a page */
+export function useGetPage<TData = Awaited<ReturnType<typeof getPage>>, TError = ApiError>(
+ pagePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPage>>,
+          TError,
+          Awaited<ReturnType<typeof getPage>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a page */
+export function useGetPage<TData = Awaited<ReturnType<typeof getPage>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPage>>,
+          TError,
+          Awaited<ReturnType<typeof getPage>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a page */
+export function useGetPage<TData = Awaited<ReturnType<typeof getPage>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a page */
+export function useGetPage<TData = Awaited<ReturnType<typeof getPage>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPageQueryOptions(pagePublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type savePageResponse200 = {
+  data: PageDtoOutput
+  status: 200
+}
+
+export type savePageResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type savePageResponseSuccess = (savePageResponse200) & {
+  headers: Headers;
+};
+export type savePageResponseError = (savePageResponseDefault) & {
+  headers: Headers;
+};
+
+export const getSavePageUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}`
+}
+
+/**
+ * @summary Save a page's text
+ */
+export const savePage = async (pagePublicId: string,
+    savePageDto: SavePageDto, options?: Parameters<typeof customFetch>[1]): Promise<savePageResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<savePageResponseSuccess>(getSavePageUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(savePageDto)
+  }
+);}
+
+
+
+
+
+export const getSavePageMutationKey = () => ['savePage'] as const;
+
+export const getSavePageMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof savePage>>, TError,SavePageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof savePage>>, TError,SavePageMutationVariables, TContext> => {
+
+const mutationKey = getSavePageMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof savePage>>, SavePageMutationVariables> = (props) => {
+          const {pagePublicId,data} = props ?? {};
+
+          return  savePage(pagePublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SavePageMutationResult = NonNullable<Awaited<ReturnType<typeof savePage>>>
+    export type SavePageMutationBody = SavePageDto
+    export type SavePageMutationError = ApiError
+    export type SavePageMutationVariables = {pagePublicId: string;data: SavePageDto}
+
+    /** @summary Save a page's text */
+export const useSavePage = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof savePage>>, TError,SavePageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof savePage>>,
+        TError,
+        SavePageMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSavePageMutationOptions(options), queryClient);
+    }
+
+export type getPageVersionsResponse200 = {
+  data: PageVersionsDtoOutput
+  status: 200
+}
+
+export type getPageVersionsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getPageVersionsResponseSuccess = (getPageVersionsResponse200) & {
+  headers: Headers;
+};
+export type getPageVersionsResponseError = (getPageVersionsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetPageVersionsUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/versions`
+}
+
+/**
+ * @summary List a page's saved versions
+ */
+export const getPageVersions = async (pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPageVersionsResponseSuccess> => {
+
+  return customFetch<getPageVersionsResponseSuccess>(getGetPageVersionsUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPageVersionsQueryKey = (pagePublicId: string,) => {
+    return [
+    `/pages/${pagePublicId}/versions`
+    ] as const;
+    }
+
+
+export const getGetPageVersionsQueryOptions = <TData = Awaited<ReturnType<typeof getPageVersions>>, TError = ApiError>(pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPageVersionsQueryKey(pagePublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPageVersions>>> = ({ signal }) => getPageVersions(pagePublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPageVersionsQueryResult = NonNullable<Awaited<ReturnType<typeof getPageVersions>>>
+export type GetPageVersionsQueryError = ApiError
+
+
+/** @summary List a page's saved versions */
+export function useGetPageVersions<TData = Awaited<ReturnType<typeof getPageVersions>>, TError = ApiError>(
+ pagePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageVersions>>,
+          TError,
+          Awaited<ReturnType<typeof getPageVersions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List a page's saved versions */
+export function useGetPageVersions<TData = Awaited<ReturnType<typeof getPageVersions>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageVersions>>,
+          TError,
+          Awaited<ReturnType<typeof getPageVersions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List a page's saved versions */
+export function useGetPageVersions<TData = Awaited<ReturnType<typeof getPageVersions>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List a page's saved versions */
+export function useGetPageVersions<TData = Awaited<ReturnType<typeof getPageVersions>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPageVersionsQueryOptions(pagePublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getPageVersionResponse200 = {
+  data: PageVersionDtoOutput
+  status: 200
+}
+
+export type getPageVersionResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getPageVersionResponseSuccess = (getPageVersionResponse200) & {
+  headers: Headers;
+};
+export type getPageVersionResponseError = (getPageVersionResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetPageVersionUrl = (pagePublicId: string,
+    versionPublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/versions/${versionPublicId}`
+}
+
+/**
+ * @summary Get a saved version of a page
+ */
+export const getPageVersion = async (pagePublicId: string,
+    versionPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPageVersionResponseSuccess> => {
+
+  return customFetch<getPageVersionResponseSuccess>(getGetPageVersionUrl(pagePublicId,versionPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPageVersionQueryKey = (pagePublicId: string,
+    versionPublicId: string,) => {
+    return [
+    `/pages/${pagePublicId}/versions/${versionPublicId}`
+    ] as const;
+    }
+
+
+export const getGetPageVersionQueryOptions = <TData = Awaited<ReturnType<typeof getPageVersion>>, TError = ApiError>(pagePublicId: string,
+    versionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPageVersionQueryKey(pagePublicId,versionPublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPageVersion>>> = ({ signal }) => getPageVersion(pagePublicId,versionPublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined && versionPublicId !== null && versionPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPageVersionQueryResult = NonNullable<Awaited<ReturnType<typeof getPageVersion>>>
+export type GetPageVersionQueryError = ApiError
+
+
+/** @summary Get a saved version of a page */
+export function useGetPageVersion<TData = Awaited<ReturnType<typeof getPageVersion>>, TError = ApiError>(
+ pagePublicId: string,
+    versionPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageVersion>>,
+          TError,
+          Awaited<ReturnType<typeof getPageVersion>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a saved version of a page */
+export function useGetPageVersion<TData = Awaited<ReturnType<typeof getPageVersion>>, TError = ApiError>(
+ pagePublicId: string,
+    versionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageVersion>>,
+          TError,
+          Awaited<ReturnType<typeof getPageVersion>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a saved version of a page */
+export function useGetPageVersion<TData = Awaited<ReturnType<typeof getPageVersion>>, TError = ApiError>(
+ pagePublicId: string,
+    versionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a saved version of a page */
+export function useGetPageVersion<TData = Awaited<ReturnType<typeof getPageVersion>>, TError = ApiError>(
+ pagePublicId: string,
+    versionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPageVersionQueryOptions(pagePublicId,versionPublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type restorePageVersionResponse201 = {
+  data: PageDtoOutput
+  status: 201
+}
+
+export type restorePageVersionResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type restorePageVersionResponseSuccess = (restorePageVersionResponse201) & {
+  headers: Headers;
+};
+export type restorePageVersionResponseError = (restorePageVersionResponseDefault) & {
+  headers: Headers;
+};
+
+export const getRestorePageVersionUrl = (pagePublicId: string,
+    versionPublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/versions/${versionPublicId}/restore`
+}
+
+/**
+ * @summary Go back to a saved version of a page
+ */
+export const restorePageVersion = async (pagePublicId: string,
+    versionPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<restorePageVersionResponseSuccess> => {
+
+  return customFetch<restorePageVersionResponseSuccess>(getRestorePageVersionUrl(pagePublicId,versionPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getRestorePageVersionMutationKey = () => ['restorePageVersion'] as const;
+
+export const getRestorePageVersionMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restorePageVersion>>, TError,RestorePageVersionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof restorePageVersion>>, TError,RestorePageVersionMutationVariables, TContext> => {
+
+const mutationKey = getRestorePageVersionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof restorePageVersion>>, RestorePageVersionMutationVariables> = (props) => {
+          const {pagePublicId,versionPublicId} = props ?? {};
+
+          return  restorePageVersion(pagePublicId,versionPublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RestorePageVersionMutationResult = NonNullable<Awaited<ReturnType<typeof restorePageVersion>>>
+
+    export type RestorePageVersionMutationError = ApiError
+    export type RestorePageVersionMutationVariables = {pagePublicId: string;versionPublicId: string}
+
+    /** @summary Go back to a saved version of a page */
+export const useRestorePageVersion = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restorePageVersion>>, TError,RestorePageVersionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof restorePageVersion>>,
+        TError,
+        RestorePageVersionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRestorePageVersionMutationOptions(options), queryClient);
+    }
+
+export type getPageCommentsResponse200 = {
+  data: PageCommentsDtoOutput
+  status: 200
+}
+
+export type getPageCommentsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getPageCommentsResponseSuccess = (getPageCommentsResponse200) & {
+  headers: Headers;
+};
+export type getPageCommentsResponseError = (getPageCommentsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetPageCommentsUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/comments`
+}
+
+/**
+ * @summary List the comments on a page
+ */
+export const getPageComments = async (pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPageCommentsResponseSuccess> => {
+
+  return customFetch<getPageCommentsResponseSuccess>(getGetPageCommentsUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPageCommentsQueryKey = (pagePublicId: string,) => {
+    return [
+    `/pages/${pagePublicId}/comments`
+    ] as const;
+    }
+
+
+export const getGetPageCommentsQueryOptions = <TData = Awaited<ReturnType<typeof getPageComments>>, TError = ApiError>(pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPageCommentsQueryKey(pagePublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPageComments>>> = ({ signal }) => getPageComments(pagePublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPageCommentsQueryResult = NonNullable<Awaited<ReturnType<typeof getPageComments>>>
+export type GetPageCommentsQueryError = ApiError
+
+
+/** @summary List the comments on a page */
+export function useGetPageComments<TData = Awaited<ReturnType<typeof getPageComments>>, TError = ApiError>(
+ pagePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageComments>>,
+          TError,
+          Awaited<ReturnType<typeof getPageComments>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the comments on a page */
+export function useGetPageComments<TData = Awaited<ReturnType<typeof getPageComments>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageComments>>,
+          TError,
+          Awaited<ReturnType<typeof getPageComments>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the comments on a page */
+export function useGetPageComments<TData = Awaited<ReturnType<typeof getPageComments>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the comments on a page */
+export function useGetPageComments<TData = Awaited<ReturnType<typeof getPageComments>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPageCommentsQueryOptions(pagePublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type addPageCommentResponse201 = {
+  data: PageCommentDetailDtoOutput
+  status: 201
+}
+
+export type addPageCommentResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type addPageCommentResponseSuccess = (addPageCommentResponse201) & {
+  headers: Headers;
+};
+export type addPageCommentResponseError = (addPageCommentResponseDefault) & {
+  headers: Headers;
+};
+
+export const getAddPageCommentUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/comments`
+}
+
+/**
+ * @summary Add a comment to a page
+ */
+export const addPageComment = async (pagePublicId: string,
+    pageCommentDto: PageCommentDto, options?: Parameters<typeof customFetch>[1]): Promise<addPageCommentResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<addPageCommentResponseSuccess>(getAddPageCommentUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(pageCommentDto)
+  }
+);}
+
+
+
+
+
+export const getAddPageCommentMutationKey = () => ['addPageComment'] as const;
+
+export const getAddPageCommentMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addPageComment>>, TError,AddPageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof addPageComment>>, TError,AddPageCommentMutationVariables, TContext> => {
+
+const mutationKey = getAddPageCommentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addPageComment>>, AddPageCommentMutationVariables> = (props) => {
+          const {pagePublicId,data} = props ?? {};
+
+          return  addPageComment(pagePublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AddPageCommentMutationResult = NonNullable<Awaited<ReturnType<typeof addPageComment>>>
+    export type AddPageCommentMutationBody = PageCommentDto
+    export type AddPageCommentMutationError = ApiError
+    export type AddPageCommentMutationVariables = {pagePublicId: string;data: PageCommentDto}
+
+    /** @summary Add a comment to a page */
+export const useAddPageComment = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addPageComment>>, TError,AddPageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof addPageComment>>,
+        TError,
+        AddPageCommentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAddPageCommentMutationOptions(options), queryClient);
+    }
+
+export type updatePageCommentResponse200 = {
+  data: PageCommentDetailDtoOutput
+  status: 200
+}
+
+export type updatePageCommentResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type updatePageCommentResponseSuccess = (updatePageCommentResponse200) & {
+  headers: Headers;
+};
+export type updatePageCommentResponseError = (updatePageCommentResponseDefault) & {
+  headers: Headers;
+};
+
+export const getUpdatePageCommentUrl = (pagePublicId: string,
+    commentPublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/comments/${commentPublicId}`
+}
+
+/**
+ * @summary Update a comment on a page
+ */
+export const updatePageComment = async (pagePublicId: string,
+    commentPublicId: string,
+    pageCommentDto: PageCommentDto, options?: Parameters<typeof customFetch>[1]): Promise<updatePageCommentResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<updatePageCommentResponseSuccess>(getUpdatePageCommentUrl(pagePublicId,commentPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(pageCommentDto)
+  }
+);}
+
+
+
+
+
+export const getUpdatePageCommentMutationKey = () => ['updatePageComment'] as const;
+
+export const getUpdatePageCommentMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updatePageComment>>, TError,UpdatePageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updatePageComment>>, TError,UpdatePageCommentMutationVariables, TContext> => {
+
+const mutationKey = getUpdatePageCommentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updatePageComment>>, UpdatePageCommentMutationVariables> = (props) => {
+          const {pagePublicId,commentPublicId,data} = props ?? {};
+
+          return  updatePageComment(pagePublicId,commentPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdatePageCommentMutationResult = NonNullable<Awaited<ReturnType<typeof updatePageComment>>>
+    export type UpdatePageCommentMutationBody = PageCommentDto
+    export type UpdatePageCommentMutationError = ApiError
+    export type UpdatePageCommentMutationVariables = {pagePublicId: string;commentPublicId: string;data: PageCommentDto}
+
+    /** @summary Update a comment on a page */
+export const useUpdatePageComment = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updatePageComment>>, TError,UpdatePageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updatePageComment>>,
+        TError,
+        UpdatePageCommentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdatePageCommentMutationOptions(options), queryClient);
+    }
+
+export type deletePageCommentResponse204 = {
+  data: void
+  status: 204
+}
+
+export type deletePageCommentResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 204>
+}
+
+export type deletePageCommentResponseSuccess = (deletePageCommentResponse204) & {
+  headers: Headers;
+};
+export type deletePageCommentResponseError = (deletePageCommentResponseDefault) & {
+  headers: Headers;
+};
+
+export const getDeletePageCommentUrl = (pagePublicId: string,
+    commentPublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/comments/${commentPublicId}`
+}
+
+/**
+ * @summary Delete a comment on a page
+ */
+export const deletePageComment = async (pagePublicId: string,
+    commentPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<deletePageCommentResponseSuccess> => {
+
+  return customFetch<deletePageCommentResponseSuccess>(getDeletePageCommentUrl(pagePublicId,commentPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeletePageCommentMutationKey = () => ['deletePageComment'] as const;
+
+export const getDeletePageCommentMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deletePageComment>>, TError,DeletePageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deletePageComment>>, TError,DeletePageCommentMutationVariables, TContext> => {
+
+const mutationKey = getDeletePageCommentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deletePageComment>>, DeletePageCommentMutationVariables> = (props) => {
+          const {pagePublicId,commentPublicId} = props ?? {};
+
+          return  deletePageComment(pagePublicId,commentPublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeletePageCommentMutationResult = NonNullable<Awaited<ReturnType<typeof deletePageComment>>>
+
+    export type DeletePageCommentMutationError = ApiError
+    export type DeletePageCommentMutationVariables = {pagePublicId: string;commentPublicId: string}
+
+    /** @summary Delete a comment on a page */
+export const useDeletePageComment = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deletePageComment>>, TError,DeletePageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deletePageComment>>,
+        TError,
+        DeletePageCommentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeletePageCommentMutationOptions(options), queryClient);
     }
 
 export type createCardResponse201 = {

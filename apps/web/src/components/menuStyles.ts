@@ -7,5 +7,8 @@ export const menuIconClass =
 // For icons passed in by callers, whatever size they were drawn at.
 export const menuIconSlotClass =
   "flex shrink-0 text-light-900 dark:text-dark-900 [&>svg]:h-3 [&>svg]:w-3";
+// For what takes something away, last in its menu.
+export const menuDangerClass =
+  "text-red-600 dark:text-red-400 [&>:is(span,svg)]:text-red-600 dark:[&>:is(span,svg)]:text-red-400";
 export const menuSeparatorClass =
   "my-1 border-t border-light-200 dark:border-dark-400";

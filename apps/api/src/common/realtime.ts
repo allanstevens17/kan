@@ -28,6 +28,8 @@ export const MAX_STREAMS_PER_USER = 20;
 interface BoardChange {
   boardId: number;
   cardPublicId?: string;
+  // Fork addition: only the text of this page changed.
+  pagePublicId?: string;
   tabId?: string;
 }
 
@@ -49,8 +51,17 @@ export class TabIdMiddleware implements NestMiddleware {
 
 // Call once the change is saved. Only IDs are sent: viewers refetch, which
 // checks their permissions.
-export function publishBoardChange(boardId: number, cardPublicId?: string) {
-  changes.next({ boardId, cardPublicId, tabId: tabIds.getStore() });
+export function publishBoardChange(
+  boardId: number,
+  cardPublicId?: string,
+  pagePublicId?: string,
+) {
+  changes.next({
+    boardId,
+    cardPublicId,
+    pagePublicId,
+    tabId: tabIds.getStore(),
+  });
 }
 
 // Closes the matching streams, or all of them.
@@ -75,7 +86,9 @@ export function openBoardStream(
     return merge(
       changes.pipe(
         filter((change) => change.boardId === boardId),
-        map(({ cardPublicId, tabId }) => ({ data: { cardPublicId, tabId } })),
+        map(({ cardPublicId, pagePublicId, tabId }) => ({
+          data: { cardPublicId, pagePublicId, tabId },
+        })),
       ),
       timer(0, PING_MS).pipe(map(() => ({ comment: "ping" }))),
     ).pipe(

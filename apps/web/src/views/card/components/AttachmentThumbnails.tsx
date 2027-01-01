@@ -498,7 +498,14 @@ function AttachmentRow({
               ]
             : []),
           ...(onDelete
-            ? [{ label: t`Delete`, action: onDelete, icon: <HiOutlineTrash /> }]
+            ? [
+                {
+                  label: t`Delete`,
+                  action: onDelete,
+                  icon: <HiOutlineTrash />,
+                  isDanger: true,
+                },
+              ]
             : []),
         ]}
         buttonClassName="hover:bg-light-300 dark:hover:bg-dark-400"

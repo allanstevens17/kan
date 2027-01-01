@@ -2,8 +2,7 @@ import { t } from "@lingui/core/macro";
 
 import { useDeleteCardComment } from "@kan/api-client/hooks";
 
-import Button from "~/components/Button";
-import { useModal } from "~/providers/modal";
+import DeleteComment from "~/components/Comments/DeleteComment";
 import { usePopup } from "~/providers/popup";
 import { useCardCache } from "~/utils/cardCache";
 import { invalidateCard } from "~/utils/cardInvalidation";
@@ -17,13 +16,11 @@ export function DeleteCommentConfirmation({
   cardPublicId,
   commentPublicId,
 }: DeleteCommentConfirmationProps) {
-  const { closeModal } = useModal();
   const cardCache = useCardCache();
   const { showPopup } = usePopup();
 
   const deleteCommentMutation = useDeleteCardComment({
     mutation: {
-      onMutate: () => closeModal(),
       onError: () => {
         showPopup({
           header: t`Unable to delete comment`,
@@ -37,38 +34,11 @@ export function DeleteCommentConfirmation({
     },
   });
 
-  const handleDeleteComment = () => {
-    deleteCommentMutation.mutate({
-      cardPublicId,
-      commentPublicId,
-    });
-  };
-
   return (
-    <div className="p-5">
-      <div className="flex w-full flex-col justify-between">
-        <h2 className="pb-2 text-sm font-semibold text-neutral-900 dark:text-dark-1000">
-          {t`Are you sure you want to delete this comment?`}
-        </h2>
-        <p className="text-sm text-light-900 dark:text-dark-900">
-          {t`This action can't be undone.`}
-        </p>
-      </div>
-      <div className="mt-5 flex justify-end">
-        <button
-          className="mr-4 inline-flex justify-center rounded-md border border-light-600 bg-light-50 px-3 py-2 text-sm font-semibold text-neutral-900 shadow-xs focus-visible:outline-hidden dark:border-dark-600 dark:bg-dark-300 dark:text-dark-1000"
-          onClick={() => closeModal()}
-        >
-          {t`Cancel`}
-        </button>
-        <Button
-          size="sm"
-          onClick={handleDeleteComment}
-          isLoading={deleteCommentMutation.isPending}
-        >
-          {t`Delete`}
-        </Button>
-      </div>
-    </div>
+    <DeleteComment
+      onDelete={() =>
+        deleteCommentMutation.mutate({ cardPublicId, commentPublicId })
+      }
+    />
   );
 }
