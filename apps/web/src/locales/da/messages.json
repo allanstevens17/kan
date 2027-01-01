@@ -530,7 +530,7 @@
     "origin": [
       [
         "src/pages/404.tsx",
-        12
+        11
       ]
     ],
     "translation": "404 - Siden blev ikke fundet | kan"
@@ -6118,10 +6118,6 @@
     "comments": [],
     "origin": [
       [
-        "src/components/UserMenu.tsx",
-        169
-      ],
-      [
         "src/views/boards/components/TemplateBoards.tsx",
         24
       ],
@@ -8233,7 +8229,7 @@
       ],
       [
         "src/pages/404.tsx",
-        30
+        20
       ]
     ],
     "translation": "Gå til tavler"
@@ -8248,7 +8244,8 @@
         27
       ]
     ],
-    "translation": "Gå til startsiden"
+    "translation": "Gå til startsiden",
+    "obsolete": true
   },
   "KAsRdK": {
     "message": "Go to members",
@@ -10082,7 +10079,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        175
+        164
       ]
     ],
     "translation": "Log ud"
@@ -12217,7 +12214,7 @@
     "origin": [
       [
         "src/pages/404.tsx",
-        18
+        12
       ]
     ],
     "translation": "Siden blev ikke fundet"
@@ -16495,7 +16492,7 @@
     "origin": [
       [
         "src/pages/404.tsx",
-        21
+        15
       ]
     ],
     "translation": "Siden, du leder efter, findes ikke eller er blevet flyttet."

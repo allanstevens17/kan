@@ -31,6 +31,9 @@ function resolveLoginUrl(request: NextRequest) {
   return new URL("/login", request.url);
 }
 
+/** About the hosted service kan.bn, and not true of any other server. */
+const HOSTED_PAGES = ["/pricing", "/terms", "/privacy", "/oss-friends"];
+
 export function proxy(request: NextRequest) {
   if (
     request.nextUrl.pathname === "/forgot-password" &&
@@ -39,9 +42,12 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(resolveLoginUrl(request));
   }
 
-  if (request.nextUrl.pathname === "/") {
-    if (env("NEXT_PUBLIC_KAN_ENV") !== "cloud") {
+  if (env("NEXT_PUBLIC_KAN_ENV") !== "cloud") {
+    if (request.nextUrl.pathname === "/") {
       return NextResponse.redirect(resolveLoginUrl(request));
+    }
+    if (HOSTED_PAGES.includes(request.nextUrl.pathname)) {
+      return NextResponse.rewrite(new URL("/404", request.url));
     }
   }
 
@@ -49,5 +55,12 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/forgot-password"],
+  matcher: [
+    "/",
+    "/forgot-password",
+    "/pricing",
+    "/terms",
+    "/privacy",
+    "/oss-friends",
+  ],
 };

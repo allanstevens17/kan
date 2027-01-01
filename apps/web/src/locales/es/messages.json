@@ -530,7 +530,7 @@
     "origin": [
       [
         "src/pages/404.tsx",
-        12
+        11
       ]
     ],
     "translation": "404 - Página no encontrada | kan"
@@ -6157,10 +6157,6 @@
     "comments": [],
     "origin": [
       [
-        "src/components/UserMenu.tsx",
-        169
-      ],
-      [
         "src/views/boards/components/TemplateBoards.tsx",
         24
       ],
@@ -8285,7 +8281,7 @@
       ],
       [
         "src/pages/404.tsx",
-        30
+        20
       ]
     ],
     "translation": "Ir a tableros"
@@ -8300,7 +8296,8 @@
         27
       ]
     ],
-    "translation": "Ir a la página principal"
+    "translation": "Ir a la página principal",
+    "obsolete": true
   },
   "KAsRdK": {
     "message": "Go to members",
@@ -10160,7 +10157,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        175
+        164
       ]
     ],
     "translation": "Cerrar sesión"
@@ -12295,7 +12292,7 @@
     "origin": [
       [
         "src/pages/404.tsx",
-        18
+        12
       ]
     ],
     "translation": "Página no encontrada"
@@ -16573,7 +16570,7 @@
     "origin": [
       [
         "src/pages/404.tsx",
-        21
+        15
       ]
     ],
     "translation": "La página que buscas no existe o ha sido movida."

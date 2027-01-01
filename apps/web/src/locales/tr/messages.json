@@ -601,7 +601,7 @@
     "origin": [
       [
         "src/pages/404.tsx",
-        12
+        11
       ]
     ],
     "translation": "404 - Sayfa Bulunamadı | kan"
@@ -6176,10 +6176,6 @@
     "comments": [],
     "origin": [
       [
-        "src/components/UserMenu.tsx",
-        169
-      ],
-      [
         "src/views/boards/components/TemplateBoards.tsx",
         24
       ],
@@ -8248,7 +8244,7 @@
       ],
       [
         "src/pages/404.tsx",
-        30
+        20
       ]
     ],
     "translation": "Panolara git"
@@ -8263,7 +8259,8 @@
         27
       ]
     ],
-    "translation": "Ana sayfaya git"
+    "translation": "Ana sayfaya git",
+    "obsolete": true
   },
   "KAsRdK": {
     "message": "Go to members",
@@ -10244,7 +10241,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        175
+        164
       ]
     ],
     "translation": "Çıkış Yap"
@@ -12409,7 +12406,7 @@
     "origin": [
       [
         "src/pages/404.tsx",
-        18
+        12
       ]
     ],
     "translation": "Sayfa bulunamadı"
@@ -16735,7 +16732,7 @@
     "origin": [
       [
         "src/pages/404.tsx",
-        21
+        15
       ]
     ],
     "translation": "Aradığınız sayfa mevcut değil veya taşınmış."

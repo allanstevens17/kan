@@ -33,6 +33,19 @@ describe("proxy", () => {
     );
   });
 
+  it("only has the pages about kan.bn on kan.bn", () => {
+    const open = (kanEnv: string | undefined) => {
+      mockedEnv.mockImplementation((key) =>
+        key === "NEXT_PUBLIC_KAN_ENV" ? kanEnv : undefined,
+      );
+      return proxy(new NextRequest("http://localhost:3000/terms")).headers.get(
+        "x-middleware-rewrite",
+      );
+    };
+    expect(open(undefined)).toBe("http://localhost:3000/404");
+    expect(open("cloud")).toBeNull();
+  });
+
   describe("with a second address", () => {
     beforeEach(() => {
       serverEnv.BETTER_AUTH_TRUSTED_ORIGINS =

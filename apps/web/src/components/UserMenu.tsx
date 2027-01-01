@@ -158,17 +158,6 @@ export default function UserMenu({
               {t`Shortcuts`}
             </button>
           </Menu.Item>
-          <Menu.Item>
-            <Link
-              href="https://docs.kan.bn"
-              target="_blank"
-              rel="noreferrer"
-              onClick={handleLinkClick}
-              className={menuItemClass}
-            >
-              {t`Documentation`}
-            </Link>
-          </Menu.Item>
           <div className={menuSeparatorClass} />
           <Menu.Item>
             <button onClick={handleLogout} className={menuItemClass}>
