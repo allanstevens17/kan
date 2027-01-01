@@ -16,6 +16,7 @@ const SENSITIVE_KEYS = new Set([
   "setcookie",
   "signature",
   "invitecode",
+  "ticket",
 ]);
 
 const isSensitiveKey = (key: string) => {

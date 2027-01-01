@@ -27,6 +27,7 @@ import Button from "~/components/Button";
 import DoneCheck from "~/components/DoneCheck";
 import Editor from "~/components/Editor";
 import FileDropOverlay from "~/components/FileDropOverlay";
+import GitHubFilePicker from "~/components/GitHubFilePicker";
 import Modal from "~/components/modal";
 import {
   setActivitySortOrder,
@@ -48,6 +49,10 @@ import Checklists from "./components/Checklists";
 import { DeleteChecklistConfirmation } from "./components/DeleteChecklistConfirmation";
 import { DeleteCommentConfirmation } from "./components/DeleteCommentConfirmation";
 import Dropdown, { useCopyCardLink } from "./components/Dropdown";
+import GitHubFiles, {
+  useAddFileToCard,
+  useCardGitHubFiles,
+} from "./components/GitHubFiles";
 import {
   getCardMemberOptions,
   getMentionableMembers,
@@ -262,7 +267,7 @@ export default function CardDetail({
   onClose: () => void;
 }) {
   const { data: session } = authClient.useSession();
-  const { canEditCard, canDeleteCard } = usePermissions();
+  const { canEditCard, canDeleteCard, canManageWorkspace } = usePermissions();
   const { dateLocale } = useLocalisation();
   const activitySortOrder = useActivitySortOrder();
   const { unarchive } = useCardArchive();
@@ -288,6 +293,12 @@ export default function CardDetail({
   const isCreator = !!card?.createdBy && session?.user.id === card.createdBy;
   const canEdit = canEditCard || isCreator;
   const canAttach = !!card && canEdit && !isTemplate;
+  const gitHubFiles = useCardGitHubFiles(
+    cardPublicId,
+    !!session && !isTemplate,
+  );
+  const addGitHubFile = useAddFileToCard(cardPublicId);
+  const canAddGitHubFile = canAttach && canManageWorkspace;
 
   const boardMembers = useBoardAssignableMembers(board);
   const { data: boardAgents } = useGetBoardAgents(board?.publicId ?? "", {
@@ -548,6 +559,11 @@ export default function CardDetail({
               onAddCover={
                 canAttach ? () => coverInputRef.current?.click() : undefined
               }
+              onAddGitHubFile={
+                canAddGitHubFile
+                  ? () => openModal("ADD_GITHUB_CARD_FILE")
+                  : undefined
+              }
               onRemoveCover={
                 canAttach
                   ? () =>
@@ -686,6 +702,24 @@ export default function CardDetail({
                   </Section>
                 )}
 
+                {gitHubFiles.length > 0 && (
+                  <Section
+                    title={t`GitHub files`}
+                    addLabel={t`Show a file from GitHub`}
+                    onAdd={
+                      canAddGitHubFile
+                        ? () => openModal("ADD_GITHUB_CARD_FILE")
+                        : undefined
+                    }
+                  >
+                    <GitHubFiles
+                      files={gitHubFiles}
+                      cardPublicId={cardPublicId}
+                      canEdit={canEdit}
+                    />
+                  </Section>
+                )}
+
                 {!isTemplate && (canEdit || card.attachments.length > 0) && (
                   <Section
                     title={t`Attachments`}
@@ -770,6 +804,17 @@ export default function CardDetail({
           cardPublicId={cardPublicId}
           commentPublicId={entityId}
         />
+      </Modal>
+      <Modal
+        modalSize="md"
+        isVisible={isOpen && modalContentType === "ADD_GITHUB_CARD_FILE"}
+      >
+        {board && (
+          <GitHubFilePicker
+            workspacePublicId={board.workspace.publicId}
+            onPick={addGitHubFile}
+          />
+        )}
       </Modal>
       <Modal
         modalSize="sm"

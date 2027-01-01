@@ -3,14 +3,16 @@ import { t } from "@lingui/core/macro";
 import Button from "~/components/Button";
 import { useModal } from "~/providers/modal";
 
-/** Asks before something is deleted that can't be brought back. */
+/** Asks before something is taken away. */
 export default function ConfirmDelete({
   question,
   detail = t`This action can't be undone.`,
+  confirmLabel = t`Delete`,
   onDelete,
 }: {
   question: string;
   detail?: string;
+  confirmLabel?: string;
   onDelete: () => void;
 }) {
   const { closeModal } = useModal();
@@ -37,7 +39,7 @@ export default function ConfirmDelete({
             onDelete();
           }}
         >
-          {t`Delete`}
+          {confirmLabel}
         </Button>
       </div>
     </div>

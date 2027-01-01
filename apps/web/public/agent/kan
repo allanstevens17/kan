@@ -15,7 +15,7 @@ set -u
 # So a refused request fails the command, even when jq reads its answer.
 set -o pipefail
 
-KAN_VERSION=6
+KAN_VERSION=7
 KAN_HOME="${KAN_HOME:-$HOME/.config/kan}"
 MAX_UPLOAD=52428800 # Kan's 50 MB cap per attachment
 UPDATE_EVERY=60     # minutes between looks for a newer version
@@ -325,11 +325,15 @@ Look around
   kan board BOARD_ID                  lists and cards on a board or template;
                                       cards in a list marked "information,
                                       not tasks" are there to read, not to do
-                                      and the board's pages
+                                      and the board's pages and files
   kan card CARD_ID                    one card as JSON, attachments included
   kan page PAGE_ID                    a page's text, as markdown. Its name and
                                       version go to stderr; saving needs the
                                       version
+  kan files CARD_ID                   files on GitHub that a card shows
+  kan file FILE_ID                    the text of a file on GitHub, from a
+                                      board or a card. To read only: it is
+                                      changed on GitHub.
   kan mine                            the cards assigned to you, newest first,
                                       with who assigned each, and the steps
                                       on them that are yours. Done ones are
@@ -408,6 +412,7 @@ cmd_board() {
   get_board "$1" | jq -r '
     "BOARD\t\(.publicId)\t\(.name)",
     ((.tabs // [])[] | select(.type == "page") | "PAGE\t\(.publicId)\t\(.name)"),
+    ((.tabs // [])[] | select(.type == "file") | "FILE\t\(.publicId)\t\(.name)"),
     (.lists[]
       | "LIST\t\(.publicId)\t\(.name)\t\((.cards // []) | length) cards\(if .showDone == false then "\tinformation, not tasks" else "" end)",
         ((.cards // [])[]
@@ -430,6 +435,26 @@ cmd_page() {
 # One line about the page on stdin.
 page_line() {
   jq -r '"PAGE\t\(.publicId)\t\(.name)\tversion \(.version.publicId // "none")"'
+}
+
+cmd_files() {
+  [ $# -eq 1 ] || die "usage: kan files CARD_ID"
+  req GET "/cards/$1/github-files" | jq -r '.results[]
+    | "FILE\t\(.publicId)\t\(.repository)/\(.path)"'
+}
+
+cmd_file() {
+  [ $# -eq 1 ] || die "usage: kan file FILE_ID"
+  _file=$(req GET "/github-files/$1") || return 1
+  printf '%s' "$_file" | jq -r '"FILE\t\(.publicId)\t\(.title)\t\(.url)"' >&2
+  case "$(printf '%s' "$_file" | jq -r .status)" in
+    ok) printf '%s' "$_file" | jq -r .content ;;
+    restricted) die "this file is marked as restricted, so Kan does not show it" ;;
+    missing) die "there is no such file on GitHub any more" ;;
+    not_connected) die "the workspace is not connected to this repository" ;;
+    too_large) die "this file is too big for Kan to show" ;;
+    *) die "GitHub did not answer, try again in a minute" ;;
+  esac
 }
 
 # text_from TEXT|@file|-: the text itself
@@ -794,6 +819,8 @@ main() {
     board) cmd_board "$@" ;;
     card) cmd_card "$@" ;;
     page) cmd_page "$@" ;;
+    files) cmd_files "$@" ;;
+    file) cmd_file "$@" ;;
     add-page) cmd_add_page "$@" ;;
     save-page) cmd_save_page "$@" ;;
     mine) cmd_mine "$@" ;;

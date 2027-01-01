@@ -1,7 +1,7 @@
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 
-import { agentTools, boardTabTypes } from "@kan/db/schema";
+import { agentTools, boardTabKinds } from "@kan/db/schema";
 
 import { CommentSchema } from "../../card/dto/card.dto.js";
 
@@ -16,7 +16,11 @@ const tabIdSchema = z
 
 export const boardTabSchema = z.object({
   publicId: tabIdSchema,
-  type: z.enum(boardTabTypes),
+  type: z
+    .enum(boardTabKinds)
+    .describe(
+      "'file' is a page that shows a file on GitHub. Read it with getGitHubFile.",
+    ),
   name: z
     .string()
     .nullable()
@@ -43,7 +47,9 @@ export class RemovedBoardTabsDto extends createZodDto(
     results: z
       .array(
         boardTabSchema.pick({ publicId: true, type: true, name: true }).extend({
-          excerpt: z.string().describe("How the page's text starts."),
+          excerpt: z
+            .string()
+            .describe("How the page's text starts, or where its file is."),
           removedAt: z.iso.datetime(),
           removedBy: z.string().nullable(),
         }),

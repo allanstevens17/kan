@@ -24,6 +24,7 @@ import { BoardModule } from "./modules/board/board.module.js";
 import { CardModule } from "./modules/card/card.module.js";
 import { ChecklistModule } from "./modules/checklist/checklist.module.js";
 import { FeedbackModule } from "./modules/feedback/feedback.module.js";
+import { GitHubModule } from "./modules/github/github.module.js";
 import { ImportModule } from "./modules/import/import.module.js";
 import { IntegrationModule } from "./modules/integration/integration.module.js";
 import { LabelModule } from "./modules/label/label.module.js";
@@ -51,6 +52,7 @@ import { WorkspaceModule } from "./modules/workspace/workspace.module.js";
     CardModule,
     ChecklistModule,
     FeedbackModule,
+    GitHubModule,
     ImportModule,
     IntegrationModule,
     BoardLabelModule,

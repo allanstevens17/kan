@@ -94,6 +94,16 @@ Avatars and card attachments are stored in any S3-compatible storage, such as AW
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `TRELLO_APP_API_KEY`, `TRELLO_APP_SECRET` | Turns on [Trello import](/integrations/trello). Get them from Trello's [Power-Up admin](https://trello.com/power-ups/admin). |
 
+## GitHub files
+
+Shows Markdown and text files from GitHub on boards and cards, read-only. It needs a [GitHub App](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app) with the **Contents** permission set to read-only. Use `https://your-kan-address/api/v1/github/callback` as the callback URL and the setup URL, and turn on **Redirect on update**. Make the app public if the repositories belong to more than one account. A workspace admin then connects repositories under **Settings**, **Integrations**.
+
+| Variable                                           | Description                                                                         |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET` | From the app's page. Not the ones for signing in to Kan.                            |
+| `GITHUB_APP_PRIVATE_KEY`                           | The text of the `.pem` file you generate there. Line breaks may be written as `\n`. |
+| `GITHUB_URL`, `GITHUB_API_URL`                     | Only for GitHub Enterprise Server                                                   |
+
 ## Rate limiting
 
 | Variable               | Description                                                                                                                                                                                           |

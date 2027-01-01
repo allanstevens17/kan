@@ -197,11 +197,11 @@ function OldVersion({
   );
 }
 
-const barButtonClass =
+export const barButtonClass =
   "relative flex h-8 min-w-8 shrink-0 items-center justify-center gap-1.5 rounded-[5px] px-2 text-xs font-medium text-light-950 outline-hidden hover:bg-light-200 focus-visible:ring-2 focus-visible:ring-light-700 dark:text-dark-950 dark:hover:bg-dark-300 dark:focus-visible:ring-dark-700";
 const barButtonOnClass = "bg-light-300 text-light-1000 dark:bg-dark-400";
 
-function BarButton({
+export function BarButton({
   label,
   icon,
   isOn,

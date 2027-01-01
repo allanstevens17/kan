@@ -72,6 +72,10 @@ export const FOR_AGENTS: ReadonlySet<string> = new Set([
   "addPageComment",
   "updatePageComment",
   "deletePageComment",
+  // Files on GitHub. Only people decide which ones are shown.
+  "getGitHubFile",
+  "getCardGitHubFiles",
+  "removeGitHubFileFromCard",
   // Cards
   "createCard",
   "getCard",
@@ -164,6 +168,14 @@ export const NOT_FOR_AGENTS: ReadonlySet<string> = new Set([
   "saveTrelloToken",
   "disconnectGitHub",
   "getGitHubStatus",
+  "getGitHubAccounts",
+  "connectGitHubAccount",
+  "startGitHubSignIn",
+  "finishGitHubSignIn",
+  "disconnectGitHubAccount",
+  "getGitHubFiles",
+  "addGitHubFileToBoard",
+  "addGitHubFileToCard",
   // Nothing brings such a page back. Agents can remove pages, not delete them.
   "deleteRemovedPage",
   // These answer for workspaces the agent may not know of.
@@ -216,6 +228,8 @@ export const TOOLS_FOR_AGENTS: ReadonlySet<string> = new Set([
   "update_list",
   "delete_list",
   "get_page",
+  "get_github_file",
+  "list_card_github_files",
   "create_page",
   "save_page",
   "update_board_tab",

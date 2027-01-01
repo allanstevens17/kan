@@ -20,8 +20,10 @@ import Input from "~/components/Input";
 import Modal from "~/components/modal";
 import { NewWorkspaceForm } from "~/components/NewWorkspaceForm";
 import { PageHead } from "~/components/PageHead";
+import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
+import GitHubAccounts from "./components/GitHubAccounts";
 import { SettingsRow } from "./components/SettingsRow";
 
 const githubTokenSchema = z.object({
@@ -33,6 +35,7 @@ type GitHubTokenFormValues = z.infer<typeof githubTokenSchema>;
 export default function IntegrationsSettings() {
   const { modalContentType, isOpen } = useModal();
   const { showPopup } = usePopup();
+  const { canManageWorkspace } = usePermissions();
 
   const {
     register,
@@ -158,6 +161,7 @@ export default function IntegrationsSettings() {
       <PageHead title={t`Settings | Integrations`} />
 
       <div className="mb-8 divide-y divide-light-300 dark:divide-dark-200">
+        {canManageWorkspace && <GitHubAccounts />}
         <div className="py-3">
           <SettingsRow
             title={t`Trello`}
@@ -202,7 +206,7 @@ export default function IntegrationsSettings() {
         <div className="py-3">
           <SettingsRow
             stacked={!githubStatus?.connected}
-            title={t`GitHub`}
+            title={t`GitHub projects`}
             description={
               githubStatus?.connected
                 ? t`Your GitHub account is connected.`

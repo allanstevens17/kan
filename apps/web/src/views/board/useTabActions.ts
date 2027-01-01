@@ -5,7 +5,9 @@ import { useQueryClient } from "@tanstack/react-query";
 
 import type { PageDtoOutput, UpdateBoardTabDto } from "@kan/api-client/hooks";
 import {
+  getGetGitHubFileQueryKey,
   getGetRemovedBoardTabsQueryKey,
+  useAddGitHubFileToBoard,
   useCreatePage,
   useRemoveBoardTab,
   useUpdateBoardTab,
@@ -58,6 +60,8 @@ export function useTabActions({
     onError,
   };
   const createPage = useCreatePage({ mutation: { onError } });
+  // Whoever chooses the file is told what is wrong with it.
+  const addFile = useAddGitHubFileToBoard();
   const updateTab = useUpdateBoardTab({ mutation });
   const removeTab = useRemoveBoardTab({ mutation });
 
@@ -78,18 +82,15 @@ export function useTabActions({
     updateTab.mutate({ boardPublicId, tab: tab.publicId, data });
   };
 
-  const showNew = (page: PageDtoOutput, after = tabs.length - 1) => {
+  const showNew = (
+    page: Pick<PageDtoOutput, "publicId" | "name" | "isPublic" | "isNarrow">,
+    after = tabs.length - 1,
+    type: "page" | "file" = "page",
+  ) => {
     const { publicId, name, isPublic, isNarrow } = page;
     const next = [
       ...tabs.slice(0, after + 1),
-      {
-        publicId,
-        type: "page" as const,
-        name,
-        isPublic,
-        isNarrow,
-        isDefault: false,
-      },
+      { publicId, type, name, isPublic, isNarrow, isDefault: false },
       ...tabs.slice(after + 1),
     ];
     boardCache.patchTabs(boardPublicId, next);
@@ -141,6 +142,26 @@ export function useTabActions({
           },
         },
       ),
+
+    addFile: async (url: string) => {
+      const response = await addFile.mutateAsync({
+        boardPublicId,
+        data: { url },
+      });
+      const { publicId, title } = response.data;
+      // Read already, to see whether it can be shown.
+      queryClient.setQueryData(getGetGitHubFileQueryKey(publicId), response);
+      showNew(
+        {
+          publicId,
+          name: title.slice(0, MAX_TAB_NAME_LENGTH),
+          isPublic: false,
+          isNarrow: false,
+        },
+        undefined,
+        "file",
+      );
+    },
 
     duplicate: async (tab: BoardTab) => {
       // So the copy has what was typed last.

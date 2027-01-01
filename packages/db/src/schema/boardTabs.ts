@@ -16,11 +16,17 @@ import {
 import { currentAgent } from "../agent-context";
 import { agentConnections } from "./agents";
 import { boards } from "./boards";
+import { githubFiles } from "./github";
 import { positionKey } from "./position";
 import { users } from "./users";
 
 export const boardTabTypes = ["board", "calendar", "page"] as const;
 export type BoardTabType = (typeof boardTabTypes)[number];
+
+/** What people see it as. A page that shows a file on GitHub is stored as a
+ * page with a row in github_file. */
+export const boardTabKinds = [...boardTabTypes, "file"] as const;
+export type BoardTabKind = (typeof boardTabKinds)[number];
 
 /**
  * A board without any rows has its Board and Calendar tabs, in that order. Both
@@ -124,6 +130,7 @@ export const boardTabsRelations = relations(boardTabs, ({ one, many }) => ({
   }),
   versions: many(pageVersions),
   comments: many(pageComments),
+  file: one(githubFiles),
 }));
 
 export const pageCommentsRelations = relations(pageComments, ({ one }) => ({

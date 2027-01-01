@@ -44,8 +44,11 @@ export function useBoardEvents(boardPublicId: string | undefined) {
             predicate: ({ queryKey: [url] }) =>
               typeof url === "string" &&
               (everything
-                ? url.startsWith("/pages/")
-                : pagePublicIds.some((id) => url.startsWith(`/pages/${id}`))),
+                ? url.startsWith("/pages/") || url.endsWith("/github-files")
+                : pagePublicIds.some((id) => url.startsWith(`/pages/${id}`)) ||
+                  cardPublicIds.some(
+                    (id) => url === `/cards/${id}/github-files`,
+                  )),
           });
           for (const cardPublicId of cardPublicIds)
             void invalidateCard(cardCache, cardPublicId);

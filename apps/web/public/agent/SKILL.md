@@ -1,6 +1,6 @@
 ---
 name: kan
-description: Read and write Kanban boards in Kan with the `kan` command - list boards and cards, add or move cards, read and write pages, comment, mark cards done, archive, attach and download files, and see which cards are assigned to you. Use for "/kan", "what's assigned to you", "check your cards", "add a card", "put this on the board", "what's on the board", "kanban", "attach this to the card", "what does the page say", or when a board, card or page is named.
+description: Read and write Kanban boards in Kan with the `kan` command - list boards and cards, add or move cards, read and write pages, read files from GitHub, comment, mark cards done, archive, attach and download files, and see which cards are assigned to you. Use for "/kan", "what's assigned to you", "check your cards", "add a card", "put this on the board", "what's on the board", "kanban", "attach this to the card", "what does the page say", or when a board, card or page is named.
 ---
 
 <!-- kan-agent-skill: installed and kept current by the kan command -->

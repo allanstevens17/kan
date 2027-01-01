@@ -1,4 +1,5 @@
 import { t } from "@lingui/core/macro";
+import { FaGithub } from "react-icons/fa";
 import {
   HiEllipsisHorizontal,
   HiHashtag,
@@ -49,6 +50,7 @@ export default function CardDropdown({
   hasCover,
   onAddCover,
   onRemoveCover,
+  onAddGitHubFile,
 }: {
   cardPublicId: string;
   isTemplate?: boolean;
@@ -59,6 +61,7 @@ export default function CardDropdown({
   hasCover?: boolean;
   onAddCover?: () => void;
   onRemoveCover?: () => void;
+  onAddGitHubFile?: () => void;
 }) {
   const { openModal } = useModal();
   const { showPopup } = usePopup();
@@ -127,6 +130,15 @@ export default function CardDropdown({
             icon: (
               <HiOutlineCheckCircle className="h-[16px] w-[16px] text-dark-900" />
             ),
+          },
+        ]
+      : []),
+    ...(onAddGitHubFile
+      ? [
+          {
+            label: t`Show a file from GitHub`,
+            action: onAddGitHubFile,
+            icon: <FaGithub className="h-[16px] w-[16px] text-dark-900" />,
           },
         ]
       : []),

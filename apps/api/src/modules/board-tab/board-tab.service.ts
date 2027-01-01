@@ -149,9 +149,9 @@ export class BoardTabService {
     const board = await this.editableBoard(input.boardPublicId, input.userId);
     const removed = await boardTabRepo.getRemoved(db, board.id);
     return {
-      results: removed.map(({ content, ...tab }) => ({
+      results: removed.map(({ content, file, ...tab }) => ({
         ...tab,
-        excerpt: toExcerpt(content),
+        excerpt: file ?? toExcerpt(content),
         removedAt: tab.removedAt.toISOString(),
       })),
     };
@@ -209,6 +209,10 @@ export class BoardTabService {
     if (input.isPublic) {
       if (boardTabRepo.isView(input.tab))
         throw new BadRequestException("Only a page can be shown to visitors");
+      if (await boardTabRepo.isFile(db, board.id, input.tab))
+        throw new BadRequestException(
+          "A file from GitHub can't be shown to visitors",
+        );
       // Like publishing a board, this lets outsiders in.
       await assertNotRevoked(
         db,

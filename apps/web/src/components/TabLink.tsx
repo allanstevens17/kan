@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { t } from "@lingui/core/macro";
+import { FaGithub } from "react-icons/fa";
 import {
   HiOutlineCalendarDays,
   HiOutlineDocumentText,
@@ -11,7 +12,12 @@ const icons = {
   board: HiOutlineViewColumns,
   calendar: HiOutlineCalendarDays,
   page: HiOutlineDocumentText,
+  file: FaGithub,
 };
+
+/** What people add, as many as they like. Board and Calendar are always there. */
+export const isAdded = (tab: { type: keyof typeof icons }) =>
+  tab.type === "page" || tab.type === "file";
 
 /** Board and Calendar have no name of their own until they are renamed. */
 export const tabName = (tab: {
@@ -59,7 +65,7 @@ export default function TabLink({
       className="flex h-full items-center gap-1.5 rounded-md px-2.5 outline-hidden focus-visible:ring-2 focus-visible:ring-light-700 dark:focus-visible:ring-dark-700"
     >
       {/* A board can have many pages, and icons would use up the row. */}
-      {type !== "page" && <TabIcon type={type} />}
+      {!isAdded({ type }) && <TabIcon type={type} />}
       <span className="max-w-[16rem] truncate">{name}</span>
     </Link>
   );

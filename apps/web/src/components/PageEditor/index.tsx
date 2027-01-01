@@ -47,6 +47,7 @@ export default function PageEditor({
   onBlur,
   onReady,
   label,
+  isCompact = false,
 }: {
   content: string;
   onChange?: (markdown: string) => void;
@@ -54,6 +55,8 @@ export default function PageEditor({
   /** With the editor, for what goes around the text, and null once it's gone. */
   onReady?: (editor: TiptapEditor | null) => void;
   label: string;
+  /** As high as its text, for what can only be read. */
+  isCompact?: boolean;
 }) {
   const canEdit = !!onChange;
   const callbacks = useRef({ onChange, onBlur, onReady });
@@ -86,7 +89,7 @@ export default function PageEditor({
       injectCSS: false,
       editorProps: {
         attributes: {
-          class: "min-h-[40vh] outline-hidden focus:outline-hidden",
+          class: `${isCompact ? "" : "min-h-[40vh]"} outline-hidden focus:outline-hidden`,
           "aria-label": label,
         },
       },

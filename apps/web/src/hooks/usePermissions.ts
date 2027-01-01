@@ -30,6 +30,7 @@ interface UsePermissionsResult {
   canRemoveMember: boolean;
   canViewWorkspace: boolean;
   canEditWorkspace: boolean;
+  canManageWorkspace: boolean;
 }
 
 export function usePermissions(): UsePermissionsResult {
@@ -69,6 +70,7 @@ export function usePermissions(): UsePermissionsResult {
       canRemoveMember: false,
       canViewWorkspace: false,
       canEditWorkspace: false,
+      canManageWorkspace: false,
     };
     return emptyPermissions;
   }
@@ -105,5 +107,6 @@ export function usePermissions(): UsePermissionsResult {
     canRemoveMember: hasPermission("member:remove"),
     canViewWorkspace: hasPermission("workspace:view"),
     canEditWorkspace: hasPermission("workspace:edit"),
+    canManageWorkspace: hasPermission("workspace:manage"),
   };
 }

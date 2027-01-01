@@ -3,11 +3,18 @@ import { and, asc, count, desc, eq, isNotNull, isNull } from "drizzle-orm";
 import { generateKeyBetween } from "fractional-indexing";
 
 import type { dbClient } from "@kan/db/client";
-import type { BoardTabType } from "@kan/db/schema";
+import type { BoardTabKind, BoardTabType } from "@kan/db/schema";
 import { currentAgent } from "@kan/db/agent-context";
-import { boards, boardTabs, pageComments, pageVersions } from "@kan/db/schema";
+import {
+  boards,
+  boardTabs,
+  githubFiles,
+  pageComments,
+  pageVersions,
+} from "@kan/db/schema";
 import { generateUID } from "@kan/shared/utils";
 
+import type { GitHubFilePlace } from "./github.repo";
 import type { DbTransaction, Slot } from "./position";
 import { neighbours } from "./position";
 
@@ -21,7 +28,7 @@ export type TabKey = string;
 
 interface Tab {
   publicId: TabKey;
-  type: BoardTabType;
+  type: BoardTabKind;
   name: string | null;
   isPublic: boolean;
   isDefault: boolean;
@@ -33,6 +40,14 @@ export const isView = (key: TabKey): key is (typeof VIEWS)[number] =>
 
 const keyOf = (tab: { publicId: string; type: BoardTabType }): TabKey =>
   tab.type === "page" ? tab.publicId : tab.type;
+
+/** With `file` read along: a page that shows one has no text of its own. */
+const kindOf = (tab: {
+  type: BoardTabType;
+  file: { id: number } | null;
+}): BoardTabKind => (tab.file ? "file" : tab.type);
+
+const withFile = { file: { columns: { id: true } } } as const;
 
 const active = (boardId: number) =>
   and(eq(boardTabs.boardId, boardId), isNull(boardTabs.deletedAt));
@@ -52,6 +67,7 @@ export const getByBoardId = async (
       isDefault: true,
       isNarrow: true,
     },
+    with: withFile,
     where: active(boardId),
     orderBy: inOrder,
   });
@@ -64,7 +80,11 @@ export const getByBoardId = async (
       isDefault: false,
       isNarrow: false,
     }));
-  return rows.map((row) => ({ ...row, publicId: keyOf(row) }));
+  return rows.map(({ file, ...row }) => ({
+    ...row,
+    publicId: keyOf(row),
+    type: kindOf({ ...row, file }),
+  }));
 };
 
 /** Locks the board's tabs, and gives Board and Calendar their rows. */
@@ -116,6 +136,7 @@ const positionAt = async (
 const find = (tx: DbTransaction, boardId: number, key: TabKey) =>
   tx.query.boardTabs.findFirst({
     columns: { id: true, type: true, isNarrow: true, deletedAt: true },
+    with: withFile,
     where: and(
       eq(boardTabs.boardId, boardId),
       isView(key)
@@ -141,7 +162,10 @@ export const createPage = async (
     const source = input.copyOf
       ? await find(tx, input.boardId, input.copyOf)
       : undefined;
-    if (input.copyOf && (source?.type !== "page" || source.deletedAt))
+    if (
+      input.copyOf &&
+      (source?.type !== "page" || source.file || source.deletedAt)
+    )
       return null;
     const content = source
       ? await currentContent(tx, source.id)
@@ -173,6 +197,49 @@ export const createPage = async (
       });
     return publicId;
   });
+
+/** A page that shows a file on GitHub. Both have the same public ID. */
+export const createFilePage = async (
+  db: dbClient,
+  input: {
+    boardId: number;
+    name: string;
+    file: GitHubFilePlace;
+    createdBy: string;
+  },
+) =>
+  db.transaction(async (tx) => {
+    const { boardId, name, createdBy } = input;
+    await open(tx, boardId, createdBy);
+    const publicId = generateUID();
+    const [tab] = await tx
+      .insert(boardTabs)
+      .values({
+        publicId,
+        boardId,
+        type: "page",
+        name,
+        position: await positionAt(tx, boardId),
+        createdBy,
+      })
+      .returning({ id: boardTabs.id });
+    if (!tab) throw new Error("Failed to create page");
+    await tx
+      .insert(githubFiles)
+      .values({ ...input.file, publicId, tabId: tab.id, createdBy });
+    return publicId;
+  });
+
+/** Whether the tab shows a file on GitHub. */
+export const isFile = async (db: dbClient, boardId: number, key: TabKey) =>
+  !isView(key) &&
+  !!(
+    await db.query.boardTabs.findFirst({
+      columns: { id: true },
+      with: withFile,
+      where: and(eq(boardTabs.boardId, boardId), eq(boardTabs.publicId, key)),
+    })
+  )?.file;
 
 /** False when the board has no such tab, or nothing to put it next to. */
 export const update = async (
@@ -276,13 +343,16 @@ export const getRemoved = async (db: dbClient, boardId: number) => {
     with: {
       deletedBy: { columns: { name: true } },
       versions: { columns: { content: true }, ...newest },
+      file: { columns: { id: true, repository: true, path: true } },
     },
     where: and(eq(boardTabs.boardId, boardId), isNotNull(boardTabs.deletedAt)),
     orderBy: [desc(boardTabs.deletedAt)],
   });
-  return rows.map(({ deletedAt, deletedBy, versions, ...row }) => ({
+  return rows.map(({ deletedAt, deletedBy, versions, file, ...row }) => ({
     ...row,
     publicId: keyOf(row),
+    type: kindOf({ ...row, file }),
+    file: file && `${file.repository}/${file.path}`,
     content: versions[0]?.content ?? "",
     removedAt: deletedAt ?? new Date(),
     removedBy: deletedBy?.name ?? null,
@@ -320,7 +390,7 @@ const savedBy = {
   },
 } as const;
 
-/** A page that is on its board, with its newest version. */
+/** A page that is on its board and has its text there, with the newest version. */
 export const getPage = async (db: dbClient, pagePublicId: string) => {
   const tab = await db.query.boardTabs.findFirst({
     columns: {
@@ -346,6 +416,7 @@ export const getPage = async (db: dbClient, pagePublicId: string) => {
         with: savedBy,
         ...newest,
       },
+      ...withFile,
     },
     where: and(
       eq(boardTabs.publicId, pagePublicId),
@@ -353,8 +424,8 @@ export const getPage = async (db: dbClient, pagePublicId: string) => {
       isNull(boardTabs.deletedAt),
     ),
   });
-  if (!tab || tab.board.deletedAt) return null;
-  const { versions, ...page } = tab;
+  if (!tab || tab.file || tab.board.deletedAt) return null;
+  const { versions, file: _file, ...page } = tab;
   return { ...page, version: versions[0] ?? null };
 };
 
@@ -529,7 +600,10 @@ export const saveVersion = async (
     return true;
   });
 
-/** The pages visitors of a public board may read, with their text. */
+/**
+ * The pages visitors of a public board may read, with their text. Files on
+ * GitHub are never among them.
+ */
 export const getPublicPages = async (db: dbClient, boardPublicId: string) => {
   const rows = await db
     .select({
@@ -540,8 +614,10 @@ export const getPublicPages = async (db: dbClient, boardPublicId: string) => {
     })
     .from(boardTabs)
     .innerJoin(boards, eq(boards.id, boardTabs.boardId))
+    .leftJoin(githubFiles, eq(githubFiles.tabId, boardTabs.id))
     .where(
       and(
+        isNull(githubFiles.id),
         eq(boards.publicId, boardPublicId),
         eq(boards.visibility, "public"),
         isNull(boards.deletedAt),
@@ -581,6 +657,17 @@ export const getForCopy = async (db: dbClient, boardId: number) => {
       isDefault: true,
       isNarrow: true,
     },
+    with: {
+      file: {
+        columns: {
+          connectionId: true,
+          repositoryId: true,
+          repository: true,
+          branch: true,
+          path: true,
+        },
+      },
+    },
     where: active(boardId),
     orderBy: inOrder,
   });
@@ -600,16 +687,21 @@ export const addCopies = async (
   tabs: CopiedTab[],
   createdBy: string,
 ) => {
-  for (const { content, ...tab } of tabs) {
+  for (const { content, file, ...tab } of tabs) {
+    const publicId = generateUID();
     const [row] = await tx
       .insert(boardTabs)
       .values({
         ...tab,
-        publicId: generateUID(),
+        publicId,
         boardId,
         createdBy,
       })
       .returning({ id: boardTabs.id });
+    if (row && file)
+      await tx
+        .insert(githubFiles)
+        .values({ ...file, publicId, tabId: row.id, createdBy });
     if (row && content)
       await tx.insert(pageVersions).values({
         publicId: generateUID(),

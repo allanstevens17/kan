@@ -8,6 +8,7 @@ export * from "./auth";
 export * from "./cards";
 export * from "./checklists";
 export * from "./feedback";
+export * from "./github";
 export * from "./imports";
 export * from "./labels";
 export * from "./lists";

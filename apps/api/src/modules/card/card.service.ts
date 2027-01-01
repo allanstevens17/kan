@@ -13,6 +13,7 @@ import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
 import * as cardAttachmentRepo from "@kan/db/repository/cardAttachment.repo";
 import * as cardCommentRepo from "@kan/db/repository/cardComment.repo";
 import * as checklistRepo from "@kan/db/repository/checklist.repo";
+import * as githubRepo from "@kan/db/repository/github.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
 import * as listRepo from "@kan/db/repository/list.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
@@ -1826,6 +1827,12 @@ export class CardService {
         });
       }
     }
+
+    await githubRepo.copyToCard(db, {
+      from: sourceCardMeta.id,
+      to: newCard.id,
+      createdBy: userId,
+    });
 
     publishBoardChange(targetList.boardId, newCard.publicId);
 

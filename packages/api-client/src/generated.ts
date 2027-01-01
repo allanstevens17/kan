@@ -836,6 +836,9 @@ export type BoardDetailDtoOutputAllListsItem = {
   name: string;
 };
 
+/**
+ * 'file' is a page that shows a file on GitHub. Read it with getGitHubFile.
+ */
 export type BoardDetailDtoOutputTabsItemType = typeof BoardDetailDtoOutputTabsItemType[keyof typeof BoardDetailDtoOutputTabsItemType];
 
 
@@ -843,11 +846,13 @@ export const BoardDetailDtoOutputTabsItemType = {
   board: 'board',
   calendar: 'calendar',
   page: 'page',
+  file: 'file',
 } as const;
 
 export type BoardDetailDtoOutputTabsItem = {
   /** A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of. */
   publicId: string;
+  /** 'file' is a page that shows a file on GitHub. Read it with getGitHubFile. */
   type: BoardDetailDtoOutputTabsItemType;
   /**
      * Null for Board and Calendar, unless they were renamed.
@@ -1322,6 +1327,9 @@ export interface UpdateBoardMemberRoleDto {
   role: UpdateBoardMemberRoleDtoRole;
 }
 
+/**
+ * 'file' is a page that shows a file on GitHub. Read it with getGitHubFile.
+ */
 export type BoardTabsDtoOutputResultsItemType = typeof BoardTabsDtoOutputResultsItemType[keyof typeof BoardTabsDtoOutputResultsItemType];
 
 
@@ -1329,11 +1337,13 @@ export const BoardTabsDtoOutputResultsItemType = {
   board: 'board',
   calendar: 'calendar',
   page: 'page',
+  file: 'file',
 } as const;
 
 export type BoardTabsDtoOutputResultsItem = {
   /** A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of. */
   publicId: string;
+  /** 'file' is a page that shows a file on GitHub. Read it with getGitHubFile. */
   type: BoardTabsDtoOutputResultsItemType;
   /**
      * Null for Board and Calendar, unless they were renamed.
@@ -1353,6 +1363,9 @@ export interface BoardTabsDtoOutput {
   results: BoardTabsDtoOutputResultsItem[];
 }
 
+/**
+ * 'file' is a page that shows a file on GitHub. Read it with getGitHubFile.
+ */
 export type RemovedBoardTabsDtoOutputResultsItemType = typeof RemovedBoardTabsDtoOutputResultsItemType[keyof typeof RemovedBoardTabsDtoOutputResultsItemType];
 
 
@@ -1360,18 +1373,20 @@ export const RemovedBoardTabsDtoOutputResultsItemType = {
   board: 'board',
   calendar: 'calendar',
   page: 'page',
+  file: 'file',
 } as const;
 
 export type RemovedBoardTabsDtoOutputResultsItem = {
   /** A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of. */
   publicId: string;
+  /** 'file' is a page that shows a file on GitHub. Read it with getGitHubFile. */
   type: RemovedBoardTabsDtoOutputResultsItemType;
   /**
      * Null for Board and Calendar, unless they were renamed.
      * @nullable
      */
   name: string | null;
-  /** How the page's text starts. */
+  /** How the page's text starts, or where its file is. */
   excerpt: string;
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
   removedAt: string;
@@ -2551,6 +2566,118 @@ export interface CreateFeedbackResponseDtoOutput {
   success: boolean;
 }
 
+export interface AddGitHubFileDto {
+  /**
+     * The file's address on GitHub, as the browser shows it.
+     * @maxLength 2000
+     */
+  url: string;
+}
+
+export type GitHubFileDtoOutputStatus = typeof GitHubFileDtoOutputStatus[keyof typeof GitHubFileDtoOutputStatus];
+
+
+export const GitHubFileDtoOutputStatus = {
+  ok: 'ok',
+  restricted: 'restricted',
+  missing: 'missing',
+  not_connected: 'not_connected',
+  too_large: 'too_large',
+  unavailable: 'unavailable',
+} as const;
+
+export interface GitHubFileDtoOutput {
+  publicId: string;
+  status: GitHubFileDtoOutputStatus;
+  title: string;
+  repository: string;
+  path: string;
+  /** The file on GitHub. */
+  url: string;
+  /** Where to change it on GitHub. */
+  editUrl: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+  /** What is between the dashes at the top of it, without them. */
+  header: string;
+  /** The rest of it. Empty unless the status is ok. */
+  content: string;
+}
+
+export type CardGitHubFilesDtoOutputResultsItem = {
+  publicId: string;
+  repository: string;
+  path: string;
+};
+
+export interface CardGitHubFilesDtoOutput {
+  /** In the order they were added. */
+  results: CardGitHubFilesDtoOutputResultsItem[];
+}
+
+export type GitHubAccountsDtoOutputResultsItem = {
+  publicId: string;
+  account: string;
+  /**
+     * Null when GitHub won't let Kan in, or didn't answer.
+     * @nullable
+     */
+  repositories: string[] | null;
+};
+
+export interface GitHubAccountsDtoOutput {
+  /** Whether this server has what it needs to ask GitHub. */
+  isSetUp: boolean;
+  results: GitHubAccountsDtoOutputResultsItem[];
+}
+
+export interface ConnectGitHubDto {
+  /** @maxLength 100000 */
+  ticket: string;
+}
+
+export interface GitHubLinkDtoOutput {
+  /** Where to send the browser. */
+  url: string;
+}
+
+export type GitHubFilesDtoOutputResultsItem = {
+  path: string;
+  url: string;
+};
+
+export interface GitHubFilesDtoOutput {
+  results: GitHubFilesDtoOutputResultsItem[];
+  /** Whether there are files that aren't listed here. */
+  hasMore: boolean;
+}
+
+export interface GitHubSignInDto {
+  /** @maxLength 500 */
+  code: string;
+  /** @maxLength 5000 */
+  state: string;
+}
+
+export type GitHubSignedInDtoOutputResultsItem = {
+  account: string;
+  /** As on GitHub: owner/name. */
+  repositories: string[];
+  isConnected: boolean;
+  /** Proof of having signed in. Good for an hour. */
+  ticket: string;
+};
+
+export interface GitHubSignedInDtoOutput {
+  workspacePublicId: string;
+  chooseRepositoriesUrl: string;
+  /** The accounts this person can connect. */
+  results: GitHubSignedInDtoOutputResultsItem[];
+}
+
 export interface ExternalSourceItemDtoOutput {
   id: string;
   name: string;
@@ -3673,6 +3800,19 @@ export const GetCardActivitiesOnlyComments = {
   true: 'true',
   false: 'false',
 } as const;
+
+export type GetGitHubFilesParams = {
+  /**
+   * owner/name
+   * @maxLength 255
+   */
+  repository: string;
+  /**
+   * Words in the file's path, in any order.
+   * @maxLength 200
+   */
+  query?: string;
+};
 
 export type GetIntegrationAuthorizationUrlParams = {
   provider: GetIntegrationAuthorizationUrlProvider;
@@ -12566,6 +12706,1190 @@ export const useCreateFeedback = <TError = ApiError,
         TContext
       > => {
       return useMutation(getCreateFeedbackMutationOptions(options), queryClient);
+    }
+
+export type addGitHubFileToBoardResponse201 = {
+  data: GitHubFileDtoOutput
+  status: 201
+}
+
+export type addGitHubFileToBoardResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type addGitHubFileToBoardResponseSuccess = (addGitHubFileToBoardResponse201) & {
+  headers: Headers;
+};
+export type addGitHubFileToBoardResponseError = (addGitHubFileToBoardResponseDefault) & {
+  headers: Headers;
+};
+
+export const getAddGitHubFileToBoardUrl = (boardPublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/github-files`
+}
+
+/**
+ * @summary Show a file on GitHub as a tab of a board
+ */
+export const addGitHubFileToBoard = async (boardPublicId: string,
+    addGitHubFileDto: AddGitHubFileDto, options?: Parameters<typeof customFetch>[1]): Promise<addGitHubFileToBoardResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<addGitHubFileToBoardResponseSuccess>(getAddGitHubFileToBoardUrl(boardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(addGitHubFileDto)
+  }
+);}
+
+
+
+
+
+export const getAddGitHubFileToBoardMutationKey = () => ['addGitHubFileToBoard'] as const;
+
+export const getAddGitHubFileToBoardMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addGitHubFileToBoard>>, TError,AddGitHubFileToBoardMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof addGitHubFileToBoard>>, TError,AddGitHubFileToBoardMutationVariables, TContext> => {
+
+const mutationKey = getAddGitHubFileToBoardMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addGitHubFileToBoard>>, AddGitHubFileToBoardMutationVariables> = (props) => {
+          const {boardPublicId,data} = props ?? {};
+
+          return  addGitHubFileToBoard(boardPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AddGitHubFileToBoardMutationResult = NonNullable<Awaited<ReturnType<typeof addGitHubFileToBoard>>>
+    export type AddGitHubFileToBoardMutationBody = AddGitHubFileDto
+    export type AddGitHubFileToBoardMutationError = ApiError
+    export type AddGitHubFileToBoardMutationVariables = {boardPublicId: string;data: AddGitHubFileDto}
+
+    /** @summary Show a file on GitHub as a tab of a board */
+export const useAddGitHubFileToBoard = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addGitHubFileToBoard>>, TError,AddGitHubFileToBoardMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof addGitHubFileToBoard>>,
+        TError,
+        AddGitHubFileToBoardMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAddGitHubFileToBoardMutationOptions(options), queryClient);
+    }
+
+export type getCardGitHubFilesResponse200 = {
+  data: CardGitHubFilesDtoOutput
+  status: 200
+}
+
+export type getCardGitHubFilesResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getCardGitHubFilesResponseSuccess = (getCardGitHubFilesResponse200) & {
+  headers: Headers;
+};
+export type getCardGitHubFilesResponseError = (getCardGitHubFilesResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetCardGitHubFilesUrl = (cardPublicId: string,) => {
+
+
+
+
+  return `/cards/${cardPublicId}/github-files`
+}
+
+/**
+ * @summary List the files on GitHub shown on a card
+ */
+export const getCardGitHubFiles = async (cardPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getCardGitHubFilesResponseSuccess> => {
+
+  return customFetch<getCardGitHubFilesResponseSuccess>(getGetCardGitHubFilesUrl(cardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetCardGitHubFilesQueryKey = (cardPublicId: string,) => {
+    return [
+    `/cards/${cardPublicId}/github-files`
+    ] as const;
+    }
+
+
+export const getGetCardGitHubFilesQueryOptions = <TData = Awaited<ReturnType<typeof getCardGitHubFiles>>, TError = ApiError>(cardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCardGitHubFiles>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCardGitHubFilesQueryKey(cardPublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCardGitHubFiles>>> = ({ signal }) => getCardGitHubFiles(cardPublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: cardPublicId !== null && cardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCardGitHubFiles>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetCardGitHubFilesQueryResult = NonNullable<Awaited<ReturnType<typeof getCardGitHubFiles>>>
+export type GetCardGitHubFilesQueryError = ApiError
+
+
+/** @summary List the files on GitHub shown on a card */
+export function useGetCardGitHubFiles<TData = Awaited<ReturnType<typeof getCardGitHubFiles>>, TError = ApiError>(
+ cardPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCardGitHubFiles>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCardGitHubFiles>>,
+          TError,
+          Awaited<ReturnType<typeof getCardGitHubFiles>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the files on GitHub shown on a card */
+export function useGetCardGitHubFiles<TData = Awaited<ReturnType<typeof getCardGitHubFiles>>, TError = ApiError>(
+ cardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCardGitHubFiles>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCardGitHubFiles>>,
+          TError,
+          Awaited<ReturnType<typeof getCardGitHubFiles>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the files on GitHub shown on a card */
+export function useGetCardGitHubFiles<TData = Awaited<ReturnType<typeof getCardGitHubFiles>>, TError = ApiError>(
+ cardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCardGitHubFiles>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the files on GitHub shown on a card */
+export function useGetCardGitHubFiles<TData = Awaited<ReturnType<typeof getCardGitHubFiles>>, TError = ApiError>(
+ cardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCardGitHubFiles>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetCardGitHubFilesQueryOptions(cardPublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type addGitHubFileToCardResponse201 = {
+  data: GitHubFileDtoOutput
+  status: 201
+}
+
+export type addGitHubFileToCardResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type addGitHubFileToCardResponseSuccess = (addGitHubFileToCardResponse201) & {
+  headers: Headers;
+};
+export type addGitHubFileToCardResponseError = (addGitHubFileToCardResponseDefault) & {
+  headers: Headers;
+};
+
+export const getAddGitHubFileToCardUrl = (cardPublicId: string,) => {
+
+
+
+
+  return `/cards/${cardPublicId}/github-files`
+}
+
+/**
+ * @summary Show a file on GitHub on a card
+ */
+export const addGitHubFileToCard = async (cardPublicId: string,
+    addGitHubFileDto: AddGitHubFileDto, options?: Parameters<typeof customFetch>[1]): Promise<addGitHubFileToCardResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<addGitHubFileToCardResponseSuccess>(getAddGitHubFileToCardUrl(cardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(addGitHubFileDto)
+  }
+);}
+
+
+
+
+
+export const getAddGitHubFileToCardMutationKey = () => ['addGitHubFileToCard'] as const;
+
+export const getAddGitHubFileToCardMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addGitHubFileToCard>>, TError,AddGitHubFileToCardMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof addGitHubFileToCard>>, TError,AddGitHubFileToCardMutationVariables, TContext> => {
+
+const mutationKey = getAddGitHubFileToCardMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addGitHubFileToCard>>, AddGitHubFileToCardMutationVariables> = (props) => {
+          const {cardPublicId,data} = props ?? {};
+
+          return  addGitHubFileToCard(cardPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AddGitHubFileToCardMutationResult = NonNullable<Awaited<ReturnType<typeof addGitHubFileToCard>>>
+    export type AddGitHubFileToCardMutationBody = AddGitHubFileDto
+    export type AddGitHubFileToCardMutationError = ApiError
+    export type AddGitHubFileToCardMutationVariables = {cardPublicId: string;data: AddGitHubFileDto}
+
+    /** @summary Show a file on GitHub on a card */
+export const useAddGitHubFileToCard = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addGitHubFileToCard>>, TError,AddGitHubFileToCardMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof addGitHubFileToCard>>,
+        TError,
+        AddGitHubFileToCardMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAddGitHubFileToCardMutationOptions(options), queryClient);
+    }
+
+export type removeGitHubFileFromCardResponse204 = {
+  data: void
+  status: 204
+}
+
+export type removeGitHubFileFromCardResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 204>
+}
+
+export type removeGitHubFileFromCardResponseSuccess = (removeGitHubFileFromCardResponse204) & {
+  headers: Headers;
+};
+export type removeGitHubFileFromCardResponseError = (removeGitHubFileFromCardResponseDefault) & {
+  headers: Headers;
+};
+
+export const getRemoveGitHubFileFromCardUrl = (cardPublicId: string,
+    filePublicId: string,) => {
+
+
+
+
+  return `/cards/${cardPublicId}/github-files/${filePublicId}`
+}
+
+/**
+ * @summary Stop showing a file on a card. The file itself stays on GitHub
+ */
+export const removeGitHubFileFromCard = async (cardPublicId: string,
+    filePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<removeGitHubFileFromCardResponseSuccess> => {
+
+  return customFetch<removeGitHubFileFromCardResponseSuccess>(getRemoveGitHubFileFromCardUrl(cardPublicId,filePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getRemoveGitHubFileFromCardMutationKey = () => ['removeGitHubFileFromCard'] as const;
+
+export const getRemoveGitHubFileFromCardMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeGitHubFileFromCard>>, TError,RemoveGitHubFileFromCardMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof removeGitHubFileFromCard>>, TError,RemoveGitHubFileFromCardMutationVariables, TContext> => {
+
+const mutationKey = getRemoveGitHubFileFromCardMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof removeGitHubFileFromCard>>, RemoveGitHubFileFromCardMutationVariables> = (props) => {
+          const {cardPublicId,filePublicId} = props ?? {};
+
+          return  removeGitHubFileFromCard(cardPublicId,filePublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RemoveGitHubFileFromCardMutationResult = NonNullable<Awaited<ReturnType<typeof removeGitHubFileFromCard>>>
+
+    export type RemoveGitHubFileFromCardMutationError = ApiError
+    export type RemoveGitHubFileFromCardMutationVariables = {cardPublicId: string;filePublicId: string}
+
+    /** @summary Stop showing a file on a card. The file itself stays on GitHub */
+export const useRemoveGitHubFileFromCard = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeGitHubFileFromCard>>, TError,RemoveGitHubFileFromCardMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof removeGitHubFileFromCard>>,
+        TError,
+        RemoveGitHubFileFromCardMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRemoveGitHubFileFromCardMutationOptions(options), queryClient);
+    }
+
+export type getGitHubAccountsResponse200 = {
+  data: GitHubAccountsDtoOutput
+  status: 200
+}
+
+export type getGitHubAccountsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getGitHubAccountsResponseSuccess = (getGitHubAccountsResponse200) & {
+  headers: Headers;
+};
+export type getGitHubAccountsResponseError = (getGitHubAccountsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetGitHubAccountsUrl = (workspacePublicId: string,) => {
+
+
+
+
+  return `/workspaces/${workspacePublicId}/github`
+}
+
+/**
+ * @summary List the GitHub accounts a workspace can show files from
+ */
+export const getGitHubAccounts = async (workspacePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getGitHubAccountsResponseSuccess> => {
+
+  return customFetch<getGitHubAccountsResponseSuccess>(getGetGitHubAccountsUrl(workspacePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetGitHubAccountsQueryKey = (workspacePublicId: string,) => {
+    return [
+    `/workspaces/${workspacePublicId}/github`
+    ] as const;
+    }
+
+
+export const getGetGitHubAccountsQueryOptions = <TData = Awaited<ReturnType<typeof getGitHubAccounts>>, TError = ApiError>(workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGitHubAccounts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetGitHubAccountsQueryKey(workspacePublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getGitHubAccounts>>> = ({ signal }) => getGitHubAccounts(workspacePublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: workspacePublicId !== null && workspacePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getGitHubAccounts>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetGitHubAccountsQueryResult = NonNullable<Awaited<ReturnType<typeof getGitHubAccounts>>>
+export type GetGitHubAccountsQueryError = ApiError
+
+
+/** @summary List the GitHub accounts a workspace can show files from */
+export function useGetGitHubAccounts<TData = Awaited<ReturnType<typeof getGitHubAccounts>>, TError = ApiError>(
+ workspacePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGitHubAccounts>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGitHubAccounts>>,
+          TError,
+          Awaited<ReturnType<typeof getGitHubAccounts>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the GitHub accounts a workspace can show files from */
+export function useGetGitHubAccounts<TData = Awaited<ReturnType<typeof getGitHubAccounts>>, TError = ApiError>(
+ workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGitHubAccounts>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGitHubAccounts>>,
+          TError,
+          Awaited<ReturnType<typeof getGitHubAccounts>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the GitHub accounts a workspace can show files from */
+export function useGetGitHubAccounts<TData = Awaited<ReturnType<typeof getGitHubAccounts>>, TError = ApiError>(
+ workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGitHubAccounts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the GitHub accounts a workspace can show files from */
+export function useGetGitHubAccounts<TData = Awaited<ReturnType<typeof getGitHubAccounts>>, TError = ApiError>(
+ workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGitHubAccounts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetGitHubAccountsQueryOptions(workspacePublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type connectGitHubAccountResponse201 = {
+  data: GitHubAccountsDtoOutput
+  status: 201
+}
+
+export type connectGitHubAccountResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type connectGitHubAccountResponseSuccess = (connectGitHubAccountResponse201) & {
+  headers: Headers;
+};
+export type connectGitHubAccountResponseError = (connectGitHubAccountResponseDefault) & {
+  headers: Headers;
+};
+
+export const getConnectGitHubAccountUrl = (workspacePublicId: string,) => {
+
+
+
+
+  return `/workspaces/${workspacePublicId}/github`
+}
+
+/**
+ * @summary Let a workspace show files from a GitHub account
+ */
+export const connectGitHubAccount = async (workspacePublicId: string,
+    connectGitHubDto: ConnectGitHubDto, options?: Parameters<typeof customFetch>[1]): Promise<connectGitHubAccountResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<connectGitHubAccountResponseSuccess>(getConnectGitHubAccountUrl(workspacePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(connectGitHubDto)
+  }
+);}
+
+
+
+
+
+export const getConnectGitHubAccountMutationKey = () => ['connectGitHubAccount'] as const;
+
+export const getConnectGitHubAccountMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof connectGitHubAccount>>, TError,ConnectGitHubAccountMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof connectGitHubAccount>>, TError,ConnectGitHubAccountMutationVariables, TContext> => {
+
+const mutationKey = getConnectGitHubAccountMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof connectGitHubAccount>>, ConnectGitHubAccountMutationVariables> = (props) => {
+          const {workspacePublicId,data} = props ?? {};
+
+          return  connectGitHubAccount(workspacePublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ConnectGitHubAccountMutationResult = NonNullable<Awaited<ReturnType<typeof connectGitHubAccount>>>
+    export type ConnectGitHubAccountMutationBody = ConnectGitHubDto
+    export type ConnectGitHubAccountMutationError = ApiError
+    export type ConnectGitHubAccountMutationVariables = {workspacePublicId: string;data: ConnectGitHubDto}
+
+    /** @summary Let a workspace show files from a GitHub account */
+export const useConnectGitHubAccount = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof connectGitHubAccount>>, TError,ConnectGitHubAccountMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof connectGitHubAccount>>,
+        TError,
+        ConnectGitHubAccountMutationVariables,
+        TContext
+      > => {
+      return useMutation(getConnectGitHubAccountMutationOptions(options), queryClient);
+    }
+
+export type startGitHubSignInResponse201 = {
+  data: GitHubLinkDtoOutput
+  status: 201
+}
+
+export type startGitHubSignInResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type startGitHubSignInResponseSuccess = (startGitHubSignInResponse201) & {
+  headers: Headers;
+};
+export type startGitHubSignInResponseError = (startGitHubSignInResponseDefault) & {
+  headers: Headers;
+};
+
+export const getStartGitHubSignInUrl = (workspacePublicId: string,) => {
+
+
+
+
+  return `/workspaces/${workspacePublicId}/github/sign-in`
+}
+
+/**
+ * @summary Get the address where someone shows which accounts are theirs
+ */
+export const startGitHubSignIn = async (workspacePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<startGitHubSignInResponseSuccess> => {
+
+  return customFetch<startGitHubSignInResponseSuccess>(getStartGitHubSignInUrl(workspacePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getStartGitHubSignInMutationKey = () => ['startGitHubSignIn'] as const;
+
+export const getStartGitHubSignInMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startGitHubSignIn>>, TError,StartGitHubSignInMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof startGitHubSignIn>>, TError,StartGitHubSignInMutationVariables, TContext> => {
+
+const mutationKey = getStartGitHubSignInMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof startGitHubSignIn>>, StartGitHubSignInMutationVariables> = (props) => {
+          const {workspacePublicId} = props ?? {};
+
+          return  startGitHubSignIn(workspacePublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type StartGitHubSignInMutationResult = NonNullable<Awaited<ReturnType<typeof startGitHubSignIn>>>
+
+    export type StartGitHubSignInMutationError = ApiError
+    export type StartGitHubSignInMutationVariables = {workspacePublicId: string}
+
+    /** @summary Get the address where someone shows which accounts are theirs */
+export const useStartGitHubSignIn = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startGitHubSignIn>>, TError,StartGitHubSignInMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof startGitHubSignIn>>,
+        TError,
+        StartGitHubSignInMutationVariables,
+        TContext
+      > => {
+      return useMutation(getStartGitHubSignInMutationOptions(options), queryClient);
+    }
+
+export type getGitHubFilesResponse200 = {
+  data: GitHubFilesDtoOutput
+  status: 200
+}
+
+export type getGitHubFilesResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getGitHubFilesResponseSuccess = (getGitHubFilesResponse200) & {
+  headers: Headers;
+};
+export type getGitHubFilesResponseError = (getGitHubFilesResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetGitHubFilesUrl = (workspacePublicId: string,
+    params: GetGitHubFilesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/workspaces/${workspacePublicId}/github/files?${stringifiedParams}` : `/workspaces/${workspacePublicId}/github/files`
+}
+
+/**
+ * @summary List the files of a repository that can be shown
+ */
+export const getGitHubFiles = async (workspacePublicId: string,
+    params: GetGitHubFilesParams, options?: Parameters<typeof customFetch>[1]): Promise<getGitHubFilesResponseSuccess> => {
+
+  return customFetch<getGitHubFilesResponseSuccess>(getGetGitHubFilesUrl(workspacePublicId,params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetGitHubFilesQueryKey = (workspacePublicId: string,
+    params?: GetGitHubFilesParams,) => {
+    return [
+    `/workspaces/${workspacePublicId}/github/files`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetGitHubFilesQueryOptions = <TData = Awaited<ReturnType<typeof getGitHubFiles>>, TError = ApiError>(workspacePublicId: string,
+    params: GetGitHubFilesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGitHubFiles>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetGitHubFilesQueryKey(workspacePublicId,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getGitHubFiles>>> = ({ signal }) => getGitHubFiles(workspacePublicId,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: workspacePublicId !== null && workspacePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getGitHubFiles>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetGitHubFilesQueryResult = NonNullable<Awaited<ReturnType<typeof getGitHubFiles>>>
+export type GetGitHubFilesQueryError = ApiError
+
+
+/** @summary List the files of a repository that can be shown */
+export function useGetGitHubFiles<TData = Awaited<ReturnType<typeof getGitHubFiles>>, TError = ApiError>(
+ workspacePublicId: string,
+    params: GetGitHubFilesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGitHubFiles>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGitHubFiles>>,
+          TError,
+          Awaited<ReturnType<typeof getGitHubFiles>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the files of a repository that can be shown */
+export function useGetGitHubFiles<TData = Awaited<ReturnType<typeof getGitHubFiles>>, TError = ApiError>(
+ workspacePublicId: string,
+    params: GetGitHubFilesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGitHubFiles>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGitHubFiles>>,
+          TError,
+          Awaited<ReturnType<typeof getGitHubFiles>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the files of a repository that can be shown */
+export function useGetGitHubFiles<TData = Awaited<ReturnType<typeof getGitHubFiles>>, TError = ApiError>(
+ workspacePublicId: string,
+    params: GetGitHubFilesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGitHubFiles>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the files of a repository that can be shown */
+export function useGetGitHubFiles<TData = Awaited<ReturnType<typeof getGitHubFiles>>, TError = ApiError>(
+ workspacePublicId: string,
+    params: GetGitHubFilesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGitHubFiles>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetGitHubFilesQueryOptions(workspacePublicId,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type disconnectGitHubAccountResponse204 = {
+  data: void
+  status: 204
+}
+
+export type disconnectGitHubAccountResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 204>
+}
+
+export type disconnectGitHubAccountResponseSuccess = (disconnectGitHubAccountResponse204) & {
+  headers: Headers;
+};
+export type disconnectGitHubAccountResponseError = (disconnectGitHubAccountResponseDefault) & {
+  headers: Headers;
+};
+
+export const getDisconnectGitHubAccountUrl = (workspacePublicId: string,
+    connectionPublicId: string,) => {
+
+
+
+
+  return `/workspaces/${workspacePublicId}/github/${connectionPublicId}`
+}
+
+/**
+ * @summary Stop showing files from a GitHub account
+ */
+export const disconnectGitHubAccount = async (workspacePublicId: string,
+    connectionPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<disconnectGitHubAccountResponseSuccess> => {
+
+  return customFetch<disconnectGitHubAccountResponseSuccess>(getDisconnectGitHubAccountUrl(workspacePublicId,connectionPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDisconnectGitHubAccountMutationKey = () => ['disconnectGitHubAccount'] as const;
+
+export const getDisconnectGitHubAccountMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof disconnectGitHubAccount>>, TError,DisconnectGitHubAccountMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof disconnectGitHubAccount>>, TError,DisconnectGitHubAccountMutationVariables, TContext> => {
+
+const mutationKey = getDisconnectGitHubAccountMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof disconnectGitHubAccount>>, DisconnectGitHubAccountMutationVariables> = (props) => {
+          const {workspacePublicId,connectionPublicId} = props ?? {};
+
+          return  disconnectGitHubAccount(workspacePublicId,connectionPublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DisconnectGitHubAccountMutationResult = NonNullable<Awaited<ReturnType<typeof disconnectGitHubAccount>>>
+
+    export type DisconnectGitHubAccountMutationError = ApiError
+    export type DisconnectGitHubAccountMutationVariables = {workspacePublicId: string;connectionPublicId: string}
+
+    /** @summary Stop showing files from a GitHub account */
+export const useDisconnectGitHubAccount = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof disconnectGitHubAccount>>, TError,DisconnectGitHubAccountMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof disconnectGitHubAccount>>,
+        TError,
+        DisconnectGitHubAccountMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDisconnectGitHubAccountMutationOptions(options), queryClient);
+    }
+
+export type getGitHubFileResponse200 = {
+  data: GitHubFileDtoOutput
+  status: 200
+}
+
+export type getGitHubFileResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getGitHubFileResponseSuccess = (getGitHubFileResponse200) & {
+  headers: Headers;
+};
+export type getGitHubFileResponseError = (getGitHubFileResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetGitHubFileUrl = (filePublicId: string,) => {
+
+
+
+
+  return `/github-files/${filePublicId}`
+}
+
+/**
+ * @summary Read a file on GitHub that is shown on a board or card
+ */
+export const getGitHubFile = async (filePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getGitHubFileResponseSuccess> => {
+
+  return customFetch<getGitHubFileResponseSuccess>(getGetGitHubFileUrl(filePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetGitHubFileQueryKey = (filePublicId: string,) => {
+    return [
+    `/github-files/${filePublicId}`
+    ] as const;
+    }
+
+
+export const getGetGitHubFileQueryOptions = <TData = Awaited<ReturnType<typeof getGitHubFile>>, TError = ApiError>(filePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGitHubFile>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetGitHubFileQueryKey(filePublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getGitHubFile>>> = ({ signal }) => getGitHubFile(filePublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: filePublicId !== null && filePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getGitHubFile>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetGitHubFileQueryResult = NonNullable<Awaited<ReturnType<typeof getGitHubFile>>>
+export type GetGitHubFileQueryError = ApiError
+
+
+/** @summary Read a file on GitHub that is shown on a board or card */
+export function useGetGitHubFile<TData = Awaited<ReturnType<typeof getGitHubFile>>, TError = ApiError>(
+ filePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGitHubFile>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGitHubFile>>,
+          TError,
+          Awaited<ReturnType<typeof getGitHubFile>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read a file on GitHub that is shown on a board or card */
+export function useGetGitHubFile<TData = Awaited<ReturnType<typeof getGitHubFile>>, TError = ApiError>(
+ filePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGitHubFile>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGitHubFile>>,
+          TError,
+          Awaited<ReturnType<typeof getGitHubFile>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read a file on GitHub that is shown on a board or card */
+export function useGetGitHubFile<TData = Awaited<ReturnType<typeof getGitHubFile>>, TError = ApiError>(
+ filePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGitHubFile>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read a file on GitHub that is shown on a board or card */
+export function useGetGitHubFile<TData = Awaited<ReturnType<typeof getGitHubFile>>, TError = ApiError>(
+ filePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGitHubFile>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetGitHubFileQueryOptions(filePublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type finishGitHubSignInResponse201 = {
+  data: GitHubSignedInDtoOutput
+  status: 201
+}
+
+export type finishGitHubSignInResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type finishGitHubSignInResponseSuccess = (finishGitHubSignInResponse201) & {
+  headers: Headers;
+};
+export type finishGitHubSignInResponseError = (finishGitHubSignInResponseDefault) & {
+  headers: Headers;
+};
+
+export const getFinishGitHubSignInUrl = () => {
+
+
+
+
+  return `/github/sign-in`
+}
+
+/**
+ * @summary See which accounts can be connected, after signing in to GitHub
+ */
+export const finishGitHubSignIn = async (gitHubSignInDto: GitHubSignInDto, options?: Parameters<typeof customFetch>[1]): Promise<finishGitHubSignInResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<finishGitHubSignInResponseSuccess>(getFinishGitHubSignInUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(gitHubSignInDto)
+  }
+);}
+
+
+
+
+
+export const getFinishGitHubSignInMutationKey = () => ['finishGitHubSignIn'] as const;
+
+export const getFinishGitHubSignInMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof finishGitHubSignIn>>, TError,FinishGitHubSignInMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof finishGitHubSignIn>>, TError,FinishGitHubSignInMutationVariables, TContext> => {
+
+const mutationKey = getFinishGitHubSignInMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof finishGitHubSignIn>>, FinishGitHubSignInMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  finishGitHubSignIn(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type FinishGitHubSignInMutationResult = NonNullable<Awaited<ReturnType<typeof finishGitHubSignIn>>>
+    export type FinishGitHubSignInMutationBody = GitHubSignInDto
+    export type FinishGitHubSignInMutationError = ApiError
+    export type FinishGitHubSignInMutationVariables = {data: GitHubSignInDto}
+
+    /** @summary See which accounts can be connected, after signing in to GitHub */
+export const useFinishGitHubSignIn = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof finishGitHubSignIn>>, TError,FinishGitHubSignInMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof finishGitHubSignIn>>,
+        TError,
+        FinishGitHubSignInMutationVariables,
+        TContext
+      > => {
+      return useMutation(getFinishGitHubSignInMutationOptions(options), queryClient);
     }
 
 export type getTrelloBoardsResponse200 = {

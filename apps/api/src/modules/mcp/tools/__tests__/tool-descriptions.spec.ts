@@ -10,6 +10,7 @@ import { BoardTools } from "../board.tools.js";
 import { CardTools } from "../card.tools.js";
 import { ChecklistTools } from "../checklist.tools.js";
 import { FeedbackTools } from "../feedback.tools.js";
+import { GitHubTools } from "../github.tools.js";
 import { LabelTools } from "../label.tools.js";
 import { ListTools } from "../list.tools.js";
 import { MemberTools } from "../member.tools.js";
@@ -27,6 +28,7 @@ const TOOL_CLASSES = [
   CardTools,
   ChecklistTools,
   FeedbackTools,
+  GitHubTools,
   LabelTools,
   ListTools,
   MemberTools,
@@ -53,7 +55,7 @@ const tools = TOOL_CLASSES.flatMap((cls) =>
 
 describe("MCP tool parameters", () => {
   it("finds every tool", () => {
-    expect(tools.length).toBe(93);
+    expect(tools.length).toBe(95);
   });
 
   it.each(tools.map((tool) => [tool.name, tool] as const))(

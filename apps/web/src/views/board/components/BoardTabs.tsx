@@ -32,12 +32,22 @@ import { twMerge } from "tailwind-merge";
 
 import type { BoardTab } from "../boardTabs";
 import type { MenuEntry } from "~/components/MenuEntries";
+import GitHubFilePicker from "~/components/GitHubFilePicker";
 import MenuEntries from "~/components/MenuEntries";
 import { menuContentClass, menuItemClass } from "~/components/menuStyles";
-import TabLink, { tabClass, TabIcon, tabName } from "~/components/TabLink";
+import Modal from "~/components/modal";
+import TabLink, {
+  isAdded,
+  tabClass,
+  TabIcon,
+  tabName,
+} from "~/components/TabLink";
 import TabRow from "~/components/TabRow";
+import { useModal } from "~/providers/modal";
 import { tabUrl } from "../boardTabs";
 import { MAX_TAB_NAME_LENGTH, useTabActions } from "../useTabActions";
+
+const ADD_FILE = "ADD_GITHUB_TAB";
 
 function NameInput({
   tab,
@@ -68,7 +78,7 @@ function NameInput({
 
   return (
     <div className={tabClass(true)}>
-      {tab.type !== "page" && (
+      {!isAdded(tab) && (
         <span className="pl-2.5">
           <TabIcon type={tab.type} />
         </span>
@@ -88,7 +98,7 @@ function NameInput({
         style={{ width: `${Math.min(30, Math.max(8, name.length + 2))}ch` }}
         className={twMerge(
           "h-full border-0 bg-transparent py-0 pr-2.5 pl-2.5 text-sm font-medium focus:ring-0",
-          tab.type !== "page" && "pl-1.5",
+          !isAdded(tab) && "pl-1.5",
         )}
       />
     </div>
@@ -158,6 +168,7 @@ export default function BoardTabs({
   tabs,
   openTabId,
   canEdit,
+  filesFrom,
   isPublicBoard,
   isTemplate,
 }: {
@@ -165,6 +176,8 @@ export default function BoardTabs({
   tabs: BoardTab[];
   openTabId: string | undefined;
   canEdit: boolean;
+  /** The workspace to add files on GitHub from, for who may do that. */
+  filesFrom?: string;
   isPublicBoard: boolean;
   isTemplate: boolean;
 }) {
@@ -175,6 +188,7 @@ export default function BoardTabs({
     openTabId,
     isTemplate,
   });
+  const { openModal, isOpen, modalContentType } = useModal();
   const [renaming, setRenaming] = useState<string | null>(null);
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
@@ -240,7 +254,7 @@ export default function BoardTabs({
           ]
         : []),
     ],
-    tab.type === "page"
+    isAdded(tab)
       ? [
           {
             label: t`Remove`,
@@ -290,6 +304,20 @@ export default function BoardTabs({
                   </span>
                 </span>
               </DropdownMenu.Item>
+              {filesFrom && (
+                <DropdownMenu.Item
+                  onSelect={() => openModal(ADD_FILE)}
+                  className={twMerge(menuItemClass, "items-start gap-2.5 py-2")}
+                >
+                  <TabIcon type="file" className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>
+                    <span className="block font-medium">{t`GitHub file`}</span>
+                    <span className="block text-[11px] text-light-900 dark:text-dark-900">
+                      {t`Markdown or text, read-only`}
+                    </span>
+                  </span>
+                </DropdownMenu.Item>
+              )}
             </DropdownMenu.Content>
           </DropdownMenu.Root>
         )
@@ -330,6 +358,17 @@ export default function BoardTabs({
           )}
         </SortableContext>
       </DndContext>
+      {filesFrom && (
+        <Modal
+          modalSize="md"
+          isVisible={isOpen && modalContentType === ADD_FILE}
+        >
+          <GitHubFilePicker
+            workspacePublicId={filesFrom}
+            onPick={actions.addFile}
+          />
+        </Modal>
+      )}
     </TabRow>
   );
 }

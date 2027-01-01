@@ -90,6 +90,7 @@ import CardList from "./components/CardList";
 import CardPreview from "./components/CardPreview";
 import { DeleteBoardConfirmation } from "./components/DeleteBoardConfirmation";
 import { DeleteListConfirmation } from "./components/DeleteListConfirmation";
+import FileView from "./components/FileView";
 import Filters from "./components/Filters";
 import List from "./components/List";
 import { MoveBoardForm } from "./components/MoveBoardForm";
@@ -148,6 +149,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     canEditList,
     canEditCard,
     canEditBoard,
+    canManageWorkspace,
     canCreateCard,
   } = usePermissions();
 
@@ -250,7 +252,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   );
   const currentTab = tabs && openTab(tabs, router.query.view);
   const view =
-    currentTab?.type ??
+    (currentTab?.type === "file" ? "page" : currentTab?.type) ??
     (isPublicId(formatToArray(router.query.view)[0])
       ? "page"
       : router.query.view === "calendar" && !isTemplate
@@ -1076,6 +1078,9 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
           tabs={tabs}
           openTabId={currentTab?.publicId}
           canEdit={canEditBoard}
+          filesFrom={
+            canManageWorkspace ? boardData?.workspace.publicId : undefined
+          }
           isPublicBoard={boardData?.visibility === "public"}
           isTemplate={!!isTemplate}
         />
@@ -1126,6 +1131,15 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
             <PageSheet>
               <PageSkeleton />
             </PageSheet>
+          ) : tabs && boardId && currentTab?.type === "file" ? (
+            <FileView
+              key={currentTab.publicId}
+              tab={currentTab}
+              tabs={tabs}
+              boardPublicId={boardId}
+              canEditBoard={canEditBoard}
+              isTemplate={!!isTemplate}
+            />
           ) : tabs && currentTab && boardData && view === "page" ? (
             <PageView
               tab={currentTab}

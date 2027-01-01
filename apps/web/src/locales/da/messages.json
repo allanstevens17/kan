@@ -83,7 +83,7 @@
     "origin": [
       [
         "src/views/board/useTabActions.ts",
-        152
+        173
       ]
     ],
     "translation": "{0} (kopi)"
@@ -112,6 +112,25 @@
       ]
     ],
     "translation": "{0} | {1}"
+  },
+  "DSN6pU": {
+    "message": "{0} and {more} more",
+    "placeholders": {
+      "0": [
+        "names.slice(0, NAMES_SHOWN).join(\", \")"
+      ],
+      "more": [
+        "more"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        59
+      ]
+    ],
+    "translation": "{0} og {more} mere"
   },
   "gIHmMY": {
     "message": "{0} boards couldn't be imported. Please try again, or contact support if this keeps happening.",
@@ -221,7 +240,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        978
+        980
       ]
     ],
     "translation": "{0} blev ikke fundet"
@@ -237,7 +256,7 @@
     "origin": [
       [
         "src/views/board/useTabActions.ts",
-        175
+        196
       ]
     ],
     "translation": "{0} fjernet"
@@ -655,11 +674,11 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        439
+        450
       ],
       [
         "src/views/card/CardDetail.tsx",
-        725
+        759
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -724,7 +743,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1034
+        1036
       ]
     ],
     "translation": "Tilføj en liste først"
@@ -736,11 +755,11 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        258
+        276
       ],
       [
         "src/views/board/components/BoardTabs.tsx",
-        259
+        277
       ]
     ],
     "translation": "Tilføj en fane"
@@ -813,11 +832,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        486
+        488
       ],
       [
         "src/views/board/index.tsx",
-        1044
+        1046
       ]
     ],
     "translation": ""
@@ -845,11 +864,11 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        666
+        682
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        125
+        128
       ]
     ],
     "translation": "Tilføj tjekliste"
@@ -931,7 +950,7 @@
     "origin": [
       [
         "src/views/card/components/Dropdown.tsx",
-        136
+        148
       ]
     ],
     "translation": "Tilføj forsidebillede"
@@ -1009,6 +1028,18 @@
       ]
     ],
     "translation": "Tilføj medlem"
+  },
+  "VmcXC3": {
+    "message": "Add or remove repositories",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        248
+      ]
+    ],
+    "translation": "Tilføj eller fjern repositories"
   },
   "tT_bSk": {
     "message": "Add row above",
@@ -1244,6 +1275,18 @@
     ],
     "translation": "Tilføjelse af et nyt medlem koster yderligere {price} ({billingType}) pr. plads."
   },
+  "5A4TZa": {
+    "message": "Adding...",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFilePicker.tsx",
+        122
+      ]
+    ],
+    "translation": "Tilføjer..."
+  },
   "D7_JvJ": {
     "message": "Adjust the square crop to fit your avatar.",
     "placeholders": {},
@@ -1427,7 +1470,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        445
+        456
       ]
     ],
     "translation": "Al aktivitet"
@@ -1548,7 +1591,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        121
+        124
       ]
     ],
     "translation": "Der opstod en fejl under tilslutning af din GitHub-konto."
@@ -1560,7 +1603,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        145
+        148
       ]
     ],
     "translation": "Der opstod en fejl under afbrydelse af din GitHub-konto."
@@ -1572,7 +1615,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        99
+        102
       ]
     ],
     "translation": "Der opstod en fejl under afbrydelse af din Trello-konto."
@@ -1772,7 +1815,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        182
+        194
       ]
     ],
     "translation": ""
@@ -2108,7 +2151,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        692
+        726
       ]
     ],
     "translation": ""
@@ -2145,7 +2188,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        691
+        725
       ]
     ],
     "translation": "Vedhæftninger"
@@ -2408,7 +2451,7 @@
     "origin": [
       [
         "src/components/TabLink.tsx",
-        20
+        26
       ],
       [
         "src/views/board/components/ArchivePage.tsx",
@@ -2416,7 +2459,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1088
+        1093
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2428,7 +2471,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        165
+        161
       ]
     ],
     "translation": "Tavle"
@@ -2533,7 +2576,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        966
+        968
       ]
     ],
     "translation": ""
@@ -2569,7 +2612,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        284
+        280
       ]
     ],
     "translation": "Tavlen blev ikke fundet"
@@ -2645,7 +2688,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        130
+        126
       ]
     ],
     "translation": "Tavlens URL er kopieret til udklipsholderen"
@@ -2935,7 +2978,7 @@
     "origin": [
       [
         "src/components/TabLink.tsx",
-        20
+        26
       ]
     ],
     "translation": ""
@@ -3335,7 +3378,7 @@
       ],
       [
         "src/components/ConfirmDelete.tsx",
-        31
+        33
       ],
       [
         "src/components/DeleteLabelConfirmation.tsx",
@@ -3447,7 +3490,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        521
+        532
       ],
       [
         "src/views/card/CardPanel.tsx",
@@ -3495,7 +3538,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        75
+        78
       ]
     ],
     "translation": "Kort duplikeret"
@@ -3511,7 +3554,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        77
+        80
       ]
     ],
     "translation": "Kortet blev duplikeret."
@@ -3535,7 +3578,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1118
+        1123
       ]
     ],
     "translation": ""
@@ -3547,7 +3590,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        599
+        615
       ]
     ],
     "translation": "Kortet blev ikke fundet"
@@ -3567,7 +3610,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        211
+        223
       ]
     ],
     "translation": ""
@@ -3587,7 +3630,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        154
+        159
       ]
     ],
     "translation": "Korttitel"
@@ -3615,7 +3658,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        30
+        31
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -3673,6 +3716,18 @@
     ],
     "translation": ""
   },
+  "o-XJ9D": {
+    "message": "Change",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        182
+      ]
+    ],
+    "translation": "Skift"
+  },
   "sIpTuZ": {
     "message": "Change background",
     "placeholders": {},
@@ -3700,7 +3755,7 @@
     "origin": [
       [
         "src/views/card/components/Dropdown.tsx",
-        136
+        148
       ]
     ],
     "translation": "Skift forsidebillede"
@@ -3764,6 +3819,22 @@
       ]
     ],
     "translation": "Skift dine sprogindstillinger."
+  },
+  "eL4ocv": {
+    "message": "Changed {changed}",
+    "placeholders": {
+      "changed": [
+        "changed"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/FileView.tsx",
+        167
+      ]
+    ],
+    "translation": "Ændret {changed}"
   },
   "gZxH_p": {
     "message": "changed the due date to <0>{formattedDate}</0>",
@@ -3890,7 +3961,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        665
+        681
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -3942,6 +4013,34 @@
       ]
     ],
     "translation": "Vælg abonnement"
+  },
+  "519ZbI": {
+    "message": "Choose repositories",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        249
+      ]
+    ],
+    "translation": "Vælg repositories"
+  },
+  "JPZORV": {
+    "message": "Choose what {0} may show files from:",
+    "placeholders": {
+      "0": [
+        "workspace.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        211
+      ]
+    ],
+    "translation": "Vælg, hvor {0} må vise filer fra:"
   },
   "VHS0aJ": {
     "message": "Clear all custom permissions?",
@@ -4029,6 +4128,10 @@
         315
       ],
       [
+        "src/components/GitHubFilePicker.tsx",
+        161
+      ],
+      [
         "src/components/WhatsNew.tsx",
         116
       ],
@@ -4054,11 +4157,11 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        571
+        587
       ],
       [
         "src/views/card/CardDetail.tsx",
-        572
+        588
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -4203,7 +4306,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        444
+        455
       ],
       [
         "src/views/home/components/Features.tsx",
@@ -4366,6 +4469,10 @@
       [
         "src/views/settings/components/AgentList.tsx",
         106
+      ],
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        234
       ]
     ],
     "translation": "Forbind"
@@ -4404,8 +4511,16 @@
     "comments": [],
     "origin": [
       [
+        "src/components/GitHubFilePicker.tsx",
+        185
+      ],
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        182
+      ],
+      [
         "src/views/settings/IntegrationsSettings.tsx",
-        238
+        242
       ]
     ],
     "translation": "Forbind GitHub"
@@ -4417,7 +4532,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        197
+        201
       ]
     ],
     "translation": "Forbind Trello"
@@ -4442,7 +4557,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        209
+        213
       ]
     ],
     "translation": "Forbind din GitHub-konto for at importere projekter."
@@ -4454,7 +4569,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        168
+        172
       ]
     ],
     "translation": "Forbind din Trello-konto for at importere tavler."
@@ -4650,11 +4765,11 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        532
+        543
       ],
       [
         "src/views/card/CardDetail.tsx",
-        533
+        544
       ]
     ],
     "translation": "Kopiér link til kort"
@@ -4692,7 +4807,11 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        223
+        241
+      ],
+      [
+        "src/views/board/components/FileView.tsx",
+        87
       ],
       [
         "src/views/board/components/PageView.tsx",
@@ -4762,7 +4881,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        116
+        119
       ]
     ],
     "translation": "Kopiér ticket-ID"
@@ -5042,7 +5161,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1211
+        1225
       ]
     ],
     "translation": "Opret ny liste"
@@ -5400,7 +5519,7 @@
     "origin": [
       [
         "src/components/ConfirmDelete.tsx",
-        40
+        10
       ],
       [
         "src/components/DeleteLabelConfirmation.tsx",
@@ -5508,7 +5627,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        195
+        207
       ]
     ],
     "translation": "Slet kort"
@@ -5736,7 +5855,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        651
+        667
       ]
     ],
     "translation": "Beskrivelse"
@@ -5765,6 +5884,18 @@
     ],
     "translation": "Målarbejdsområde"
   },
+  "URmyfc": {
+    "message": "Details",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFile.tsx",
+        73
+      ]
+    ],
+    "translation": "Detaljer"
+  },
   "-K0AvT": {
     "message": "Disconnect",
     "placeholders": {},
@@ -5777,9 +5908,33 @@
       [
         "src/views/settings/components/AgentList.tsx",
         398
+      ],
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        200
+      ],
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        263
       ]
     ],
     "translation": "Afbryd"
+  },
+  "30CA4k": {
+    "message": "Disconnect {0}?",
+    "placeholders": {
+      "0": [
+        "toDisconnect.account"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        261
+      ]
+    ],
+    "translation": "Afbryd forbindelsen til {0}?"
   },
   "cv8PvE": {
     "message": "Disconnect {label}?",
@@ -5804,7 +5959,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        218
+        222
       ]
     ],
     "translation": "Afbryd GitHub"
@@ -5816,7 +5971,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        182
+        186
       ]
     ],
     "translation": "Afbryd Trello"
@@ -6056,7 +6211,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        420
+        431
       ]
     ],
     "translation": "Færdig {doneOn}"
@@ -6075,7 +6230,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        419
+        430
       ]
     ],
     "translation": "Færdig {doneOn} af {doneBy}"
@@ -6248,7 +6403,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        158
+        170
       ]
     ],
     "translation": "Duplikér kort"
@@ -6434,6 +6589,22 @@
     ],
     "translation": "Rediger etiket"
   },
+  "CzSbft": {
+    "message": "Edit on GitHub",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/FileView.tsx",
+        146
+      ],
+      [
+        "src/views/card/components/GitHubFiles.tsx",
+        89
+      ]
+    ],
+    "translation": "Rediger på GitHub"
+  },
   "TCOMOO": {
     "message": "Edit permissions",
     "placeholders": {},
@@ -6565,6 +6736,18 @@
       ]
     ],
     "translation": "E-mailsynlighed"
+  },
+  "NXGJnY": {
+    "message": "Empty file",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFile.tsx",
+        119
+      ]
+    ],
+    "translation": "Tom fil"
   },
   "orFTdB": {
     "message": "Empty page",
@@ -6786,7 +6969,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        120
+        123
       ]
     ],
     "translation": "Fejl ved forbindelse til GitHub"
@@ -6858,7 +7041,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        144
+        147
       ]
     ],
     "translation": "Fejl ved afbrydelse af GitHub"
@@ -6870,7 +7053,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        98
+        101
       ]
     ],
     "translation": "Fejl ved afbrydelse af Trello"
@@ -7048,6 +7231,18 @@
     ],
     "translation": "Alle arbejdsområder undtagen {none}"
   },
+  "MKYNSa": {
+    "message": "Everyone who can see this board will be able to read the file, also without a GitHub account. Visitors of a public board never see it.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFilePicker.tsx",
+        249
+      ]
+    ],
+    "translation": "Alle, der kan se denne tavle, kan læse filen, også uden en GitHub-konto. Besøgende på en offentlig tavle ser den aldrig."
+  },
   "8iP0S8": {
     "message": "Everything in the free plan, plus:",
     "placeholders": {},
@@ -7060,6 +7255,18 @@
     ],
     "translation": "Alt i det gratis abonnement plus:",
     "obsolete": true
+  },
+  "LImKbl": {
+    "message": "Everything you can open on GitHub is connected.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        213
+      ]
+    ],
+    "translation": "Alt, hvad du kan åbne på GitHub, er forbundet."
   },
   "ANyn0x": {
     "message": "Everything you need, free forever. Unlimited boards, unlimited lists, unlimited cards. Upgrade any time.",
@@ -7371,6 +7578,18 @@
     ],
     "translation": "Fil"
   },
+  "cfBi2z": {
+    "message": "File options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/GitHubFiles.tsx",
+        79
+      ]
+    ],
+    "translation": "Filindstillinger"
+  },
   "F6m23G": {
     "message": "File uploads",
     "placeholders": {},
@@ -7407,6 +7626,30 @@
     ],
     "translation": ""
   },
+  "g2NN55": {
+    "message": "Find a file",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFilePicker.tsx",
+        220
+      ]
+    ],
+    "translation": "Find en fil"
+  },
+  "Ijxi7F": {
+    "message": "Find a file, or paste a link to it",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFilePicker.tsx",
+        221
+      ]
+    ],
+    "translation": "Find en fil, eller indsæt et link til den"
+  },
   "l31EoQ": {
     "message": "Find answers to common questions about Kan. Can't find what you're looking for? Feel free to <0>contact us</0>.",
     "placeholders": {},
@@ -7431,6 +7674,18 @@
       ]
     ],
     "translation": ""
+  },
+  "yr6PqU": {
+    "message": "First choose on GitHub which repositories may be read.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        214
+      ]
+    ],
+    "translation": "Vælg først på GitHub, hvilke repositories der må læses."
   },
   "abEdHK": {
     "message": "Flower",
@@ -7759,7 +8014,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1193
+        1207
       ]
     ],
     "translation": "Kom i gang ved at oprette en ny liste"
@@ -7835,10 +8090,6 @@
       [
         "src/views/home/components/Footer.tsx",
         73
-      ],
-      [
-        "src/views/settings/IntegrationsSettings.tsx",
-        205
       ]
     ],
     "translation": "GitHub"
@@ -7850,10 +8101,22 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        113
+        116
       ]
     ],
     "translation": "GitHub forbundet"
+  },
+  "7qUVXN": {
+    "message": "GitHub didn't answer. Please try again in a moment.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFile.tsx",
+        51
+      ]
+    ],
+    "translation": "GitHub svarede ikke. Prøv igen om et øjeblik."
   },
   "_bBVaD": {
     "message": "GitHub disconnected",
@@ -7862,10 +8125,74 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        137
+        140
       ]
     ],
     "translation": "GitHub afbrudt"
+  },
+  "YqIgVL": {
+    "message": "GitHub doesn't let us in, or didn't answer.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        55
+      ]
+    ],
+    "translation": "GitHub giver os ikke adgang eller svarede ikke."
+  },
+  "711v2S": {
+    "message": "GitHub file",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        314
+      ]
+    ],
+    "translation": "GitHub-fil"
+  },
+  "nG8k66": {
+    "message": "GitHub files",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/CardDetail.tsx",
+        707
+      ],
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        166
+      ]
+    ],
+    "translation": "GitHub-filer"
+  },
+  "s71sVE": {
+    "message": "GitHub isn't set up on this server yet.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFile.tsx",
+        47
+      ]
+    ],
+    "translation": "GitHub er ikke sat op på denne server endnu."
+  },
+  "xAaJQB": {
+    "message": "GitHub projects",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/IntegrationsSettings.tsx",
+        209
+      ]
+    ],
+    "translation": "GitHub-projekter"
   },
   "7eMo-U": {
     "message": "Go Home",
@@ -8159,6 +8486,18 @@
     ],
     "translation": "Skjul"
   },
+  "VMlRqi": {
+    "message": "Hide details",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFile.tsx",
+        73
+      ]
+    ],
+    "translation": "Skjul detaljer"
+  },
   "_iIdzV": {
     "message": "Hide done",
     "placeholders": {},
@@ -8182,7 +8521,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        231
+        249
       ],
       [
         "src/views/board/components/PageView.tsx",
@@ -8418,7 +8757,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        98
+        101
       ]
     ],
     "translation": "ID kopieret"
@@ -8909,6 +9248,18 @@
       ]
     ],
     "translation": "Kursiv"
+  },
+  "GDD5UG": {
+    "message": "Its files stop showing on boards and cards. Connect it again to bring them back.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        262
+      ]
+    ],
+    "translation": "Filerne vises ikke længere på tavler og kort. Forbind igen for at få dem tilbage."
   },
   "9CEX-7": {
     "message": "Its key stops working right away. The agent's other tools keep theirs.",
@@ -9516,11 +9867,11 @@
       ],
       [
         "src/views/board/useTabActions.ts",
-        163
+        184
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        28
+        29
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -9528,7 +9879,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        128
+        124
       ]
     ],
     "translation": "Link kopieret"
@@ -9685,6 +10036,14 @@
     "comments": [],
     "origin": [
       [
+        "src/components/GitHubFilePicker.tsx",
+        130
+      ],
+      [
+        "src/components/GitHubFilePicker.tsx",
+        170
+      ],
+      [
         "src/views/card/components/ActivityList.tsx",
         769
       ]
@@ -9784,7 +10143,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        216
+        234
       ]
     ],
     "translation": "Lav en kopi"
@@ -9905,6 +10264,18 @@
       ]
     ],
     "translation": "Markér som ikke færdig"
+  },
+  "pdsW9x": {
+    "message": "Markdown or text, read-only",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardTabs.tsx",
+        316
+      ]
+    ],
+    "translation": "Markdown eller tekst, kun til læsning"
   },
   "IDvohQ": {
     "message": "marked a checklist item as incomplete",
@@ -10612,7 +10983,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1275
+        1289
       ]
     ],
     "translation": "Ny liste"
@@ -10624,7 +10995,7 @@
     "origin": [
       [
         "src/views/board/useTabActions.ts",
-        136
+        137
       ]
     ],
     "translation": "Ny side"
@@ -11055,7 +11426,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1189
+        1203
       ]
     ],
     "translation": "Ingen lister"
@@ -11067,7 +11438,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1194
+        1208
       ]
     ],
     "translation": "Der er endnu ikke oprettet nogen lister"
@@ -11083,6 +11454,18 @@
       ]
     ],
     "translation": "Findes ikke længere"
+  },
+  "GZVzID": {
+    "message": "No Markdown or text files found.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFilePicker.tsx",
+        132
+      ]
+    ],
+    "translation": "Ingen Markdown- eller tekstfiler fundet."
   },
   "qRyiNn": {
     "message": "No matching cards",
@@ -11131,6 +11514,30 @@
       ]
     ],
     "translation": "Ingen fjernede sider"
+  },
+  "0FuGPe": {
+    "message": "No repositories",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        57
+      ]
+    ],
+    "translation": "Ingen repositories"
+  },
+  "4z-W07": {
+    "message": "No repositories are connected to this workspace yet.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFilePicker.tsx",
+        179
+      ]
+    ],
+    "translation": "Der er endnu ikke forbundet nogen repositories til dette arbejdsområde."
   },
   "ERpq2P": {
     "message": "No results found for \"{debouncedQuery}\".",
@@ -11408,6 +11815,18 @@
     ],
     "translation": "Kun kort for {label}"
   },
+  "YfCk0M": {
+    "message": "Only Markdown and text files can be shown.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFile.tsx",
+        43
+      ]
+    ],
+    "translation": "Kun Markdown- og tekstfiler kan vises."
+  },
   "cTYsqW": {
     "message": "Only some boards",
     "placeholders": {},
@@ -11455,7 +11874,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        486
+        497
       ]
     ],
     "translation": "Åbn som hel side"
@@ -11467,7 +11886,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        486
+        497
       ]
     ],
     "translation": "Åbn ved siden af tavlen"
@@ -11507,6 +11926,26 @@
       ]
     ],
     "translation": "Åbn tastaturgenveje"
+  },
+  "gIvMnF": {
+    "message": "Open on GitHub",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/FileView.tsx",
+        82
+      ],
+      [
+        "src/views/board/components/FileView.tsx",
+        129
+      ],
+      [
+        "src/views/card/components/GitHubFiles.tsx",
+        84
+      ]
+    ],
+    "translation": "Åbn på GitHub"
   },
   "v-Wp--": {
     "message": "Open source",
@@ -11684,6 +12123,10 @@
         34
       ],
       [
+        "src/views/board/components/FileView.tsx",
+        119
+      ],
+      [
         "src/views/board/components/PageView.tsx",
         386
       ]
@@ -11746,7 +12189,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        283
+        301
       ],
       [
         "src/views/board/removed-pages/index.tsx",
@@ -11784,6 +12227,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/FileView.tsx",
+        151
+      ],
       [
         "src/views/board/components/PageView.tsx",
         421
@@ -12470,11 +12917,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        354
+        356
       ],
       [
         "src/views/board/index.tsx",
-        419
+        421
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -12649,6 +13096,10 @@
     "comments": [],
     "origin": [
       [
+        "src/components/GitHubFile.tsx",
+        53
+      ],
+      [
         "src/hooks/useCopy.ts",
         17
       ],
@@ -12670,19 +13121,23 @@
       ],
       [
         "src/views/board/useTabActions.ts",
-        46
+        48
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        36
+        37
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        84
+        87
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        107
+        110
+      ],
+      [
+        "src/views/card/components/GitHubFiles.tsx",
+        154
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -12690,7 +13145,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        137
+        133
       ],
       [
         "src/views/settings/components/AgentList.tsx",
@@ -13065,7 +13520,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        242
+        260
       ],
       [
         "src/views/board/members/components/RemoveBoardMemberConfirmation.tsx",
@@ -13141,7 +13596,7 @@
     "origin": [
       [
         "src/views/card/components/Dropdown.tsx",
-        147
+        159
       ]
     ],
     "translation": "Fjern forsidebillede"
@@ -13185,6 +13640,18 @@
       ]
     ],
     "translation": ""
+  },
+  "2i8Mzb": {
+    "message": "Remove from card",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/GitHubFiles.tsx",
+        100
+      ]
+    ],
+    "translation": "Fjern fra kortet"
   },
   "T_pF0Z": {
     "message": "Remove from favorites",
@@ -13255,6 +13722,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/FileView.tsx",
+        104
+      ],
       [
         "src/views/board/components/PageView.tsx",
         373
@@ -13452,7 +13923,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        203
+        221
       ]
     ],
     "translation": "Omdøb"
@@ -13500,6 +13971,18 @@
       ]
     ],
     "translation": "omdøbte tjeklistepunktet til <0>{0}</0>"
+  },
+  "IreQBq": {
+    "message": "Repository",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFilePicker.tsx",
+        201
+      ]
+    ],
+    "translation": "Repository"
   },
   "Yx0Ud8": {
     "message": "Requested",
@@ -14295,7 +14778,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        208
+        226
       ]
     ],
     "translation": "Brug som standard"
@@ -14486,7 +14969,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        158
+        161
       ]
     ],
     "translation": "Indstillinger | Integrationer"
@@ -14550,6 +15033,42 @@
       ]
     ],
     "translation": "Vis"
+  },
+  "TktEaw": {
+    "message": "Show a file from GitHub",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFilePicker.tsx",
+        157
+      ],
+      [
+        "src/views/card/CardDetail.tsx",
+        708
+      ],
+      [
+        "src/views/card/components/Dropdown.tsx",
+        139
+      ]
+    ],
+    "translation": "Vis en fil fra GitHub"
+  },
+  "lZw9AX": {
+    "message": "Show all",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFile.tsx",
+        140
+      ],
+      [
+        "src/components/GitHubFile.tsx",
+        189
+      ]
+    ],
+    "translation": "Vis alt"
   },
   "kbXNcZ": {
     "message": "Show all {0} attachments",
@@ -14619,6 +15138,34 @@
     ],
     "translation": "Vis alles kort"
   },
+  "6lGV3K": {
+    "message": "Show less",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFile.tsx",
+        189
+      ]
+    ],
+    "translation": "Vis mindre"
+  },
+  "xFKj57": {
+    "message": "Show Markdown and text files from GitHub on the boards and cards of {0}. They can only be read here.",
+    "placeholders": {
+      "0": [
+        "workspace.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        170
+      ]
+    ],
+    "translation": "Vis Markdown- og tekstfiler fra GitHub på tavler og kort i {0}. De kan kun læses her."
+  },
   "fMPkxb": {
     "message": "Show more",
     "placeholders": {},
@@ -14655,6 +15202,18 @@
     ],
     "translation": ""
   },
+  "NSaWpN": {
+    "message": "Show the file at this link",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFilePicker.tsx",
+        122
+      ]
+    ],
+    "translation": "Vis filen på dette link"
+  },
   "fnR0RU": {
     "message": "Show to visitors of this board",
     "placeholders": {},
@@ -14662,7 +15221,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        232
+        250
       ],
       [
         "src/views/board/components/PageView.tsx",
@@ -15333,7 +15892,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        74
+        88
       ]
     ],
     "translation": "Fanens navn"
@@ -15466,11 +16025,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        988
+        990
       ],
       [
         "src/views/board/index.tsx",
-        1088
+        1093
       ]
     ],
     "translation": "Skabelon"
@@ -15650,7 +16209,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        285
+        303
       ]
     ],
     "translation": "Tekst, tabeller og links"
@@ -15667,6 +16226,18 @@
     ],
     "translation": "Tak for din feedback!"
   },
+  "vUKZcQ": {
+    "message": "That isn't a link to a file on GitHub.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFile.tsx",
+        45
+      ]
+    ],
+    "translation": "Det er ikke et link til en fil på GitHub."
+  },
   "ssK7k-": {
     "message": "That license key could not be found. Please contact support.",
     "placeholders": {},
@@ -15679,6 +16250,18 @@
     ],
     "translation": "Licensnøglen blev ikke fundet. Kontakt support.",
     "obsolete": true
+  },
+  "g-XGP5": {
+    "message": "That took too long. Please connect GitHub again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFile.tsx",
+        49
+      ]
+    ],
+    "translation": "Det tog for lang tid. Forbind GitHub igen."
   },
   "NcFrgC": {
     "message": "The board has been archived.",
@@ -15760,7 +16343,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1119
+        1124
       ]
     ],
     "translation": ""
@@ -15938,6 +16521,30 @@
     ],
     "translation": "Tema"
   },
+  "Q5dIuo": {
+    "message": "There are more. Type a part of the name to find it.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFilePicker.tsx",
+        146
+      ]
+    ],
+    "translation": "Der er flere. Skriv en del af navnet for at finde den."
+  },
+  "2dvG4l": {
+    "message": "There is no such file on GitHub. It may have been moved, renamed or deleted.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFile.tsx",
+        37
+      ]
+    ],
+    "translation": "Filen findes ikke på GitHub. Den kan være flyttet, omdøbt eller slettet."
+  },
   "ZKZpDD": {
     "message": "These files could not be attached: {names}",
     "placeholders": {
@@ -16025,7 +16632,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        287
+        283
       ]
     ],
     "translation": "Denne tavle er privat eller findes ikke"
@@ -16049,10 +16656,34 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        582
+        598
       ]
     ],
     "translation": ""
+  },
+  "ATDnMl": {
+    "message": "This file is marked as restricted, so it isn't shown here.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFile.tsx",
+        35
+      ]
+    ],
+    "translation": "Denne fil er markeret som begrænset, så den vises ikke her."
+  },
+  "sgd0UO": {
+    "message": "This file is too big to show here.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFile.tsx",
+        41
+      ]
+    ],
+    "translation": "Denne fil er for stor til at blive vist her."
   },
   "mTwGOf": {
     "message": "This invitation link is invalid or has expired.",
@@ -16107,6 +16738,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/FileView.tsx",
+        64
+      ],
       [
         "src/views/board/components/PageView.tsx",
         611
@@ -16190,6 +16825,18 @@
     ],
     "translation": "Dette medfører permanent sletning af alle data, der er knyttet til din konto."
   },
+  "v9XdW6": {
+    "message": "This workspace can't read that repository. An admin can connect it in the settings, under Integrations.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/GitHubFile.tsx",
+        39
+      ]
+    ],
+    "translation": "Dette arbejdsområde kan ikke læse det repository. En administrator kan forbinde det i indstillingerne under Integrationer."
+  },
   "919ad5": {
     "message": "This workspace has no boards yet.",
     "placeholders": {},
@@ -16261,7 +16908,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        100
+        103
       ]
     ],
     "translation": "Sags-ID kopieret til udklipsholderen"
@@ -16350,7 +16997,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        28
+        30
       ]
     ],
     "translation": "Token er påkrævet"
@@ -16446,7 +17093,7 @@
       ],
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        163
+        167
       ]
     ],
     "translation": "Trello"
@@ -16458,7 +17105,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        91
+        94
       ]
     ],
     "translation": "Trello afbrudt"
@@ -16498,7 +17145,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        170
+        174
       ]
     ],
     "translation": ""
@@ -16684,7 +17331,7 @@
     "origin": [
       [
         "src/views/board/useTabActions.ts",
-        45
+        47
       ]
     ],
     "translation": "Kunne ikke ændre fanerne"
@@ -16700,6 +17347,18 @@
       ]
     ],
     "translation": "Kunne ikke rydde tilsidesættelser"
+  },
+  "-38X-s": {
+    "message": "Unable to connect GitHub",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        94
+      ]
+    ],
+    "translation": "Kunne ikke forbinde GitHub"
   },
   "PeI8-4": {
     "message": "Unable to copy",
@@ -16724,7 +17383,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        105
+        108
       ]
     ],
     "translation": "Kunne ikke kopiere ID"
@@ -16740,7 +17399,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        34
+        35
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -16748,7 +17407,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        135
+        131
       ]
     ],
     "translation": "Kunne ikke kopiere link"
@@ -16912,7 +17571,7 @@
     "origin": [
       [
         "src/views/card/components/Dropdown.tsx",
-        82
+        85
       ]
     ],
     "translation": "Kunne ikke duplikere kort"
@@ -16965,11 +17624,27 @@
     ],
     "translation": "Kunne ikke indlæse kommentarerne. Prøv igen."
   },
+  "hHbPcP": {
+    "message": "Unable to load this file. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/GitHubFiles.tsx",
+        127
+      ]
+    ],
+    "translation": "Filen kunne ikke indlæses. Prøv igen."
+  },
   "ZbEKaZ": {
     "message": "Unable to load this page. Please try again.",
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/FileView.tsx",
+        65
+      ],
       [
         "src/views/board/components/PageView.tsx",
         612
@@ -17029,6 +17704,18 @@
       ]
     ],
     "translation": "Kunne ikke fjerne medlem"
+  },
+  "pXAq2u": {
+    "message": "Unable to remove the file",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/GitHubFiles.tsx",
+        153
+      ]
+    ],
+    "translation": "Filen kunne ikke fjernes"
   },
   "YKeYae": {
     "message": "Unable to reorder checklist item",
@@ -17166,7 +17853,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        418
+        420
       ],
       [
         "src/views/board/useCardQuickActions.ts",
@@ -17252,7 +17939,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        353
+        355
       ]
     ],
     "translation": "Kunne ikke opdatere liste"
@@ -17333,7 +18020,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        590
+        606
       ]
     ],
     "translation": ""
@@ -17361,7 +18048,7 @@
       ],
       [
         "src/views/card/components/Dropdown.tsx",
-        182
+        194
       ]
     ],
     "translation": ""
@@ -17968,6 +18655,10 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/FileView.tsx",
+        95
+      ],
+      [
         "src/views/board/components/PageView.tsx",
         353
       ]
@@ -18003,6 +18694,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/FileView.tsx",
+        95
+      ],
       [
         "src/views/board/components/PageView.tsx",
         353
@@ -18150,7 +18845,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        204
+        200
       ]
     ],
     "translation": "Kun visning"
@@ -18175,7 +18870,7 @@
     "origin": [
       [
         "src/views/public/board/index.tsx",
-        290
+        286
       ]
     ],
     "translation": "Se arbejdsområde"
@@ -18650,7 +19345,7 @@
       ],
       [
         "src/views/public/board/index.tsx",
-        165
+        161
       ],
       [
         "src/views/public/boards/index.tsx",
@@ -18931,7 +19626,7 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        73
+        76
       ]
     ],
     "translation": "Skriv noget, eller tryk / for at tilføje en tabel, overskrift eller liste"
@@ -19052,7 +19747,7 @@
     "origin": [
       [
         "src/views/board/useTabActions.ts",
-        176
+        197
       ]
     ],
     "translation": "Du kan hente den tilbage fra Fjernede sider i tavlens menu."
@@ -19173,11 +19868,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        1031
+        1033
       ],
       [
         "src/views/board/index.tsx",
-        1200
+        1214
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -19399,7 +20094,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        114
+        117
       ]
     ],
     "translation": "Din GitHub-konto er blevet forbundet."
@@ -19411,7 +20106,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        138
+        141
       ]
     ],
     "translation": "Din GitHub-konto er blevet afbrudt."
@@ -19423,7 +20118,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        208
+        212
       ]
     ],
     "translation": "Din GitHub-konto er forbundet."
@@ -19561,7 +20256,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        92
+        95
       ]
     ],
     "translation": "Din Trello-konto er blevet afbrudt."
@@ -19573,7 +20268,7 @@
     "origin": [
       [
         "src/views/settings/IntegrationsSettings.tsx",
-        166
+        170
       ]
     ],
     "translation": "Din Trello-konto er forbundet."

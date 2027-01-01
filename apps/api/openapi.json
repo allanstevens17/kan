@@ -4398,6 +4398,586 @@
         "x-internal": true
       }
     },
+    "/boards/{boardPublicId}/github-files": {
+      "post": {
+        "operationId": "addGitHubFileToBoard",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddGitHubFileDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GitHubFileDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Show a file on GitHub as a tab of a board",
+        "tags": ["GitHub"]
+      }
+    },
+    "/cards/{cardPublicId}/github-files": {
+      "get": {
+        "operationId": "getCardGitHubFiles",
+        "parameters": [
+          {
+            "name": "cardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardGitHubFilesDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "List the files on GitHub shown on a card",
+        "tags": ["GitHub"]
+      },
+      "post": {
+        "operationId": "addGitHubFileToCard",
+        "parameters": [
+          {
+            "name": "cardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddGitHubFileDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GitHubFileDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Show a file on GitHub on a card",
+        "tags": ["GitHub"]
+      }
+    },
+    "/cards/{cardPublicId}/github-files/{filePublicId}": {
+      "delete": {
+        "operationId": "removeGitHubFileFromCard",
+        "parameters": [
+          {
+            "name": "cardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Stop showing a file on a card. The file itself stays on GitHub",
+        "tags": ["GitHub"]
+      }
+    },
+    "/workspaces/{workspacePublicId}/github": {
+      "get": {
+        "operationId": "getGitHubAccounts",
+        "parameters": [
+          {
+            "name": "workspacePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GitHubAccountsDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "List the GitHub accounts a workspace can show files from",
+        "tags": ["GitHub"],
+        "x-internal": true
+      },
+      "post": {
+        "operationId": "connectGitHubAccount",
+        "parameters": [
+          {
+            "name": "workspacePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectGitHubDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GitHubAccountsDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Let a workspace show files from a GitHub account",
+        "tags": ["GitHub"],
+        "x-internal": true
+      }
+    },
+    "/workspaces/{workspacePublicId}/github/sign-in": {
+      "post": {
+        "operationId": "startGitHubSignIn",
+        "parameters": [
+          {
+            "name": "workspacePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "origin",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GitHubLinkDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Get the address where someone shows which accounts are theirs",
+        "tags": ["GitHub"],
+        "x-internal": true
+      }
+    },
+    "/workspaces/{workspacePublicId}/github/files": {
+      "get": {
+        "operationId": "getGitHubFiles",
+        "parameters": [
+          {
+            "name": "workspacePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "repository",
+            "required": true,
+            "in": "query",
+            "description": "owner/name",
+            "schema": {
+              "maxLength": 255,
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "required": false,
+            "in": "query",
+            "description": "Words in the file's path, in any order.",
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GitHubFilesDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "List the files of a repository that can be shown",
+        "tags": ["GitHub"],
+        "x-internal": true
+      }
+    },
+    "/workspaces/{workspacePublicId}/github/{connectionPublicId}": {
+      "delete": {
+        "operationId": "disconnectGitHubAccount",
+        "parameters": [
+          {
+            "name": "workspacePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "connectionPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Stop showing files from a GitHub account",
+        "tags": ["GitHub"],
+        "x-internal": true
+      }
+    },
+    "/github-files/{filePublicId}": {
+      "get": {
+        "operationId": "getGitHubFile",
+        "parameters": [
+          {
+            "name": "filePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GitHubFileDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Read a file on GitHub that is shown on a board or card",
+        "tags": ["GitHub"]
+      }
+    },
+    "/github/sign-in": {
+      "post": {
+        "operationId": "finishGitHubSignIn",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GitHubSignInDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GitHubSignedInDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "See which accounts can be connected, after signing in to GitHub",
+        "tags": ["GitHub"],
+        "x-internal": true
+      }
+    },
     "/integrations/trello/boards": {
       "get": {
         "operationId": "getTrelloBoards",
@@ -9059,7 +9639,8 @@
                 },
                 "type": {
                   "type": "string",
-                  "enum": ["board", "calendar", "page"]
+                  "enum": ["board", "calendar", "page", "file"],
+                  "description": "'file' is a page that shows a file on GitHub. Read it with getGitHubFile."
                 },
                 "name": {
                   "description": "Null for Board and Calendar, unless they were renamed.",
@@ -9971,7 +10552,8 @@
                 },
                 "type": {
                   "type": "string",
-                  "enum": ["board", "calendar", "page"]
+                  "enum": ["board", "calendar", "page", "file"],
+                  "description": "'file' is a page that shows a file on GitHub. Read it with getGitHubFile."
                 },
                 "name": {
                   "description": "Null for Board and Calendar, unless they were renamed.",
@@ -10019,7 +10601,8 @@
                 },
                 "type": {
                   "type": "string",
-                  "enum": ["board", "calendar", "page"]
+                  "enum": ["board", "calendar", "page", "file"],
+                  "description": "'file' is a page that shows a file on GitHub. Read it with getGitHubFile."
                 },
                 "name": {
                   "description": "Null for Board and Calendar, unless they were renamed.",
@@ -10028,7 +10611,7 @@
                 },
                 "excerpt": {
                   "type": "string",
-                  "description": "How the page's text starts."
+                  "description": "How the page's text starts, or where its file is."
                 },
                 "removedAt": {
                   "type": "string",
@@ -11712,6 +12295,235 @@
           }
         },
         "required": ["success"]
+      },
+      "AddGitHubFileDto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "The file's address on GitHub, as the browser shows it."
+          }
+        },
+        "required": ["url"]
+      },
+      "GitHubFileDto_Output": {
+        "type": "object",
+        "properties": {
+          "publicId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "restricted",
+              "missing",
+              "not_connected",
+              "too_large",
+              "unavailable"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "description": "The file on GitHub."
+          },
+          "editUrl": {
+            "type": "string",
+            "description": "Where to change it on GitHub."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "nullable": true
+          },
+          "header": {
+            "type": "string",
+            "description": "What is between the dashes at the top of it, without them."
+          },
+          "content": {
+            "type": "string",
+            "description": "The rest of it. Empty unless the status is ok."
+          }
+        },
+        "required": [
+          "publicId",
+          "status",
+          "title",
+          "repository",
+          "path",
+          "url",
+          "editUrl",
+          "updatedAt",
+          "header",
+          "content"
+        ]
+      },
+      "CardGitHubFilesDto_Output": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "repository": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": ["publicId", "repository", "path"]
+            },
+            "description": "In the order they were added."
+          }
+        },
+        "required": ["results"]
+      },
+      "GitHubAccountsDto_Output": {
+        "type": "object",
+        "properties": {
+          "isSetUp": {
+            "type": "boolean",
+            "description": "Whether this server has what it needs to ask GitHub."
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "account": {
+                  "type": "string"
+                },
+                "repositories": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Null when GitHub won't let Kan in, or didn't answer.",
+                  "nullable": true
+                }
+              },
+              "required": ["publicId", "account", "repositories"]
+            }
+          }
+        },
+        "required": ["isSetUp", "results"]
+      },
+      "ConnectGitHubDto": {
+        "type": "object",
+        "properties": {
+          "ticket": {
+            "type": "string",
+            "maxLength": 100000
+          }
+        },
+        "required": ["ticket"]
+      },
+      "GitHubLinkDto_Output": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Where to send the browser."
+          }
+        },
+        "required": ["url"]
+      },
+      "GitHubFilesDto_Output": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": ["path", "url"]
+            }
+          },
+          "hasMore": {
+            "type": "boolean",
+            "description": "Whether there are files that aren't listed here."
+          }
+        },
+        "required": ["results", "hasMore"]
+      },
+      "GitHubSignInDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "state": {
+            "type": "string",
+            "maxLength": 5000
+          }
+        },
+        "required": ["code", "state"]
+      },
+      "GitHubSignedInDto_Output": {
+        "type": "object",
+        "properties": {
+          "workspacePublicId": {
+            "type": "string"
+          },
+          "chooseRepositoriesUrl": {
+            "type": "string"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "account": {
+                  "type": "string"
+                },
+                "repositories": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "As on GitHub: owner/name."
+                },
+                "isConnected": {
+                  "type": "boolean"
+                },
+                "ticket": {
+                  "type": "string",
+                  "description": "Proof of having signed in. Good for an hour."
+                }
+              },
+              "required": ["account", "repositories", "isConnected", "ticket"]
+            },
+            "description": "The accounts this person can connect."
+          }
+        },
+        "required": ["workspacePublicId", "chooseRepositoriesUrl", "results"]
       },
       "ExternalSourceItemDto_Output": {
         "type": "object",
