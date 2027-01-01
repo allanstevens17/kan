@@ -16,6 +16,7 @@ import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
 import { useWorkspace } from "~/providers/workspace";
 import { useBoardCache } from "~/utils/boardCache";
+import { loadsBackground } from "~/utils/loadBackground";
 import { BoardLabelPicker, useBoardLabelFilter } from "./BoardLabels";
 
 // ponytail: a character budget, not a measured fit; tiles are a fixed width.
@@ -155,6 +156,7 @@ export function BoardsList({
         >
           <Link
             href={`${isTemplate ? "templates" : "boards"}/${board.publicId}`}
+            {...loadsBackground(board.background)}
             aria-label={board.name}
             className="group relative flex h-[92px] w-full flex-col justify-between rounded-lg p-4 ring-1 ring-light-400 transition-colors ring-inset hover:bg-light-200 dark:ring-dark-300 dark:hover:bg-dark-100"
           >

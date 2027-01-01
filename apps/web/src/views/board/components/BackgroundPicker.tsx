@@ -367,7 +367,11 @@ export default function BackgroundPicker({
           message: t`Please try again later.`,
           icon: "error",
         }),
-      onSettled: () => boardCache.invalidate(boardPublicId),
+      onSettled: () =>
+        Promise.all([
+          boardCache.invalidate(boardPublicId),
+          boardCache.invalidateLists(),
+        ]),
     },
   });
 

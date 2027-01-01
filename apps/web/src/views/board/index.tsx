@@ -35,6 +35,7 @@ import { twMerge } from "tailwind-merge";
 
 import {
   useGetBoard,
+  useGetBoards,
   useUpdateBoard,
   useUpdateList,
 } from "@kan/api-client/hooks";
@@ -264,7 +265,24 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     }
   }, [router, boardId, isQueryLoading, error, boardData]);
 
-  const background = boardData?.background ?? null;
+  // While a board loads, the last one's data is still here. The list of boards
+  // already knows what the new one is drawn on.
+  const { data: listedBackground } = useGetBoards(
+    workspace.publicId,
+    { type: boardType, archived: "false" },
+    {
+      query: {
+        enabled: !!workspace.publicId && !isTemplate,
+        select: (res) =>
+          res.data.results.find(({ publicId }) => publicId === boardId)
+            ?.background,
+      },
+    },
+  );
+  const background =
+    boardData?.publicId === boardId || listedBackground === undefined
+      ? (boardData?.background ?? null)
+      : listedBackground;
   useShellBackground(background);
   const [isBackgroundPickerOpen, setIsBackgroundPickerOpen] = useState(false);
 

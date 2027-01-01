@@ -7470,6 +7470,109 @@
                     },
                     "required": ["publicId", "name", "colourCode"]
                   }
+                },
+                "background": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": ["gradient"]
+                        },
+                        "key": {
+                          "type": "string",
+                          "enum": [
+                            "bubble",
+                            "snow",
+                            "ocean",
+                            "crystal",
+                            "rainbow",
+                            "peach",
+                            "flower",
+                            "earth",
+                            "alien",
+                            "volcano"
+                          ]
+                        }
+                      },
+                      "required": ["type", "key"]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": ["colour"]
+                        },
+                        "key": {
+                          "type": "string",
+                          "enum": [
+                            "blue",
+                            "orange",
+                            "green",
+                            "red",
+                            "purple",
+                            "pink",
+                            "lime",
+                            "sky",
+                            "gray"
+                          ]
+                        }
+                      },
+                      "required": ["type", "key"]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "photoId": {
+                          "type": "string",
+                          "description": "The photo's ID on Unsplash."
+                        },
+                        "url": {
+                          "type": "string",
+                          "description": "Image URL; add w and q parameters to resize it."
+                        },
+                        "authorName": {
+                          "type": "string"
+                        },
+                        "authorUsername": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": ["photo"]
+                        }
+                      },
+                      "required": [
+                        "photoId",
+                        "url",
+                        "authorName",
+                        "authorUsername",
+                        "type"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "imagePublicId": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "description": "Signed image URL. Null when file storage isn't set up.",
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": ["upload"]
+                        }
+                      },
+                      "required": ["imagePublicId", "url", "type"]
+                    }
+                  ],
+                  "description": "What the board is drawn on. Null is the plain page.",
+                  "nullable": true
                 }
               },
               "required": [
@@ -7478,7 +7581,8 @@
                 "favorite",
                 "lists",
                 "labels",
-                "boardLabels"
+                "boardLabels",
+                "background"
               ]
             },
             "description": "The workspace's boards."
@@ -7888,6 +7992,10 @@
                   "type": "boolean",
                   "description": "Whether cards in this list show their ID, such as FQ-60."
                 },
+                "showDone": {
+                  "type": "boolean",
+                  "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
+                },
                 "cards": {
                   "type": "array",
                   "items": {
@@ -7992,10 +8100,6 @@
                                   "index": {
                                     "type": "number"
                                   }
-                "showDone": {
-                  "type": "boolean",
-                  "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
-                },
                                 },
                                 "required": [
                                   "publicId",
@@ -8080,6 +8184,7 @@
                 "index",
                 "colour",
                 "showCardId",
+                "showDone",
                 "cards"
               ]
             }
@@ -8184,7 +8289,6 @@
                       "type": "string"
                     }
                   },
-                "showDone",
                   "required": ["publicId", "name"]
                 }
               },
@@ -8543,6 +8647,10 @@
                   "type": "boolean",
                   "description": "Whether cards in this list show their ID, such as FQ-60."
                 },
+                "showDone": {
+                  "type": "boolean",
+                  "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
+                },
                 "cards": {
                   "type": "array",
                   "items": {
@@ -8647,10 +8755,6 @@
                         "items": {
                           "type": "object",
                           "properties": {
-                "showDone": {
-                  "type": "boolean",
-                  "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
-                },
                             "publicId": {
                               "type": "string"
                             }
@@ -8681,6 +8785,7 @@
                 "index",
                 "colour",
                 "showCardId",
+                "showDone",
                 "cards"
               ]
             }
@@ -8785,7 +8890,6 @@
             "description": "Whether this server has an Unsplash key to search with."
           }
         },
-                "showDone",
         "required": ["results", "hasMore", "searchEnabled"]
       },
       "BoardMemberListResponseDto_Output": {
@@ -9311,6 +9415,10 @@
               "name": {
                 "type": "string"
               },
+              "showDone": {
+                "type": "boolean",
+                "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
+              },
               "board": {
                 "type": "object",
                 "properties": {
@@ -9349,6 +9457,10 @@
                         },
                         "name": {
                           "type": "string"
+                        },
+                        "showDone": {
+                          "type": "boolean",
+                          "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
                         }
                       },
                       "required": ["publicId", "name", "showDone"]
@@ -9415,10 +9527,6 @@
                 "publicId": {
                   "type": "string"
                 },
-              "showDone": {
-                "type": "boolean",
-                "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
-              },
                 "name": {
                   "type": "string",
                   "nullable": true
@@ -9457,10 +9565,6 @@
                   "type": "boolean",
                   "description": "Whether it has a card on this board."
                 },
-                        },
-                        "showDone": {
-                          "type": "boolean",
-                          "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
                 "assignedBy": {
                   "type": "string",
                   "nullable": true
@@ -10481,6 +10585,10 @@
             "type": "boolean",
             "description": "Whether cards in this list show their ID, such as FQ-60."
           },
+          "showDone": {
+            "type": "boolean",
+            "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
+          },
           "boardPublicId": {
             "type": "string"
           }
@@ -10490,6 +10598,7 @@
           "name",
           "colour",
           "showCardId",
+          "showDone",
           "boardPublicId"
         ]
       },
@@ -10521,6 +10630,10 @@
           "showCardId": {
             "type": "boolean",
             "description": "Whether cards in this list show their ID, such as FQ-60."
+          },
+          "showDone": {
+            "type": "boolean",
+            "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
           },
           "index": {
             "description": "Zero-based position of the list on the board; 0 is leftmost.",
@@ -10585,10 +10698,6 @@
           "isOwner": {
             "type": "boolean",
             "description": "Whether this person created the workspace. Other admins can't remove, demote or restrict them."
-          "showDone": {
-            "type": "boolean",
-            "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
-          },
           },
           "status": {
             "type": "string",
@@ -10598,7 +10707,6 @@
             "type": "string",
             "format": "date-time",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
-          "showDone",
           },
           "user": {
             "type": "object",
@@ -10631,10 +10739,6 @@
           "createdAt",
           "user"
         ]
-          "showDone": {
-            "type": "boolean",
-            "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
-          },
       },
       "ActiveInviteLinkResponseDto_Output": {
         "type": "object",

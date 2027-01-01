@@ -118,13 +118,23 @@ export class BoardService {
 
     const isAdmin = await isWorkspaceAdmin(db, userId, workspace.id);
 
-    const result = boardRepo.getAllByWorkspaceId(db, workspace.id, userId, {
-      type: input.type,
-      archived: input.archived ?? false,
-      isWorkspaceAdmin: isAdmin,
-    });
+    const boards = await boardRepo.getAllByWorkspaceId(
+      db,
+      workspace.id,
+      userId,
+      {
+        type: input.type,
+        archived: input.archived ?? false,
+        isWorkspaceAdmin: isAdmin,
+      },
+    );
 
-    return result;
+    return Promise.all(
+      boards.map(async (board) => ({
+        ...board,
+        background: await toBackgroundResponse(board.background),
+      })),
+    );
   }
 
   async byId(input: {

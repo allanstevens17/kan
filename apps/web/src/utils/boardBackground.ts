@@ -65,6 +65,15 @@ export const photoWidthFor = (windowWidth: number, pixelRatio: number) => {
   return PHOTO_WIDTHS.find((width) => width >= needed) ?? 2560;
 };
 
+/** The image a background needs from the network, if it needs one. */
+export const backgroundImageUrl = (
+  background: BoardBackground,
+  photoWidth: number,
+) => {
+  if (background.type === "photo") return photoUrl(background.url, photoWidth);
+  return background.type === "upload" ? background.url : null;
+};
+
 export const backgroundStyle = (
   background: BoardBackground,
   photoWidth: number,
@@ -81,10 +90,7 @@ export const backgroundStyle = (
     };
   }
 
-  const url =
-    background.type === "photo"
-      ? photoUrl(background.url, photoWidth)
-      : background.url;
+  const url = backgroundImageUrl(background, photoWidth);
   return {
     backgroundColor: LOADING_COLOUR,
     ...(url && { backgroundImage: `url(${JSON.stringify(url)})` }),

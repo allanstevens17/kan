@@ -75,6 +75,7 @@ export const getAllByWorkspaceId = async (
     columns: {
       publicId: true,
       name: true,
+      background: true,
     },
     with: {
       userFavorites: {
@@ -378,8 +379,8 @@ export const getByPublicId = async (
           boardId: true,
           colour: true,
           showCardId: true,
-        },
           showDone: true,
+        },
         with: {
           cards: {
             columns: {
@@ -702,8 +703,8 @@ export const getBySlug = async (
           boardId: true,
           colour: true,
           showCardId: true,
-        },
           showDone: true,
+        },
         with: {
           cards: {
             columns: {
@@ -1043,8 +1044,8 @@ export const createFromSnapshot = async (
         index: number;
         colour?: ListColour | null;
         showCardId?: boolean;
-        cards: {
         showDone?: boolean;
+        cards: {
           title: string;
           description: string | null;
           index: number;
@@ -1142,8 +1143,8 @@ export const createFromSnapshot = async (
           position: listPosition,
           colour: list.colour ?? null,
           showCardId: list.showCardId ?? false,
-        })
           showDone: list.showDone ?? true,
+        })
         .returning({ id: lists.id });
       if (created) listIds.set(list, created.id);
     }

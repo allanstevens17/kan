@@ -29,6 +29,7 @@ import { useSidebarBoardsOpen } from "~/hooks/useSidebarBoardsOpen";
 import { useKeyboardShortcut } from "~/providers/keyboard-shortcuts";
 import { useModal } from "~/providers/modal";
 import { useWorkspace } from "~/providers/workspace";
+import { loadsBackground } from "~/utils/loadBackground";
 import { NewBoardForm } from "~/views/boards/components/NewBoardForm";
 
 // Not "NEW_BOARD": the boards and templates pages show their own form for that.
@@ -146,6 +147,7 @@ export default function BoardMenu({
                     <li key={board.publicId}>
                       <Link
                         href={`/boards/${board.publicId}`}
+                        {...loadsBackground(board.background)}
                         onClick={closeSideNav}
                         className={twMerge(
                           listItemClass,
@@ -231,6 +233,7 @@ export default function BoardMenu({
                       <Menu.Item key={board.publicId}>
                         <Link
                           href={`/boards/${board.publicId}`}
+                          {...loadsBackground(board.background)}
                           onClick={closeSideNav}
                           className={menuItemClass}
                           aria-current={

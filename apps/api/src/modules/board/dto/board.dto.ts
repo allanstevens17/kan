@@ -93,8 +93,12 @@ export const BoardListItemSchema = z.object({
 
 export class BoardListItemDto extends createZodDto(BoardListItemSchema) {}
 
+// Fork addition: the background comes too, so the web app can load its image
+// before the board is opened.
 export const BoardListResponseSchema = z.object({
-  results: z.array(BoardListItemSchema).describe("The workspace's boards."),
+  results: z
+    .array(BoardListItemSchema.extend({ background: boardBackgroundSchema }))
+    .describe("The workspace's boards."),
 });
 
 export class BoardListResponseDto extends createZodDto(
@@ -211,11 +215,11 @@ export const BoardDetailSchema = z.object({
       index: z.number(),
       colour: listColourSchema,
       showCardId: listShowCardIdSchema,
+      showDone: listShowDoneSchema,
       cards: z.array(boardDetailCardSchema),
     }),
   ),
   allLists: allListsSchema,
-      showDone: listShowDoneSchema,
 });
 
 export class BoardDetailDto extends createZodDto(BoardDetailSchema) {}
@@ -274,11 +278,11 @@ export const BoardBySlugSchema = z.object({
       index: z.number(),
       colour: listColourSchema,
       showCardId: listShowCardIdSchema,
+      showDone: listShowDoneSchema,
       cards: z.array(
         z.object({
           publicId: z.string(),
           title: z.string(),
-      showDone: listShowDoneSchema,
           description: z.string().nullable(),
           index: z.number(),
           dueDate: z.iso.datetime().nullable(),

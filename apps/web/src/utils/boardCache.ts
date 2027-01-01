@@ -4,6 +4,7 @@ import type {
   BoardDetailDtoOutput,
   getBoard,
   GetBoardParams,
+  getBoards,
 } from "@kan/api-client/hooks";
 import { getGetBoardQueryKey } from "@kan/api-client/hooks";
 
@@ -11,6 +12,7 @@ export type BoardDetail = BoardDetailDtoOutput;
 export type BoardQueryParams = GetBoardParams & { boardPublicId: string };
 
 type BoardResponse = Awaited<ReturnType<typeof getBoard>>;
+type BoardListResponse = Awaited<ReturnType<typeof getBoards>>;
 
 export const boardQueryKey = ({ boardPublicId, ...params }: BoardQueryParams) =>
   getGetBoardQueryKey(boardPublicId, params);
@@ -102,7 +104,7 @@ export function useBoardCache() {
     patchBoard: (
       boardPublicId: string,
       patch: Pick<BoardDetail, "background">,
-    ) =>
+    ) => {
       queryClient.setQueriesData<BoardResponse>(
         boardPrefix(boardPublicId),
         (old) =>
@@ -110,7 +112,24 @@ export function useBoardCache() {
           old && Array.isArray(old.data.lists)
             ? { ...old, data: { ...old.data, ...patch } }
             : old,
-      ),
+      );
+      // The list of boards has it too, to show it before the board loads.
+      queryClient.setQueriesData<BoardListResponse>(
+        boardLists,
+        (old) =>
+          old && {
+            ...old,
+            data: {
+              ...old.data,
+              results: old.data.results.map((board) =>
+                board.publicId === boardPublicId
+                  ? { ...board, ...patch }
+                  : board,
+              ),
+            },
+          },
+      );
+    },
 
     cancel: (boardPublicId?: string) =>
       queryClient.cancelQueries(boardPrefix(boardPublicId)),

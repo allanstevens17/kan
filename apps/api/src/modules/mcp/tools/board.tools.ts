@@ -14,8 +14,7 @@ import {
   ArchivedCardsQuerySchema,
   BoardBySlugDto,
   BoardDetailDto,
-  BoardListResponseDto,
-  BoardListResponseSchema,
+  BoardListItemSchema,
   BoardSummaryDto,
   CreateBoardSchema,
   MoveBoardSchema,
@@ -44,6 +43,11 @@ const ListBoardsSchema = z.object({
     .boolean()
     .optional()
     .describe("List archived boards instead of active ones."),
+});
+
+// Without the backgrounds: long image links that are no use to an agent.
+const ListBoardsResponseSchema = z.object({
+  results: z.array(BoardListItemSchema),
 });
 
 const BoardIdSchema = z.object({ boardPublicId });
@@ -128,7 +132,7 @@ export class BoardTools {
       "List the boards in a workspace that the current user can see. Requires the workspace publicId; use find_workspace_by_name first if you only know its name.",
     parameters: ListBoardsSchema,
   })
-  @McpResponse(BoardListResponseDto)
+  @McpResponse(ListBoardsResponseSchema)
   async listBoards(
     @Payload() args: z.infer<typeof ListBoardsSchema>,
     @Ctx() _context: unknown,
@@ -171,7 +175,7 @@ export class BoardTools {
       "Find a board by workspace name and board name (both case-insensitive) and return it with its publicId. Use this when you only know names.",
     parameters: BoardNameSchema,
   })
-  @McpResponse(BoardListResponseSchema.shape.results.element)
+  @McpResponse(BoardListItemSchema)
   async findBoardByName(
     @Payload() args: z.infer<typeof BoardNameSchema>,
     @Ctx() _context: unknown,

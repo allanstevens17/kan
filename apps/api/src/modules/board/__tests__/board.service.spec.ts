@@ -62,6 +62,42 @@ beforeEach(() => {
   service = new BoardService();
 });
 
+describe("BoardService.all", () => {
+  it("sends each board's background, with a link for uploads and no storage key", async () => {
+    vi.spyOn(workspaceRepo, "getByPublicId").mockResolvedValue({
+      id: 1,
+    } as never);
+    vi.spyOn(permissions, "isWorkspaceAdmin").mockResolvedValue(true);
+    vi.spyOn(boardRepo, "getAllByWorkspaceId").mockResolvedValue([
+      { publicId: "b1", background: null },
+      { publicId: "b2", background: { type: "gradient", key: "ocean" } },
+      {
+        publicId: "b3",
+        background: {
+          type: "upload",
+          imagePublicId: "image_123456",
+          s3Key: "secret/key.jpg",
+        },
+      },
+    ] as never);
+
+    const result = await service.all({
+      workspacePublicId: "workspace_12345",
+      userId: "user_1",
+    });
+
+    expect(result.map(({ background }) => background)).toEqual([
+      null,
+      { type: "gradient", key: "ocean" },
+      {
+        type: "upload",
+        imagePublicId: "image_123456",
+        url: null,
+      },
+    ]);
+  });
+});
+
 describe("BoardService.byId", () => {
   it("checks access, offers only board-assignable members and returns ISO due dates", async () => {
     const members = [{ publicId: "m1", user: null }];

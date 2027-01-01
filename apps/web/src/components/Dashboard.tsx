@@ -18,9 +18,13 @@ import { env } from "@kan/shared/env";
 import type { BoardBackground } from "~/utils/boardBackground";
 import { useClickOutside } from "~/hooks/useClickOutside";
 import { useModal } from "~/providers/modal";
-import { ShellBackgroundContext } from "~/providers/shell-background";
+import {
+  ShellBackgroundContext,
+  useReadyBackground,
+} from "~/providers/shell-background";
 import { useWorkspace, WorkspaceProvider } from "~/providers/workspace";
-import { backgroundStyle, photoWidthFor } from "~/utils/boardBackground";
+import { backgroundStyle } from "~/utils/boardBackground";
+import { currentPhotoWidth } from "~/utils/loadBackground";
 import { ChangePasswordFormConfirmation } from "~/views/settings/components/ChangePasswordConfirmation";
 import Button from "./Button";
 import Modal from "./modal";
@@ -80,15 +84,13 @@ export default function Dashboard({
   }, [sessionUser, workspace.publicId, workspace.plan]);
 
   // Fork addition: the open board's background, drawn behind everything.
-  const [background, setBackground] = useState<BoardBackground | null>(null);
+  const [boardBackground, setBackground] = useState<BoardBackground | null>(
+    null,
+  );
+  const background = useReadyBackground(boardBackground);
   const shellStyle = useMemo(
     () =>
-      background
-        ? backgroundStyle(
-            background,
-            photoWidthFor(window.innerWidth, window.devicePixelRatio),
-          )
-        : undefined,
+      background ? backgroundStyle(background, currentPhotoWidth()) : undefined,
     [background],
   );
 

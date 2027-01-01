@@ -465,6 +465,33 @@ export type BoardListResponseDtoOutputResultsItemBoardLabelsItem = {
   colourCode: string | null;
 };
 
+/**
+ * What the board is drawn on. Null is the plain page.
+ */
+export type BoardListResponseDtoOutputResultsItemBackground = {
+  type: 'gradient';
+  key: 'bubble' | 'snow' | 'ocean' | 'crystal' | 'rainbow' | 'peach' | 'flower' | 'earth' | 'alien' | 'volcano';
+} | {
+  type: 'colour';
+  key: 'blue' | 'orange' | 'green' | 'red' | 'purple' | 'pink' | 'lime' | 'sky' | 'gray';
+} | {
+  /** The photo's ID on Unsplash. */
+  photoId: string;
+  /** Image URL; add w and q parameters to resize it. */
+  url: string;
+  authorName: string;
+  authorUsername: string;
+  type: 'photo';
+} | {
+  imagePublicId: string;
+  /**
+     * Signed image URL. Null when file storage isn't set up.
+     * @nullable
+     */
+  url: string | null;
+  type: 'upload';
+} | null;
+
 export type BoardListResponseDtoOutputResultsItem = {
   publicId: string;
   name: string;
@@ -472,6 +499,8 @@ export type BoardListResponseDtoOutputResultsItem = {
   lists: BoardListResponseDtoOutputResultsItemListsItem[];
   labels: BoardListResponseDtoOutputResultsItemLabelsItem[];
   boardLabels: BoardListResponseDtoOutputResultsItemBoardLabelsItem[];
+  /** What the board is drawn on. Null is the plain page. */
+  background: BoardListResponseDtoOutputResultsItemBackground;
 };
 
 export interface BoardListResponseDtoOutput {
@@ -797,6 +826,8 @@ export type BoardDetailDtoOutputListsItem = {
   colour: BoardDetailDtoOutputListsItemColour;
   /** Whether cards in this list show their ID, such as FQ-60. */
   showCardId: boolean;
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone: boolean;
   cards: BoardDetailDtoOutputListsItemCardsItem[];
 };
 
@@ -826,8 +857,6 @@ export interface BoardDetailDtoOutput {
   allLists: BoardDetailDtoOutputAllListsItem[];
 }
 
-  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
-  showDone: boolean;
 /**
  * @nullable
  */
@@ -1081,6 +1110,8 @@ export type BoardBySlugDtoOutputListsItem = {
   colour: BoardBySlugDtoOutputListsItemColour;
   /** Whether cards in this list show their ID, such as FQ-60. */
   showCardId: boolean;
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone: boolean;
   cards: BoardBySlugDtoOutputListsItemCardsItem[];
 };
 
@@ -1110,8 +1141,6 @@ export type BackgroundImagesDtoOutputResultsItem = {
      */
   url: string | null;
 };
-  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
-  showDone: boolean;
 
 export interface BackgroundImagesDtoOutput {
   /** Images uploaded to the board's workspace, newest first. */
@@ -1483,6 +1512,8 @@ export type CardDetailDtoOutputListBoardLabelsItem = {
 export type CardDetailDtoOutputListBoardListsItem = {
   publicId: string;
   name: string;
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone: boolean;
 };
 
 export type CardDetailDtoOutputListBoardWorkspace = {
@@ -1501,6 +1532,8 @@ export type CardDetailDtoOutputListBoard = {
 export type CardDetailDtoOutputList = {
   publicId: string;
   name: string;
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone: boolean;
   board: CardDetailDtoOutputListBoard;
 };
 
@@ -1512,8 +1545,6 @@ export const CardDetailDtoOutputMembersItemStatus = {
   active: 'active',
   removed: 'removed',
   paused: 'paused',
-  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
-  showDone: boolean;
 } as const;
 
 /**
@@ -1532,8 +1563,6 @@ export type CardDetailDtoOutputMembersItem = {
   email?: string;
   status: CardDetailDtoOutputMembersItemStatus;
   /** @nullable */
-  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
-  showDone: boolean;
   user: CardDetailDtoOutputMembersItemUser;
 };
 
@@ -2278,6 +2307,8 @@ export interface ListDetailResponseDtoOutput {
   colour: ListDetailResponseDtoOutputColour;
   /** Whether cards in this list show their ID, such as FQ-60. */
   showCardId: boolean;
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone: boolean;
   boardPublicId: string;
 }
 
@@ -2307,14 +2338,14 @@ export interface UpdateListDto {
      */
   name?: string;
   /**
-  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
-  showDone: boolean;
      * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
      * @nullable
      */
   colour?: UpdateListDtoColour;
   /** Whether cards in this list show their ID, such as FQ-60. */
   showCardId?: boolean;
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone?: boolean;
   /** Zero-based position of the list on the board; 0 is leftmost. */
   index?: number;
   /**
@@ -2344,8 +2375,6 @@ export interface MemberInviteResponseDtoOutput {
 /**
  * New workspace role: 'admin', 'member' or 'guest'.
  */
-  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
-  showDone?: boolean;
 export type UpdateMemberRoleDtoRole = typeof UpdateMemberRoleDtoRole[keyof typeof UpdateMemberRoleDtoRole];
 
 
