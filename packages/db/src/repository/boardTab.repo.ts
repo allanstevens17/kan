@@ -379,7 +379,8 @@ const commentFields = {
     updatedAt: true,
   },
   with: {
-    author: { columns: { id: true, name: true, email: true, image: true } },
+    // Without the email, which a workspace can keep from its members.
+    author: { columns: { id: true, name: true, image: true } },
     agentConnection: {
       columns: { tool: true },
       with: { agent: { columns: { name: true, image: true } } },

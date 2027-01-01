@@ -22,7 +22,7 @@ export default function CommentItem({
   id,
   userId,
   name,
-  email,
+  email = "",
   image,
   agent,
   isLoading,
@@ -37,7 +37,7 @@ export default function CommentItem({
   id?: string;
   userId: string | null;
   name: string;
-  email: string;
+  email?: string;
   image: string | null;
   agent?: CardActivities["results"][number]["agent"];
   isLoading?: boolean;

@@ -512,6 +512,8 @@ describe("a page", () => {
       createdBy: { id: member, name: "Max" },
       agent: null,
     });
+    // A workspace can keep them from its members.
+    expect(comment.createdBy).not.toHaveProperty("email");
     await tabs.addComment({ ...on, comment: "<p>Two</p>", userId: admin });
 
     const at = { ...on, commentPublicId: comment.publicId };

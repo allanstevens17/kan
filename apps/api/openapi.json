@@ -10350,15 +10350,12 @@
                       "type": "string",
                       "nullable": true
                     },
-                    "email": {
-                      "type": "string"
-                    },
                     "image": {
                       "type": "string",
                       "nullable": true
                     }
                   },
-                  "required": ["id", "name", "email", "image"],
+                  "required": ["id", "name", "image"],
                   "description": "Null if the user was deleted.",
                   "nullable": true
                 },
@@ -10438,15 +10435,12 @@
                 "type": "string",
                 "nullable": true
               },
-              "email": {
-                "type": "string"
-              },
               "image": {
                 "type": "string",
                 "nullable": true
               }
             },
-            "required": ["id", "name", "email", "image"],
+            "required": ["id", "name", "image"],
             "description": "Null if the user was deleted.",
             "nullable": true
           },

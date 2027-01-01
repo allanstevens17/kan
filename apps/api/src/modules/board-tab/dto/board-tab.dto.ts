@@ -153,7 +153,6 @@ const pageCommentSchema = z.object({
     .object({
       id: z.string(),
       name: z.string().nullable(),
-      email: z.string(),
       image: z.string().nullable(),
     })
     .nullable()

@@ -1598,7 +1598,6 @@ export type PageCommentsDtoOutputResultsItemCreatedBy = {
   id: string;
   /** @nullable */
   name: string | null;
-  email: string;
   /** @nullable */
   image: string | null;
 } | null;
@@ -1668,7 +1667,6 @@ export type PageCommentDetailDtoOutputCreatedBy = {
   id: string;
   /** @nullable */
   name: string | null;
-  email: string;
   /** @nullable */
   image: string | null;
 } | null;

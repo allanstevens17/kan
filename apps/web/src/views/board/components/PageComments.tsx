@@ -97,7 +97,6 @@ export default function PageComments({
               key={comment.publicId}
               userId={comment.createdBy?.id ?? null}
               name={comment.createdBy?.name ?? t`Someone`}
-              email={comment.createdBy?.email ?? ""}
               image={comment.createdBy?.image ?? null}
               agent={comment.agent}
               createdAt={comment.createdAt}
