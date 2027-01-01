@@ -6,6 +6,7 @@ import {
   GitHubCallbackController,
   GitHubConnectionController,
   GitHubFileController,
+  GitHubReaderController,
   GitHubSignInController,
 } from "./github.controller.js";
 import { GitHubService } from "./github.service.js";
@@ -17,6 +18,7 @@ import { GitHubService } from "./github.service.js";
     GitHubCallbackController,
     GitHubConnectionController,
     GitHubFileController,
+    GitHubReaderController,
     GitHubSignInController,
   ],
   providers: [GitHubService],

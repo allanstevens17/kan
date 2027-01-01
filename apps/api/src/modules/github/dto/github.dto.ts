@@ -15,6 +15,17 @@ export const gitHubFileStatuses = [
 ] as const;
 export type GitHubFileStatus = (typeof gitHubFileStatuses)[number];
 
+export const gitHubLinkAccess = [
+  "ok",
+  // Nobody knows yet who this person is on GitHub.
+  "sign_in",
+  // None of the accounts they signed in with can open the repository.
+  "no_access",
+  // It couldn't be found out.
+  "unavailable",
+] as const;
+export type GitHubLinkAccess = (typeof gitHubLinkAccess)[number];
+
 const repositoryNames = z
   .array(z.string())
   .describe("As on GitHub: owner/name.");
@@ -38,6 +49,12 @@ export class GitHubAccountsDto extends createZodDto(
 
 export class GitHubLinkDto extends createZodDto(
   z.object({ url: z.string().describe("Where to send the browser.") }),
+) {}
+
+export class GitHubReaderSignInDto extends createZodDto(
+  z.object({
+    path: z.string().max(2000).describe("The page to come back to."),
+  }),
 ) {}
 
 export class GitHubSignInDto extends createZodDto(
@@ -112,6 +129,14 @@ export class GitHubFileDto extends createZodDto(
     content: z
       .string()
       .describe("The rest of it. Empty unless the status is ok."),
+    linkAccess: z
+      .enum(gitHubLinkAccess)
+      .describe("Whether this person can open the repository on GitHub."),
+    links: z
+      .array(z.object({ target: z.string(), url: z.string() }))
+      .describe(
+        "Where the [[links]] in it go, for those who can open them. Without the ones to no file.",
+      ),
   }),
 ) {}
 

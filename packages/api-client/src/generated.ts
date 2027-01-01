@@ -2586,6 +2586,24 @@ export const GitHubFileDtoOutputStatus = {
   unavailable: 'unavailable',
 } as const;
 
+/**
+ * Whether this person can open the repository on GitHub.
+ */
+export type GitHubFileDtoOutputLinkAccess = typeof GitHubFileDtoOutputLinkAccess[keyof typeof GitHubFileDtoOutputLinkAccess];
+
+
+export const GitHubFileDtoOutputLinkAccess = {
+  ok: 'ok',
+  sign_in: 'sign_in',
+  no_access: 'no_access',
+  unavailable: 'unavailable',
+} as const;
+
+export type GitHubFileDtoOutputLinksItem = {
+  target: string;
+  url: string;
+};
+
 export interface GitHubFileDtoOutput {
   publicId: string;
   status: GitHubFileDtoOutputStatus;
@@ -2605,6 +2623,10 @@ export interface GitHubFileDtoOutput {
   header: string;
   /** The rest of it. Empty unless the status is ok. */
   content: string;
+  /** Whether this person can open the repository on GitHub. */
+  linkAccess: GitHubFileDtoOutputLinkAccess;
+  /** Where the [[links]] in it go, for those who can open them. Without the ones to no file. */
+  links: GitHubFileDtoOutputLinksItem[];
 }
 
 export type CardGitHubFilesDtoOutputResultsItem = {
@@ -2653,6 +2675,14 @@ export interface GitHubFilesDtoOutput {
   results: GitHubFilesDtoOutputResultsItem[];
   /** Whether there are files that aren't listed here. */
   hasMore: boolean;
+}
+
+export interface GitHubReaderSignInDto {
+  /**
+     * The page to come back to.
+     * @maxLength 2000
+     */
+  path: string;
 }
 
 export interface GitHubSignInDto {
@@ -13787,6 +13817,110 @@ export function useGetGitHubFile<TData = Awaited<ReturnType<typeof getGitHubFile
 
 
 
+
+export type startGitHubReaderSignInResponse201 = {
+  data: GitHubLinkDtoOutput
+  status: 201
+}
+
+export type startGitHubReaderSignInResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type startGitHubReaderSignInResponseSuccess = (startGitHubReaderSignInResponse201) & {
+  headers: Headers;
+};
+export type startGitHubReaderSignInResponseError = (startGitHubReaderSignInResponseDefault) & {
+  headers: Headers;
+};
+
+export const getStartGitHubReaderSignInUrl = () => {
+
+
+
+
+  return `/github/account/sign-in`
+}
+
+/**
+ * @summary Get the address where someone shows who they are on GitHub
+ */
+export const startGitHubReaderSignIn = async (gitHubReaderSignInDto: GitHubReaderSignInDto, options?: Parameters<typeof customFetch>[1]): Promise<startGitHubReaderSignInResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<startGitHubReaderSignInResponseSuccess>(getStartGitHubReaderSignInUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(gitHubReaderSignInDto)
+  }
+);}
+
+
+
+
+
+export const getStartGitHubReaderSignInMutationKey = () => ['startGitHubReaderSignIn'] as const;
+
+export const getStartGitHubReaderSignInMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startGitHubReaderSignIn>>, TError,StartGitHubReaderSignInMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof startGitHubReaderSignIn>>, TError,StartGitHubReaderSignInMutationVariables, TContext> => {
+
+const mutationKey = getStartGitHubReaderSignInMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof startGitHubReaderSignIn>>, StartGitHubReaderSignInMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  startGitHubReaderSignIn(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type StartGitHubReaderSignInMutationResult = NonNullable<Awaited<ReturnType<typeof startGitHubReaderSignIn>>>
+    export type StartGitHubReaderSignInMutationBody = GitHubReaderSignInDto
+    export type StartGitHubReaderSignInMutationError = ApiError
+    export type StartGitHubReaderSignInMutationVariables = {data: GitHubReaderSignInDto}
+
+    /** @summary Get the address where someone shows who they are on GitHub */
+export const useStartGitHubReaderSignIn = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startGitHubReaderSignIn>>, TError,StartGitHubReaderSignInMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof startGitHubReaderSignIn>>,
+        TError,
+        StartGitHubReaderSignInMutationVariables,
+        TContext
+      > => {
+      return useMutation(getStartGitHubReaderSignInMutationOptions(options), queryClient);
+    }
 
 export type finishGitHubSignInResponse201 = {
   data: GitHubSignedInDtoOutput

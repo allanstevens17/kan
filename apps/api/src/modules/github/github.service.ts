@@ -24,12 +24,13 @@ import {
   assertPermission,
 } from "@kan/server/utils/permissions";
 
-import type { GitHubFileStatus } from "./dto/github.dto.js";
+import type { GitHubFileStatus, GitHubLinkAccess } from "./dto/github.dto.js";
 import { assertFound } from "../../common/assert-found.util.js";
 import { publishBoardChange } from "../../common/realtime.js";
 import { db } from "../../common/session.util.js";
 import { isRestricted, splitHeader, titleOf } from "./file-header.js";
 import * as github from "./github.client.js";
+import { findFiles, wikiTargets } from "./wiki-links.js";
 
 const log = createLogger("github");
 
@@ -55,13 +56,21 @@ interface Ticket {
   repositoryIds: number[];
 }
 
-/** Something only this server can have written. */
-const seal = (value: State | Ticket) => encryptToken(JSON.stringify(value));
+/** Someone signing in only to show which account is theirs. */
+interface ReaderState {
+  kind: "reader";
+  until: number;
+  userId: string;
+  /** Where they were, on one of our own addresses. */
+  returnUrl: string;
+}
 
-function unseal<T extends State | Ticket>(
-  text: string,
-  kind: T["kind"],
-): T | null {
+type Sealed = State | Ticket | ReaderState;
+
+/** Something only this server can have written. */
+const seal = (value: Sealed) => encryptToken(JSON.stringify(value));
+
+function unseal<T extends Sealed>(text: string, kind: T["kind"]): T | null {
   try {
     const value = JSON.parse(decryptToken(text)) as T;
     return value.kind === kind && value.until > Date.now() ? value : null;
@@ -80,6 +89,16 @@ const ownOrigin = (origin: string | undefined) => {
   return origin && others.map((other) => other.trim()).includes(origin)
     ? origin
     : base;
+};
+
+/** The page someone was on, or the start page if it isn't one of ours. */
+const ownUrl = (origin: string, path: string) => {
+  try {
+    const url = new URL(path, origin);
+    return url.origin === origin ? url.href : origin;
+  } catch {
+    return origin;
+  }
 };
 
 const redirectUri = () => `${baseUrl()}/api/v1/github/callback`;
@@ -174,6 +193,13 @@ export class GitHubService {
    * the same address, and the person may have left from another one.
    */
   afterGitHub(query: { code?: string; state?: string; error?: string }) {
+    const reader = query.state
+      ? unseal<ReaderState>(query.state, "reader")
+      : null;
+    if (reader && query.state)
+      return query.code
+        ? `${new URL(reader.returnUrl).origin}/api/v1/github/account?${new URLSearchParams({ code: query.code, state: query.state }).toString()}`
+        : reader.returnUrl;
     const state = query.state ? unseal<State>(query.state, "state") : null;
     if (!state || !query.state || query.error)
       return settingsUrl(state?.origin ?? baseUrl());
@@ -185,6 +211,47 @@ export class GitHubService {
     );
   }
 
+  /** For someone who only wants the links in files to open. */
+  startReaderSignIn(input: {
+    userId: string;
+    path: string;
+    origin: string | undefined;
+  }) {
+    if (!github.isSetUp())
+      throw refuse("not_set_up", "GitHub isn't set up on this server");
+    const state = seal({
+      kind: "reader",
+      until: Date.now() + SIGN_IN_MS,
+      userId: input.userId,
+      returnUrl: ownUrl(ownOrigin(input.origin), input.path),
+    });
+    return { url: github.signInUrl(state, redirectUri(), true) };
+  }
+
+  /** Remembers whose account it is, and gives the page to go back to. */
+  async finishReaderSignIn(input: {
+    code: string;
+    state: string;
+    userId: string;
+  }) {
+    const state = unseal<ReaderState>(input.state, "reader");
+    // Otherwise someone could be given another person's account.
+    if (state?.userId !== input.userId) return baseUrl();
+    try {
+      const token = await github.getUserToken(input.code);
+      await githubRepo.saveUser(db, {
+        userId: input.userId,
+        ...(await github.getUser(token)),
+      });
+      // They may have been let in just now.
+      github.forgetAll();
+    } catch (error) {
+      // The page still offers to sign in.
+      note(error);
+    }
+    return state.returnUrl;
+  }
+
   async finishSignIn(input: { code: string; state: string; userId: string }) {
     const state = unseal<State>(input.state, "state");
     // Otherwise someone could be made to connect another person's account.
@@ -194,10 +261,13 @@ export class GitHubService {
     const workspace = await this.managed(workspacePublicId, userId);
 
     let found: Awaited<ReturnType<typeof github.getReachable>>;
+    let person: github.GitHubUser;
     let chooseRepositoriesUrl: string;
     try {
-      [found, chooseRepositoriesUrl] = await Promise.all([
-        github.getReachable(input.code),
+      const token = await github.getUserToken(input.code);
+      [found, person, chooseRepositoriesUrl] = await Promise.all([
+        github.getReachable(token),
+        github.getUser(token),
         github.chooseRepositoriesUrl(
           seal({ ...state, until: Date.now() + SIGN_IN_MS }),
         ),
@@ -211,6 +281,7 @@ export class GitHubService {
       throw unavailable(error);
     }
     github.forgetAll();
+    await githubRepo.saveUser(db, { userId, ...person });
 
     const connected = new Set(
       (await githubRepo.getConnections(db, workspace.id)).map(
@@ -405,6 +476,65 @@ export class GitHubService {
     }
   }
 
+  /**
+   * Whether someone can open what is in the repository on GitHub themselves,
+   * and if so, which files the text links to.
+   */
+  private async links(
+    file: {
+      repositoryId: number;
+      branch: string | null;
+      path: string;
+      connection: GitHubConnection;
+    },
+    text: string,
+    userId: string,
+  ): Promise<{
+    linkAccess: GitHubLinkAccess;
+    links: { target: string; url: string }[];
+  }> {
+    const { connection } = file;
+    try {
+      const repository = (await this.repositories(connection)).find(
+        ({ id }) => id === file.repositoryId,
+      );
+      if (!repository) return { linkAccess: "no_access", links: [] };
+      // Connecting a repository takes being able to open it.
+      let isAllowed = !repository.isPrivate || connection.createdBy === userId;
+      if (!isAllowed) {
+        const people = await githubRepo.getUsers(db, userId);
+        if (!people.length) return { linkAccess: "sign_in", links: [] };
+        const answers = await Promise.all(
+          people.map((person) =>
+            github.canOpen(connection.installationId, repository, person),
+          ),
+        );
+        isAllowed = answers.includes(true);
+      }
+      if (!isAllowed) return { linkAccess: "no_access", links: [] };
+
+      const targets = wikiTargets(text);
+      if (!targets.length) return { linkAccess: "ok", links: [] };
+      const branch = file.branch ?? repository.defaultBranch;
+      const { paths } = await github.getTextFiles(
+        connection.installationId,
+        { ...repository, defaultBranch: branch },
+        true,
+      );
+      return {
+        linkAccess: "ok",
+        links: findFiles(targets, paths, file.path).map(({ target, path }) => ({
+          target,
+          url: github.fileUrl({ repository: repository.name, branch, path }),
+        })),
+      };
+    } catch (error) {
+      // The file can be read without them.
+      note(error);
+      return { linkAccess: "unavailable", links: [] };
+    }
+  }
+
   /** Whoever can see the board or card it is on can read it. */
   async getFile(input: { filePublicId: string; userId: string }) {
     const file = await assertFound(
@@ -419,9 +549,17 @@ export class GitHubService {
       file.isOnCard ? "card:view" : "board:view",
     );
     await assertBoardAccess(db, input.userId, board);
+    const shown = await this.read(file, connection, board.workspaceId);
     return {
       publicId: file.publicId,
-      ...(await this.read(file, connection, board.workspaceId)),
+      ...shown,
+      ...(shown.status === "ok"
+        ? await this.links(
+            file,
+            `${shown.header}\n${shown.content}`,
+            input.userId,
+          )
+        : { linkAccess: "unavailable" as const, links: [] }),
     };
   }
 

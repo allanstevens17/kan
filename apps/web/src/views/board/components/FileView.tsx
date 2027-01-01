@@ -15,7 +15,12 @@ import { TbViewportNarrow, TbViewportWide } from "react-icons/tb";
 import type { BoardTab } from "../boardTabs";
 import type { MenuEntry } from "~/components/MenuEntries";
 import Dropdown from "~/components/Dropdown";
-import { FileDetails, FileText, useGitHubFile } from "~/components/GitHubFile";
+import {
+  FileDetails,
+  FileText,
+  LinkSignIn,
+  useGitHubFile,
+} from "~/components/GitHubFile";
 import PageOutline from "~/components/PageEditor/PageOutline";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { useStoredFlag } from "~/hooks/useStoredFlag";
@@ -165,7 +170,8 @@ export default function FileView({
             <PageTitle>{file.title}</PageTitle>
             <div className="mt-1 mb-5 flex min-h-4 flex-wrap items-center gap-x-3 gap-y-1 text-xs text-light-900 dark:text-dark-900">
               {changed && <p>{t`Changed ${changed}`}</p>}
-              <FileDetails header={file.header} />
+              <LinkSignIn file={file} />
+              <FileDetails file={file} />
             </div>
             <FileText file={file} onReady={setEditor} />
           </PageText>

@@ -4929,6 +4929,64 @@
         "tags": ["GitHub"]
       }
     },
+    "/github/account/sign-in": {
+      "post": {
+        "operationId": "startGitHubReaderSignIn",
+        "parameters": [
+          {
+            "name": "origin",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GitHubReaderSignInDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GitHubLinkDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Get the address where someone shows who they are on GitHub",
+        "tags": ["GitHub"],
+        "x-internal": true
+      }
+    },
     "/github/sign-in": {
       "post": {
         "operationId": "finishGitHubSignIn",
@@ -12354,6 +12412,27 @@
           "content": {
             "type": "string",
             "description": "The rest of it. Empty unless the status is ok."
+          },
+          "linkAccess": {
+            "type": "string",
+            "enum": ["ok", "sign_in", "no_access", "unavailable"],
+            "description": "Whether this person can open the repository on GitHub."
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": ["target", "url"]
+            },
+            "description": "Where the [[links]] in it go, for those who can open them. Without the ones to no file."
           }
         },
         "required": [
@@ -12366,7 +12445,9 @@
           "editUrl",
           "updatedAt",
           "header",
-          "content"
+          "content",
+          "linkAccess",
+          "links"
         ]
       },
       "CardGitHubFilesDto_Output": {
@@ -12471,6 +12552,17 @@
           }
         },
         "required": ["results", "hasMore"]
+      },
+      "GitHubReaderSignInDto": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "The page to come back to."
+          }
+        },
+        "required": ["path"]
       },
       "GitHubSignInDto": {
         "type": "object",

@@ -21,6 +21,7 @@ import {
   Collapsible,
   FileDetails,
   FileText,
+  LinkSignIn,
   useGitHubFile,
 } from "~/components/GitHubFile";
 import { usePopup } from "~/providers/popup";
@@ -113,11 +114,10 @@ function CardFile({
       <div className="px-3 py-3">
         {file ? (
           <>
-            {file.header && (
-              <div className="mb-2 flex flex-wrap">
-                <FileDetails header={file.header} />
-              </div>
-            )}
+            <div className="mb-2 flex flex-wrap gap-x-3 gap-y-1 empty:hidden">
+              <LinkSignIn file={file} />
+              <FileDetails file={file} />
+            </div>
             <Collapsible>
               <FileText file={file} />
             </Collapsible>

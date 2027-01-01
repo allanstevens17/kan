@@ -9,6 +9,8 @@ const MAX_PAGES = 10;
 const TOKEN_MS = 50 * 60_000;
 /** How long something read from GitHub is used before it is read again. */
 const FRESH_MS = 30_000;
+/** The same for where links go and who can open them, which rarely changes. */
+const LINKS_FRESH_MS = 5 * 60_000;
 /** How old it may be when GitHub doesn't answer. */
 const STALE_MS = 60 * 60_000;
 export const MAX_FILE_BYTES = 1_000_000;
@@ -35,6 +37,12 @@ export interface Repository {
   id: number;
   name: string;
   defaultBranch: string;
+  isPrivate: boolean;
+}
+
+export interface GitHubUser {
+  githubId: number;
+  login: string;
 }
 
 export interface Installation {
@@ -130,9 +138,13 @@ class Recent<T> {
     private readonly freshMs = FRESH_MS,
   ) {}
 
-  async get(key: string, load: () => Promise<T>): Promise<T> {
+  async get(
+    key: string,
+    load: () => Promise<T>,
+    freshMs = this.freshMs,
+  ): Promise<T> {
     const entry = this.entries.get(key);
-    if (entry && Date.now() - entry.at < this.freshMs) return entry.value;
+    if (entry && Date.now() - entry.at < freshMs) return entry.value;
     let running = this.running.get(key);
     if (!running) {
       running = load().finally(() => this.running.delete(key));
@@ -168,11 +180,12 @@ const slugs = new Recent<string>(1, 60 * 60_000);
 const tokens = new Recent<string>(200, TOKEN_MS);
 const repositories = new Recent<Repository[]>(200);
 const trees = new Recent<{ paths: string[]; isPartial: boolean }>(50);
+const access = new Recent<boolean>(1000, LINKS_FRESH_MS);
 const files = new Recent<{ text: string | null; updatedAt: string | null }>(50);
 
 /** For tests, and after someone changed what the app may see. */
 export const forgetAll = () => {
-  for (const recent of [repositories, trees, files]) recent.clear();
+  for (const recent of [repositories, trees, access, files]) recent.clear();
 };
 
 /** Proves to GitHub that this is the app. */
@@ -242,21 +255,18 @@ interface RawRepository {
   id: number;
   full_name: string;
   default_branch: string;
+  private?: boolean;
 }
 
 const toRepository = (raw: RawRepository): Repository => ({
   id: raw.id,
   name: raw.full_name,
   defaultBranch: raw.default_branch,
+  isPrivate: raw.private !== false,
 });
 
-/**
- * The accounts that whoever just signed in can reach through the app, with the
- * repositories they can open themselves. Their token isn't kept.
- */
-export async function getReachable(
-  code: string,
-): Promise<(Installation & { repositories: Repository[] })[]> {
+/** Good for a few questions about whoever just signed in. It isn't kept. */
+export async function getUserToken(code: string) {
   const { clientId, clientSecret } = needConfig();
   const response = await send(`${webUrl()}/login/oauth/access_token`, {
     method: "POST",
@@ -272,7 +282,25 @@ export async function getReachable(
     access_token?: string;
   };
   if (!token) throw new GitHubError(401, "GitHub didn't accept the sign-in");
+  return token;
+}
 
+/** Whose token it is. */
+export const getUser = async (token: string): Promise<GitHubUser> => {
+  const { id, login } = await get<{ id: number; login: string }>(
+    "/user",
+    token,
+  );
+  return { githubId: id, login };
+};
+
+/**
+ * The accounts that someone can reach through the app, with the repositories
+ * they can open themselves.
+ */
+export async function getReachable(
+  token: string,
+): Promise<(Installation & { repositories: Repository[] })[]> {
   const installations = await getAll<{
     id: number;
     account: { login: string };
@@ -314,12 +342,40 @@ const encodePath = (path: string) => {
   return parts.map(encodeURIComponent).join("/");
 };
 
+/** Whether someone can open the repository on GitHub themselves. */
+export const canOpen = (
+  installationId: number,
+  { id, name, isPrivate }: Repository,
+  { githubId, login }: GitHubUser,
+) =>
+  !isPrivate
+    ? Promise.resolve(true)
+    : access.get(JSON.stringify([installationId, name, githubId]), async () => {
+        try {
+          const { permission, user } = await get<{
+            permission: string;
+            user: { id: number } | null;
+          }>(
+            `/repos/${name}/collaborators/${encodeURIComponent(login)}/permission`,
+            await installationToken(installationId, id),
+          );
+          // Someone else can take a name that was given up.
+          return permission !== "none" && user?.id === githubId;
+        } catch (error) {
+          // There is nobody with that name any more.
+          if (error instanceof GitHubError && error.status === 404)
+            return false;
+          throw error;
+        }
+      });
+
 /** The files of a repository that can be shown. */
 export const getTextFiles = (
   installationId: number,
   { id, name, defaultBranch }: Repository,
-) =>
-  trees.get(`${installationId} ${name} ${defaultBranch}`, async () => {
+  isForLinks = false,
+) => {
+  const load = async () => {
     const token = await installationToken(installationId, id);
     try {
       const { tree, truncated } = await get<{
@@ -346,7 +402,13 @@ export const getTextFiles = (
         return { paths: [], isPartial: false };
       throw error;
     }
-  });
+  };
+  return trees.get(
+    `${installationId} ${name} ${defaultBranch}`,
+    load,
+    isForLinks ? LINKS_FRESH_MS : undefined,
+  );
+};
 
 /**
  * Null as soon as it is too big. The size GitHub gives can be missing, or be

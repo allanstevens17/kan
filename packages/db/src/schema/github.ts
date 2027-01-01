@@ -48,6 +48,27 @@ export const githubConnections = pgTable(
 ).enableRLS();
 
 /**
+ * The GitHub accounts someone showed to be theirs by signing in, to tell which
+ * repositories they can open. People can have several.
+ */
+export const githubUsers = pgTable(
+  "github_user",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    userId: uuid("userId")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    // GitHub's own ID, which stays when the account is renamed.
+    githubId: bigint("githubId", { mode: "number" }).notNull(),
+    login: varchar("login", { length: 255 }).notNull(),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+  },
+  (table) => [
+    uniqueIndex("github_user_user_github_idx").on(table.userId, table.githubId),
+  ],
+).enableRLS();
+
+/**
  * Where a file is, never what is in it: that is read from GitHub each time.
  * One on a board is a page whose text is the file, and shares its public ID.
  */

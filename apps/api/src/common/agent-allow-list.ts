@@ -172,6 +172,7 @@ export const NOT_FOR_AGENTS: ReadonlySet<string> = new Set([
   "connectGitHubAccount",
   "startGitHubSignIn",
   "finishGitHubSignIn",
+  "startGitHubReaderSignIn",
   "disconnectGitHubAccount",
   "getGitHubFiles",
   "addGitHubFileToBoard",

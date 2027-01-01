@@ -3,7 +3,7 @@
 import { and, asc, eq, isNull } from "drizzle-orm";
 
 import type { dbClient } from "@kan/db/client";
-import { githubConnections, githubFiles } from "@kan/db/schema";
+import { githubConnections, githubFiles, githubUsers } from "@kan/db/schema";
 import { generateUID } from "@kan/shared/utils";
 
 export const getConnections = (db: dbClient, workspaceId: number) =>
@@ -75,6 +75,27 @@ export const disconnect = async (
     )
     .returning({ id: githubConnections.id });
   return rows.length > 0;
+};
+
+/** The GitHub accounts someone signed in with. */
+export const getUsers = (db: dbClient, userId: string) =>
+  db.query.githubUsers.findMany({
+    columns: { githubId: true, login: true },
+    where: eq(githubUsers.userId, userId),
+    orderBy: [asc(githubUsers.id)],
+  });
+
+export const saveUser = async (
+  db: dbClient,
+  input: { userId: string; githubId: number; login: string },
+) => {
+  await db
+    .insert(githubUsers)
+    .values(input)
+    .onConflictDoUpdate({
+      target: [githubUsers.userId, githubUsers.githubId],
+      set: { login: input.login },
+    });
 };
 
 /** What to remember of a file to find it again. */

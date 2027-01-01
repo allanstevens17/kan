@@ -548,7 +548,7 @@ export function PageText({
 }) {
   return (
     <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-5 pb-10 md:px-8">
-      <div className={isNarrow ? "mx-auto max-w-[760px]" : undefined}>
+      <div className={isNarrow ? "mx-auto max-w-[975px]" : undefined}>
         {children}
       </div>
     </div>

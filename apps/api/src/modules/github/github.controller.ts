@@ -31,6 +31,7 @@ import {
   GitHubFilesDto,
   GitHubFilesQueryDto,
   GitHubLinkDto,
+  GitHubReaderSignInDto,
   GitHubSignedInDto,
   GitHubSignInDto,
 } from "./dto/github.dto.js";
@@ -145,6 +146,49 @@ export class GitHubSignInController {
   @ZodResponse({ status: 201, type: GitHubSignedInDto })
   async finish(@CurrentUser() user: User, @Body() input: GitHubSignInDto) {
     return this.gitHubService.finishSignIn({ ...input, userId: user.id });
+  }
+}
+
+@ApiExtension("x-internal", true)
+@AuthenticatedController("GitHub", "github/account")
+export class GitHubReaderController {
+  constructor(private readonly gitHubService: GitHubService) {}
+
+  @Post("sign-in")
+  @ApiOperation({
+    operationId: "startGitHubReaderSignIn",
+    summary: "Get the address where someone shows who they are on GitHub",
+  })
+  @ZodResponse({ status: 201, type: GitHubLinkDto })
+  signIn(
+    @CurrentUser() user: User,
+    @Body() input: GitHubReaderSignInDto,
+    @Headers("origin") origin?: string,
+  ) {
+    return this.gitHubService.startReaderSignIn({
+      ...input,
+      userId: user.id,
+      origin,
+    });
+  }
+
+  /** The browser comes here from GitHub, and goes back to where it was. */
+  @Get()
+  @ApiExcludeEndpoint()
+  async finish(
+    @CurrentUser() user: User,
+    @Query() query: Record<string, unknown>,
+    @Res() res: Response,
+  ): Promise<void> {
+    const { code, state } = query;
+    res.redirect(
+      302,
+      await this.gitHubService.finishReaderSignIn({
+        code: typeof code === "string" ? code : "",
+        state: typeof state === "string" ? state : "",
+        userId: user.id,
+      }),
+    );
   }
 }
 

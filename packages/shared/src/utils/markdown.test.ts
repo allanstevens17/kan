@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { firstLevelHeading, withoutMarkdownComments } from "./markdown";
+import {
+  firstLevelHeading,
+  wikiLinkParts,
+  withoutMarkdownComments,
+} from "./markdown";
 
 describe("withoutMarkdownComments", () => {
   it("leaves them out, unless they never end", () => {
@@ -18,6 +22,21 @@ describe("firstLevelHeading", () => {
     expect(firstLevelHeading("# C#")).toBe("C#");
     for (const other of ["# #", "#", "#A", "## A", "A"])
       expect(firstLevelHeading(other)).toBeUndefined();
+  });
+});
+
+describe("wikiLinkParts", () => {
+  it("has the place, the heading and the words", () => {
+    expect(wikiLinkParts("a/b")).toEqual({
+      target: "a/b",
+      heading: "",
+      words: "",
+    });
+    expect(wikiLinkParts(" a # B c \\| d | e ")).toEqual({
+      target: "a",
+      heading: "B c",
+      words: "d | e",
+    });
   });
 });
 

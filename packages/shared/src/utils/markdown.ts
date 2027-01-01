@@ -14,6 +14,24 @@ export function withoutMarkdownComments(text: string) {
   }
 }
 
+/**
+ * Links as wikis write them: [[place]], [[place#heading]] or [[place|words]].
+ * Not the ones in [[1]](address), which already say where they go.
+ */
+export const WIKI_LINK = /!?\[\[([^[\]\n]{1,500})\]\](?!\()/g;
+
+/** What is between the brackets, in parts. */
+export function wikiLinkParts(inside: string) {
+  // In a table the line before the words has a backslash.
+  const [place = "", ...words] = inside.split(/\\?\|/);
+  const [target = "", ...heading] = place.split("#");
+  return {
+    target: target.trim(),
+    heading: heading.join("#").trim(),
+    words: words.join("|").trim(),
+  };
+}
+
 /** What the line says if it is a heading of the first level. */
 export function firstLevelHeading(line: string) {
   if (!/^#[ \t]/.test(line)) return undefined;

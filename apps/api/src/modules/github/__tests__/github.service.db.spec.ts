@@ -13,6 +13,7 @@ import {
 import {
   boardMembers,
   boards,
+  githubUsers,
   users,
   workspaceMembers,
   workspaces,
@@ -49,6 +50,7 @@ const repository = (id: number, name: string) => ({
   id,
   full_name: name,
   default_branch: "main",
+  private: true,
 });
 const GUIDE = repository(1, "studio/guide");
 const SITE = repository(2, "studio/site");
@@ -56,11 +58,16 @@ const SECRET = repository(3, "studio/secret");
 const FILES: Record<string, string> = {
   "studio/guide/docs/how to.md": "---\ntitle: How to\n---\n\nText",
   "studio/guide/pay.md": "---\nrestricted: true\n---\n\nNumbers",
+  "studio/guide/index.md": "See [[docs/how to|this]] and [[gone]].",
   "studio/guide/notes.txt": "Plain",
   "studio/guide/run.sh": "echo",
   "studio/secret/plan.md": "Plan",
 };
 
+const ADA = { id: 501, login: "ada-gh" };
+// Who GitHub says can open the repositories of "studio".
+let readers = [ADA.login];
+let signedInAs = ADA;
 let given = [GUIDE, SITE, SECRET];
 let isDown = false;
 let tokenRequests: { authorization: string; body: string }[] = [];
@@ -80,6 +87,13 @@ const fakeGitHub = (input: string | URL | Request, init?: RequestInit) => {
     return (init?.body as string).includes("good-code")
       ? answer({ access_token: "theirs" })
       : answer({ error: "bad_verification_code" });
+  if (path === "/user") return answer(signedInAs);
+  const asked = /\/collaborators\/([^/]+)\/permission$/.exec(path)?.[1];
+  if (asked)
+    return answer({
+      permission: readers.includes(asked) ? "read" : "none",
+      user: { ...signedInAs, login: asked },
+    });
   if (path === "/app") return answer({ slug: "kan-test" });
   if (path === "/user/installations")
     return answer({
@@ -254,6 +268,8 @@ afterAll(() => {
 
 beforeEach(async () => {
   given = [GUIDE, SITE, SECRET];
+  readers = [ADA.login];
+  signedInAs = ADA;
   isDown = false;
   contentRequests = 0;
   forgetAll();
@@ -450,6 +466,7 @@ describe("files", () => {
     expect((await search()).map(({ path }) => path)).toEqual([
       "docs/how to.md",
       "pay.md",
+      "index.md",
       "notes.txt",
     ]);
     expect(await search("HOW docs")).toEqual([
@@ -478,6 +495,8 @@ describe("files", () => {
       url: HOW_TO,
       editUrl: HOW_TO.replace("/blob/", "/edit/"),
       updatedAt: "2026-12-01T10:00:00.000Z",
+      linkAccess: "sign_in",
+      links: [],
     });
     await expect(
       github.getFile({ filePublicId: publicId, userId: stranger }),
@@ -792,4 +811,103 @@ it("keeps files off a public board, also for a card", async () => {
   ).rejects.toThrow();
   const card = await cardService.byId({ cardPublicId });
   expect(JSON.stringify(card)).not.toContain("how to.md");
+});
+
+describe("links in a file", () => {
+  const MAX = { id: 502, login: "max-gh" };
+  let filePublicId: string;
+  const seenBy = async (userId: string) => {
+    const { linkAccess, links } = await github.getFile({
+      filePublicId,
+      userId,
+    });
+    return { linkAccess, links };
+  };
+  const startAs = (userId: string, path: string, origin?: string) =>
+    stateOf(github.startReaderSignIn({ userId, path, origin }).url);
+
+  beforeEach(async () => {
+    await db.delete(githubUsers);
+    await connect(workspace.publicId);
+    ({ publicId: filePublicId } = await addTab(
+      link("studio/guide", "index.md"),
+    ));
+  });
+
+  it("go to the files there are, for who connected the repository", async () => {
+    expect(await seenBy(admin)).toEqual({
+      linkAccess: "ok",
+      links: [{ target: "docs/how to", url: HOW_TO }],
+    });
+  });
+
+  it("only open for someone GitHub lets in", async () => {
+    expect(await seenBy(member)).toEqual({ linkAccess: "sign_in", links: [] });
+
+    signedInAs = MAX;
+    const state = startAs(member, "/boards/a?view=b");
+    expect(github.afterGitHub({ code: "good-code", state })).toMatch(
+      /^https:\/\/kan\.example\/api\/v1\/github\/account\?code=good-code&state=/,
+    );
+    expect(
+      await github.finishReaderSignIn({
+        code: "good-code",
+        state,
+        userId: member,
+      }),
+    ).toBe("https://kan.example/boards/a?view=b");
+    expect(await seenBy(member)).toEqual({
+      linkAccess: "no_access",
+      links: [],
+    });
+
+    readers = [MAX.login];
+    forgetAll();
+    expect((await seenBy(member)).linkAccess).toBe("ok");
+    // The name is someone else's now.
+    signedInAs = { ...MAX, id: 999 };
+    forgetAll();
+    expect((await seenBy(member)).linkAccess).toBe("no_access");
+  });
+
+  it("can be opened by anyone if the repository is public", async () => {
+    given = [{ ...GUIDE, private: false }];
+    forgetAll();
+    expect((await seenBy(member)).linkAccess).toBe("ok");
+  });
+
+  it("give nobody another person's account", async () => {
+    const state = startAs(admin, "/boards/a");
+    expect(
+      await github.finishReaderSignIn({
+        code: "good-code",
+        state,
+        userId: member,
+      }),
+    ).toBe("https://kan.example");
+    expect((await seenBy(member)).linkAccess).toBe("sign_in");
+    // Nor can it be used to connect a repository.
+    await expect(
+      github.finishSignIn({ code: "good-code", state, userId: admin }),
+    ).rejects.toMatchObject({ response: { code: "sign_in_expired" } });
+  });
+
+  it("bring the person back to one of our own pages", async () => {
+    const back = (path: string, origin?: string) =>
+      github.afterGitHub({ state: startAs(member, path, origin) });
+    expect(back("/boards/a", "https://second.example")).toBe(
+      "https://second.example/boards/a",
+    );
+    for (const path of ["//evil.example", "https://evil.example/a", "\\\\evil"])
+      expect(back(path)).toBe("https://kan.example");
+    // A sign-in GitHub didn't accept changes nothing.
+    expect(
+      await github.finishReaderSignIn({
+        code: "bad",
+        state: startAs(member, "/boards/a"),
+        userId: member,
+      }),
+    ).toBe("https://kan.example/boards/a");
+    expect((await seenBy(member)).linkAccess).toBe("sign_in");
+  });
 });
