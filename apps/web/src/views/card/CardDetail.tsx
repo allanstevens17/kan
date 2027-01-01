@@ -401,9 +401,11 @@ export default function CardDetail({
     canAttach,
   );
 
-  const isDone = !!card?.completedAt;
+  // Off for lists that hold information instead of tasks.
+  const showsDone = !!card?.list.showDone;
+  const isDone = showsDone && !!card.completedAt;
   const toggleDone =
-    canEdit && !isTemplate
+    showsDone && canEdit && !isTemplate
       ? () => fields.update.mutate({ completed: !isDone })
       : undefined;
   const doneOn = card?.completedAt

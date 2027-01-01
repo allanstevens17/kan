@@ -2,8 +2,8 @@ import { and, count, eq, isNull, sql } from "drizzle-orm";
 import { generateKeyBetween } from "fractional-indexing";
 
 import type { dbClient } from "@kan/db/client";
-import { boards, lists } from "@kan/db/schema";
 import type { ListColour } from "@kan/shared/constants";
+import { boards, lists } from "@kan/db/schema";
 import { generateUID } from "@kan/shared/utils";
 
 import type { DbTransaction, Siblings, Slot } from "./position";
@@ -115,6 +115,7 @@ export const getByPublicId = async (db: dbClient, listPublicId: string) => {
       boardId: true,
       colour: true,
       showCardId: true,
+      showDone: true,
     },
     with: {
       board: {
@@ -142,6 +143,7 @@ export const update = async (
     name?: string;
     colour?: ListColour | null;
     showCardId?: boolean;
+    showDone?: boolean;
   },
   args: {
     listPublicId: string;
@@ -155,6 +157,7 @@ export const update = async (
       ...(listInput.showCardId !== undefined && {
         showCardId: listInput.showCardId,
       }),
+      ...(listInput.showDone !== undefined && { showDone: listInput.showDone }),
     })
     .where(and(eq(lists.publicId, args.listPublicId), isNull(lists.deletedAt)))
     .returning({

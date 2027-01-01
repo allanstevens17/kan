@@ -5,6 +5,7 @@ import { agentTools, memberStatuses } from "@kan/db/schema";
 
 import { nextCursor, paginationQuery } from "../../../common/pagination.js";
 import { boardAgentSchema } from "../../agent/dto/agent.dto.js";
+import { listShowDoneSchema } from "../../list/dto/list.dto.js";
 
 const isoDate = z.iso.datetime();
 // Request due dates arrive as ISO strings; the service works with Dates.
@@ -277,11 +278,18 @@ export const CardDetailSchema = z.object({
   list: z.object({
     publicId: z.string(),
     name: z.string(),
+    showDone: listShowDoneSchema,
     board: z.object({
       publicId: z.string(),
       name: z.string(),
       labels: z.array(labelSchema),
-      lists: z.array(z.object({ publicId: z.string(), name: z.string() })),
+      lists: z.array(
+        z.object({
+          publicId: z.string(),
+          name: z.string(),
+          showDone: listShowDoneSchema,
+        }),
+      ),
       workspace: z.object({
         publicId: z.string(),
         cardPrefix: z.string(),

@@ -263,7 +263,7 @@ export default function PublicBoardView() {
                               comments={card.comments}
                               attachments={card.attachments}
                               dueDate={card.dueDate ?? null}
-                              isDone={!!card.completedAt}
+                              isDone={list.showDone && !!card.completedAt}
                               coverUrl={card.coverUrl}
                             />
                           </Link>

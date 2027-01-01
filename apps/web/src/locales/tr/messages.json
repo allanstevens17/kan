@@ -734,15 +734,15 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        437
+        439
       ],
       [
         "src/views/card/CardDetail.tsx",
-        723
+        725
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        239
+        241
       ]
     ],
     "translation": "Etkinlik"
@@ -791,7 +791,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        143
+        178
       ]
     ],
     "translation": "Kart ekle"
@@ -868,11 +868,11 @@
       ],
       [
         "src/views/board/components/List.tsx",
-        199
+        201
       ],
       [
         "src/views/board/components/List.tsx",
-        235
+        239
       ],
       [
         "src/views/board/index.tsx",
@@ -896,7 +896,7 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        230
+        234
       ]
     ],
     "translation": "{0} listesine kart ekle"
@@ -908,7 +908,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        664
+        666
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -941,7 +941,7 @@
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
-        117
+        119
       ]
     ],
     "translation": "Yorum ekle..."
@@ -1442,7 +1442,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        443
+        445
       ]
     ],
     "translation": "Tüm etkinlik"
@@ -2109,7 +2109,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        690
+        692
       ]
     ],
     "translation": "Dosya ekle"
@@ -2146,7 +2146,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        689
+        691
       ]
     ],
     "translation": "Ekler"
@@ -2367,7 +2367,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        38
+        40
       ]
     ],
     "translation": "Mavi"
@@ -2743,7 +2743,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        44
+        46
       ]
     ],
     "translation": "Kahverengi"
@@ -3392,7 +3392,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        519
+        521
       ],
       [
         "src/views/card/CardPanel.tsx",
@@ -3492,7 +3492,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        597
+        599
       ]
     ],
     "translation": "Kart bulunamadı"
@@ -3806,7 +3806,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        663
+        665
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -3962,11 +3962,11 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        569
+        571
       ],
       [
         "src/views/card/CardDetail.tsx",
-        570
+        572
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -3974,7 +3974,7 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        140
+        142
       ],
       [
         "src/views/settings/components/AgentForm.tsx",
@@ -4087,7 +4087,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        442
+        444
       ],
       [
         "src/views/home/components/Features.tsx",
@@ -4484,11 +4484,11 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        530
+        532
       ],
       [
         "src/views/card/CardDetail.tsx",
-        531
+        533
       ]
     ],
     "translation": "Kart bağlantısını kopyala"
@@ -4708,7 +4708,7 @@
       ],
       [
         "src/views/board/components/NewListForm.tsx",
-        163
+        164
       ]
     ],
     "translation": "Başka bir tane oluştur"
@@ -4788,7 +4788,7 @@
     "origin": [
       [
         "src/views/board/components/NewListForm.tsx",
-        176
+        177
       ]
     ],
     "translation": "Liste oluştur"
@@ -5319,7 +5319,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        173
+        206
       ]
     ],
     "translation": "Listeyi sil"
@@ -5447,7 +5447,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        649
+        651
       ]
     ],
     "translation": "Açıklama"
@@ -5768,7 +5768,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        418
+        420
       ]
     ],
     "translation": "Tamamlandı: {doneOn}"
@@ -5787,7 +5787,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        417
+        419
       ]
     ],
     "translation": "Tamamlandı: {doneOn}, {doneBy}"
@@ -7618,7 +7618,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        42
+        44
       ]
     ],
     "translation": "Yeşil"
@@ -9147,11 +9147,11 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        90
+        125
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        93
+        128
       ]
     ],
     "translation": "Liste rengi"
@@ -9180,11 +9180,11 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        175
+        177
       ],
       [
         "src/views/board/components/NewListForm.tsx",
-        151
+        152
       ]
     ],
     "translation": "Liste adı"
@@ -9196,7 +9196,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        74
+        109
       ]
     ],
     "translation": "Liste seçenekleri"
@@ -10144,7 +10144,7 @@
       ],
       [
         "src/views/board/components/NewListForm.tsx",
-        135
+        136
       ],
       [
         "src/views/board/index.tsx",
@@ -10432,7 +10432,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        97
+        132
       ]
     ],
     "translation": "Renk yok"
@@ -10894,7 +10894,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        484
+        486
       ]
     ],
     "translation": "Tam sayfa olarak aç"
@@ -10906,7 +10906,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        484
+        486
       ]
     ],
     "translation": "Panonun yanında aç"
@@ -11035,7 +11035,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        30
+        32
       ]
     ],
     "translation": "Turuncu"
@@ -11666,7 +11666,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        34
+        36
       ]
     ],
     "translation": "Pembe"
@@ -11850,7 +11850,7 @@
       ],
       [
         "src/views/board/components/NewListForm.tsx",
-        98
+        99
       ],
       [
         "src/views/board/components/NewTemplateForm.tsx",
@@ -11946,7 +11946,7 @@
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
-        56
+        58
       ],
       [
         "src/views/card/useCardFields.ts",
@@ -12373,7 +12373,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        36
+        38
       ]
     ],
     "translation": "Mor"
@@ -12462,7 +12462,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        32
+        34
       ]
     ],
     "translation": "Kırmızı"
@@ -13873,10 +13873,22 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        155
+        191
       ]
     ],
     "translation": "Kart kimliğini göster"
+  },
+  "-qmEQJ": {
+    "message": "Show check circle",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        185
+      ]
+    ],
+    "translation": "İşaret dairesini göster"
   },
   "ZxCO2f": {
     "message": "Show done ({done})",
@@ -14434,7 +14446,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        74
+        76
       ]
     ],
     "translation": "Gönder"
@@ -14446,7 +14458,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        124
+        126
       ]
     ],
     "translation": "Yorumu gönder"
@@ -14543,7 +14555,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        40
+        42
       ]
     ],
     "translation": "Turkuaz"
@@ -15167,7 +15179,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        580
+        582
       ]
     ],
     "translation": "Bu kart arşivlendi."
@@ -15719,7 +15731,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        55
+        57
       ]
     ],
     "translation": "Yorum eklenemiyor"
@@ -15848,7 +15860,7 @@
     "origin": [
       [
         "src/views/board/components/NewListForm.tsx",
-        97
+        98
       ]
     ],
     "translation": "Liste oluşturulamıyor"
@@ -16341,7 +16353,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        588
+        590
       ]
     ],
     "translation": "Arşivden çıkar"
@@ -17858,7 +17870,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        28
+        30
       ]
     ],
     "translation": "Sarı"
@@ -18006,7 +18018,7 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        193
+        195
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",

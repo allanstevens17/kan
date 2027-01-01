@@ -379,6 +379,13 @@
       "when": 1798757926761,
       "tag": "20261231225846_AddDoneCoversAndStepOwners",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1798810614378,
+      "tag": "20270101133654_AddListShowDone",
+      "breakpoints": true
     }
   ]
 }

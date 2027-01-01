@@ -1,8 +1,10 @@
-import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
+import type { ReactNode } from "react";
 import { t } from "@lingui/core/macro";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import {
   HiCheck,
   HiEllipsisHorizontal,
+  HiOutlineCheckCircle,
   HiOutlineHashtag,
   HiOutlineSquaresPlus,
   HiOutlineTrash,
@@ -20,7 +22,7 @@ import {
 } from "~/components/menuStyles";
 import { listColourStyles } from "~/utils/listColours";
 
-// Fork addition: the list's own menu, with its colour and card ID setting.
+// Fork addition: the list's own menu, with its colour and what its cards show.
 
 const colourName = (colour: ListColour) => {
   switch (colour) {
@@ -48,20 +50,53 @@ const colourName = (colour: ListColour) => {
 const swatchClass =
   "relative flex h-6 w-6 cursor-pointer items-center justify-center rounded-full outline-hidden ring-offset-2 ring-offset-white data-highlighted:ring-2 data-highlighted:ring-light-800 dark:ring-offset-dark-300 dark:data-highlighted:ring-dark-900";
 
+function DisplaySetting({
+  icon,
+  label,
+  checked,
+  onChange,
+}: {
+  icon: ReactNode;
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <DropdownMenu.CheckboxItem
+      checked={checked}
+      onCheckedChange={onChange}
+      className={menuItemClass}
+    >
+      <span className={menuIconSlotClass}>{icon}</span>
+      <span className="flex-1">{label}</span>
+      <DropdownMenu.ItemIndicator>
+        <HiCheck
+          className="h-3.5 w-3.5 text-light-1000 dark:text-dark-1000"
+          aria-hidden="true"
+        />
+      </DropdownMenu.ItemIndicator>
+    </DropdownMenu.CheckboxItem>
+  );
+}
+
 export default function ListOptionsMenu({
   colour,
   showCardId,
+  showDone,
   canEdit,
   onColourChange,
   onShowCardIdChange,
+  onShowDoneChange,
   onAddCard,
   onDelete,
 }: {
   colour: ListColour | null;
   showCardId: boolean;
+  showDone: boolean;
   canEdit: boolean;
   onColourChange: (colour: ListColour | null) => void;
   onShowCardIdChange: (showCardId: boolean) => void;
+  onShowDoneChange: (showDone: boolean) => void;
   onAddCard?: () => void;
   onDelete?: () => void;
 }) {
@@ -144,28 +179,24 @@ export default function ListOptionsMenu({
             </DropdownMenu.Item>
           )}
           {canEdit && (
-            <DropdownMenu.CheckboxItem
-              checked={showCardId}
-              onCheckedChange={(checked) => onShowCardIdChange(checked)}
-              className={menuItemClass}
-            >
-              <span className={menuIconSlotClass}>
-                <HiOutlineHashtag />
-              </span>
-              <span className="flex-1">{t`Show card ID`}</span>
-              <DropdownMenu.ItemIndicator>
-                <HiCheck
-                  className="h-3.5 w-3.5 text-light-1000 dark:text-dark-1000"
-                  aria-hidden="true"
-                />
-              </DropdownMenu.ItemIndicator>
-            </DropdownMenu.CheckboxItem>
+            <>
+              <DisplaySetting
+                icon={<HiOutlineCheckCircle />}
+                label={t`Show check circle`}
+                checked={showDone}
+                onChange={onShowDoneChange}
+              />
+              <DisplaySetting
+                icon={<HiOutlineHashtag />}
+                label={t`Show card ID`}
+                checked={showCardId}
+                onChange={onShowCardIdChange}
+              />
+            </>
           )}
           {onDelete && (
             <>
-              {(canEdit || onAddCard) && (
-                <div className={menuSeparatorClass} />
-              )}
+              {(canEdit || onAddCard) && <div className={menuSeparatorClass} />}
               <DropdownMenu.Item onSelect={onDelete} className={menuItemClass}>
                 <span className={menuIconSlotClass}>
                   <HiOutlineTrash />

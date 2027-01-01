@@ -1205,7 +1205,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                                 onOpenCard={openCard}
                                 openCardId={openCardId}
                                 onToggleDone={
-                                  canEditCard && !isTemplate
+                                  canEditCard && !isTemplate && list.showDone
                                     ? toggleDone
                                     : undefined
                                 }

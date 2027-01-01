@@ -599,6 +599,7 @@ export const getWithListAndMembersByPublicId = async (
         columns: {
           publicId: true,
           name: true,
+          showDone: true,
         },
         with: {
           board: {
@@ -619,6 +620,7 @@ export const getWithListAndMembersByPublicId = async (
                 columns: {
                   publicId: true,
                   name: true,
+                  showDone: true,
                 },
                 where: isNull(lists.deletedAt),
                 orderBy: [asc(lists.position), asc(lists.id)],

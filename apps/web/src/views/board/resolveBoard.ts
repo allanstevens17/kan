@@ -6,6 +6,7 @@ const pick = <T>(byId: Map<string, T>, ids: string[]) =>
   ids.flatMap((id) => byId.get(id) ?? []);
 
 // Cards only carry label, member and agent IDs; this puts the objects back for rendering.
+// A list that doesn't show what is done has no done cards here.
 export const resolveBoard = (board: BoardDetail) => {
   const labels = new Map(board.labels.map((label) => [label.publicId, label]));
   const members = new Map(
@@ -21,6 +22,7 @@ export const resolveBoard = (board: BoardDetail) => {
       ...list,
       cards: list.cards.map((card) => ({
         ...card,
+        completedAt: list.showDone ? card.completedAt : null,
         labels: pick(labels, card.labelPublicIds),
         members: pick(members, card.memberPublicIds),
         agents: pick(agents, card.agentPublicIds),

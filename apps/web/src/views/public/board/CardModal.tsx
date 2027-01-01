@@ -118,7 +118,9 @@ export function CardModal({
                         </span>
                       )}
                     <h1 className="flex items-center gap-2 leading-[2.3rem] font-bold tracking-tight text-neutral-900 sm:text-[1.2rem] dark:text-dark-1000">
-                      <DoneCheck isDone={!!data?.completedAt} />
+                      <DoneCheck
+                        isDone={!!data?.list.showDone && !!data.completedAt}
+                      />
                       <span className="min-w-0 wrap-anywhere">
                         {data?.title}
                       </span>

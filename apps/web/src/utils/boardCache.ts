@@ -56,7 +56,7 @@ export function useBoardCache() {
     patchList: (
       listPublicId: string,
       patch: Partial<
-        Pick<BoardDetail["lists"][number], "colour" | "showCardId">
+        Pick<BoardDetail["lists"][number], "colour" | "showCardId" | "showDone">
       >,
     ) =>
       queryClient.setQueriesData<BoardResponse>(boardPrefix(), (old) => {

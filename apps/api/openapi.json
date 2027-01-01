@@ -7992,6 +7992,10 @@
                                   "index": {
                                     "type": "number"
                                   }
+                "showDone": {
+                  "type": "boolean",
+                  "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
+                },
                                 },
                                 "required": [
                                   "publicId",
@@ -8180,6 +8184,7 @@
                       "type": "string"
                     }
                   },
+                "showDone",
                   "required": ["publicId", "name"]
                 }
               },
@@ -8642,6 +8647,10 @@
                         "items": {
                           "type": "object",
                           "properties": {
+                "showDone": {
+                  "type": "boolean",
+                  "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
+                },
                             "publicId": {
                               "type": "string"
                             }
@@ -8776,6 +8785,7 @@
             "description": "Whether this server has an Unsplash key to search with."
           }
         },
+                "showDone",
         "required": ["results", "hasMore", "searchEnabled"]
       },
       "BoardMemberListResponseDto_Output": {
@@ -9341,7 +9351,7 @@
                           "type": "string"
                         }
                       },
-                      "required": ["publicId", "name"]
+                      "required": ["publicId", "name", "showDone"]
                     }
                   },
                   "workspace": {
@@ -9360,7 +9370,7 @@
                 "required": ["publicId", "name", "labels", "lists", "workspace"]
               }
             },
-            "required": ["publicId", "name", "board"]
+            "required": ["publicId", "name", "showDone", "board"]
           },
           "members": {
             "type": "array",
@@ -9405,6 +9415,10 @@
                 "publicId": {
                   "type": "string"
                 },
+              "showDone": {
+                "type": "boolean",
+                "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
+              },
                 "name": {
                   "type": "string",
                   "nullable": true
@@ -9443,6 +9457,10 @@
                   "type": "boolean",
                   "description": "Whether it has a card on this board."
                 },
+                        },
+                        "showDone": {
+                          "type": "boolean",
+                          "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
                 "assignedBy": {
                   "type": "string",
                   "nullable": true
@@ -10567,6 +10585,10 @@
           "isOwner": {
             "type": "boolean",
             "description": "Whether this person created the workspace. Other admins can't remove, demote or restrict them."
+          "showDone": {
+            "type": "boolean",
+            "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
+          },
           },
           "status": {
             "type": "string",
@@ -10576,6 +10598,7 @@
             "type": "string",
             "format": "date-time",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          "showDone",
           },
           "user": {
             "type": "object",
@@ -10608,6 +10631,10 @@
           "createdAt",
           "user"
         ]
+          "showDone": {
+            "type": "boolean",
+            "description": "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks."
+          },
       },
       "ActiveInviteLinkResponseDto_Output": {
         "type": "object",

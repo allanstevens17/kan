@@ -85,7 +85,7 @@ export default function CardProperties({
       <PropertyRow label={t`Due date`}>
         <DueDateField
           dueDate={card.dueDate ? new Date(card.dueDate) : null}
-          isDone={!!card.completedAt}
+          isDone={card.list.showDone && !!card.completedAt}
           onChange={(dueDate) => fields.update.mutate({ dueDate })}
           disabled={!canEdit}
         />

@@ -1,7 +1,7 @@
 import {
   BadRequestException,
-  InternalServerErrorException,
   ForbiddenException,
+  InternalServerErrorException,
 } from "@nestjs/common";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -24,6 +24,7 @@ const list = {
   boardPublicId: "board_12345",
   colour: null,
   showCardId: false,
+  showDone: true,
 };
 
 let service: ListService;
@@ -63,6 +64,7 @@ describe("ListService.create", () => {
       name: "To do",
       colour: null,
       showCardId: false,
+      showDone: true,
       boardPublicId: "board_12345",
     });
   });
@@ -169,6 +171,7 @@ describe("ListService.update", () => {
       name: "Doing",
       colour: null,
       showCardId: false,
+      showDone: true,
       boardPublicId: "board_12345",
     });
   });
@@ -204,8 +207,36 @@ describe("ListService.update", () => {
       name: "To do",
       colour: "blue",
       showCardId: true,
+      showDone: true,
       boardPublicId: "board_12345",
     });
+  });
+
+  it("turns off showing what is done, and nothing else", async () => {
+    vi.spyOn(listRepo, "getWorkspaceAndListIdByListPublicId").mockResolvedValue(
+      list as never,
+    );
+    const update = vi.spyOn(listRepo, "update").mockResolvedValue({
+      publicId: "list_12345",
+      name: "To do",
+    });
+    vi.spyOn(listRepo, "getByPublicId").mockResolvedValue({
+      ...list,
+      showDone: false,
+    } as never);
+
+    const result = await service.update({
+      listPublicId: "list_12345",
+      userId: "user_1",
+      showDone: false,
+    });
+
+    expect(update).toHaveBeenCalledWith(
+      expect.anything(),
+      { showDone: false },
+      { listPublicId: "list_12345" },
+    );
+    expect(result.showDone).toBe(false);
   });
 
   it("clears the colour when given null", async () => {
@@ -265,6 +296,7 @@ describe("ListService.update", () => {
       name: "To do",
       colour: null,
       showCardId: false,
+      showDone: true,
       boardPublicId: "board_12345",
     });
   });
@@ -312,6 +344,7 @@ describe("ListService.get", () => {
       name: "To do",
       colour: null,
       showCardId: false,
+      showDone: true,
       boardPublicId: "board_12345",
     });
     expect(permissions.assertPermission).toHaveBeenCalledWith(

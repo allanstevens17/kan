@@ -607,15 +607,15 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        437
+        439
       ],
       [
         "src/views/card/CardDetail.tsx",
-        723
+        725
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        239
+        241
       ]
     ],
     "translation": "Attività"
@@ -664,7 +664,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        143
+        178
       ]
     ],
     "translation": "Aggiungi una card"
@@ -741,11 +741,11 @@
       ],
       [
         "src/views/board/components/List.tsx",
-        199
+        201
       ],
       [
         "src/views/board/components/List.tsx",
-        235
+        239
       ],
       [
         "src/views/board/index.tsx",
@@ -769,7 +769,7 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        230
+        234
       ]
     ],
     "translation": "Aggiungi scheda a {0}"
@@ -781,7 +781,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        664
+        666
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -814,7 +814,7 @@
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
-        117
+        119
       ]
     ],
     "translation": "Aggiungi un commento..."
@@ -1315,7 +1315,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        443
+        445
       ]
     ],
     "translation": "Tutta l'attività"
@@ -1995,7 +1995,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        690
+        692
       ]
     ],
     "translation": "Allega file"
@@ -2032,7 +2032,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        689
+        691
       ]
     ],
     "translation": "Allegati"
@@ -2279,7 +2279,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        38
+        40
       ]
     ],
     "translation": "Blu"
@@ -2681,7 +2681,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        44
+        46
       ]
     ],
     "translation": "Marrone"
@@ -3265,7 +3265,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        519
+        521
       ],
       [
         "src/views/card/CardPanel.tsx",
@@ -3365,7 +3365,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        597
+        599
       ]
     ],
     "translation": "Card non trovata"
@@ -3679,7 +3679,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        663
+        665
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -3835,11 +3835,11 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        569
+        571
       ],
       [
         "src/views/card/CardDetail.tsx",
-        570
+        572
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -3847,7 +3847,7 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        140
+        142
       ],
       [
         "src/views/settings/components/AgentForm.tsx",
@@ -3960,7 +3960,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        442
+        444
       ],
       [
         "src/views/home/components/Features.tsx",
@@ -4396,11 +4396,11 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        530
+        532
       ],
       [
         "src/views/card/CardDetail.tsx",
-        531
+        533
       ]
     ],
     "translation": "Copia link card"
@@ -4620,7 +4620,7 @@
       ],
       [
         "src/views/board/components/NewListForm.tsx",
-        163
+        164
       ]
     ],
     "translation": "Crea un altro"
@@ -4700,7 +4700,7 @@
     "origin": [
       [
         "src/views/board/components/NewListForm.tsx",
-        176
+        177
       ]
     ],
     "translation": "Crea lista"
@@ -5287,7 +5287,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        173
+        206
       ]
     ],
     "translation": "Elimina lista"
@@ -5415,7 +5415,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        649
+        651
       ]
     ],
     "translation": "Descrizione"
@@ -5736,7 +5736,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        418
+        420
       ]
     ],
     "translation": "Completata: {doneOn}"
@@ -5755,7 +5755,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        417
+        419
       ]
     ],
     "translation": "Completata: {doneOn}, da {doneBy}"
@@ -7655,7 +7655,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        42
+        44
       ]
     ],
     "translation": "Verde"
@@ -9063,11 +9063,11 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        90
+        125
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        93
+        128
       ]
     ],
     "translation": "Colore della lista"
@@ -9096,11 +9096,11 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        175
+        177
       ],
       [
         "src/views/board/components/NewListForm.tsx",
-        151
+        152
       ]
     ],
     "translation": "Nome lista"
@@ -9112,7 +9112,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        74
+        109
       ]
     ],
     "translation": "Opzioni elenco"
@@ -10060,7 +10060,7 @@
       ],
       [
         "src/views/board/components/NewListForm.tsx",
-        135
+        136
       ],
       [
         "src/views/board/index.tsx",
@@ -10348,7 +10348,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        97
+        132
       ]
     ],
     "translation": "Nessun colore"
@@ -10823,7 +10823,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        484
+        486
       ]
     ],
     "translation": "Apri a pagina intera"
@@ -10835,7 +10835,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        484
+        486
       ]
     ],
     "translation": "Apri accanto alla board"
@@ -10964,7 +10964,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        30
+        32
       ]
     ],
     "translation": "Arancione"
@@ -11526,7 +11526,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        34
+        36
       ]
     ],
     "translation": "Rosa"
@@ -11710,7 +11710,7 @@
       ],
       [
         "src/views/board/components/NewListForm.tsx",
-        98
+        99
       ],
       [
         "src/views/board/components/NewTemplateForm.tsx",
@@ -11806,7 +11806,7 @@
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
-        56
+        58
       ],
       [
         "src/views/card/useCardFields.ts",
@@ -12168,7 +12168,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        36
+        38
       ]
     ],
     "translation": "Viola"
@@ -12257,7 +12257,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        32
+        34
       ]
     ],
     "translation": "Rosso"
@@ -13694,10 +13694,22 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        155
+        191
       ]
     ],
     "translation": "Mostra ID scheda"
+  },
+  "-qmEQJ": {
+    "message": "Show check circle",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        185
+      ]
+    ],
+    "translation": "Mostra il cerchio di spunta"
   },
   "ZxCO2f": {
     "message": "Show done ({done})",
@@ -14259,7 +14271,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        74
+        76
       ]
     ],
     "translation": "Invia"
@@ -14271,7 +14283,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        124
+        126
       ]
     ],
     "translation": "Invia commento"
@@ -14381,7 +14393,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        40
+        42
       ]
     ],
     "translation": "Verde acqua"
@@ -15005,7 +15017,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        580
+        582
       ]
     ],
     "translation": "Questa scheda è archiviata."
@@ -15531,7 +15543,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        55
+        57
       ]
     ],
     "translation": "Impossibile aggiungere il commento"
@@ -15660,7 +15672,7 @@
     "origin": [
       [
         "src/views/board/components/NewListForm.tsx",
-        97
+        98
       ]
     ],
     "translation": "Impossibile creare la lista"
@@ -16153,7 +16165,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        588
+        590
       ]
     ],
     "translation": "Ripristina"
@@ -17782,7 +17794,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        28
+        30
       ]
     ],
     "translation": "Giallo"
@@ -17943,7 +17955,7 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        193
+        195
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",

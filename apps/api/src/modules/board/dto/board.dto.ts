@@ -13,6 +13,7 @@ import { EMAIL_VISIBILITY } from "../../board-member/dto/board-member.dto.js";
 import {
   listColourSchema,
   listShowCardIdSchema,
+  listShowDoneSchema,
 } from "../../list/dto/list.dto.js";
 
 const slugSchema = z
@@ -214,6 +215,7 @@ export const BoardDetailSchema = z.object({
     }),
   ),
   allLists: allListsSchema,
+      showDone: listShowDoneSchema,
 });
 
 export class BoardDetailDto extends createZodDto(BoardDetailSchema) {}
@@ -276,6 +278,7 @@ export const BoardBySlugSchema = z.object({
         z.object({
           publicId: z.string(),
           title: z.string(),
+      showDone: listShowDoneSchema,
           description: z.string().nullable(),
           index: z.number(),
           dueDate: z.iso.datetime().nullable(),

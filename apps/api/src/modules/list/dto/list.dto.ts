@@ -3,23 +3,28 @@ import { z } from "zod";
 
 import { listColours } from "@kan/shared/constants";
 
-// Fork additions: a list's colour and whether its cards show their ID.
+// Fork additions: a list's colour, and what its cards show.
 export const listColourSchema = z
   .enum(listColours)
   .nullable()
-  .describe(
-    `List colour: one of ${listColours.join(", ")}, or null for none.`,
-  );
+  .describe(`List colour: one of ${listColours.join(", ")}, or null for none.`);
 
 export const listShowCardIdSchema = z
   .boolean()
   .describe("Whether cards in this list show their ID, such as FQ-60.");
+
+export const listShowDoneSchema = z
+  .boolean()
+  .describe(
+    "Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks.",
+  );
 
 export const ListResponseSchema = z.object({
   publicId: z.string(),
   name: z.string(),
   colour: listColourSchema,
   showCardId: listShowCardIdSchema,
+  showDone: listShowDoneSchema,
 });
 
 export const ListDetailResponseSchema = ListResponseSchema.extend({
@@ -44,6 +49,7 @@ export const UpdateListSchema = z.object({
   name: z.string().min(1).optional().describe("New list name."),
   colour: listColourSchema.optional(),
   showCardId: listShowCardIdSchema.optional(),
+  showDone: listShowDoneSchema.optional(),
   index: z
     .number()
     .optional()

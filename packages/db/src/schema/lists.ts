@@ -45,6 +45,8 @@ export const lists = pgTable(
     // Fork additions: how the list is drawn on the board.
     colour: varchar("colour", { length: 16 }).$type<ListColour>(),
     showCardId: boolean("showCardId").notNull().default(false),
+    // Off for lists that hold information instead of tasks.
+    showDone: boolean("showDone").notNull().default(true),
   },
   (table) => [
     index("list_board_position_idx")

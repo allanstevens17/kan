@@ -15,6 +15,7 @@ import { Tooltip } from "~/components/Tooltip";
 import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
 import { useBoardCache } from "~/utils/boardCache";
+import { useCardCache } from "~/utils/cardCache";
 import { isPlaceholderPublicId } from "~/utils/helpers";
 import { listColumnClass } from "~/utils/listColours";
 import ListOptionsMenu from "./ListOptionsMenu";
@@ -32,6 +33,7 @@ interface List {
   createdBy?: string | null;
   colour?: ListColour | null;
   showCardId?: boolean;
+  showDone?: boolean;
 }
 
 interface FormValues {
@@ -54,6 +56,7 @@ export default function List({
   const { canCreateCard, canEditList, canDeleteList } = usePermissions();
   const { data: session } = authClient.useSession();
   const boardCache = useBoardCache();
+  const cardCache = useCardCache();
   const isCreator = list.createdBy && session?.user.id === list.createdBy;
   const isOptimistic = isPlaceholderPublicId(list.publicId);
   const canEdit = canEditList || isCreator;
@@ -98,16 +101,23 @@ export default function List({
     );
   };
 
-  // Colour and the card ID setting show straight away; the saved board follows.
+  // Colour and what cards show change straight away; the saved board follows.
   const updateDisplay = (data: {
     colour?: ListColour | null;
     showCardId?: boolean;
+    showDone?: boolean;
   }) => {
     if (!canEdit || isOptimistic) return;
     boardCache.patchList(list.publicId, data);
     updateList.mutate(
       { listPublicId: list.publicId, data },
-      { onError: () => void boardCache.invalidate() },
+      {
+        onSuccess: () => {
+          // A card open beside the board has the circle too.
+          if (data.showDone !== undefined) void cardCache.byId.invalidate();
+        },
+        onError: () => void boardCache.invalidate(),
+      },
     );
   };
 
@@ -207,9 +217,11 @@ export default function List({
           <ListOptionsMenu
             colour={list.colour ?? null}
             showCardId={list.showCardId ?? false}
+            showDone={list.showDone ?? true}
             canEdit={!!canEdit && !isOptimistic}
             onColourChange={(colour) => updateDisplay({ colour })}
             onShowCardIdChange={(showCardId) => updateDisplay({ showCardId })}
+            onShowDoneChange={(showDone) => updateDisplay({ showDone })}
             onAddCard={
               canCreateCard && !isOptimistic
                 ? () => openNewCardForm(list.publicId)

@@ -15,7 +15,7 @@ set -u
 # So a refused request fails the command, even when jq reads its answer.
 set -o pipefail
 
-KAN_VERSION=4
+KAN_VERSION=5
 KAN_HOME="${KAN_HOME:-$HOME/.config/kan}"
 MAX_UPLOAD=52428800 # Kan's 50 MB cap per attachment
 UPDATE_EVERY=60     # minutes between looks for a newer version
@@ -322,7 +322,9 @@ Look around
   kan me                              who the key acts as
   kan workspaces                      id, slug, card prefix, role, name
   kan boards WORKSPACE [--templates]  boards (or templates) in a workspace
-  kan board BOARD_ID                  lists and cards on a board or template
+  kan board BOARD_ID                  lists and cards on a board or template;
+                                      cards in a list marked "information,
+                                      not tasks" are there to read, not to do
   kan card CARD_ID                    one card as JSON, attachments included
   kan mine                            the cards assigned to you, newest first,
                                       with who assigned each, and the steps
@@ -395,7 +397,7 @@ cmd_board() {
   get_board "$1" | jq -r '
     "BOARD\t\(.publicId)\t\(.name)",
     (.lists[]
-      | "LIST\t\(.publicId)\t\(.name)\t\((.cards // []) | length) cards",
+      | "LIST\t\(.publicId)\t\(.name)\t\((.cards // []) | length) cards\(if .showDone == false then "\tinformation, not tasks" else "" end)",
         ((.cards // [])[]
           | "  CARD\t\(.publicId)\t#\(.cardNumber // "-")\t\(.title)\(if .completedAt then "\tdone" else "" end)")),
     ((.labels // [])[] | "LABEL\t\(.publicId)\t\(.name)")'

@@ -38,6 +38,38 @@ describe("resolveBoard", () => {
     expect(card!.members.map((m) => m.publicId)).toEqual(["m2", "m1"]);
     expect(card!.agents.map((a) => a.name)).toEqual(["Bo"]);
   });
+
+  it("has no done cards in a list that doesn't show what is done", () => {
+    const completedAt = "2026-01-01T00:00:00.000Z";
+    const cards = [
+      {
+        publicId: "c1",
+        completedAt,
+        labelPublicIds: [],
+        memberPublicIds: [],
+        agentPublicIds: [],
+      },
+    ];
+    const board = resolveBoard({
+      labels: [],
+      workspace: { members: [] },
+      members: [],
+      agents: [],
+      lists: [
+        { publicId: "tasks", showDone: true, cards },
+        { publicId: "notes", showDone: false, cards },
+      ],
+    } as unknown as BoardDetail);
+
+    expect(board.lists.map(({ cards }) => cards[0]!.completedAt)).toEqual([
+      completedAt,
+      null,
+    ]);
+    // So hiding what is done leaves that list alone.
+    expect(withoutDone(board).lists.map(({ cards }) => cards.length)).toEqual([
+      0, 1,
+    ]);
+  });
 });
 
 describe("withoutDone", () => {

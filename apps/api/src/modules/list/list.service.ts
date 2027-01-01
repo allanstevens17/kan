@@ -1,5 +1,6 @@
 import { Injectable, InternalServerErrorException } from "@nestjs/common";
 
+import type { ListColour } from "@kan/shared/constants";
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as cardRepo from "@kan/db/repository/card.repo";
 import * as activityRepo from "@kan/db/repository/cardActivity.repo";
@@ -7,11 +8,10 @@ import * as listRepo from "@kan/db/repository/list.repo";
 import {
   assertBoardAccess,
   assertCanDelete,
-  assertContainedDeletesNotRevoked,
   assertCanEdit,
+  assertContainedDeletesNotRevoked,
   assertPermission,
 } from "@kan/server/utils/permissions";
-import type { ListColour } from "@kan/shared/constants";
 import { isListColour } from "@kan/shared/constants";
 
 import { assertFound } from "../../common/assert-found.util.js";
@@ -39,6 +39,7 @@ export class ListService {
       name: list.name,
       colour: isListColour(list.colour) ? list.colour : null,
       showCardId: list.showCardId,
+      showDone: list.showDone,
       boardPublicId: list.boardPublicId,
     };
   }
@@ -120,6 +121,7 @@ export class ListService {
     name?: string;
     colour?: ListColour | null;
     showCardId?: boolean;
+    showDone?: boolean;
     index?: number;
     afterListPublicId?: string;
     beforeListPublicId?: string;
@@ -166,7 +168,8 @@ export class ListService {
     if (
       input.name ||
       input.colour !== undefined ||
-      input.showCardId !== undefined
+      input.showCardId !== undefined ||
+      input.showDone !== undefined
     ) {
       result = await listRepo.update(
         db,
@@ -174,6 +177,7 @@ export class ListService {
           ...(input.name && { name: input.name }),
           colour: input.colour,
           showCardId: input.showCardId,
+          showDone: input.showDone,
         },
         { listPublicId: input.listPublicId },
       );

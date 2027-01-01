@@ -379,6 +379,7 @@ export const getByPublicId = async (
           colour: true,
           showCardId: true,
         },
+          showDone: true,
         with: {
           cards: {
             columns: {
@@ -702,6 +703,7 @@ export const getBySlug = async (
           colour: true,
           showCardId: true,
         },
+          showDone: true,
         with: {
           cards: {
             columns: {
@@ -1042,6 +1044,7 @@ export const createFromSnapshot = async (
         colour?: ListColour | null;
         showCardId?: boolean;
         cards: {
+        showDone?: boolean;
           title: string;
           description: string | null;
           index: number;
@@ -1140,6 +1143,7 @@ export const createFromSnapshot = async (
           colour: list.colour ?? null,
           showCardId: list.showCardId ?? false,
         })
+          showDone: list.showDone ?? true,
         .returning({ id: lists.id });
       if (created) listIds.set(list, created.id);
     }

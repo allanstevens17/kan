@@ -240,7 +240,7 @@ export function CardContextMenu({
             {separator}
             {canEditCard && (
               <>
-                {!isTemplate && (
+                {!isTemplate && list.showDone && (
                   <ContextMenu.Item
                     className={itemClass}
                     onSelect={() =>

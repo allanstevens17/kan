@@ -78,6 +78,9 @@ export function useCardFields(cardPublicId: string) {
                   ({ publicId }) => publicId === coverAttachmentPublicId,
                 )?.url ?? null,
             };
+      const newList = card.list.board.lists.find(
+        ({ publicId }) => publicId === listPublicId,
+      );
       const next = {
         ...card,
         title: title ?? card.title,
@@ -93,10 +96,7 @@ export function useCardFields(cardPublicId: string) {
               ? new Date().toISOString()
               : null,
         cover: cover || null,
-        list: {
-          ...card.list,
-          publicId: listPublicId ?? card.list.publicId,
-        },
+        list: { ...card.list, ...newList },
       };
       boardCache.patchCard(cardPublicId, {
         title: next.title,

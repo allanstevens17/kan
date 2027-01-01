@@ -938,6 +938,46 @@ describe("assigning cards to an agent", () => {
     expect(otherStep).toBeDefined();
   });
 
+  it("says which lists hold information, on the board, its cards and copies", async () => {
+    const it = call((await addAgent({ name: "Reader" })).key);
+    const source = await addBoard(team, "With notes", owner);
+    const card = await addCard(source.publicId, "Opening hours", owner);
+    const read = async (boardPublicId: string) =>
+      (await it("GET", `/v1/boards/${boardPublicId}`)).body.lists as {
+        publicId: string;
+        showDone: boolean;
+      }[];
+    const [list] = await read(source.publicId);
+    expect(list?.showDone).toBe(true);
+
+    const path = `/v1/lists/${list?.publicId}`;
+    expect((await it("PATCH", path, { showDone: false })).body).toMatchObject({
+      name: "To do",
+      showDone: false,
+    });
+    // Renaming it leaves the setting alone.
+    await it("PATCH", path, { name: "Good to know" });
+    expect(await read(source.publicId)).toMatchObject([
+      { name: "Good to know", showDone: false },
+    ]);
+    expect(
+      (await it("GET", `/v1/cards/${card.publicId}`)).body.list,
+    ).toMatchObject({
+      showDone: false,
+      board: { lists: [{ showDone: false }] },
+    });
+
+    const copy = await boards.create({
+      workspacePublicId: team,
+      name: "Copy",
+      lists: [],
+      labels: [],
+      sourceBoardPublicId: source.publicId,
+      userId: owner,
+    });
+    expect(await read(copy.publicId)).toMatchObject([{ showDone: false }]);
+  });
+
   it("copies steps with their owners and due dates, not their ticks", async () => {
     const { publicId } = await addAgent({ name: "Copied" });
     const card = await addCard(shared.publicId, "Original", owner);

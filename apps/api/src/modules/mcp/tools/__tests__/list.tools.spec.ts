@@ -34,6 +34,7 @@ describe("ListTools", () => {
       name: "To do",
       colour: null,
       showCardId: false,
+      showDone: true,
       boardPublicId: "board_12345",
     });
 
@@ -48,6 +49,7 @@ describe("ListTools", () => {
       name: "To do",
       colour: null,
       showCardId: false,
+      showDone: true,
       boardPublicId: "board_12345",
     });
     expect(mockListService.get).toHaveBeenCalledWith({
@@ -62,6 +64,7 @@ describe("ListTools", () => {
       name: "To do",
       colour: null,
       showCardId: false,
+      showDone: true,
       boardPublicId: "board_12345",
     });
 
@@ -76,6 +79,7 @@ describe("ListTools", () => {
       name: "To do",
       colour: null,
       showCardId: false,
+      showDone: true,
       boardPublicId: "board_12345",
     });
     expect(mockListService.create).toHaveBeenCalledWith({
@@ -107,6 +111,7 @@ describe("ListTools", () => {
       name: "Doing",
       colour: null,
       showCardId: false,
+      showDone: true,
       boardPublicId: "board_12345",
     });
 
@@ -121,6 +126,7 @@ describe("ListTools", () => {
       name: "Doing",
       colour: null,
       showCardId: false,
+      showDone: true,
       boardPublicId: "board_12345",
     });
     expect(mockListService.update).toHaveBeenCalledWith({

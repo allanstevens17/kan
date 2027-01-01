@@ -607,15 +607,15 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        437
+        439
       ],
       [
         "src/views/card/CardDetail.tsx",
-        723
+        725
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        239
+        241
       ]
     ],
     "translation": "Aktivitet"
@@ -664,7 +664,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        143
+        178
       ]
     ],
     "translation": "Tilføj et kort"
@@ -741,11 +741,11 @@
       ],
       [
         "src/views/board/components/List.tsx",
-        199
+        201
       ],
       [
         "src/views/board/components/List.tsx",
-        235
+        239
       ],
       [
         "src/views/board/index.tsx",
@@ -769,7 +769,7 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        230
+        234
       ]
     ],
     "translation": ""
@@ -781,7 +781,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        664
+        666
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -814,7 +814,7 @@
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
-        117
+        119
       ]
     ],
     "translation": ""
@@ -1315,7 +1315,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        443
+        445
       ]
     ],
     "translation": "Al aktivitet"
@@ -1995,7 +1995,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        690
+        692
       ]
     ],
     "translation": ""
@@ -2032,7 +2032,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        689
+        691
       ]
     ],
     "translation": "Vedhæftninger"
@@ -2279,7 +2279,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        38
+        40
       ]
     ],
     "translation": "Blå"
@@ -2681,7 +2681,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        44
+        46
       ]
     ],
     "translation": "Brun"
@@ -3265,7 +3265,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        519
+        521
       ],
       [
         "src/views/card/CardPanel.tsx",
@@ -3365,7 +3365,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        597
+        599
       ]
     ],
     "translation": "Kortet blev ikke fundet"
@@ -3679,7 +3679,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        663
+        665
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -3835,11 +3835,11 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        569
+        571
       ],
       [
         "src/views/card/CardDetail.tsx",
-        570
+        572
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -3847,7 +3847,7 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        140
+        142
       ],
       [
         "src/views/settings/components/AgentForm.tsx",
@@ -3960,7 +3960,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        442
+        444
       ],
       [
         "src/views/home/components/Features.tsx",
@@ -4383,11 +4383,11 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        530
+        532
       ],
       [
         "src/views/card/CardDetail.tsx",
-        531
+        533
       ]
     ],
     "translation": "Kopiér link til kort"
@@ -4607,7 +4607,7 @@
       ],
       [
         "src/views/board/components/NewListForm.tsx",
-        163
+        164
       ]
     ],
     "translation": "Opret en til"
@@ -4687,7 +4687,7 @@
     "origin": [
       [
         "src/views/board/components/NewListForm.tsx",
-        176
+        177
       ]
     ],
     "translation": "Opret liste"
@@ -5261,7 +5261,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        173
+        206
       ]
     ],
     "translation": "Slet liste"
@@ -5389,7 +5389,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        649
+        651
       ]
     ],
     "translation": "Beskrivelse"
@@ -5697,7 +5697,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        418
+        420
       ]
     ],
     "translation": "Færdig {doneOn}"
@@ -5716,7 +5716,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        417
+        419
       ]
     ],
     "translation": "Færdig {doneOn} af {doneBy}"
@@ -7603,7 +7603,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        42
+        44
       ]
     ],
     "translation": "Grøn"
@@ -8985,11 +8985,11 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        90
+        125
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        93
+        128
       ]
     ],
     "translation": "Listefarve"
@@ -9018,11 +9018,11 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        175
+        177
       ],
       [
         "src/views/board/components/NewListForm.tsx",
-        151
+        152
       ]
     ],
     "translation": "Listenavn"
@@ -9034,7 +9034,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        74
+        109
       ]
     ],
     "translation": ""
@@ -9982,7 +9982,7 @@
       ],
       [
         "src/views/board/components/NewListForm.tsx",
-        135
+        136
       ],
       [
         "src/views/board/index.tsx",
@@ -10270,7 +10270,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        97
+        132
       ]
     ],
     "translation": "Ingen farve"
@@ -10745,7 +10745,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        484
+        486
       ]
     ],
     "translation": "Åbn som hel side"
@@ -10757,7 +10757,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        484
+        486
       ]
     ],
     "translation": "Åbn ved siden af tavlen"
@@ -10886,7 +10886,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        30
+        32
       ]
     ],
     "translation": "Orange"
@@ -11448,7 +11448,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        34
+        36
       ]
     ],
     "translation": "Lyserød"
@@ -11632,7 +11632,7 @@
       ],
       [
         "src/views/board/components/NewListForm.tsx",
-        98
+        99
       ],
       [
         "src/views/board/components/NewTemplateForm.tsx",
@@ -11728,7 +11728,7 @@
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
-        56
+        58
       ],
       [
         "src/views/card/useCardFields.ts",
@@ -12090,7 +12090,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        36
+        38
       ]
     ],
     "translation": "Lilla"
@@ -12179,7 +12179,7 @@
       ],
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        32
+        34
       ]
     ],
     "translation": "Rød"
@@ -13616,10 +13616,22 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        155
+        191
       ]
     ],
     "translation": "Vis kort-ID"
+  },
+  "-qmEQJ": {
+    "message": "Show check circle",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ListOptionsMenu.tsx",
+        185
+      ]
+    ],
+    "translation": "Vis markeringscirkel"
   },
   "ZxCO2f": {
     "message": "Show done ({done})",
@@ -14181,7 +14193,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        74
+        76
       ]
     ],
     "translation": "Indsend"
@@ -14193,7 +14205,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        124
+        126
       ]
     ],
     "translation": ""
@@ -14303,7 +14315,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        40
+        42
       ]
     ],
     "translation": "Blågrøn"
@@ -14927,7 +14939,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        580
+        582
       ]
     ],
     "translation": ""
@@ -15453,7 +15465,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        55
+        57
       ]
     ],
     "translation": "Kunne ikke tilføje kommentar"
@@ -15582,7 +15594,7 @@
     "origin": [
       [
         "src/views/board/components/NewListForm.tsx",
-        97
+        98
       ]
     ],
     "translation": "Kunne ikke oprette liste"
@@ -16075,7 +16087,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        588
+        590
       ]
     ],
     "translation": ""
@@ -17661,7 +17673,7 @@
     "origin": [
       [
         "src/views/board/components/ListOptionsMenu.tsx",
-        28
+        30
       ]
     ],
     "translation": "Gul"
@@ -17822,7 +17834,7 @@
     "origin": [
       [
         "src/views/board/components/List.tsx",
-        193
+        195
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",

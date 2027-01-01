@@ -826,6 +826,8 @@ export interface BoardDetailDtoOutput {
   allLists: BoardDetailDtoOutputAllListsItem[];
 }
 
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone: boolean;
 /**
  * @nullable
  */
@@ -1108,6 +1110,8 @@ export type BackgroundImagesDtoOutputResultsItem = {
      */
   url: string | null;
 };
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone: boolean;
 
 export interface BackgroundImagesDtoOutput {
   /** Images uploaded to the board's workspace, newest first. */
@@ -1508,6 +1512,8 @@ export const CardDetailDtoOutputMembersItemStatus = {
   active: 'active',
   removed: 'removed',
   paused: 'paused',
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone: boolean;
 } as const;
 
 /**
@@ -1526,6 +1532,8 @@ export type CardDetailDtoOutputMembersItem = {
   email?: string;
   status: CardDetailDtoOutputMembersItemStatus;
   /** @nullable */
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone: boolean;
   user: CardDetailDtoOutputMembersItemUser;
 };
 
@@ -2299,6 +2307,8 @@ export interface UpdateListDto {
      */
   name?: string;
   /**
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone: boolean;
      * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
      * @nullable
      */
@@ -2334,6 +2344,8 @@ export interface MemberInviteResponseDtoOutput {
 /**
  * New workspace role: 'admin', 'member' or 'guest'.
  */
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone?: boolean;
 export type UpdateMemberRoleDtoRole = typeof UpdateMemberRoleDtoRole[keyof typeof UpdateMemberRoleDtoRole];
 
 

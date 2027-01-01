@@ -69,6 +69,7 @@ export function NewListForm({
             index: oldBoard.lists.length,
             colour: null,
             showCardId: false,
+            showDone: true,
           };
 
           const updatedLists = [...oldBoard.lists, newList];
