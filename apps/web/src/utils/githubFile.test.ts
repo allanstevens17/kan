@@ -61,6 +61,19 @@ describe("readable", () => {
     expect(readable("[x](data:text/html,hi)", "", URL)).toBe("x");
   });
 
+  it("is quick with a text made to be slow", () => {
+    const start = performance.now();
+    for (const text of [
+      "[".repeat(100_000),
+      "[a](".repeat(25_000),
+      `[a](b${" ".repeat(100_000)}`,
+      `# a${" ".repeat(100_000)}b`,
+      "<!--".repeat(25_000),
+    ])
+      readable(text, "A", URL);
+    expect(performance.now() - start).toBeLessThan(3000);
+  });
+
   it("leaves out notes, and the title it is shown under", () => {
     expect(readable("\n# A #\n\nText <!-- a\nb -->here", "A", URL)).toBe(
       "Text here",

@@ -213,12 +213,20 @@ const installationToken = (installationId: number, repositoryId?: number) =>
     return ((await response.json()) as { token: string }).token;
   });
 
-/** Where someone signs in to GitHub to show which accounts are theirs. */
-export const signInUrl = (state: string, redirectUri: string) =>
+/**
+ * Where someone signs in to GitHub to show which accounts are theirs. People
+ * have more than one, so GitHub can be told to ask which to use.
+ */
+export const signInUrl = (
+  state: string,
+  redirectUri: string,
+  asksWhich = false,
+) =>
   `${webUrl()}/login/oauth/authorize?${new URLSearchParams({
     client_id: needConfig().clientId,
     redirect_uri: redirectUri,
     state,
+    ...(asksWhich && { prompt: "select_account" }),
   }).toString()}`;
 
 /** Where someone chooses which repositories the app may read. */
@@ -340,6 +348,24 @@ export const getTextFiles = (
     }
   });
 
+/**
+ * Null as soon as it is too big. The size GitHub gives can be missing, or be
+ * what was sent before it is unpacked.
+ */
+async function readText(response: Response) {
+  const parts: Uint8Array[] = [];
+  let size = 0;
+  const body: AsyncIterable<Uint8Array> | null = response.body;
+  if (!body) return "";
+  for await (const part of body) {
+    size += part.byteLength;
+    // Leaving the loop also stops the download.
+    if (size > MAX_FILE_BYTES) return null;
+    parts.push(part);
+  }
+  return new TextDecoder().decode(Buffer.concat(parts));
+}
+
 /** A file as it is now, or null text if it is too big to show. */
 export const readFile = (
   installationId: number,
@@ -377,14 +403,7 @@ export const readFile = (
         await response.body?.cancel();
         return { text: null, updatedAt };
       }
-      const bytes = await response.arrayBuffer();
-      return {
-        text:
-          bytes.byteLength > MAX_FILE_BYTES
-            ? null
-            : new TextDecoder().decode(bytes),
-        updatedAt,
-      };
+      return { text: await readText(response), updatedAt };
     },
   );
 };

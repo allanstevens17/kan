@@ -69,6 +69,24 @@ describe("isRestricted", () => {
   });
 });
 
+it("is quick with a text made to be slow", () => {
+  const start = performance.now();
+  for (const text of [
+    `# a${" ".repeat(900_000)}b`,
+    "<!--".repeat(225_000),
+    `---\n${"\n".repeat(900_000)}`,
+    `---\n${`---${" ".repeat(50)}x\n`.repeat(16_000)}`,
+    `---\ntitle${" ".repeat(900_000)}\n---\n`,
+    `---\nrestricted${" ".repeat(900_000)}\n---\n`,
+    `---\na: ${" #".repeat(450_000)}\n---\n`,
+  ]) {
+    isRestricted(text);
+    const { header, body } = splitHeader(text);
+    titleOf("a.md", header, body);
+  }
+  expect(performance.now() - start).toBeLessThan(3000);
+});
+
 describe("titleOf", () => {
   it("uses the title, the first heading or the name, in that order", () => {
     expect(titleOf("a/b.md", 'type: x\ntitle: "B: two"', "# C")).toBe("B: two");

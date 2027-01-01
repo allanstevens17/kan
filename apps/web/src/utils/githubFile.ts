@@ -1,4 +1,5 @@
 // Fork addition: getting a file from GitHub ready to be read here.
+import { firstLevelHeading, withoutMarkdownComments } from "@kan/shared/utils";
 
 const unquote = (value: string) => value.trim().replace(/^(["'])(.*)\1$/, "$2");
 
@@ -89,21 +90,18 @@ function resolve(target: string, fileUrl: string) {
  */
 export function readable(content: string, title: string, fileUrl: string) {
   const text = outsideCode(content, (markdown) =>
-    markdown
-      .replace(/<!--[\s\S]*?-->/g, "")
-      .replace(
-        /(!?)\[([^\]\n]*)\]\(\s*<?([^)\s>]+)>?(\s+"[^"\n]*")?\s*\)/g,
-        (_all, image: string, label: string, target: string, note = "") => {
-          if (/^https?:\/\//i.test(target)) return _all;
-          const url = resolve(target, fileUrl);
-          const words = label || target;
-          return url ? `[${words}](${url}${image ? "" : note})` : words;
-        },
-      ),
+    withoutMarkdownComments(markdown).replace(
+      /(!?)\[([^\]\n]{0,500})\]\([ \t]{0,9}<?([^)\s>]{1,2000})>?([ \t]{1,9}"[^"\n]{0,500}")?[ \t]{0,9}\)/g,
+      (_all, image: string, label: string, target: string, note = "") => {
+        if (/^https?:\/\//i.test(target)) return _all;
+        const url = resolve(target, fileUrl);
+        const words = label || target;
+        return url ? `[${words}](${url}${image ? "" : note})` : words;
+      },
+    ),
   ).trim();
   const [first = "", ...rest] = text.split("\n");
-  const heading = /^#[ \t]+(.+?)[ \t]*#*[ \t]*$/.exec(first.trim())?.[1];
-  return heading === title ? rest.join("\n").trim() : text;
+  return firstLevelHeading(first) === title ? rest.join("\n").trim() : text;
 }
 
 const PART_LENGTH = 20_000;

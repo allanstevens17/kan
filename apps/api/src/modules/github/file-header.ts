@@ -1,5 +1,6 @@
 // Fork addition: the header some Markdown files start with, between two lines
 // of dashes.
+import { firstLevelHeading, withoutMarkdownComments } from "@kan/shared/utils";
 
 // What ends it is a line of its own, not the end of a line.
 const HEADER =
@@ -42,7 +43,7 @@ export function titleOf(path: string, header: string, body: string) {
   // Text that goes on below isn't worth reading for a title.
   if (inHeader && !/^[>|][+-]?\d?$/.test(inHeader)) return inHeader;
   if (/\.txt$/i.test(path)) return fileName;
-  const first = body.replace(/<!--[\s\S]*?-->/g, "").trimStart();
-  const heading = /^#[ \t]+(.+?)[ \t]*#*[ \t]*(?:\r?\n|$)/.exec(first)?.[1];
+  const [line = ""] = withoutMarkdownComments(body).trimStart().split("\n", 1);
+  const heading = firstLevelHeading(line);
   return heading ?? fileName.replace(/\.[^.]+$/, "");
 }

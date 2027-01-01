@@ -65,6 +65,7 @@ let given = [GUIDE, SITE, SECRET];
 let isDown = false;
 let tokenRequests: { authorization: string; body: string }[] = [];
 let contentRequests = 0;
+let big: Response | undefined;
 
 const answer = (value: unknown, status = 200) =>
   new Response(typeof value === "string" ? value : JSON.stringify(value), {
@@ -112,6 +113,7 @@ const fakeGitHub = (input: string | URL | Request, init?: RequestInit) => {
     ]);
   if (kind === "contents") {
     contentRequests++;
+    if (rest === "big.md" && big) return big;
     const text = FILES[`${name}/${rest}`];
     return text !== undefined && url.searchParams.get("ref") === "main"
       ? answer(text)
@@ -389,6 +391,18 @@ describe("connecting an account", () => {
     ).rejects.toThrow("permission");
   });
 
+  it("asks which account to use, as people can have more than one", async () => {
+    const { url } = await github.startSignIn({
+      workspacePublicId: workspace.publicId,
+      userId: admin,
+      origin: undefined,
+    });
+    expect(new URL(url).searchParams.get("prompt")).toBe("select_account");
+    // Not again right after choosing repositories.
+    const next = github.afterGitHub({ state: stateOf(url) });
+    expect(new URL(next).searchParams.get("prompt")).toBeNull();
+  });
+
   it("goes back to the address the person left from, if it is ours", async () => {
     const start = async (origin: string) =>
       stateOf(
@@ -539,6 +553,75 @@ describe("files", () => {
         userId: admin,
       }),
     ).toMatchObject({ status: "ok", content: "\nText" });
+  });
+
+  it("stay behind when someone else than an admin copies them to another board", async () => {
+    await addTab();
+    const cardPublicId = await addCard();
+    await github.addToCard({ cardPublicId, url: HOW_TO, userId: admin });
+    const copy = await boardService.create({
+      name: "Copy",
+      workspacePublicId: workspace.publicId,
+      sourceBoardPublicId: boardPublicId,
+      userId: member,
+      lists: [],
+      labels: [],
+    });
+    const { results } = await tabs.getTabs({
+      boardPublicId: copy.publicId,
+      userId: member,
+    });
+    expect(results.map(({ type }) => type)).toEqual(["board", "calendar"]);
+
+    const { publicId } = await boardService.create({
+      name: "Another",
+      workspacePublicId: workspace.publicId,
+      userId: member,
+      lists: ["To do"],
+      labels: [],
+    });
+    const list = await db.query.lists.findFirst({
+      columns: { publicId: true },
+      with: { board: { columns: { publicId: true } } },
+      orderBy: (table, { desc }) => [desc(table.id)],
+    });
+    expect(list?.board.publicId).toBe(publicId);
+    for (const [userId, count] of [
+      [member, 0],
+      [admin, 1],
+    ] as const) {
+      const card = await cardService.duplicate({
+        cardPublicId,
+        listPublicId: list?.publicId ?? "",
+        copyLabels: false,
+        copyMembers: false,
+        copyChecklists: false,
+        userId,
+      });
+      expect(
+        (
+          await github.getCardFiles({
+            cardPublicId: card.publicId,
+            userId: member,
+          })
+        ).results,
+      ).toHaveLength(count);
+    }
+  });
+
+  it("aren't read on once they are too big", async () => {
+    let sent = 0;
+    const endless = new ReadableStream<Uint8Array>({
+      pull: (controller) => {
+        sent++;
+        controller.enqueue(new Uint8Array(100_000).fill(97));
+      },
+    });
+    big = new Response(endless);
+    await expect(addTab(link("studio/guide", "big.md"))).rejects.toMatchObject({
+      response: { code: "too_large" },
+    });
+    expect(sent).toBeLessThan(20);
   });
 
   it("can't be reached around the repository that was connected", async () => {

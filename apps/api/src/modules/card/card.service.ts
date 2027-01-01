@@ -44,6 +44,7 @@ import {
 
 import { assertFound } from "../../common/assert-found.util.js";
 import { assignableAgentIds } from "../../common/assignable.util.js";
+import { canShowGitHubFiles } from "../../common/github-files.util.js";
 import { badCursorAs400 } from "../../common/pagination.js";
 import { publishBoardChange } from "../../common/realtime.js";
 import { resolveSlot } from "../../common/resolve-slot.util.js";
@@ -1828,11 +1829,16 @@ export class CardService {
       }
     }
 
-    await githubRepo.copyToCard(db, {
-      from: sourceCardMeta.id,
-      to: newCard.id,
-      createdBy: userId,
-    });
+    // On another board, other people can see them.
+    if (
+      targetList.boardId === sourceCardMeta.boardId ||
+      (await canShowGitHubFiles(userId, targetList.workspaceId))
+    )
+      await githubRepo.copyToCard(db, {
+        from: sourceCardMeta.id,
+        to: newCard.id,
+        createdBy: userId,
+      });
 
     publishBoardChange(targetList.boardId, newCard.publicId);
 

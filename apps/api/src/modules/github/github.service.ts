@@ -166,7 +166,7 @@ export class GitHubService {
       workspacePublicId: input.workspacePublicId,
       origin: ownOrigin(input.origin),
     });
-    return { url: github.signInUrl(state, redirectUri()) };
+    return { url: github.signInUrl(state, redirectUri(), true) };
   }
 
   /**

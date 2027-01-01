@@ -38,6 +38,7 @@ import {
 
 import type { BoardBackgroundInput } from "../board-background/dto/board-background.dto.js";
 import { assertFound } from "../../common/assert-found.util.js";
+import { canShowGitHubFiles } from "../../common/github-files.util.js";
 import { badCursorAs400 } from "../../common/pagination.js";
 import {
   closeBoardStreams,
@@ -389,6 +390,9 @@ export class BoardService {
       if (!isSlugUnique || input.type === "template")
         slug = `${slug}-${generateUID()}`;
 
+      const tabs = await boardTabRepo.getForCopy(db, sourceBoardInfo.id);
+      const withFiles = await canShowGitHubFiles(userId, workspace.id);
+
       const result = await boardRepo.createFromSnapshot(db, {
         source: sourceBoard,
         workspaceId: workspace.id,
@@ -397,7 +401,7 @@ export class BoardService {
         name: input.name,
         type: input.type ?? "regular",
         sourceBoardId: sourceBoardInfo.id,
-        tabs: await boardTabRepo.getForCopy(db, sourceBoardInfo.id),
+        tabs: withFiles ? tabs : tabs.filter(({ file }) => !file),
       });
 
       return this.summary(result.publicId);
