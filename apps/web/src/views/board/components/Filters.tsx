@@ -23,6 +23,7 @@ import {
   formatToArray,
   getAvatarUrl,
 } from "~/utils/helpers";
+import { HIDE_DONE, isHidingDone } from "../hideDone";
 import { getBoardFilterMembers } from "../memberFilters";
 
 interface Member {
@@ -53,6 +54,7 @@ const Filters = ({
   agents = [],
   assignedMemberPublicIds,
   lists,
+  canHideDone = false,
   isLoading,
 }: {
   position?: "left" | "right";
@@ -61,6 +63,7 @@ const Filters = ({
   agents?: BoardAgent[];
   assignedMemberPublicIds?: ReadonlySet<string>;
   lists: List[];
+  canHideDone?: boolean;
   isLoading: boolean;
 }) => {
   const router = useRouter();
@@ -77,6 +80,7 @@ const Filters = ({
           labels: [],
           lists: [],
           dueDate: [],
+          done: [],
         },
       });
     } catch (error) {
@@ -164,12 +168,15 @@ const Filters = ({
     },
   ];
 
+  const hidesDone = isHidingDone(router.query);
+
   const filterCounts = {
     members: formatToArray(router.query.members).length,
     agents: formatToArray(router.query.agents).length,
     labels: formatToArray(router.query.labels).length,
     lists: formatToArray(router.query.lists).length,
     dueDate: formatToArray(router.query.dueDate).length,
+    done: canHideDone && hidesDone ? 1 : 0,
   };
 
   const groups = [
@@ -226,7 +233,13 @@ const Filters = ({
     groupKey: string | null,
     item: { key: string },
   ) => {
-    if (groupKey === null) return;
+    if (groupKey === null) {
+      await router.push({
+        pathname: router.pathname,
+        query: { ...router.query, done: hidesDone ? [] : HIDE_DONE },
+      });
+      return;
+    }
     const currentQuery = router.query[groupKey] ?? [];
     const formattedCurrentQuery = Array.isArray(currentQuery)
       ? currentQuery
@@ -254,6 +267,11 @@ const Filters = ({
   return (
     <div className="relative">
       <CheckboxDropdown
+        items={
+          canHideDone
+            ? [{ key: HIDE_DONE, value: t`Hide done`, selected: hidesDone }]
+            : undefined
+        }
         groups={groups}
         handleSelect={handleSelect}
         position={position}

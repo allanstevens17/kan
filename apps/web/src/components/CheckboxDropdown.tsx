@@ -97,6 +97,7 @@ export default function CheckboxDropdown({
                 readOnly
                 tabIndex={-1}
                 aria-hidden
+                className="dark:border-dark-800"
               />
             </span>
             {item.leftIcon}

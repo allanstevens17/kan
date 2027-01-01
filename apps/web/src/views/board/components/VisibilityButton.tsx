@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
 import { useEffect, useState } from "react";
-import { HiOutlineEye, HiOutlineEyeSlash } from "react-icons/hi2";
+import { HiOutlineGlobeAlt } from "react-icons/hi2";
 
 import { useUpdateBoard } from "@kan/api-client/hooks";
 
@@ -18,6 +18,7 @@ interface QueryParams {
   lists: string[];
 }
 
+/** Fork change: only there while a board is public. Making one so is in the board's menu. */
 const VisibilityButton = ({
   visibility,
   boardPublicId,
@@ -69,8 +70,10 @@ const VisibilityButton = ({
 
   const canEdit = canEditBoard || isAdmin;
 
+  if (visibility !== "public") return null;
+
   return (
-    <div className="relative hidden md:block">
+    <div className="relative">
       <Tooltip
         content={
           !canEdit && !isLoading ? t`You don't have permission` : undefined
@@ -104,8 +107,8 @@ const VisibilityButton = ({
             disabled={isLoading || !canEdit}
           >
             <span className="flex items-center gap-2">
-              {isPublic ? <HiOutlineEye /> : <HiOutlineEyeSlash />}
-              <span className="hidden sm:inline @max-[800px]/board-header:sr-only">{t`Visibility`}</span>
+              <HiOutlineGlobeAlt className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+              <span className="hidden sm:inline @max-[800px]/board-header:sr-only">{t`Public`}</span>
             </span>
           </Button>
         </CheckboxDropdown>

@@ -72,12 +72,14 @@ import { useBoardCache } from "~/utils/boardCache";
 import { useCardCache } from "~/utils/cardCache";
 import { updateCardFromInput } from "~/utils/cardMutations";
 import { formatToArray, isPlaceholderPublicId } from "~/utils/helpers";
+import { isPublicId } from "~/utils/publicId";
 import { BoardLabelsModal } from "~/views/boards/components/BoardLabels";
 import CardPanel from "~/views/card/CardPanel";
 import { DeleteCardConfirmation } from "~/views/card/components/DeleteCardConfirmation";
 import { findCardInList } from "./boardUpdates";
 import BackgroundPicker from "./components/BackgroundPicker";
 import BoardDropdown from "./components/BoardDropdown";
+import BoardFaces from "./components/BoardFaces";
 import CalendarView from "./components/CalendarView";
 import { CardContextMenu } from "./components/CardContextMenu";
 import { CardDueDateModal } from "./components/CardDueDateModal";
@@ -95,7 +97,8 @@ import { UpdateBoardSlugForm } from "./components/UpdateBoardSlugForm";
 import ViewToggle from "./components/ViewToggle";
 import VisibilityButton from "./components/VisibilityButton";
 import { createBoardCollisionDetection } from "./dnd/collision";
-import { selectResolvedBoard } from "./resolveBoard";
+import { isHidingDone } from "./hideDone";
+import { selectResolvedBoard, withoutDone } from "./resolveBoard";
 import { useCardQuickActions } from "./useCardQuickActions";
 
 interface UpdateBoardInput {
@@ -155,7 +158,8 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   const cardReturnQuery = boardUrl.includes("?")
     ? `?returnUrl=${encodeURIComponent(boardUrl)}`
     : "";
-  const openCardId = formatToArray(router.query.card)[0] ?? null;
+  const [cardInUrl] = formatToArray(router.query.card);
+  const openCardId = isPublicId(cardInUrl) ? cardInUrl : null;
 
   const openNewListForm = useCallback(
     (publicBoardId: string) => {
@@ -164,20 +168,6 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     },
     [openModal],
   );
-
-  const createListShortcut = useMemo(
-    () => ({
-      type: "PRESS" as const,
-      stroke: { key: "C" },
-      action: () => boardId && canCreateList && openNewListForm(boardId),
-      description: t`Create new list`,
-      group: "ACTIONS" as const,
-    }),
-    [boardId, canCreateList, openNewListForm],
-  );
-
-  const { tooltipContent: createListShortcutTooltipContent } =
-    useKeyboardShortcut(createListShortcut);
 
   const updateBoard = useUpdateBoard();
 
@@ -247,7 +237,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   const { boardPublicId: _boardPublicId, ...boardQueryParams } = queryParams;
 
   const {
-    data: boardData,
+    data: wholeBoard,
     isSuccess,
     isLoading: isQueryLoading,
     error,
@@ -259,6 +249,12 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
       select: selectResolvedBoard,
     },
   });
+
+  const hidesDone = !isTemplate && isHidingDone(router.query);
+  const boardData = useMemo(
+    () => (wholeBoard && hidesDone ? withoutDone(wholeBoard) : wholeBoard),
+    [wholeBoard, hidesDone],
+  );
 
   useEffect(() => {
     if (router.isReady && boardId && !isQueryLoading) {
@@ -440,14 +436,36 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     // Only when the name changes, so a refetch doesn't undo one being typed.
   }, [isSuccess, boardName, setValue]);
 
-  const openNewCardForDate = (date: Date) => {
-    const targetListPublicId = boardData?.lists[0]?.publicId;
-    if (!canCreateCard || !targetListPublicId || isFreeCloudPlan) return;
+  const firstListId = boardData?.lists[0]?.publicId;
+  const canAddCard =
+    canCreateCard && !!firstListId && !isPlaceholderPublicId(firstListId);
 
-    setSelectedPublicListId(targetListPublicId);
-    setNewCardInitialDueDate(date);
-    openModal("NEW_CARD");
+  const openNewCard = useCallback(
+    (dueDate: Date | null) => {
+      if (!canAddCard || !firstListId) return;
+      setSelectedPublicListId(firstListId);
+      setNewCardInitialDueDate(dueDate);
+      openModal("NEW_CARD");
+    },
+    [canAddCard, firstListId, openModal],
+  );
+
+  const openNewCardForDate = (date: Date) => {
+    if (!isFreeCloudPlan) openNewCard(date);
   };
+
+  const { tooltipContent: addCardTooltip } = useKeyboardShortcut(
+    useMemo(
+      () => ({
+        type: "PRESS" as const,
+        stroke: { key: "C" },
+        action: () => openNewCard(null),
+        description: t`Add card`,
+        group: "ACTIONS" as const,
+      }),
+      [openNewCard],
+    ),
+  );
 
   const handleCalendarCardDrop = (
     cardPublicId: string,
@@ -975,17 +993,17 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
               )}
               {!isTemplate && (
                 <>
-                  <VisibilityButton
-                    visibility={boardData?.visibility ?? "private"}
-                    boardPublicId={boardId ?? ""}
-                    boardSlug={boardData?.slug ?? ""}
-                    queryParams={queryParams}
-                    isLoading={!boardData}
-                    isAdmin={workspace.role === "admin"}
-                  />
                   {boardData && (
                     <>
-                      <ViewToggle view={view} onChange={handleViewChange} />
+                      <VisibilityButton
+                        visibility={boardData.visibility}
+                        boardPublicId={boardId ?? ""}
+                        boardSlug={boardData.slug}
+                        queryParams={queryParams}
+                        isLoading={false}
+                        isAdmin={workspace.role === "admin"}
+                      />
+                      <BoardFaces board={boardData} />
                       <Filters
                         labels={boardData.labels}
                         members={boardData.workspace.members.filter(
@@ -996,32 +1014,34 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                           new Set(boardData.assignedMemberPublicIds)
                         }
                         lists={boardData.allLists}
+                        canHideDone
                         isLoading={!boardData}
                       />
+                      <ViewToggle view={view} onChange={handleViewChange} />
                     </>
                   )}
                 </>
               )}
               <Tooltip
                 content={
-                  !canCreateList
+                  !canCreateCard
                     ? t`You don't have permission`
-                    : createListShortcutTooltipContent
+                    : firstListId
+                      ? addCardTooltip
+                      : t`Add a list first`
                 }
               >
                 <Button
                   size="sm"
-                  onClick={() => {
-                    if (boardId && canCreateList) openNewListForm(boardId);
-                  }}
-                  disabled={!boardData || !canCreateList}
+                  onClick={() => openNewCard(null)}
+                  disabled={!canAddCard}
                 >
                   <span className="flex items-center gap-2">
                     <HiOutlinePlusSmall
                       className="h-4 w-4"
                       aria-hidden="true"
                     />
-                    <span className="hidden sm:inline @max-[800px]/board-header:sr-only">{t`New list`}</span>
+                    <span className="hidden sm:inline @max-[800px]/board-header:sr-only">{t`Add card`}</span>
                   </span>
                 </Button>
               </Tooltip>
@@ -1038,6 +1058,11 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                 view={view}
                 onViewChange={handleViewChange}
                 onChangeBackground={() => setIsBackgroundPickerOpen(true)}
+                onCreateList={
+                  boardId && canCreateList
+                    ? () => openNewListForm(boardId)
+                    : undefined
+                }
               />
             </div>
           </div>
@@ -1187,6 +1212,23 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                               />
                             </List>
                           ))}
+                          {canCreateList && boardId && (
+                            <button
+                              type="button"
+                              onClick={() => openNewListForm(boardId)}
+                              className={twMerge(
+                                "mr-2.5 flex h-fit min-w-[18rem] snap-start items-center gap-1.5 rounded-lg border border-dashed border-light-600 px-3 py-2.5 text-[14px] font-medium text-light-900 transition-colors hover:bg-light-200 hover:text-light-1000 md:snap-align-none dark:border-dark-500 dark:text-dark-900 dark:hover:bg-dark-100 dark:hover:text-dark-1000",
+                                background &&
+                                  "border-transparent bg-light-200/80 dark:border-transparent dark:bg-dark-100/80",
+                              )}
+                            >
+                              <HiOutlinePlusSmall
+                                className="h-4 w-4"
+                                aria-hidden="true"
+                              />
+                              {t`New list`}
+                            </button>
+                          )}
                           <div
                             className={twMerge(
                               "min-w-[calc(100vw-18rem)] md:min-w-3",

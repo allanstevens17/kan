@@ -31,6 +31,15 @@ export const resolveBoard = (board: BoardDetail) => {
 
 export type ResolvedBoard = ReturnType<typeof resolveBoard>;
 
+/** The board without the cards that are marked done. */
+export const withoutDone = (board: ResolvedBoard): ResolvedBoard => ({
+  ...board,
+  lists: board.lists.map((list) => ({
+    ...list,
+    cards: list.cards.filter((card) => !card.completedAt),
+  })),
+});
+
 // Module-level so React Query only reruns it when the data changes.
 export const selectResolvedBoard = (
   res: Awaited<ReturnType<typeof getBoard>>,

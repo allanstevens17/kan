@@ -11,6 +11,7 @@ import {
   HiOutlineInboxStack,
   HiOutlineLink,
   HiOutlinePhoto,
+  HiOutlinePlusSmall,
   HiOutlineStar,
   HiOutlineTag,
   HiOutlineTrash,
@@ -42,6 +43,7 @@ export default function BoardDropdown({
   view,
   onViewChange,
   onChangeBackground,
+  onCreateList,
 }: {
   isTemplate: boolean;
   isLoading: boolean;
@@ -55,6 +57,8 @@ export default function BoardDropdown({
   view: BoardView;
   onViewChange: (view: BoardView) => void;
   onChangeBackground: () => void;
+  /** Not there without the right to. */
+  onCreateList?: () => void;
 }) {
   const router = useRouter();
   const { openModal } = useModal();
@@ -149,7 +153,18 @@ export default function BoardDropdown({
   const isPublic = visibility === "public";
 
   const items = [
-    // Phones have no room for these two in the board header
+    ...(onCreateList
+      ? [
+          {
+            label: t`New list`,
+            action: onCreateList,
+            icon: (
+              <HiOutlinePlusSmall className="h-[16px] w-[16px] text-dark-900" />
+            ),
+          },
+        ]
+      : []),
+    // Phones have no room for this one in the board header
     ...(!isTemplate
       ? [
           {
@@ -162,24 +177,6 @@ export default function BoardDropdown({
               ) : (
                 <HiCalendarDays className="h-[16px] w-[16px] text-dark-900" />
               ),
-            className: "md:hidden",
-          },
-        ]
-      : []),
-    ...(!isTemplate && canEditBoard
-      ? [
-          {
-            label: isPublic ? t`Make private` : t`Make public`,
-            action: () =>
-              updateBoard.mutate({
-                boardPublicId,
-                data: { visibility: isPublic ? "private" : "public" },
-              }),
-            icon: isPublic ? (
-              <HiOutlineEyeSlash className="h-[16px] w-[16px] text-dark-900" />
-            ) : (
-              <HiOutlineEye className="h-[16px] w-[16px] text-dark-900" />
-            ),
             className: "md:hidden",
           },
         ]
@@ -253,6 +250,23 @@ export default function BoardDropdown({
             label: t`Edit board URL`,
             action: () => openModal("UPDATE_BOARD_SLUG"),
             icon: <HiLink className="h-[16px] w-[16px] text-dark-900" />,
+          },
+        ]
+      : []),
+    ...(!isTemplate && canEditBoard
+      ? [
+          {
+            label: isPublic ? t`Make private` : t`Make public`,
+            action: () =>
+              updateBoard.mutate({
+                boardPublicId,
+                data: { visibility: isPublic ? "private" : "public" },
+              }),
+            icon: isPublic ? (
+              <HiOutlineEyeSlash className="h-[16px] w-[16px] text-dark-900" />
+            ) : (
+              <HiOutlineEye className="h-[16px] w-[16px] text-dark-900" />
+            ),
           },
         ]
       : []),

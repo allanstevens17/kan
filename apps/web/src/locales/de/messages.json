@@ -92,7 +92,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        76
+        77
       ]
     ],
     "translation": "{0} | {1}"
@@ -140,7 +140,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        88
+        92
       ]
     ],
     "translation": "{0} wurde zu deinen Favoriten hinzugefügt."
@@ -156,7 +156,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        89
+        93
       ]
     ],
     "translation": "{0} wurde aus deinen Favoriten entfernt."
@@ -189,7 +189,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        964
+        982
       ]
     ],
     "translation": "{0} nicht gefunden"
@@ -241,6 +241,22 @@
       ]
     ],
     "translation": "{boardCount, plural, one {Board importieren (1)} other {Boards importieren ({boardCount})}}"
+  },
+  "-54dx9": {
+    "message": "{name} (you)",
+    "placeholders": {
+      "name": [
+        "name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardFaces.tsx",
+        96
+      ]
+    ],
+    "translation": "{name} (du)"
   },
   "LOB_Pk": {
     "message": "{name}, for {person}",
@@ -653,6 +669,18 @@
     ],
     "translation": "Karte hinzufügen"
   },
+  "_Bdkde": {
+    "message": "Add a list first",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/index.tsx",
+        1031
+      ]
+    ],
+    "translation": "Füge zuerst eine Liste hinzu"
+  },
   "eFX17T": {
     "message": "Add agent",
     "placeholders": {},
@@ -718,6 +746,14 @@
       [
         "src/views/board/components/List.tsx",
         235
+      ],
+      [
+        "src/views/board/index.tsx",
+        463
+      ],
+      [
+        "src/views/board/index.tsx",
+        1044
       ]
     ],
     "translation": "Karte hinzufügen"
@@ -893,7 +929,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        282
+        296
       ]
     ],
     "translation": "Zu Favoriten hinzufügen"
@@ -1072,7 +1108,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        85
+        89
       ]
     ],
     "translation": "Zu Favoriten hinzugefügt"
@@ -1227,7 +1263,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        191
+        198
       ]
     ],
     "translation": "Agenten"
@@ -1608,7 +1644,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        262
+        276
       ]
     ],
     "translation": "Board archivieren"
@@ -1656,7 +1692,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        215
+        212
       ]
     ],
     "translation": "Archivierte Karten"
@@ -1935,7 +1971,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        441
+        449
       ],
       [
         "src/views/card/components/CardProperties.tsx",
@@ -1971,7 +2007,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        544
+        552
       ]
     ],
     "translation": "Dateien anhängen oder hier ablegen"
@@ -2259,7 +2295,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        912
+        930
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2267,7 +2303,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        76
+        77
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2296,7 +2332,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        74
+        78
       ]
     ],
     "translation": "Board archiviert"
@@ -2332,7 +2368,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        204
+        201
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2376,7 +2412,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        954
+        972
       ]
     ],
     "translation": "Board-Name"
@@ -2424,7 +2460,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        311
+        325
       ]
     ],
     "translation": "Board-Optionen"
@@ -2448,7 +2484,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        75
+        79
       ]
     ],
     "translation": "Board wiederhergestellt"
@@ -2484,7 +2520,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        140
+        144
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2541,11 +2577,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        94
+        98
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
-        52
+        53
       ]
     ],
     "translation": "Board-Sichtbarkeit aktualisiert"
@@ -2621,7 +2657,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        434
+        442
       ]
     ],
     "translation": "Ende der Liste"
@@ -2709,11 +2745,15 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        156
+        171
       ],
       [
         "src/views/board/components/ViewToggle.tsx",
-        42
+        38
+      ],
+      [
+        "src/views/board/components/ViewToggle.tsx",
+        41
       ]
     ],
     "translation": "Kalender"
@@ -3233,10 +3273,22 @@
       ],
       [
         "src/views/card/index.tsx",
-        76
+        77
       ]
     ],
     "translation": "Karte"
+  },
+  "rPhHN7": {
+    "message": "Card added",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        330
+      ]
+    ],
+    "translation": "Karte hinzugefügt"
   },
   "iQzw74": {
     "message": "Card archived",
@@ -3301,7 +3353,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1060
+        1085
       ]
     ],
     "translation": "Karte verschoben"
@@ -3345,11 +3397,11 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        384
+        392
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        385
+        393
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -3402,6 +3454,18 @@
     ],
     "translation": "Karten"
   },
+  "VrQM2Q": {
+    "message": "Cards by person",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardFaces.tsx",
+        85
+      ]
+    ],
+    "translation": "Karten nach Person"
+  },
   "Oolif7": {
     "message": "Cards you archive will appear here.",
     "placeholders": {},
@@ -3429,7 +3493,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        237
+        234
       ]
     ],
     "translation": "Hintergrund ändern"
@@ -3715,7 +3779,7 @@
     "origin": [
       [
         "src/components/CheckboxDropdown.tsx",
-        224
+        225
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -3763,7 +3827,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        396
+        404
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -4316,7 +4380,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        188
+        185
       ]
     ],
     "translation": "Board-Link kopieren"
@@ -4412,7 +4476,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        195
+        192
       ]
     ],
     "translation": "Öffentlichen Link kopieren"
@@ -4536,7 +4600,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        566
+        574
       ]
     ],
     "translation": "Erstellen und öffnen"
@@ -4552,7 +4616,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        552
+        560
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -4580,7 +4644,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        569
+        577
       ]
     ],
     "translation": "Karte erstellen"
@@ -4648,7 +4712,7 @@
     "origin": [
       [
         "src/components/CheckboxDropdown.tsx",
-        130
+        131
       ]
     ],
     "translation": "Neu erstellen"
@@ -4708,11 +4772,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        173
-      ],
-      [
-        "src/views/board/index.tsx",
-        1140
+        1165
       ]
     ],
     "translation": "Neue Liste erstellen"
@@ -5155,7 +5215,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        293
+        307
       ]
     ],
     "translation": "Board löschen"
@@ -5239,7 +5299,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        293
+        307
       ]
     ],
     "translation": "Vorlage löschen"
@@ -5351,7 +5411,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        484
+        492
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -5763,11 +5823,11 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        218
+        225
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        458
+        466
       ],
       [
         "src/views/card/components/CardProperties.tsx",
@@ -5791,7 +5851,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        157
+        161
       ]
     ],
     "translation": "Fällig nächsten Monat"
@@ -5803,7 +5863,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        152
+        156
       ]
     ],
     "translation": "Fällig nächste Woche"
@@ -5815,7 +5875,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        142
+        146
       ]
     ],
     "translation": "Heute fällig"
@@ -5827,7 +5887,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        147
+        151
       ]
     ],
     "translation": "Morgen fällig"
@@ -5957,7 +6017,7 @@
     "origin": [
       [
         "src/components/CheckboxDropdown.tsx",
-        108
+        109
       ]
     ],
     "translation": "{0} bearbeiten"
@@ -5981,7 +6041,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        253
+        250
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
@@ -6963,7 +7023,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        265
+        283
       ]
     ],
     "translation": "Filter"
@@ -7320,7 +7380,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1122
+        1147
       ]
     ],
     "translation": "Legen Sie los, indem Sie eine neue Liste erstellen"
@@ -7701,6 +7761,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/board/components/Filters.tsx",
+        272
+      ],
       [
         "src/views/card/components/Checklists.tsx",
         179
@@ -8618,7 +8682,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        248
+        245
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -8626,11 +8690,11 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        200
+        207
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        464
+        472
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -8951,7 +9015,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        124
+        128
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -8983,7 +9047,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        405
+        413
       ],
       [
         "src/views/card/components/CardProperties.tsx",
@@ -9064,15 +9128,19 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        156
+        171
       ],
       [
         "src/views/board/components/Filters.tsx",
-        209
+        216
       ],
       [
         "src/views/board/components/ViewToggle.tsx",
-        31
+        24
+      ],
+      [
+        "src/views/board/components/ViewToggle.tsx",
+        27
       ]
     ],
     "translation": "Listen"
@@ -9218,7 +9286,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        172
+        259
       ]
     ],
     "translation": "Privat machen"
@@ -9230,7 +9298,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        172
+        259
       ]
     ],
     "translation": "Öffentlich machen"
@@ -9242,7 +9310,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        226
+        223
       ]
     ],
     "translation": "Vorlage erstellen"
@@ -9535,7 +9603,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        180
+        187
       ],
       [
         "src/views/members/index.tsx",
@@ -9697,7 +9765,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        273
+        287
       ]
     ],
     "translation": "In Workspace verschieben"
@@ -9928,7 +9996,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        375
+        383
       ]
     ],
     "translation": "Neue Karte"
@@ -9987,12 +10055,16 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BoardDropdown.tsx",
+        159
+      ],
+      [
         "src/views/board/components/NewListForm.tsx",
         135
       ],
       [
         "src/views/board/index.tsx",
-        1024
+        1229
       ]
     ],
     "translation": "Neue Liste"
@@ -10326,7 +10398,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        162
+        166
       ]
     ],
     "translation": "Keine Daten"
@@ -10362,7 +10434,7 @@
     "origin": [
       [
         "src/components/CheckboxDropdown.tsx",
-        124
+        125
       ]
     ],
     "translation": "Keine Elemente"
@@ -10411,7 +10483,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1118
+        1143
       ]
     ],
     "translation": "Keine Listen"
@@ -10423,7 +10495,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1123
+        1148
       ]
     ],
     "translation": "Es wurden noch keine Listen erstellt"
@@ -10687,6 +10759,22 @@
       ]
     ],
     "translation": "Eines deiner Boards"
+  },
+  "GrQNHX": {
+    "message": "Only cards of {label}",
+    "placeholders": {
+      "label": [
+        "label"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardFaces.tsx",
+        58
+      ]
+    ],
+    "translation": "Nur Karten von {label}"
   },
   "cTYsqW": {
     "message": "Only some boards",
@@ -10953,7 +11041,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        137
+        141
       ]
     ],
     "translation": "Überfällig"
@@ -11150,7 +11238,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        96
+        100
       ],
       [
         "src/views/card/components/Comment.tsx",
@@ -11614,11 +11702,11 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        103
+        107
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        229
+        230
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -11634,15 +11722,15 @@
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
-        60
+        61
       ],
       [
         "src/views/board/index.tsx",
-        335
+        331
       ],
       [
         "src/views/board/index.tsx",
-        400
+        396
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -11822,7 +11910,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        129
+        133
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -11951,7 +12039,7 @@
     "origin": [
       [
         "src/views/board/components/VisibilityButton.tsx",
-        88
+        91
       ]
     ],
     "translation": "Privat"
@@ -12036,7 +12124,11 @@
     "origin": [
       [
         "src/views/board/components/VisibilityButton.tsx",
-        83
+        86
+      ],
+      [
+        "src/views/board/components/VisibilityButton.tsx",
+        111
       ]
     ],
     "translation": "Öffentlich"
@@ -12048,7 +12140,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        146
+        150
       ]
     ],
     "translation": "Öffentliche Board-URL in die Zwischenablage kopiert"
@@ -12317,7 +12409,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        529
+        537
       ]
     ],
     "translation": "Datei entfernen"
@@ -12341,7 +12433,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        282
+        296
       ]
     ],
     "translation": "Aus Favoriten entfernen"
@@ -12476,7 +12568,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        86
+        90
       ]
     ],
     "translation": "Aus Favoriten entfernt"
@@ -13623,6 +13715,18 @@
     ],
     "translation": "Erledigte anzeigen ({done})"
   },
+  "bnQ6ZX": {
+    "message": "Show everyone's cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardFaces.tsx",
+        54
+      ]
+    ],
+    "translation": "Karten von allen anzeigen"
+  },
   "fMPkxb": {
     "message": "Show more",
     "placeholders": {},
@@ -13962,7 +14066,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        331
+        339
       ]
     ],
     "translation": "Einige Anhänge sind fehlgeschlagen"
@@ -14349,11 +14453,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        912
+        930
       ],
       [
         "src/views/board/index.tsx",
-        973
+        991
       ]
     ],
     "translation": "Vorlage"
@@ -14413,7 +14517,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        139
+        143
       ]
     ],
     "translation": "Vorlagen-URL in die Zwischenablage kopiert"
@@ -14558,7 +14662,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        77
+        81
       ]
     ],
     "translation": "Das Board wurde archiviert."
@@ -14586,7 +14690,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        78
+        82
       ]
     ],
     "translation": "Das Board wurde wiederhergestellt."
@@ -14631,7 +14735,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1061
+        1086
       ]
     ],
     "translation": "Die Karte befindet sich jetzt in {listName}."
@@ -14650,7 +14754,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        332
+        340
       ]
     ],
     "translation": "Die Karte wurde erstellt, aber {failedCount} von {0} Anhängen konnten nicht hochgeladen werden."
@@ -14769,11 +14873,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        95
+        99
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
-        53
+        54
       ]
     ],
     "translation": "Die Sichtbarkeit Ihres Boards wurde auf {0} gesetzt."
@@ -15093,7 +15197,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        228
+        229
       ]
     ],
     "translation": "Titel"
@@ -15234,7 +15338,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        429
+        437
       ]
     ],
     "translation": "Anfang der Liste"
@@ -15504,7 +15608,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        128
+        132
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -15532,7 +15636,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        226
+        227
       ]
     ],
     "translation": "Karte konnte nicht erstellt werden"
@@ -15846,7 +15950,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        102
+        106
       ]
     ],
     "translation": "Board konnte nicht aktualisiert werden"
@@ -15870,7 +15974,7 @@
     "origin": [
       [
         "src/views/board/components/VisibilityButton.tsx",
-        59
+        60
       ]
     ],
     "translation": "Board-Sichtbarkeit konnte nicht aktualisiert werden"
@@ -15886,7 +15990,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        399
+        395
       ],
       [
         "src/views/board/useCardQuickActions.ts",
@@ -15968,7 +16072,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        334
+        330
       ]
     ],
     "translation": "Liste konnte nicht aktualisiert werden"
@@ -16061,7 +16165,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        262
+        276
       ]
     ],
     "translation": "Board wiederherstellen"
@@ -16887,7 +16991,8 @@
         108
       ]
     ],
-    "translation": "Sichtbarkeit"
+    "translation": "Sichtbarkeit",
+    "obsolete": true
   },
   "N5uU0a": {
     "message": "Volcano",
@@ -17807,6 +17912,18 @@
     "translation": "Sie können selbst hosten, indem Sie den Anweisungen in unserem <0>Repo</0> folgen.",
     "obsolete": true
   },
+  "GL-M34": {
+    "message": "You can't see it here because of the board's filters.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/NewCardForm.tsx",
+        331
+      ]
+    ],
+    "translation": "Wegen der Filter des Boards ist sie hier nicht zu sehen."
+  },
   "tUL16u": {
     "message": "You don't have any other workspaces to move this board to.",
     "placeholders": {},
@@ -17830,15 +17947,15 @@
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
-        76
+        79
       ],
       [
         "src/views/board/index.tsx",
-        1008
+        1028
       ],
       [
         "src/views/board/index.tsx",
-        1129
+        1154
       ],
       [
         "src/views/boards/components/BoardsList.tsx",

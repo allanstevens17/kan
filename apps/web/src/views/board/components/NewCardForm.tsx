@@ -39,6 +39,7 @@ import {
 } from "~/views/card/components/fields";
 import { getCardMemberOptions } from "~/views/card/components/memberOptions";
 import { cardTextClass } from "~/views/card/components/styles";
+import { findCardInList } from "../boardUpdates";
 
 type NewCardFormInput = CreateCardInput & {
   isCreateAnotherEnabled: boolean;
@@ -323,6 +324,13 @@ export function NewCardForm({
     if (opens) onOpenCard(newCard.publicId);
 
     await boardCache.invalidate(queryParams.boardPublicId);
+    const shown = boardCache.getData(queryParams);
+    if (!opens && shown && !findCardInList(shown, newCard.publicId))
+      showPopup({
+        header: t`Card added`,
+        message: t`You can't see it here because of the board's filters.`,
+        icon: "success",
+      });
     if (files.length === 0) return;
 
     const failedCount = await uploadAttachments(newCard.publicId, files);
