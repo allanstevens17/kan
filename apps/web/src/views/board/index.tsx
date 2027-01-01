@@ -240,6 +240,20 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     [wholeBoard, hidesDone],
   );
 
+  // While a board loads, the last one's data is still here. The list of boards
+  // already knows what the new one is drawn on, and what it opens on.
+  const { data: listed } = useGetBoards(
+    workspace.publicId,
+    { type: boardType, archived: "false" },
+    {
+      query: {
+        enabled: !!workspace.publicId && !isTemplate,
+        select: (res) =>
+          res.data.results.find(({ publicId }) => publicId === boardId),
+      },
+    },
+  );
+
   // While a board loads, the last one's tabs are still here.
   const tabs = useMemo(
     () =>
@@ -251,13 +265,14 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     [boardData, boardId, isTemplate],
   );
   const currentTab = tabs && openTab(tabs, router.query.view);
+  // Null while it isn't known yet.
   const view =
     (currentTab?.type === "file" ? "page" : currentTab?.type) ??
     (isPublicId(formatToArray(router.query.view)[0])
       ? "page"
       : router.query.view === "calendar" && !isTemplate
         ? "calendar"
-        : "board");
+        : (listed?.opensOn ?? null));
 
   const trialEligible = useTrialEligible(
     workspace.publicId,
@@ -272,24 +287,10 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     }
   }, [router, boardId, isQueryLoading, error, boardData]);
 
-  // While a board loads, the last one's data is still here. The list of boards
-  // already knows what the new one is drawn on.
-  const { data: listedBackground } = useGetBoards(
-    workspace.publicId,
-    { type: boardType, archived: "false" },
-    {
-      query: {
-        enabled: !!workspace.publicId && !isTemplate,
-        select: (res) =>
-          res.data.results.find(({ publicId }) => publicId === boardId)
-            ?.background,
-      },
-    },
-  );
   const background =
-    boardData?.publicId === boardId || listedBackground === undefined
+    boardData?.publicId === boardId || !listed
       ? (boardData?.background ?? null)
-      : listedBackground;
+      : listed.background;
   useShellBackground(background);
   const [isBackgroundPickerOpen, setIsBackgroundPickerOpen] = useState(false);
 
@@ -1026,7 +1027,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
             )}
           </>
         )}
-        {view !== "page" && (
+        {view && view !== "page" && (
           <Tooltip
             content={
               !canCreateCard
@@ -1127,7 +1128,9 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
               : undefined
           }
         >
-          {view === "page" && !currentTab ? (
+          {!view ? (
+            <div className="flex-1" />
+          ) : view === "page" && !currentTab ? (
             <PageSheet>
               <PageSkeleton />
             </PageSheet>

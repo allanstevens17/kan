@@ -8,7 +8,8 @@ import { env } from "@kan/shared/env";
  */
 export const siteUrl = () => window.location.origin;
 
-const mainUrl = () => env("NEXT_PUBLIC_BASE_URL") ?? "";
+/** The address the site is set up on. */
+export const mainUrl = () => env("NEXT_PUBLIC_BASE_URL") ?? "";
 const subscribe = () => () => undefined;
 
 /** The same, starting from the main address to match what the server rendered. */

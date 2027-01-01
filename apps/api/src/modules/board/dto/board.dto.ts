@@ -95,10 +95,17 @@ export const BoardListItemSchema = z.object({
 export class BoardListItemDto extends createZodDto(BoardListItemSchema) {}
 
 // Fork addition: the background comes too, so the web app can load its image
-// before the board is opened.
+// before the board is opened, and what it opens on, to show that while it loads.
 export const BoardListResponseSchema = z.object({
   results: z
-    .array(BoardListItemSchema.extend({ background: boardBackgroundSchema }))
+    .array(
+      BoardListItemSchema.extend({
+        background: boardBackgroundSchema,
+        opensOn: z
+          .enum(["board", "calendar", "page"])
+          .describe("The kind of tab the board opens on."),
+      }),
+    )
     .describe("The workspace's boards."),
 });
 

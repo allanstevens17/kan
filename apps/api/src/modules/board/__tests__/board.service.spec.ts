@@ -61,13 +61,14 @@ beforeEach(() => {
     vi.fn((key: string) => Promise.resolve(`signed:${key}`)),
   );
   vi.spyOn(boardTabRepo, "getByBoardId").mockResolvedValue([]);
+  vi.spyOn(boardTabRepo, "getDefaults").mockResolvedValue([]);
   vi.spyOn(boardTabRepo, "getPublicPages").mockResolvedValue([]);
   vi.spyOn(boardTabRepo, "getForCopy").mockResolvedValue([]);
   service = new BoardService();
 });
 
 describe("BoardService.all", () => {
-  it("sends each board's background, with a link for uploads and no storage key", async () => {
+  it("sends what each board opens on, and its background without a storage key", async () => {
     vi.spyOn(workspaceRepo, "getByPublicId").mockResolvedValue({
       id: 1,
     } as never);
@@ -84,12 +85,20 @@ describe("BoardService.all", () => {
         },
       },
     ] as never);
+    vi.spyOn(boardTabRepo, "getDefaults").mockResolvedValue([
+      { boardPublicId: "b2", type: "page" },
+    ]);
 
     const result = await service.all({
       workspacePublicId: "workspace_12345",
       userId: "user_1",
     });
 
+    expect(result.map(({ opensOn }) => opensOn)).toEqual([
+      "board",
+      "page",
+      "board",
+    ]);
     expect(result.map(({ background }) => background)).toEqual([
       null,
       { type: "gradient", key: "ocean" },

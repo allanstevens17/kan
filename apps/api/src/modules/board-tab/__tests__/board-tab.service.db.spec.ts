@@ -268,10 +268,22 @@ describe("a board's tabs", () => {
         .filter((tab) => tab.isDefault)
         .map((tab) => tab.publicId);
 
+    // What the list of boards says, to show while the board loads.
+    const listed = async () =>
+      (
+        await boardService.all({
+          workspacePublicId: workspace.publicId,
+          userId: admin,
+        })
+      ).find(({ publicId }) => publicId === boardPublicId)?.opensOn;
+    expect(await listed()).toBe("board");
+
     await tabs.updateTab({ ...on, tab: "calendar", isDefault: true });
     await tabs.updateTab({ ...on, tab: page.publicId, isDefault: true });
     expect(await opensOn()).toEqual([page.publicId]);
+    expect(await listed()).toBe("page");
     await tabs.removeTab({ ...on, tab: page.publicId });
+    expect(await listed()).toBe("board");
     await tabs.restoreTab({ ...on, tab: page.publicId });
     expect(await opensOn()).toEqual([]);
   });

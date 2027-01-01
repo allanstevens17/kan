@@ -131,9 +131,17 @@ export class BoardService {
       },
     );
 
+    const defaults = new Map(
+      (await boardTabRepo.getDefaults(db, workspace.id)).map((tab) => [
+        tab.boardPublicId,
+        tab.type,
+      ]),
+    );
+
     return Promise.all(
       boards.map(async (board) => ({
         ...board,
+        opensOn: defaults.get(board.publicId) ?? ("board" as const),
         background: await toBackgroundResponse(board.background),
       })),
     );

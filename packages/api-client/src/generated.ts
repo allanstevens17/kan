@@ -492,6 +492,18 @@ export type BoardListResponseDtoOutputResultsItemBackground = {
   type: 'upload';
 } | null;
 
+/**
+ * The kind of tab the board opens on.
+ */
+export type BoardListResponseDtoOutputResultsItemOpensOn = typeof BoardListResponseDtoOutputResultsItemOpensOn[keyof typeof BoardListResponseDtoOutputResultsItemOpensOn];
+
+
+export const BoardListResponseDtoOutputResultsItemOpensOn = {
+  board: 'board',
+  calendar: 'calendar',
+  page: 'page',
+} as const;
+
 export type BoardListResponseDtoOutputResultsItem = {
   publicId: string;
   name: string;
@@ -501,6 +513,8 @@ export type BoardListResponseDtoOutputResultsItem = {
   boardLabels: BoardListResponseDtoOutputResultsItemBoardLabelsItem[];
   /** What the board is drawn on. Null is the plain page. */
   background: BoardListResponseDtoOutputResultsItemBackground;
+  /** The kind of tab the board opens on. */
+  opensOn: BoardListResponseDtoOutputResultsItemOpensOn;
 };
 
 export interface BoardListResponseDtoOutput {

@@ -9055,6 +9055,11 @@
                   ],
                   "description": "What the board is drawn on. Null is the plain page.",
                   "nullable": true
+                },
+                "opensOn": {
+                  "type": "string",
+                  "enum": ["board", "calendar", "page"],
+                  "description": "The kind of tab the board opens on."
                 }
               },
               "required": [
@@ -9064,7 +9069,8 @@
                 "lists",
                 "labels",
                 "boardLabels",
-                "background"
+                "background",
+                "opensOn"
               ]
             },
             "description": "The workspace's boards."

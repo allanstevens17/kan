@@ -87,6 +87,20 @@ export const getByBoardId = async (
   }));
 };
 
+/** What the boards of a workspace open on, for those that don't open on Board. */
+export const getDefaults = (db: dbClient, workspaceId: number) =>
+  db
+    .select({ boardPublicId: boards.publicId, type: boardTabs.type })
+    .from(boardTabs)
+    .innerJoin(boards, eq(boards.id, boardTabs.boardId))
+    .where(
+      and(
+        eq(boards.workspaceId, workspaceId),
+        eq(boardTabs.isDefault, true),
+        isNull(boardTabs.deletedAt),
+      ),
+    );
+
 /** Locks the board's tabs, and gives Board and Calendar their rows. */
 const open = async (tx: DbTransaction, boardId: number, createdBy: string) => {
   await tx

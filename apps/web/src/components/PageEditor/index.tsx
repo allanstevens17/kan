@@ -15,6 +15,7 @@ import {
   getCommandItems,
   SlashCommands,
 } from "~/components/Editor";
+import { ownLinkProps } from "~/utils/ownLinks";
 import { pageExtensions, pageMarkdown } from "./pageExtensions";
 import { insertTable } from "./PageToolbar";
 
@@ -88,6 +89,7 @@ export default function PageEditor({
       editable: canEdit,
       injectCSS: false,
       editorProps: {
+        ...ownLinkProps,
         attributes: {
           class: `${isCompact ? "" : "min-h-[40vh]"} outline-hidden focus:outline-hidden`,
           "aria-label": label,

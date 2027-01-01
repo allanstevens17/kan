@@ -46,6 +46,7 @@ import tippy from "tippy.js";
 import { Markdown } from "tiptap-markdown";
 
 import { getAvatarUrl } from "~/utils/helpers";
+import { ownLinkProps } from "~/utils/ownLinks";
 import Avatar from "./Avatar";
 import { YouTubeNode } from "./YouTubeEmbed/YouTubeNode";
 
@@ -582,6 +583,7 @@ export default function Editor({
         }
       },
       editorProps: {
+        ...ownLinkProps,
         attributes: {
           class: "outline-hidden focus:outline-hidden focus-visible:ring-0",
         },
