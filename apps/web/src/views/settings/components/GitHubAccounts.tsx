@@ -28,6 +28,18 @@ import { SettingsRow } from "./SettingsRow";
 const DISCONNECT = "DISCONNECT_GITHUB_ACCOUNT";
 const NAMES_SHOWN = 4;
 
+/** Without the account it is in. */
+const shortName = (repository: string) =>
+  repository.split("/").slice(1).join("/") || repository;
+
+const shortList = (repositories: string[]) => {
+  const names = repositories.map(shortName);
+  const more = names.length - NAMES_SHOWN;
+  return more > 0
+    ? t`${names.slice(0, NAMES_SHOWN).join(", ")} and ${more} more`
+    : names.join(", ");
+};
+
 function Account({
   account,
   repositories,
@@ -37,10 +49,6 @@ function Account({
   repositories: string[] | null;
   children: React.ReactNode;
 }) {
-  const names = (repositories ?? []).map(
-    (name) => name.split("/").slice(1).join("/") || name,
-  );
-  const more = names.length - NAMES_SHOWN;
   return (
     <li className="flex items-center gap-3 px-3 py-2.5">
       <FaGithub
@@ -54,11 +62,7 @@ function Account({
         <p className="text-xs break-words text-light-900 dark:text-dark-900">
           {!repositories
             ? t`GitHub doesn't let us in, or didn't answer.`
-            : !names.length
-              ? t`No repositories`
-              : more > 0
-                ? t`${names.slice(0, NAMES_SHOWN).join(", ")} and ${more} more`
-                : names.join(", ")}
+            : shortList(repositories) || t`No repositories`}
         </p>
       </div>
       {children}
@@ -110,9 +114,7 @@ function RepositoryChoice({
                     )
                   }
                 />
-                <span className="min-w-0 break-words">
-                  {name.split("/").slice(1).join("/") || name}
-                </span>
+                <span className="min-w-0 break-words">{shortName(name)}</span>
               </label>
             ))}
           </div>
@@ -189,23 +191,19 @@ export default function GitHubAccounts() {
   });
   const connect = useConnectGitHubAccount({
     mutation: {
-      onSuccess: (_data, { data: { ticket, repositories } }) => {
-        setSignedIn(
-          (current) =>
-            current && {
-              ...current,
-              results: current.results.map((account) =>
-                account.ticket === ticket
-                  ? {
-                      ...account,
-                      isConnected: true,
-                      connectedRepositories: repositories,
-                    }
-                  : account,
-              ),
-            },
+      onSuccess: (saved, { workspacePublicId, data: { repositories } }) => {
+        // Back to how the page looks when it is opened again.
+        queryClient.setQueryData(
+          getGetGitHubAccountsQueryKey(workspacePublicId),
+          saved,
         );
-        void refresh();
+        setSignedIn(null);
+        showPopup({
+          header: t`Repositories saved`,
+          message: t`${workspace.name} can show files from ${shortList(repositories)}.`,
+          icon: "success",
+        });
+        void refresh(workspacePublicId);
       },
       onError,
     },

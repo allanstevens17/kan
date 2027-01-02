@@ -164,7 +164,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        60
+        39
       ]
     ],
     "translation": "{0} og {more} mere"
@@ -184,6 +184,25 @@
       ]
     ],
     "translation": ""
+  },
+  "J2mHxo": {
+    "message": "{0} can show files from {1}.",
+    "placeholders": {
+      "0": [
+        "workspace.name"
+      ],
+      "1": [
+        "shortList(repositories)"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        203
+      ]
+    ],
+    "translation": "{0} kan vise filer fra {1}."
   },
   "baIPh3": {
     "message": "{0} cards due",
@@ -4486,7 +4505,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        260
+        258
       ]
     ],
     "translation": "Skift"
@@ -4848,7 +4867,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        321
+        319
       ]
     ],
     "translation": "Vælg repositories"
@@ -4864,7 +4883,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        289
+        287
       ]
     ],
     "translation": "Vælg de repositories, som {0} må vise filer fra. Administratorerne dér kan vise alle filer i dem."
@@ -5368,7 +5387,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        136
+        138
       ]
     ],
     "translation": "Forbind"
@@ -5412,7 +5431,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        260
+        258
       ],
       [
         "src/views/settings/IntegrationsSettings.tsx",
@@ -6887,11 +6906,11 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        278
+        276
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        335
+        333
       ]
     ],
     "translation": "Afbryd"
@@ -6907,7 +6926,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        333
+        331
       ]
     ],
     "translation": "Afbryd forbindelsen til {0}?"
@@ -8735,7 +8754,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        290
+        288
       ]
     ],
     "translation": "Vælg først på GitHub, hvilke repositories der må læses."
@@ -9238,7 +9257,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        56
+        64
       ]
     ],
     "translation": "GitHub giver os ikke adgang eller svarede ikke."
@@ -9266,7 +9285,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        244
+        242
       ]
     ],
     "translation": "GitHub-filer"
@@ -9987,7 +10006,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        128
+        130
       ]
     ],
     "translation": "Hvis du fravælger et, vises dets filer ikke længere."
@@ -10498,7 +10517,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        334
+        332
       ]
     ],
     "translation": "Filerne vises ikke længere på tavler og kort. Forbind igen for at få dem tilbage."
@@ -13048,11 +13067,11 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        58
+        65
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        121
+        123
       ]
     ],
     "translation": "Ingen repositories"
@@ -13168,7 +13187,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        320
+        318
       ]
     ],
     "translation": "Ikke på listen? Tilføj det på GitHub"
@@ -15926,6 +15945,18 @@
     ],
     "translation": "omdøbte tjeklistepunktet til <0>{0}</0>"
   },
+  "rGSB32": {
+    "message": "Repositories saved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        202
+      ]
+    ],
+    "translation": "Repositories gemt"
+  },
   "IreQBq": {
     "message": "Repository",
     "placeholders": {},
@@ -16192,7 +16223,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        136
+        138
       ]
     ],
     "translation": "Gem"
@@ -17175,7 +17206,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        248
+        246
       ]
     ],
     "translation": "Vis Markdown- og tekstfiler fra GitHub på tavler og kort i {0}. De kan kun læses her."
@@ -19625,7 +19656,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        169
+        171
       ]
     ],
     "translation": "Kunne ikke forbinde GitHub"

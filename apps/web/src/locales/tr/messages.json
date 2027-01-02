@@ -175,7 +175,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        60
+        39
       ]
     ],
     "translation": "{0} ve {more} tane daha"
@@ -195,6 +195,25 @@
       ]
     ],
     "translation": "{0} pano içe aktarılamadı. Lütfen tekrar deneyin veya sorun devam ederse destek ekibiyle iletişime geçin."
+  },
+  "J2mHxo": {
+    "message": "{0} can show files from {1}.",
+    "placeholders": {
+      "0": [
+        "workspace.name"
+      ],
+      "1": [
+        "shortList(repositories)"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        203
+      ]
+    ],
+    "translation": "{0}, şuradan dosya gösterebilir: {1}."
   },
   "baIPh3": {
     "message": "{0} cards due",
@@ -4613,7 +4632,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        260
+        258
       ]
     ],
     "translation": "Değiştir"
@@ -4975,7 +4994,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        321
+        319
       ]
     ],
     "translation": "Depoları seç"
@@ -4991,7 +5010,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        289
+        287
       ]
     ],
     "translation": "{0} çalışma alanının dosya gösterebileceği depoları seçin. Yöneticileri bu depolardaki her dosyayı gösterebilir."
@@ -5469,7 +5488,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        136
+        138
       ]
     ],
     "translation": "Bağlan"
@@ -5513,7 +5532,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        260
+        258
       ],
       [
         "src/views/settings/IntegrationsSettings.tsx",
@@ -6945,11 +6964,11 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        278
+        276
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        335
+        333
       ]
     ],
     "translation": "Bağlantıyı kes"
@@ -6965,7 +6984,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        333
+        331
       ]
     ],
     "translation": "{0} bağlantısı kesilsin mi?"
@@ -8793,7 +8812,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        290
+        288
       ]
     ],
     "translation": "Önce GitHub'da hangi depoların okunabileceğini seçin."
@@ -9253,7 +9272,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        56
+        64
       ]
     ],
     "translation": "GitHub erişim vermiyor veya yanıt vermedi."
@@ -9281,7 +9300,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        244
+        242
       ]
     ],
     "translation": "GitHub dosyaları"
@@ -10006,7 +10025,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        128
+        130
       ]
     ],
     "translation": "Birinin işaretini kaldırırsanız dosyaları görünmez olur."
@@ -10530,7 +10549,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        334
+        332
       ]
     ],
     "translation": "Dosyaları panolarda ve kartlarda görünmez olur. Geri getirmek için yeniden bağlayın."
@@ -13197,11 +13216,11 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        58
+        65
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        121
+        123
       ]
     ],
     "translation": "Depo yok"
@@ -13317,7 +13336,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        320
+        318
       ]
     ],
     "translation": "Listede yok mu? GitHub'da ekleyin"
@@ -16209,6 +16228,18 @@
     ],
     "translation": "kontrol listesi öğesini <0>{0}</0> olarak yeniden adlandırdı"
   },
+  "rGSB32": {
+    "message": "Repositories saved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        202
+      ]
+    ],
+    "translation": "Depolar kaydedildi"
+  },
   "IreQBq": {
     "message": "Repository",
     "placeholders": {},
@@ -16462,7 +16493,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        136
+        138
       ]
     ],
     "translation": "Kaydet"
@@ -17432,7 +17463,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        248
+        246
       ]
     ],
     "translation": "GitHub'daki Markdown ve metin dosyalarını {0} panolarında ve kartlarında gösterin. Burada yalnızca okunabilirler."
@@ -19891,7 +19922,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        169
+        171
       ]
     ],
     "translation": "GitHub bağlanamadı"

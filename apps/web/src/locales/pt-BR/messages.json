@@ -164,7 +164,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        60
+        39
       ]
     ],
     "translation": "{0} e mais {more}"
@@ -184,6 +184,25 @@
       ]
     ],
     "translation": "Não foi possível importar {0} quadros. Tente novamente ou entre em contato com o suporte se o problema persistir."
+  },
+  "J2mHxo": {
+    "message": "{0} can show files from {1}.",
+    "placeholders": {
+      "0": [
+        "workspace.name"
+      ],
+      "1": [
+        "shortList(repositories)"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        203
+      ]
+    ],
+    "translation": "{0} pode mostrar arquivos de {1}."
   },
   "baIPh3": {
     "message": "{0} cards due",
@@ -4486,7 +4505,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        260
+        258
       ]
     ],
     "translation": "Alterar"
@@ -4848,7 +4867,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        321
+        319
       ]
     ],
     "translation": "Escolher repositórios"
@@ -4864,7 +4883,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        289
+        287
       ]
     ],
     "translation": "Escolha os repositórios dos quais {0} pode mostrar arquivos. Os administradores podem mostrar qualquer arquivo deles."
@@ -5381,7 +5400,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        136
+        138
       ]
     ],
     "translation": "Conectar"
@@ -5425,7 +5444,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        260
+        258
       ],
       [
         "src/views/settings/IntegrationsSettings.tsx",
@@ -6913,11 +6932,11 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        278
+        276
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        335
+        333
       ]
     ],
     "translation": "Desconectar"
@@ -6933,7 +6952,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        333
+        331
       ]
     ],
     "translation": "Desconectar {0}?"
@@ -8787,7 +8806,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        290
+        288
       ]
     ],
     "translation": "Primeiro escolha no GitHub quais repositórios podem ser lidos."
@@ -9290,7 +9309,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        56
+        64
       ]
     ],
     "translation": "O GitHub não deu acesso ou não respondeu."
@@ -9318,7 +9337,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        244
+        242
       ]
     ],
     "translation": "Arquivos do GitHub"
@@ -10039,7 +10058,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        128
+        130
       ]
     ],
     "translation": "Se você desmarcar um, os arquivos dele deixam de aparecer."
@@ -10563,7 +10582,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        334
+        332
       ]
     ],
     "translation": "Os arquivos deixam de aparecer em quadros e cartões. Conecte novamente para trazê-los de volta."
@@ -13126,11 +13145,11 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        58
+        65
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        121
+        123
       ]
     ],
     "translation": "Nenhum repositório"
@@ -13246,7 +13265,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        320
+        318
       ]
     ],
     "translation": "Não está na lista? Adicione no GitHub"
@@ -16004,6 +16023,18 @@
     ],
     "translation": "renomeou o item da lista de verificação para <0>{0}</0>"
   },
+  "rGSB32": {
+    "message": "Repositories saved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        202
+      ]
+    ],
+    "translation": "Repositórios salvos"
+  },
   "IreQBq": {
     "message": "Repository",
     "placeholders": {},
@@ -16270,7 +16301,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        136
+        138
       ]
     ],
     "translation": "Salvar"
@@ -17253,7 +17284,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        248
+        246
       ]
     ],
     "translation": "Mostre arquivos Markdown e de texto do GitHub nos quadros e cartões de {0}. Aqui eles só podem ser lidos."
@@ -19703,7 +19734,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        169
+        171
       ]
     ],
     "translation": "Não foi possível conectar o GitHub"

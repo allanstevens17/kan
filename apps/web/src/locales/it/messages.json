@@ -164,7 +164,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        60
+        39
       ]
     ],
     "translation": "{0} e altri {more}"
@@ -184,6 +184,25 @@
       ]
     ],
     "translation": "Non è stato possibile importare {0} bacheche. Riprova oppure contatta l'assistenza se il problema persiste."
+  },
+  "J2mHxo": {
+    "message": "{0} can show files from {1}.",
+    "placeholders": {
+      "0": [
+        "workspace.name"
+      ],
+      "1": [
+        "shortList(repositories)"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        203
+      ]
+    ],
+    "translation": "{0} può mostrare i file da {1}."
   },
   "baIPh3": {
     "message": "{0} cards due",
@@ -4486,7 +4505,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        260
+        258
       ]
     ],
     "translation": "Modifica"
@@ -4848,7 +4867,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        321
+        319
       ]
     ],
     "translation": "Scegli i repository"
@@ -4864,7 +4883,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        289
+        287
       ]
     ],
     "translation": "Scegli i repository da cui {0} può mostrare i file. I suoi amministratori possono mostrarne qualsiasi file."
@@ -5381,7 +5400,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        136
+        138
       ]
     ],
     "translation": "Connetti"
@@ -5425,7 +5444,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        260
+        258
       ],
       [
         "src/views/settings/IntegrationsSettings.tsx",
@@ -6913,11 +6932,11 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        278
+        276
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        335
+        333
       ]
     ],
     "translation": "Scollega"
@@ -6933,7 +6952,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        333
+        331
       ]
     ],
     "translation": "Scollegare {0}?"
@@ -8787,7 +8806,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        290
+        288
       ]
     ],
     "translation": "Prima scegli su GitHub quali repository possono essere letti."
@@ -9290,7 +9309,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        56
+        64
       ]
     ],
     "translation": "GitHub non ci dà accesso o non ha risposto."
@@ -9318,7 +9337,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        244
+        242
       ]
     ],
     "translation": "File GitHub"
@@ -10039,7 +10058,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        128
+        130
       ]
     ],
     "translation": "Se ne deselezioni uno, i suoi file non vengono più mostrati."
@@ -10563,7 +10582,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        334
+        332
       ]
     ],
     "translation": "I suoi file non vengono più mostrati su bacheche e schede. Ricollegalo per riaverli."
@@ -13126,11 +13145,11 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        58
+        65
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        121
+        123
       ]
     ],
     "translation": "Nessun repository"
@@ -13246,7 +13265,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        320
+        318
       ]
     ],
     "translation": "Non è in elenco? Aggiungilo su GitHub"
@@ -16004,6 +16023,18 @@
     ],
     "translation": "ha rinominato l'elemento della checklist in <0>{0}</0>"
   },
+  "rGSB32": {
+    "message": "Repositories saved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        202
+      ]
+    ],
+    "translation": "Repository salvati"
+  },
   "IreQBq": {
     "message": "Repository",
     "placeholders": {},
@@ -16270,7 +16301,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        136
+        138
       ]
     ],
     "translation": "Salva"
@@ -17253,7 +17284,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        248
+        246
       ]
     ],
     "translation": "Mostra file Markdown e di testo da GitHub nelle bacheche e schede di {0}. Qui si possono solo leggere."
@@ -19703,7 +19734,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        169
+        171
       ]
     ],
     "translation": "Impossibile collegare GitHub"

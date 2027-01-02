@@ -164,7 +164,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        60
+        39
       ]
     ],
     "translation": "{0} und {more} weitere"
@@ -184,6 +184,25 @@
       ]
     ],
     "translation": "{0} Boards konnten nicht importiert werden. Bitte versuche es erneut oder wende dich an den Support, falls das Problem weiterhin besteht."
+  },
+  "J2mHxo": {
+    "message": "{0} can show files from {1}.",
+    "placeholders": {
+      "0": [
+        "workspace.name"
+      ],
+      "1": [
+        "shortList(repositories)"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        203
+      ]
+    ],
+    "translation": "{0} kann Dateien aus {1} anzeigen."
   },
   "baIPh3": {
     "message": "{0} cards due",
@@ -4486,7 +4505,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        260
+        258
       ]
     ],
     "translation": "Ändern"
@@ -4848,7 +4867,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        321
+        319
       ]
     ],
     "translation": "Repositories auswählen"
@@ -4864,7 +4883,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        289
+        287
       ]
     ],
     "translation": "Wählen Sie die Repositories, aus denen {0} Dateien anzeigen darf. Die Admins dort können jede Datei daraus anzeigen."
@@ -5381,7 +5400,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        136
+        138
       ]
     ],
     "translation": "Verbinden"
@@ -5425,7 +5444,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        260
+        258
       ],
       [
         "src/views/settings/IntegrationsSettings.tsx",
@@ -6913,11 +6932,11 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        278
+        276
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        335
+        333
       ]
     ],
     "translation": "Trennen"
@@ -6933,7 +6952,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        333
+        331
       ]
     ],
     "translation": "{0} trennen?"
@@ -8787,7 +8806,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        290
+        288
       ]
     ],
     "translation": "Wählen Sie zuerst auf GitHub, welche Repositories gelesen werden dürfen."
@@ -9290,7 +9309,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        56
+        64
       ]
     ],
     "translation": "GitHub gewährt keinen Zugriff oder hat nicht geantwortet."
@@ -9318,7 +9337,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        244
+        242
       ]
     ],
     "translation": "GitHub-Dateien"
@@ -10039,7 +10058,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        128
+        130
       ]
     ],
     "translation": "Wenn Sie eines abwählen, werden seine Dateien nicht mehr angezeigt."
@@ -10563,7 +10582,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        334
+        332
       ]
     ],
     "translation": "Die Dateien werden auf Boards und Karten nicht mehr angezeigt. Verbinden Sie das Konto erneut, um sie zurückzuholen."
@@ -13126,11 +13145,11 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        58
+        65
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        121
+        123
       ]
     ],
     "translation": "Keine Repositories"
@@ -13246,7 +13265,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        320
+        318
       ]
     ],
     "translation": "Nicht dabei? Auf GitHub hinzufügen"
@@ -16004,6 +16023,18 @@
     ],
     "translation": "hat Checklistenelement umbenannt in <0>{0}</0>"
   },
+  "rGSB32": {
+    "message": "Repositories saved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        202
+      ]
+    ],
+    "translation": "Repositories gespeichert"
+  },
   "IreQBq": {
     "message": "Repository",
     "placeholders": {},
@@ -16270,7 +16301,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        136
+        138
       ]
     ],
     "translation": "Speichern"
@@ -17253,7 +17284,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        248
+        246
       ]
     ],
     "translation": "Zeigen Sie Markdown- und Textdateien von GitHub auf den Boards und Karten von {0} an. Hier können sie nur gelesen werden."
@@ -19703,7 +19734,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        169
+        171
       ]
     ],
     "translation": "GitHub konnte nicht verbunden werden"
