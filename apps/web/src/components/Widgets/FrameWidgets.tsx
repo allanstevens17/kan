@@ -234,7 +234,9 @@ function OwnFrame({
         <BrowserWindow address={widget.address} frame={frame}>
           <div
             ref={room}
-            className="relative"
+            // Without a width of its own, the limits on its height would hold
+            // the width back too.
+            className="relative w-full"
             // The same height as worked out above, but known to the browser
             // before the width is measured. Otherwise Chrome can keep the
             // room of the first, higher one.
