@@ -23,6 +23,7 @@ import {
 } from "@kan/db/schema";
 import { withoutQuestions } from "@kan/shared/questions";
 import { generateUID } from "@kan/shared/utils";
+import { forCopy, forVisitors } from "@kan/shared/widgets";
 
 import type { GitHubFilePlace } from "./github.repo";
 import type { DbTransaction, Slot } from "./position";
@@ -31,6 +32,7 @@ import { neighbours } from "./position";
 
 /** Saving again within this time goes on with the same version. */
 const SAME_VERSION_MS = 10 * 60_000;
+const SAME_REFRESH_MS = 24 * 60 * 60 * 1000;
 
 /** The tabs Kan fills itself. They are always there. */
 const VIEWS = ["board", "calendar"] as const;
@@ -306,8 +308,7 @@ export const createPage = async (
       : await findParent(tx, input.board, input.parent ?? null);
     if (parentId === undefined) return "no-parent" as const;
     const content = source
-      ? // A question is asked in one place.
-        withoutQuestions(await currentContent(tx, source.id))
+      ? copied(await currentContent(tx, source.id))
       : input.content;
     const publicId = generateUID();
     const [tab] = await tx
@@ -867,6 +868,8 @@ export const saveVersion = async (
     /** The version the text was written from. Undefined to skip the check. */
     basedOn?: string | null;
     keepPrevious?: boolean;
+    /** Only new numbers: one version a day is enough of an agent's own. */
+    isRefresh?: boolean;
     createdBy: string;
   },
 ) =>
@@ -891,14 +894,20 @@ export const saveVersion = async (
       return false;
 
     const now = new Date();
+    const connectionId = currentAgent()?.connectionId ?? null;
+    // An agent saves once it is done, not while it is writing.
+    const sameVersionFor =
+      input.isRefresh && connectionId
+        ? SAME_REFRESH_MS
+        : connectionId
+          ? 0
+          : SAME_VERSION_MS;
     const goesOn =
       latest &&
       !input.keepPrevious &&
       latest.createdBy === input.createdBy &&
-      // An agent saves once it is done, not while it is writing.
-      !latest.agentConnectionId &&
-      !currentAgent() &&
-      now.getTime() - latest.createdAt.getTime() < SAME_VERSION_MS &&
+      latest.agentConnectionId === connectionId &&
+      now.getTime() - latest.createdAt.getTime() < sameVersionFor &&
       // Clearing a page by accident mustn't take what was on it along.
       input.content.length * 2 > latest.content.length;
 
@@ -955,7 +964,7 @@ export const getPublicPages = async (db: dbClient, boardPublicId: string) => {
       publicId,
       isNarrow,
       name: name ?? "",
-      content: withoutQuestions(await currentContent(db, tabId)),
+      content: forVisitors(withoutQuestions(await currentContent(db, tabId))),
     })),
   );
 };
@@ -968,6 +977,9 @@ const currentContent = async (db: Pick<dbClient, "query">, tabId: number) =>
       orderBy: newest.orderBy,
     })
   )?.content ?? "";
+
+/** A question is asked in one place, and a file is on one page. */
+const copied = (content: string) => forCopy(withoutQuestions(content));
 
 /** Everything needed to give another board the same tabs. */
 export const getForCopy = async (db: dbClient, boardId: number) => {
@@ -997,7 +1009,7 @@ export const getForCopy = async (db: dbClient, boardId: number) => {
   return Promise.all(
     rows.map(async ({ id, ...row }) => ({
       ...row,
-      content: row.type === "page" ? await currentContent(db, id) : "",
+      content: row.type === "page" ? copied(await currentContent(db, id)) : "",
     })),
   );
 };

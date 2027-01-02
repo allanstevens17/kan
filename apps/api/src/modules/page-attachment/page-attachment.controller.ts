@@ -16,6 +16,7 @@ import { MAX_ATTACHMENT_BYTES } from "../attachment/attachment.controller.js";
 import {
   PageAttachmentDto,
   PageAttachmentsDto,
+  PageAttachmentTextDto,
 } from "./dto/page-attachment.dto.js";
 import { PageAttachmentService } from "./page-attachment.service.js";
 
@@ -35,6 +36,25 @@ export class PageAttachmentController {
     @Param("pagePublicId") pagePublicId: string,
   ) {
     return this.service.getForPage({ pagePublicId, userId: user.id });
+  }
+
+  @Get(":attachmentPublicId/text")
+  @ApiOperation({
+    operationId: "getPageAttachmentText",
+    summary: "Read a text file on a page, such as an HTML widget",
+  })
+  @ApiParam({ name: "attachmentPublicId" })
+  @ZodResponse({ status: 200, type: PageAttachmentTextDto })
+  async text(
+    @CurrentUser() user: User,
+    @Param("pagePublicId") pagePublicId: string,
+    @Param("attachmentPublicId") attachmentPublicId: string,
+  ) {
+    return this.service.getText({
+      pagePublicId,
+      attachmentPublicId,
+      userId: user.id,
+    });
   }
 
   @Post()

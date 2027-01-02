@@ -151,6 +151,67 @@
         "tags": ["Agents"]
       }
     },
+    "/agents/widgets": {
+      "get": {
+        "operationId": "getWidgetGuide",
+        "parameters": [
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "A type of widget, for its parts and an example. Leave out for what there is and how to make a good page.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "numbers",
+                "chart",
+                "list",
+                "callout",
+                "cards",
+                "pictures",
+                "video",
+                "audio",
+                "embed",
+                "html",
+                "all"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WidgetGuideResponseDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "What can be on a page besides text, and how to put it there",
+        "tags": ["Agents"]
+      }
+    },
     "/agents/workspaces-of": {
       "get": {
         "operationId": "getWorkspacesOf",
@@ -1171,6 +1232,71 @@
         "tags": ["Pages"]
       }
     },
+    "/pages/{pagePublicId}/widgets/{name}": {
+      "patch": {
+        "operationId": "changePageWidget",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeWidgetDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WidgetChangedDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Change one widget on a page, by its name, and nothing else",
+        "tags": ["Pages"]
+      }
+    },
     "/pages/{pagePublicId}/versions": {
       "get": {
         "operationId": "getPageVersions",
@@ -1538,6 +1664,186 @@
           }
         ],
         "summary": "Delete a comment on a page",
+        "tags": ["Pages"]
+      }
+    },
+    "/pages/{pagePublicId}/upkeep": {
+      "put": {
+        "operationId": "saveUpkeep",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveUpkeepDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpkeepDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Say how often you bring a page up to date. Only for agents",
+        "tags": ["Pages"]
+      },
+      "delete": {
+        "operationId": "stopUpkeep",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Stop having a page brought up to date",
+        "tags": ["Pages"]
+      }
+    },
+    "/pages/{pagePublicId}/upkeep/done": {
+      "post": {
+        "operationId": "markUpkeepDone",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpkeepDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Say a page you keep up is still right, when there is nothing to save",
+        "tags": ["Pages"]
+      }
+    },
+    "/upkeep": {
+      "get": {
+        "operationId": "getMyUpkeep",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyUpkeepDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "List the pages you keep up to date, for agents",
         "tags": ["Pages"]
       }
     },
@@ -7318,6 +7624,61 @@
         "tags": ["Pages"]
       }
     },
+    "/pages/{pagePublicId}/attachments/{attachmentPublicId}/text": {
+      "get": {
+        "operationId": "getPageAttachmentText",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attachmentPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageAttachmentTextDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Read a text file on a page, such as an HTML widget",
+        "tags": ["Pages"]
+      }
+    },
     "/page-attachments/{attachmentPublicId}": {
       "delete": {
         "operationId": "deletePageAttachment",
@@ -9401,6 +9762,16 @@
         },
         "required": ["text", "workspace"]
       },
+      "WidgetGuideResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Markdown for the agent to follow."
+          }
+        },
+        "required": ["text"]
+      },
       "AgentWorkspacesOfResponseDto_Output": {
         "type": "object",
         "properties": {
@@ -9499,17 +9870,21 @@
                         "maxLength": 500
                       },
                       "image": {
-                        "description": "Address of a picture of it.",
+                        "description": "A picture of it: the 12-character ID of a file on the page, or an address. With one on each option, people see them side by side.",
                         "type": "string",
-                        "maxLength": 2000,
-                        "format": "uri"
+                        "maxLength": 2000
                       },
                       "isSuggested": {
                         "description": "The one you would choose. Say why in reason.",
                         "type": "boolean"
+                      },
+                      "imageUrl": {
+                        "description": "Where to load the picture now. Works for hours.",
+                        "type": "string",
+                        "nullable": true
                       }
                     },
-                    "required": ["label"]
+                    "required": ["label", "imageUrl"]
                   }
                 },
                 "isMultiple": {
@@ -10034,10 +10409,9 @@
                   "maxLength": 500
                 },
                 "image": {
-                  "description": "Address of a picture of it.",
+                  "description": "A picture of it: the 12-character ID of a file on the page, or an address. With one on each option, people see them side by side.",
                   "type": "string",
-                  "maxLength": 2000,
-                  "format": "uri"
+                  "maxLength": 2000
                 },
                 "isSuggested": {
                   "description": "The one you would choose. Say why in reason.",
@@ -10153,17 +10527,21 @@
                   "maxLength": 500
                 },
                 "image": {
-                  "description": "Address of a picture of it.",
+                  "description": "A picture of it: the 12-character ID of a file on the page, or an address. With one on each option, people see them side by side.",
                   "type": "string",
-                  "maxLength": 2000,
-                  "format": "uri"
+                  "maxLength": 2000
                 },
                 "isSuggested": {
                   "description": "The one you would choose. Say why in reason.",
                   "type": "boolean"
+                },
+                "imageUrl": {
+                  "description": "Where to load the picture now. Works for hours.",
+                  "type": "string",
+                  "nullable": true
                 }
               },
-              "required": ["label"]
+              "required": ["label", "imageUrl"]
             }
           },
           "isMultiple": {
@@ -10679,17 +11057,21 @@
                         "maxLength": 500
                       },
                       "image": {
-                        "description": "Address of a picture of it.",
+                        "description": "A picture of it: the 12-character ID of a file on the page, or an address. With one on each option, people see them side by side.",
                         "type": "string",
-                        "maxLength": 2000,
-                        "format": "uri"
+                        "maxLength": 2000
                       },
                       "isSuggested": {
                         "description": "The one you would choose. Say why in reason.",
                         "type": "boolean"
+                      },
+                      "imageUrl": {
+                        "description": "Where to load the picture now. Works for hours.",
+                        "type": "string",
+                        "nullable": true
                       }
                     },
-                    "required": ["label"]
+                    "required": ["label", "imageUrl"]
                   }
                 },
                 "isMultiple": {
@@ -11208,10 +11590,9 @@
                   "maxLength": 500
                 },
                 "image": {
-                  "description": "Address of a picture of it.",
+                  "description": "A picture of it: the 12-character ID of a file on the page, or an address. With one on each option, people see them side by side.",
                   "type": "string",
-                  "maxLength": 2000,
-                  "format": "uri"
+                  "maxLength": 2000
                 },
                 "isSuggested": {
                   "description": "The one you would choose. Say why in reason.",
@@ -11608,6 +11989,93 @@
             },
             "description": "What agents noted on the page for other agents, newest first. Not part of its text, so leave it out when saving."
           },
+          "upkeep": {
+            "type": "object",
+            "properties": {
+              "every": {
+                "type": "string",
+                "enum": ["hour", "day", "weekday", "week", "month"]
+              },
+              "day": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 31,
+                "description": "For week, the day from 1, Monday, to 7. For month, the day of the month, or its last one if it is shorter. Null otherwise.",
+                "nullable": true
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+                "description": "HH:mm in that time zone. Not used for hour."
+              },
+              "timeZone": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "until": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                "description": "The last day to keep it up, or null for as long as it is there.",
+                "nullable": true
+              },
+              "job": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "description": "What to do each time, for you to read when it is due."
+              },
+              "agent": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": ["name"],
+                "description": "The agent that does it. Null if it was deleted.",
+                "nullable": true
+              },
+              "worksFor": {
+                "description": "The name of its person.",
+                "type": "string",
+                "nullable": true
+              },
+              "doneAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                "description": "When it last saved or checked the page."
+              },
+              "dueAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                "description": "Null once it is over.",
+                "nullable": true
+              },
+              "isYours": {
+                "type": "boolean",
+                "description": "Whether you are that agent."
+              }
+            },
+            "required": [
+              "every",
+              "day",
+              "time",
+              "timeZone",
+              "until",
+              "job",
+              "agent",
+              "worksFor",
+              "doneAt",
+              "dueAt",
+              "isYours"
+            ],
+            "description": "How often an agent brings the page up to date, if one does.",
+            "nullable": true
+          },
           "version": {
             "type": "object",
             "properties": {
@@ -11677,6 +12145,7 @@
           "attachmentCount",
           "content",
           "agentNotes",
+          "upkeep",
           "version",
           "board"
         ]
@@ -11741,6 +12210,29 @@
           }
         },
         "required": ["content", "basedOn"]
+      },
+      "ChangeWidgetDto": {
+        "type": "object",
+        "properties": {
+          "change": {
+            "type": "object",
+            "additionalProperties": {},
+            "description": "The parts of the widget to change, such as items or series. Each replaces what was there, null takes it out, and the rest stays."
+          }
+        },
+        "required": ["change"]
+      },
+      "WidgetChangedDto_Output": {
+        "type": "object",
+        "properties": {
+          "pagePublicId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": ["pagePublicId", "name"]
       },
       "PageVersionsDto_Output": {
         "type": "object",
@@ -11995,6 +12487,207 @@
           "createdBy",
           "agent"
         ]
+      },
+      "SaveUpkeepDto": {
+        "type": "object",
+        "properties": {
+          "every": {
+            "type": "string",
+            "enum": ["hour", "day", "weekday", "week", "month"]
+          },
+          "day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 31,
+            "default": null,
+            "description": "For week, the day from 1, Monday, to 7. For month, the day of the month, or its last one if it is shorter. Null otherwise.",
+            "nullable": true
+          },
+          "time": {
+            "default": "09:00",
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "description": "HH:mm in that time zone. Not used for hour."
+          },
+          "timeZone": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "until": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+            "default": null,
+            "description": "The last day to keep it up, or null for as long as it is there.",
+            "nullable": true
+          },
+          "job": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "What to do each time, for you to read when it is due."
+          }
+        },
+        "required": ["every", "timeZone", "job"]
+      },
+      "UpkeepDto_Output": {
+        "type": "object",
+        "properties": {
+          "every": {
+            "type": "string",
+            "enum": ["hour", "day", "weekday", "week", "month"]
+          },
+          "day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 31,
+            "description": "For week, the day from 1, Monday, to 7. For month, the day of the month, or its last one if it is shorter. Null otherwise.",
+            "nullable": true
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "description": "HH:mm in that time zone. Not used for hour."
+          },
+          "timeZone": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "until": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+            "description": "The last day to keep it up, or null for as long as it is there.",
+            "nullable": true
+          },
+          "job": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "What to do each time, for you to read when it is due."
+          },
+          "agent": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": ["name"],
+            "description": "The agent that does it. Null if it was deleted.",
+            "nullable": true
+          },
+          "worksFor": {
+            "description": "The name of its person.",
+            "type": "string",
+            "nullable": true
+          },
+          "doneAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "When it last saved or checked the page."
+          },
+          "dueAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "description": "Null once it is over.",
+            "nullable": true
+          },
+          "isYours": {
+            "type": "boolean",
+            "description": "Whether you are that agent."
+          }
+        },
+        "required": [
+          "every",
+          "day",
+          "time",
+          "timeZone",
+          "until",
+          "job",
+          "agent",
+          "worksFor",
+          "doneAt",
+          "dueAt",
+          "isYours"
+        ]
+      },
+      "MyUpkeepDto_Output": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "every": {
+                  "type": "string",
+                  "enum": ["hour", "day", "weekday", "week", "month"]
+                },
+                "job": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000,
+                  "description": "What to do each time, for you to read when it is due."
+                },
+                "doneAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "description": "When it last saved or checked the page."
+                },
+                "dueAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "description": "Null once it is over.",
+                  "nullable": true
+                },
+                "isDue": {
+                  "type": "boolean"
+                },
+                "page": {
+                  "type": "object",
+                  "properties": {
+                    "publicId": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["publicId", "name"]
+                },
+                "board": {
+                  "type": "object",
+                  "properties": {
+                    "publicId": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["publicId", "name"]
+                }
+              },
+              "required": [
+                "every",
+                "job",
+                "doneAt",
+                "dueAt",
+                "isDue",
+                "page",
+                "board"
+              ]
+            },
+            "description": "The pages you keep up to date, whichever is due first first."
+          }
+        },
+        "required": ["results"]
       },
       "AgentResponseDto_Output": {
         "type": "object",
@@ -16868,6 +17561,15 @@
           }
         },
         "required": ["results"]
+      },
+      "PageAttachmentTextDto_Output": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": ["text"]
       },
       "PageAttachmentDto_Output": {
         "type": "object",

@@ -1,6 +1,8 @@
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 
+import { widgetTypes } from "@kan/shared/widgets";
+
 export const MAX_GUIDE_LENGTH = 20_000;
 
 export class SaveAgentGuideDto extends createZodDto(
@@ -27,6 +29,21 @@ export class AgentGuideResponseDto extends createZodDto(
       .array(AgentGuideVersionSchema)
       .describe("Saved versions, newest first. The first one is in use."),
   }),
+) {}
+
+export const WidgetGuideQuerySchema = z.object({
+  type: z
+    .enum([...widgetTypes, "all"])
+    .optional()
+    .describe(
+      "A type of widget, for its parts and an example. Leave out for what there is and how to make a good page.",
+    ),
+});
+
+export class WidgetGuideQueryDto extends createZodDto(WidgetGuideQuerySchema) {}
+
+export class WidgetGuideResponseDto extends createZodDto(
+  z.object({ text: z.string().describe("Markdown for the agent to follow.") }),
 ) {}
 
 export class AgentOrientationQueryDto extends createZodDto(

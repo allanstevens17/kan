@@ -132,6 +132,14 @@ export async function uploadObject(
   }).done();
 }
 
+/** Fork addition. */
+export async function readObject(bucket: string, key: string) {
+  const { Body } = await createS3Client().send(
+    new GetObjectCommand({ Bucket: bucket, Key: key }),
+  );
+  return Body?.transformToString() ?? "";
+}
+
 export async function deleteObject(bucket: string, key: string) {
   const client = createS3Client();
   await client.send(

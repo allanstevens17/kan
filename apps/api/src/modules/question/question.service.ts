@@ -30,6 +30,7 @@ import {
   questionIdsIn,
   withQuestion,
 } from "@kan/shared/questions";
+import { generateCoverUrl } from "@kan/shared/utils";
 
 import type {
   AskQuestionDto,
@@ -42,6 +43,7 @@ import { publishBoardChange } from "../../common/realtime.js";
 import { db } from "../../common/session.util.js";
 import { BoardTabService } from "../board-tab/board-tab.service.js";
 import { MAX_PAGE_LENGTH } from "../board-tab/dto/board-tab.dto.js";
+import { FILE_ID } from "./dto/question.dto.js";
 
 // So that an agent sorts out what matters before it asks for more attention.
 const MAX_OPEN_PER_AGENT = 15;
@@ -300,6 +302,39 @@ export class QuestionService {
     };
   }
 
+  /** Where to load an option's picture, if it is still there. */
+  private async imageUrl(
+    { image }: StoredQuestion["options"][number],
+    pagePublicId: string,
+  ) {
+    if (!image || !FILE_ID.test(image)) return image ?? null;
+    const file = await pageAttachmentRepo.getByPublicId(db, image);
+    return file?.tab.publicId === pagePublicId
+      ? generateCoverUrl(file.s3Key)
+      : null;
+  }
+
+  private async assertPicturesAreThere(
+    page: Page,
+    options: StoredQuestion["options"],
+  ) {
+    const files = options.flatMap(({ image }) =>
+      image && FILE_ID.test(image) ? [image] : [],
+    );
+    if (!files.length) return;
+    const there = await pageAttachmentRepo.getOnPage(db, {
+      tabId: page.id,
+      publicIds: files,
+    });
+    const missing = files.filter(
+      (file) => !there.some(({ publicId }) => publicId === file),
+    );
+    if (missing.length)
+      throw new BadRequestException(
+        `There is no file ${missing.join(", ")} on this page. Upload the picture to the page first and use the ID you get.`,
+      );
+  }
+
   private async present(
     question: StoredQuestion,
     userId: string,
@@ -328,7 +363,12 @@ export class QuestionService {
       next: question.next,
       waiting: question.waiting,
       content: question.content,
-      options: question.options,
+      options: await Promise.all(
+        question.options.map(async (option) => ({
+          ...option,
+          imageUrl: await this.imageUrl(option, question.tab.publicId),
+        })),
+      ),
       isMultiple: question.isMultiple,
       input: question.input,
       dueDate: question.dueDate,
@@ -554,6 +594,7 @@ export class QuestionService {
     );
     const wording = wordingOf(input);
     assertComplete(wording);
+    await this.assertPicturesAreThere(page, wording.options);
     if (!input.people && !currentAgent())
       throw new BadRequestException("Say who the question is for");
     const userIds = input.people
@@ -627,6 +668,7 @@ export class QuestionService {
       (await this.people(page, input.people)).map(({ id }) => id);
     // Whoever has it open already has room for it.
     const asked = before.people.map(({ userId }) => userId);
+    if (input.options) await this.assertPicturesAreThere(page, input.options);
     await this.assertRoomFor(
       (userIds ?? asked).filter(
         (id) => before.status !== "open" || !asked.includes(id),

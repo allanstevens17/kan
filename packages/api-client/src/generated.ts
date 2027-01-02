@@ -66,6 +66,11 @@ export interface AgentOrientationResponseDtoOutput {
   workspace: AgentOrientationResponseDtoOutputWorkspace;
 }
 
+export interface WidgetGuideResponseDtoOutput {
+  /** Markdown for the agent to follow. */
+  text: string;
+}
+
 export type AgentWorkspacesOfResponseDtoOutputResultsItem = {
   publicId: string;
   name: string;
@@ -111,12 +116,17 @@ export type PageQuestionsDtoOutputResultsItemOptionsItem = {
      */
   note?: string;
   /**
-     * Address of a picture of it.
+     * A picture of it: the 12-character ID of a file on the page, or an address. With one on each option, people see them side by side.
      * @maxLength 2000
      */
   image?: string;
   /** The one you would choose. Say why in reason. */
   isSuggested?: boolean;
+  /**
+     * Where to load the picture now. Works for hours.
+     * @nullable
+     */
+  imageUrl: string | null;
 };
 
 export type PageQuestionsDtoOutputResultsItemInput = typeof PageQuestionsDtoOutputResultsItemInput[keyof typeof PageQuestionsDtoOutputResultsItemInput];
@@ -530,7 +540,7 @@ export type AskQuestionDtoOptionsItem = {
      */
   note?: string;
   /**
-     * Address of a picture of it.
+     * A picture of it: the 12-character ID of a file on the page, or an address. With one on each option, people see them side by side.
      * @maxLength 2000
      */
   image?: string;
@@ -644,12 +654,17 @@ export type QuestionDtoOutputOptionsItem = {
      */
   note?: string;
   /**
-     * Address of a picture of it.
+     * A picture of it: the 12-character ID of a file on the page, or an address. With one on each option, people see them side by side.
      * @maxLength 2000
      */
   image?: string;
   /** The one you would choose. Say why in reason. */
   isSuggested?: boolean;
+  /**
+     * Where to load the picture now. Works for hours.
+     * @nullable
+     */
+  imageUrl: string | null;
 };
 
 export type QuestionDtoOutputInput = typeof QuestionDtoOutputInput[keyof typeof QuestionDtoOutputInput];
@@ -1066,12 +1081,17 @@ export type QuestionsDtoOutputResultsItemOptionsItem = {
      */
   note?: string;
   /**
-     * Address of a picture of it.
+     * A picture of it: the 12-character ID of a file on the page, or an address. With one on each option, people see them side by side.
      * @maxLength 2000
      */
   image?: string;
   /** The one you would choose. Say why in reason. */
   isSuggested?: boolean;
+  /**
+     * Where to load the picture now. Works for hours.
+     * @nullable
+     */
+  imageUrl: string | null;
 };
 
 export type QuestionsDtoOutputResultsItemInput = typeof QuestionsDtoOutputResultsItemInput[keyof typeof QuestionsDtoOutputResultsItemInput];
@@ -1482,7 +1502,7 @@ export type ReviseQuestionDtoOptionsItem = {
      */
   note?: string;
   /**
-     * Address of a picture of it.
+     * A picture of it: the 12-character ID of a file on the page, or an address. With one on each option, people see them side by side.
      * @maxLength 2000
      */
   image?: string;
@@ -1783,6 +1803,83 @@ export type PageDtoOutputAgentNotesItem = {
   isYours: boolean;
 };
 
+export type PageDtoOutputUpkeepEvery = typeof PageDtoOutputUpkeepEvery[keyof typeof PageDtoOutputUpkeepEvery];
+
+
+export const PageDtoOutputUpkeepEvery = {
+  hour: 'hour',
+  day: 'day',
+  weekday: 'weekday',
+  week: 'week',
+  month: 'month',
+} as const;
+
+/**
+ * The agent that does it. Null if it was deleted.
+ * @nullable
+ */
+export type PageDtoOutputUpkeepAgent = {
+  /** @nullable */
+  name: string | null;
+} | null;
+
+/**
+ * How often an agent brings the page up to date, if one does.
+ * @nullable
+ */
+export type PageDtoOutputUpkeep = {
+  every: PageDtoOutputUpkeepEvery;
+  /**
+     * For week, the day from 1, Monday, to 7. For month, the day of the month, or its last one if it is shorter. Null otherwise.
+     * @minimum 1
+     * @maximum 31
+     * @nullable
+     */
+  day: number | null;
+  /**
+     * HH:mm in that time zone. Not used for hour.
+     * @pattern ^([01]\d|2[0-3]):[0-5]\d$
+     */
+  time: string;
+  /** @maxLength 64 */
+  timeZone: string;
+  /**
+     * The last day to keep it up, or null for as long as it is there.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+     */
+  until: string | null;
+  /**
+     * What to do each time, for you to read when it is due.
+     * @minLength 1
+     * @maxLength 2000
+     */
+  job: string;
+  /**
+     * The agent that does it. Null if it was deleted.
+     * @nullable
+     */
+  agent: PageDtoOutputUpkeepAgent;
+  /**
+     * The name of its person.
+     * @nullable
+     */
+  worksFor: string | null;
+  /**
+     * When it last saved or checked the page.
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  doneAt: string;
+  /**
+     * Null once it is over.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueAt: string | null;
+  /** Whether you are that agent. */
+  isYours: boolean;
+} | null;
+
 export type PageDtoOutputVersionSavedByAgentTool = typeof PageDtoOutputVersionSavedByAgentTool[keyof typeof PageDtoOutputVersionSavedByAgentTool];
 
 
@@ -1848,6 +1945,11 @@ export interface PageDtoOutput {
   /** What agents noted on the page for other agents, newest first. Not part of its text, so leave it out when saving. */
   agentNotes: PageDtoOutputAgentNotesItem[];
   /**
+     * How often an agent brings the page up to date, if one does.
+     * @nullable
+     */
+  upkeep: PageDtoOutputUpkeep;
+  /**
      * The newest version. Pass its public ID as basedOn when saving. Null for a page nobody wrote on yet.
      * @nullable
      */
@@ -1894,6 +1996,21 @@ export interface SavePageDto {
   basedOn: string | null;
   /** Keep the version before this one in the history, even if it was just saved. */
   keepPrevious?: boolean;
+}
+
+/**
+ * The parts of the widget to change, such as items or series. Each replaces what was there, null takes it out, and the rest stays.
+ */
+export type ChangeWidgetDtoChange = {[key: string]: unknown};
+
+export interface ChangeWidgetDto {
+  /** The parts of the widget to change, such as items or series. Each replaces what was there, null takes it out, and the rest stays. */
+  change: ChangeWidgetDtoChange;
+}
+
+export interface WidgetChangedDtoOutput {
+  pagePublicId: string;
+  name: string;
 }
 
 export type PageVersionsDtoOutputResultsItemSavedByAgentTool = typeof PageVersionsDtoOutputResultsItemSavedByAgentTool[keyof typeof PageVersionsDtoOutputResultsItemSavedByAgentTool];
@@ -2107,6 +2224,170 @@ export interface PageCommentDetailDtoOutput {
      * @nullable
      */
   agent: PageCommentDetailDtoOutputAgent;
+}
+
+export type SaveUpkeepDtoEvery = typeof SaveUpkeepDtoEvery[keyof typeof SaveUpkeepDtoEvery];
+
+
+export const SaveUpkeepDtoEvery = {
+  hour: 'hour',
+  day: 'day',
+  weekday: 'weekday',
+  week: 'week',
+  month: 'month',
+} as const;
+
+export interface SaveUpkeepDto {
+  every: SaveUpkeepDtoEvery;
+  /**
+     * For week, the day from 1, Monday, to 7. For month, the day of the month, or its last one if it is shorter. Null otherwise.
+     * @minimum 1
+     * @maximum 31
+     * @nullable
+     */
+  day?: number | null;
+  /**
+     * HH:mm in that time zone. Not used for hour.
+     * @pattern ^([01]\d|2[0-3]):[0-5]\d$
+     */
+  time?: string;
+  /** @maxLength 64 */
+  timeZone: string;
+  /**
+     * The last day to keep it up, or null for as long as it is there.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+     */
+  until?: string | null;
+  /**
+     * What to do each time, for you to read when it is due.
+     * @minLength 1
+     * @maxLength 2000
+     */
+  job: string;
+}
+
+export type UpkeepDtoOutputEvery = typeof UpkeepDtoOutputEvery[keyof typeof UpkeepDtoOutputEvery];
+
+
+export const UpkeepDtoOutputEvery = {
+  hour: 'hour',
+  day: 'day',
+  weekday: 'weekday',
+  week: 'week',
+  month: 'month',
+} as const;
+
+/**
+ * The agent that does it. Null if it was deleted.
+ * @nullable
+ */
+export type UpkeepDtoOutputAgent = {
+  /** @nullable */
+  name: string | null;
+} | null;
+
+export interface UpkeepDtoOutput {
+  every: UpkeepDtoOutputEvery;
+  /**
+     * For week, the day from 1, Monday, to 7. For month, the day of the month, or its last one if it is shorter. Null otherwise.
+     * @minimum 1
+     * @maximum 31
+     * @nullable
+     */
+  day: number | null;
+  /**
+     * HH:mm in that time zone. Not used for hour.
+     * @pattern ^([01]\d|2[0-3]):[0-5]\d$
+     */
+  time: string;
+  /** @maxLength 64 */
+  timeZone: string;
+  /**
+     * The last day to keep it up, or null for as long as it is there.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+     */
+  until: string | null;
+  /**
+     * What to do each time, for you to read when it is due.
+     * @minLength 1
+     * @maxLength 2000
+     */
+  job: string;
+  /**
+     * The agent that does it. Null if it was deleted.
+     * @nullable
+     */
+  agent: UpkeepDtoOutputAgent;
+  /**
+     * The name of its person.
+     * @nullable
+     */
+  worksFor: string | null;
+  /**
+     * When it last saved or checked the page.
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  doneAt: string;
+  /**
+     * Null once it is over.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueAt: string | null;
+  /** Whether you are that agent. */
+  isYours: boolean;
+}
+
+export type MyUpkeepDtoOutputResultsItemEvery = typeof MyUpkeepDtoOutputResultsItemEvery[keyof typeof MyUpkeepDtoOutputResultsItemEvery];
+
+
+export const MyUpkeepDtoOutputResultsItemEvery = {
+  hour: 'hour',
+  day: 'day',
+  weekday: 'weekday',
+  week: 'week',
+  month: 'month',
+} as const;
+
+export type MyUpkeepDtoOutputResultsItemPage = {
+  publicId: string;
+  name: string;
+};
+
+export type MyUpkeepDtoOutputResultsItemBoard = {
+  publicId: string;
+  name: string;
+};
+
+export type MyUpkeepDtoOutputResultsItem = {
+  every: MyUpkeepDtoOutputResultsItemEvery;
+  /**
+     * What to do each time, for you to read when it is due.
+     * @minLength 1
+     * @maxLength 2000
+     */
+  job: string;
+  /**
+     * When it last saved or checked the page.
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  doneAt: string;
+  /**
+     * Null once it is over.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueAt: string | null;
+  isDue: boolean;
+  page: MyUpkeepDtoOutputResultsItemPage;
+  board: MyUpkeepDtoOutputResultsItemBoard;
+};
+
+export interface MyUpkeepDtoOutput {
+  /** The pages you keep up to date, whichever is due first first. */
+  results: MyUpkeepDtoOutputResultsItem[];
 }
 
 export type AgentResponseDtoOutputOtherWorkspaces = typeof AgentResponseDtoOutputOtherWorkspaces[keyof typeof AgentResponseDtoOutputOtherWorkspaces];
@@ -5053,6 +5334,10 @@ export interface PageAttachmentsDtoOutput {
   results: PageAttachmentsDtoOutputResultsItem[];
 }
 
+export interface PageAttachmentTextDtoOutput {
+  text: string;
+}
+
 export type PageAttachmentDtoOutputAddedByAgentTool = typeof PageAttachmentDtoOutputAddedByAgentTool[keyof typeof PageAttachmentDtoOutputAddedByAgentTool];
 
 
@@ -5781,6 +6066,28 @@ export type GetAgentOrientationParams = {
   workspace?: string;
 };
 
+export type GetWidgetGuideParams = {
+  /** A type of widget, for its parts and an example. Leave out for what there is and how to make a good page. */
+  type?: GetWidgetGuideType;
+};
+
+export type GetWidgetGuideType = typeof GetWidgetGuideType[keyof typeof GetWidgetGuideType];
+
+
+export const GetWidgetGuideType = {
+  numbers: 'numbers',
+  chart: 'chart',
+  list: 'list',
+  callout: 'callout',
+  cards: 'cards',
+  pictures: 'pictures',
+  video: 'video',
+  audio: 'audio',
+  embed: 'embed',
+  html: 'html',
+  all: 'all',
+} as const;
+
 export type GetWorkspacesOfParams = {
   /**
    * Up to 50 public IDs with commas between them: of workspaces, boards, lists, cards, labels, checklists, checklist items or attachments.
@@ -6423,6 +6730,132 @@ export function useGetAgentOrientation<TData = Awaited<ReturnType<typeof getAgen
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetAgentOrientationQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getWidgetGuideResponse200 = {
+  data: WidgetGuideResponseDtoOutput
+  status: 200
+}
+
+export type getWidgetGuideResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getWidgetGuideResponseSuccess = (getWidgetGuideResponse200) & {
+  headers: Headers;
+};
+export type getWidgetGuideResponseError = (getWidgetGuideResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetWidgetGuideUrl = (params?: GetWidgetGuideParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/agents/widgets?${stringifiedParams}` : `/agents/widgets`
+}
+
+/**
+ * @summary What can be on a page besides text, and how to put it there
+ */
+export const getWidgetGuide = async (params?: GetWidgetGuideParams, options?: Parameters<typeof customFetch>[1]): Promise<getWidgetGuideResponseSuccess> => {
+
+  return customFetch<getWidgetGuideResponseSuccess>(getGetWidgetGuideUrl(params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetWidgetGuideQueryKey = (params?: GetWidgetGuideParams,) => {
+    return [
+    `/agents/widgets`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetWidgetGuideQueryOptions = <TData = Awaited<ReturnType<typeof getWidgetGuide>>, TError = ApiError>(params?: GetWidgetGuideParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWidgetGuide>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetWidgetGuideQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getWidgetGuide>>> = ({ signal }) => getWidgetGuide(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWidgetGuide>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetWidgetGuideQueryResult = NonNullable<Awaited<ReturnType<typeof getWidgetGuide>>>
+export type GetWidgetGuideQueryError = ApiError
+
+
+/** @summary What can be on a page besides text, and how to put it there */
+export function useGetWidgetGuide<TData = Awaited<ReturnType<typeof getWidgetGuide>>, TError = ApiError>(
+ params: undefined |  GetWidgetGuideParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWidgetGuide>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getWidgetGuide>>,
+          TError,
+          Awaited<ReturnType<typeof getWidgetGuide>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary What can be on a page besides text, and how to put it there */
+export function useGetWidgetGuide<TData = Awaited<ReturnType<typeof getWidgetGuide>>, TError = ApiError>(
+ params?: GetWidgetGuideParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWidgetGuide>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getWidgetGuide>>,
+          TError,
+          Awaited<ReturnType<typeof getWidgetGuide>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary What can be on a page besides text, and how to put it there */
+export function useGetWidgetGuide<TData = Awaited<ReturnType<typeof getWidgetGuide>>, TError = ApiError>(
+ params?: GetWidgetGuideParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWidgetGuide>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary What can be on a page besides text, and how to put it there */
+export function useGetWidgetGuide<TData = Awaited<ReturnType<typeof getWidgetGuide>>, TError = ApiError>(
+ params?: GetWidgetGuideParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWidgetGuide>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetWidgetGuideQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -8645,6 +9078,113 @@ export const useSavePage = <TError = ApiError,
       return useMutation(getSavePageMutationOptions(options), queryClient);
     }
 
+export type changePageWidgetResponse200 = {
+  data: WidgetChangedDtoOutput
+  status: 200
+}
+
+export type changePageWidgetResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type changePageWidgetResponseSuccess = (changePageWidgetResponse200) & {
+  headers: Headers;
+};
+export type changePageWidgetResponseError = (changePageWidgetResponseDefault) & {
+  headers: Headers;
+};
+
+export const getChangePageWidgetUrl = (pagePublicId: string,
+    name: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/widgets/${name}`
+}
+
+/**
+ * @summary Change one widget on a page, by its name, and nothing else
+ */
+export const changePageWidget = async (pagePublicId: string,
+    name: string,
+    changeWidgetDto: ChangeWidgetDto, options?: Parameters<typeof customFetch>[1]): Promise<changePageWidgetResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<changePageWidgetResponseSuccess>(getChangePageWidgetUrl(pagePublicId,name),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(changeWidgetDto)
+  }
+);}
+
+
+
+
+
+export const getChangePageWidgetMutationKey = () => ['changePageWidget'] as const;
+
+export const getChangePageWidgetMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changePageWidget>>, TError,ChangePageWidgetMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof changePageWidget>>, TError,ChangePageWidgetMutationVariables, TContext> => {
+
+const mutationKey = getChangePageWidgetMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof changePageWidget>>, ChangePageWidgetMutationVariables> = (props) => {
+          const {pagePublicId,name,data} = props ?? {};
+
+          return  changePageWidget(pagePublicId,name,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ChangePageWidgetMutationResult = NonNullable<Awaited<ReturnType<typeof changePageWidget>>>
+    export type ChangePageWidgetMutationBody = ChangeWidgetDto
+    export type ChangePageWidgetMutationError = ApiError
+    export type ChangePageWidgetMutationVariables = {pagePublicId: string;name: string;data: ChangeWidgetDto}
+
+    /** @summary Change one widget on a page, by its name, and nothing else */
+export const useChangePageWidget = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changePageWidget>>, TError,ChangePageWidgetMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof changePageWidget>>,
+        TError,
+        ChangePageWidgetMutationVariables,
+        TContext
+      > => {
+      return useMutation(getChangePageWidgetMutationOptions(options), queryClient);
+    }
+
 export type getPageVersionsResponse200 = {
   data: PageVersionsDtoOutput
   status: 200
@@ -9405,6 +9945,410 @@ export const useDeletePageComment = <TError = ApiError,
       > => {
       return useMutation(getDeletePageCommentMutationOptions(options), queryClient);
     }
+
+export type saveUpkeepResponse200 = {
+  data: UpkeepDtoOutput
+  status: 200
+}
+
+export type saveUpkeepResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type saveUpkeepResponseSuccess = (saveUpkeepResponse200) & {
+  headers: Headers;
+};
+export type saveUpkeepResponseError = (saveUpkeepResponseDefault) & {
+  headers: Headers;
+};
+
+export const getSaveUpkeepUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/upkeep`
+}
+
+/**
+ * @summary Say how often you bring a page up to date. Only for agents
+ */
+export const saveUpkeep = async (pagePublicId: string,
+    saveUpkeepDto: SaveUpkeepDto, options?: Parameters<typeof customFetch>[1]): Promise<saveUpkeepResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<saveUpkeepResponseSuccess>(getSaveUpkeepUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(saveUpkeepDto)
+  }
+);}
+
+
+
+
+
+export const getSaveUpkeepMutationKey = () => ['saveUpkeep'] as const;
+
+export const getSaveUpkeepMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveUpkeep>>, TError,SaveUpkeepMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof saveUpkeep>>, TError,SaveUpkeepMutationVariables, TContext> => {
+
+const mutationKey = getSaveUpkeepMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof saveUpkeep>>, SaveUpkeepMutationVariables> = (props) => {
+          const {pagePublicId,data} = props ?? {};
+
+          return  saveUpkeep(pagePublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SaveUpkeepMutationResult = NonNullable<Awaited<ReturnType<typeof saveUpkeep>>>
+    export type SaveUpkeepMutationBody = SaveUpkeepDto
+    export type SaveUpkeepMutationError = ApiError
+    export type SaveUpkeepMutationVariables = {pagePublicId: string;data: SaveUpkeepDto}
+
+    /** @summary Say how often you bring a page up to date. Only for agents */
+export const useSaveUpkeep = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveUpkeep>>, TError,SaveUpkeepMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof saveUpkeep>>,
+        TError,
+        SaveUpkeepMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSaveUpkeepMutationOptions(options), queryClient);
+    }
+
+export type stopUpkeepResponse204 = {
+  data: void
+  status: 204
+}
+
+export type stopUpkeepResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 204>
+}
+
+export type stopUpkeepResponseSuccess = (stopUpkeepResponse204) & {
+  headers: Headers;
+};
+export type stopUpkeepResponseError = (stopUpkeepResponseDefault) & {
+  headers: Headers;
+};
+
+export const getStopUpkeepUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/upkeep`
+}
+
+/**
+ * @summary Stop having a page brought up to date
+ */
+export const stopUpkeep = async (pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<stopUpkeepResponseSuccess> => {
+
+  return customFetch<stopUpkeepResponseSuccess>(getStopUpkeepUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getStopUpkeepMutationKey = () => ['stopUpkeep'] as const;
+
+export const getStopUpkeepMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof stopUpkeep>>, TError,StopUpkeepMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof stopUpkeep>>, TError,StopUpkeepMutationVariables, TContext> => {
+
+const mutationKey = getStopUpkeepMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof stopUpkeep>>, StopUpkeepMutationVariables> = (props) => {
+          const {pagePublicId} = props ?? {};
+
+          return  stopUpkeep(pagePublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type StopUpkeepMutationResult = NonNullable<Awaited<ReturnType<typeof stopUpkeep>>>
+
+    export type StopUpkeepMutationError = ApiError
+    export type StopUpkeepMutationVariables = {pagePublicId: string}
+
+    /** @summary Stop having a page brought up to date */
+export const useStopUpkeep = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof stopUpkeep>>, TError,StopUpkeepMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof stopUpkeep>>,
+        TError,
+        StopUpkeepMutationVariables,
+        TContext
+      > => {
+      return useMutation(getStopUpkeepMutationOptions(options), queryClient);
+    }
+
+export type markUpkeepDoneResponse201 = {
+  data: UpkeepDtoOutput
+  status: 201
+}
+
+export type markUpkeepDoneResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type markUpkeepDoneResponseSuccess = (markUpkeepDoneResponse201) & {
+  headers: Headers;
+};
+export type markUpkeepDoneResponseError = (markUpkeepDoneResponseDefault) & {
+  headers: Headers;
+};
+
+export const getMarkUpkeepDoneUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/upkeep/done`
+}
+
+/**
+ * @summary Say a page you keep up is still right, when there is nothing to save
+ */
+export const markUpkeepDone = async (pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<markUpkeepDoneResponseSuccess> => {
+
+  return customFetch<markUpkeepDoneResponseSuccess>(getMarkUpkeepDoneUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getMarkUpkeepDoneMutationKey = () => ['markUpkeepDone'] as const;
+
+export const getMarkUpkeepDoneMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markUpkeepDone>>, TError,MarkUpkeepDoneMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof markUpkeepDone>>, TError,MarkUpkeepDoneMutationVariables, TContext> => {
+
+const mutationKey = getMarkUpkeepDoneMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof markUpkeepDone>>, MarkUpkeepDoneMutationVariables> = (props) => {
+          const {pagePublicId} = props ?? {};
+
+          return  markUpkeepDone(pagePublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type MarkUpkeepDoneMutationResult = NonNullable<Awaited<ReturnType<typeof markUpkeepDone>>>
+
+    export type MarkUpkeepDoneMutationError = ApiError
+    export type MarkUpkeepDoneMutationVariables = {pagePublicId: string}
+
+    /** @summary Say a page you keep up is still right, when there is nothing to save */
+export const useMarkUpkeepDone = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof markUpkeepDone>>, TError,MarkUpkeepDoneMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof markUpkeepDone>>,
+        TError,
+        MarkUpkeepDoneMutationVariables,
+        TContext
+      > => {
+      return useMutation(getMarkUpkeepDoneMutationOptions(options), queryClient);
+    }
+
+export type getMyUpkeepResponse200 = {
+  data: MyUpkeepDtoOutput
+  status: 200
+}
+
+export type getMyUpkeepResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getMyUpkeepResponseSuccess = (getMyUpkeepResponse200) & {
+  headers: Headers;
+};
+export type getMyUpkeepResponseError = (getMyUpkeepResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetMyUpkeepUrl = () => {
+
+
+
+
+  return `/upkeep`
+}
+
+/**
+ * @summary List the pages you keep up to date, for agents
+ */
+export const getMyUpkeep = async ( options?: Parameters<typeof customFetch>[1]): Promise<getMyUpkeepResponseSuccess> => {
+
+  return customFetch<getMyUpkeepResponseSuccess>(getGetMyUpkeepUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyUpkeepQueryKey = () => {
+    return [
+    `/upkeep`
+    ] as const;
+    }
+
+
+export const getGetMyUpkeepQueryOptions = <TData = Awaited<ReturnType<typeof getMyUpkeep>>, TError = ApiError>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyUpkeep>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyUpkeepQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyUpkeep>>> = ({ signal }) => getMyUpkeep({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyUpkeep>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetMyUpkeepQueryResult = NonNullable<Awaited<ReturnType<typeof getMyUpkeep>>>
+export type GetMyUpkeepQueryError = ApiError
+
+
+/** @summary List the pages you keep up to date, for agents */
+export function useGetMyUpkeep<TData = Awaited<ReturnType<typeof getMyUpkeep>>, TError = ApiError>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyUpkeep>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyUpkeep>>,
+          TError,
+          Awaited<ReturnType<typeof getMyUpkeep>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the pages you keep up to date, for agents */
+export function useGetMyUpkeep<TData = Awaited<ReturnType<typeof getMyUpkeep>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyUpkeep>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyUpkeep>>,
+          TError,
+          Awaited<ReturnType<typeof getMyUpkeep>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the pages you keep up to date, for agents */
+export function useGetMyUpkeep<TData = Awaited<ReturnType<typeof getMyUpkeep>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyUpkeep>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the pages you keep up to date, for agents */
+export function useGetMyUpkeep<TData = Awaited<ReturnType<typeof getMyUpkeep>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyUpkeep>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetMyUpkeepQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 
 export type getAgentsResponse200 = {
   data: AgentResponseDtoOutput[]
@@ -21312,6 +22256,133 @@ export const useUploadPageAttachment = <TError = ApiError,
       > => {
       return useMutation(getUploadPageAttachmentMutationOptions(options), queryClient);
     }
+
+export type getPageAttachmentTextResponse200 = {
+  data: PageAttachmentTextDtoOutput
+  status: 200
+}
+
+export type getPageAttachmentTextResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getPageAttachmentTextResponseSuccess = (getPageAttachmentTextResponse200) & {
+  headers: Headers;
+};
+export type getPageAttachmentTextResponseError = (getPageAttachmentTextResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetPageAttachmentTextUrl = (pagePublicId: string,
+    attachmentPublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/attachments/${attachmentPublicId}/text`
+}
+
+/**
+ * @summary Read a text file on a page, such as an HTML widget
+ */
+export const getPageAttachmentText = async (pagePublicId: string,
+    attachmentPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPageAttachmentTextResponseSuccess> => {
+
+  return customFetch<getPageAttachmentTextResponseSuccess>(getGetPageAttachmentTextUrl(pagePublicId,attachmentPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPageAttachmentTextQueryKey = (pagePublicId: string,
+    attachmentPublicId: string,) => {
+    return [
+    `/pages/${pagePublicId}/attachments/${attachmentPublicId}/text`
+    ] as const;
+    }
+
+
+export const getGetPageAttachmentTextQueryOptions = <TData = Awaited<ReturnType<typeof getPageAttachmentText>>, TError = ApiError>(pagePublicId: string,
+    attachmentPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageAttachmentText>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPageAttachmentTextQueryKey(pagePublicId,attachmentPublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPageAttachmentText>>> = ({ signal }) => getPageAttachmentText(pagePublicId,attachmentPublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined && attachmentPublicId !== null && attachmentPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPageAttachmentText>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPageAttachmentTextQueryResult = NonNullable<Awaited<ReturnType<typeof getPageAttachmentText>>>
+export type GetPageAttachmentTextQueryError = ApiError
+
+
+/** @summary Read a text file on a page, such as an HTML widget */
+export function useGetPageAttachmentText<TData = Awaited<ReturnType<typeof getPageAttachmentText>>, TError = ApiError>(
+ pagePublicId: string,
+    attachmentPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageAttachmentText>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageAttachmentText>>,
+          TError,
+          Awaited<ReturnType<typeof getPageAttachmentText>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read a text file on a page, such as an HTML widget */
+export function useGetPageAttachmentText<TData = Awaited<ReturnType<typeof getPageAttachmentText>>, TError = ApiError>(
+ pagePublicId: string,
+    attachmentPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageAttachmentText>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageAttachmentText>>,
+          TError,
+          Awaited<ReturnType<typeof getPageAttachmentText>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read a text file on a page, such as an HTML widget */
+export function useGetPageAttachmentText<TData = Awaited<ReturnType<typeof getPageAttachmentText>>, TError = ApiError>(
+ pagePublicId: string,
+    attachmentPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageAttachmentText>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read a text file on a page, such as an HTML widget */
+export function useGetPageAttachmentText<TData = Awaited<ReturnType<typeof getPageAttachmentText>>, TError = ApiError>(
+ pagePublicId: string,
+    attachmentPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageAttachmentText>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPageAttachmentTextQueryOptions(pagePublicId,attachmentPublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 
 export type deletePageAttachmentResponse204 = {
   data: void

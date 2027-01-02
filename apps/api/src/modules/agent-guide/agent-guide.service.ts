@@ -14,6 +14,7 @@ import {
 
 import { assertFound } from "../../common/assert-found.util.js";
 import { db } from "../../common/session.util.js";
+import { PageUpkeepService } from "../page-upkeep/page-upkeep.service.js";
 import { QuestionService } from "../question/question.service.js";
 import { writeOrientation } from "./orientation.js";
 
@@ -21,7 +22,10 @@ const VERSIONS_SHOWN = 20;
 
 @Injectable()
 export class AgentGuideService {
-  constructor(private readonly questions: QuestionService) {}
+  constructor(
+    private readonly questions: QuestionService,
+    private readonly upkeep: PageUpkeepService,
+  ) {}
 
   private async workspaceId(workspacePublicId: string) {
     const workspace = await assertFound(
@@ -132,6 +136,7 @@ export class AgentGuideService {
 
     const agent = currentAgent();
     const asked = agent ? await this.questions.getAsked(input.userId) : null;
+    const kept = agent ? await this.upkeep.getMine(input.userId) : null;
 
     return {
       text: writeOrientation({
@@ -139,6 +144,7 @@ export class AgentGuideService {
         agent,
         cards: await getAssignedCards(db, input.userId),
         questions: asked?.results.filter(({ hasNews }) => hasNews),
+        duePages: kept?.results.filter(({ isDue }) => isDue),
         workspaces,
         personal: personal?.content ?? "",
         selected: match,

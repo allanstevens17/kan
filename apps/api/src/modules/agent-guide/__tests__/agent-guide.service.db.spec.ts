@@ -19,6 +19,7 @@ import { generateUID } from "@kan/shared/utils";
 
 import { db } from "../../../common/session.util.js";
 import { BoardTabService } from "../../board-tab/board-tab.service.js";
+import { PageUpkeepService } from "../../page-upkeep/page-upkeep.service.js";
 import { QuestionService } from "../../question/question.service.js";
 import { AgentGuideService } from "../agent-guide.service.js";
 
@@ -26,6 +27,7 @@ import { AgentGuideService } from "../agent-guide.service.js";
 
 const service = new AgentGuideService(
   new QuestionService(new BoardTabService()),
+  new PageUpkeepService(new BoardTabService()),
 );
 const suffix = crypto.randomUUID().slice(0, 8);
 

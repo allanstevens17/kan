@@ -31,6 +31,10 @@ const pageAttachmentSchema = z.object({
 
 export class PageAttachmentDto extends createZodDto(pageAttachmentSchema) {}
 
+export class PageAttachmentTextDto extends createZodDto(
+  z.object({ text: z.string() }),
+) {}
+
 export class PageAttachmentsDto extends createZodDto(
   z.object({
     results: z.array(pageAttachmentSchema).describe("Oldest first."),

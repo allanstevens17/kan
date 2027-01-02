@@ -13,7 +13,10 @@ import {
   AgentWorkspacesOfQueryDto,
   AgentWorkspacesOfResponseDto,
   SaveAgentGuideDto,
+  WidgetGuideQueryDto,
+  WidgetGuideResponseDto,
 } from "./dto/agent-guide.dto.js";
+import { writeWidgetGuide } from "./widget-guide.js";
 
 @AuthenticatedController("Agents", "workspaces/:workspacePublicId/agent-guide")
 @ApiParam({ name: "workspacePublicId" })
@@ -73,6 +76,16 @@ export class AgentGuideController {
       userId: user.id,
       workspace: query.workspace,
     });
+  }
+
+  @Get("widgets")
+  @ApiOperation({
+    operationId: "getWidgetGuide",
+    summary: "What can be on a page besides text, and how to put it there",
+  })
+  @ZodResponse({ status: 200, type: WidgetGuideResponseDto })
+  widgets(@Query() query: WidgetGuideQueryDto) {
+    return { text: writeWidgetGuide(query.type) };
   }
 
   @Get("workspaces-of")

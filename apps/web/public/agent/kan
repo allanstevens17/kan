@@ -15,7 +15,7 @@ set -u
 # So a refused request fails the command, even when jq reads its answer.
 set -o pipefail
 
-KAN_VERSION=12
+KAN_VERSION=13
 KAN_HOME="${KAN_HOME:-$HOME/.config/kan}"
 MAX_UPLOAD=52428800 # Kan's 50 MB cap per attachment
 UPDATE_EVERY=60     # minutes between looks for a newer version
@@ -349,6 +349,29 @@ Look around
                                       Your own person's without PERSON (a name
                                       or id); others' only if they are an admin
 
+Show something on a page
+  kan widgets                         figures, charts, lists, live cards,
+                                      pictures, video, sound, other sites and
+                                      pages of your own: what there is, and how
+                                      to make a dashboard, a report or a mockup
+  kan widgets TYPE                    all about one, with an example. "all"
+                                      prints every one
+  kan set-widget PAGE_ID NAME JSON | @file | -
+                                      change one widget by its name. Only the
+                                      parts you give change, such as
+                                      {"items": [...]}; null takes one out
+  kan keep PAGE_ID --every week --day friday --at 15:00 --job "TEXT"
+                                      say how often you bring a page up to date
+                                      (hour, day, weekday, week or month), so
+                                      that people see it and you are told when
+                                      it is due. --until DATE for a while only.
+                                      Your own schedule has to start you
+  kan keep PAGE_ID --done             you looked, and nothing changed. Saving
+                                      the page says so by itself
+  kan keep PAGE_ID --stop             no longer
+  kan kept                            the pages you keep up to date, and which
+                                      are due
+
 Ask a person
   kan decisions WORKSPACE [WORDS]     what was decided before. Look here first
   kan ask PAGE_ID JSON | @file | -    ask on a page, where people answer. If
@@ -362,7 +385,8 @@ Ask a person
                                       "isSuggested": true}, {"label": "..."}]}
                                       kind is choose, approve (give "content",
                                       the exact text to approve), write or do.
-                                      Also: note and image on an option,
+                                      Also: note and image on an option (the id
+                                      of a picture on the page, or an address),
                                       isMultiple, input (number or date),
                                       waiting, dueDate, people (ids; without it
                                       your own person), after (words on the
@@ -630,6 +654,94 @@ cmd_save_page() {
   req PUT "/pages/$1" "$_body" | page_line
 }
 
+cmd_widgets() {
+  [ $# -le 1 ] || die "usage: kan widgets [TYPE | all]"
+  req GET "/agents/widgets${1:+?type=$1}" | jq -r .text
+}
+
+cmd_set_widget() {
+  [ $# -eq 3 ] || die "usage: kan set-widget PAGE_ID NAME JSON | @file | - (run: kan widgets)"
+  _text=$(text_from "$3") || exit 1
+  _body=$(printf '%s' "$_text" | jq -ce 'if type == "object" then {change: .} else error("not an object") end' 2>/dev/null) ||
+    die "give the parts to change as a JSON object, such as {\"items\": [...]}"
+  req PATCH "/pages/$1/widgets/$2" "$_body" | jq -r '"WIDGET\t\(.name)\tchanged on page \(.pagePublicId)"'
+}
+
+day_number() {
+  case "$1" in
+    [1-7]) printf %s "$1" ;;
+    mon*) printf 1 ;;
+    tue*) printf 2 ;;
+    wed*) printf 3 ;;
+    thu*) printf 4 ;;
+    fri*) printf 5 ;;
+    sat*) printf 6 ;;
+    sun*) printf 7 ;;
+    *) return 1 ;;
+  esac
+}
+
+KEEP_USAGE='usage: kan keep PAGE_ID --every hour | day | weekday | week | month [--day friday | 15] [--at 09:00] [--zone America/New_York] [--until 2027-03-31] --job "what to do each time"
+       kan keep PAGE_ID --done | --stop'
+
+cmd_keep() {
+  [ $# -ge 2 ] || die "$KEEP_USAGE"
+  _page="$1"
+  shift
+  case "$1" in
+    --done)
+      _kept=$(req POST "/pages/$_page/upkeep/done") || return 1
+      printf '%s' "$_kept" | jq -r '"KEPT\tnext due \(.dueAt // "never, it is over")"'
+      return
+      ;;
+    --stop)
+      # Takes nothing away but the schedule, so it asks for no --yes.
+      req DELETE "/pages/$_page/upkeep" >/dev/null || return 1
+      echo "STOPPED"
+      return
+      ;;
+  esac
+  _every="" _day="" _at=09:00 _zone=$(time_zone) _until="" _job=""
+  while [ $# -gt 0 ]; do
+    [ $# -ge 2 ] || die "$KEEP_USAGE"
+    case "$1" in
+      --every) _every="$2" ;;
+      --day) _day=$(printf '%s' "$2" | tr '[:upper:]' '[:lower:]') ;;
+      --at) _at="$2" ;;
+      --zone) _zone="$2" ;;
+      --until) _until="$2" ;;
+      --job) _job=$(text_from "$2") || exit 1 ;;
+      *) die "$KEEP_USAGE" ;;
+    esac
+    shift 2
+  done
+  [ -n "$_every" ] && [ -n "$_job" ] || die "$KEEP_USAGE"
+  case "$_every" in
+    week) _day=$(day_number "$_day") || die "give the day of the week, such as --day friday" ;;
+    month)
+      case "$_day" in
+        "" | *[!0-9]*) die "give the day of the month, such as --day 15" ;;
+      esac
+      ;;
+    *) _day="" ;;
+  esac
+  _body=$(jq -nc --arg e "$_every" --arg d "$_day" --arg a "$_at" --arg z "$_zone" \
+    --arg u "$_until" --arg j "$_job" \
+    '{every: $e, day: (if $d == "" then null else ($d | tonumber) end), time: $a,
+      timeZone: $z, until: (if $u == "" then null else $u end), job: $j}')
+  _kept=$(req PUT "/pages/$_page/upkeep" "$_body") || return 1
+  printf '%s' "$_kept" | jq -r '"KEEPING\tnext due \(.dueAt // "never, the last day has passed") (UTC)"'
+  echo "kan: Kan can't start you. Set up your own schedule for the same times, if you haven't yet" >&2
+}
+
+cmd_kept() {
+  _kept=$(req GET /upkeep) || return 1
+  printf 'PAGE\tDUE (UTC)\tHOW OFTEN\tBOARD\tNAME\tWHAT TO DO\n'
+  printf '%s' "$_kept" | jq -r '.results[]
+    | [.page.publicId, (if .isDue then "NOW, since " else "" end) + .dueAt[0:16],
+        .every, .board.name, .page.name, .job] | @tsv'
+}
+
 cmd_save_note() {
   [ $# -eq 3 ] || die "usage: kan save-note PAGE_ID NOTE_ID | none TEXT | @file | - (run: kan page PAGE_ID)"
   _text=$(text_from "$3") || exit 1
@@ -654,6 +766,8 @@ cmd_mine() {
         (.assignedBy // "-"), .title],
       ((.steps // [])[] | ["  STEP", .publicId, "due " + (.dueDate // "-")[0:10], .title])
     | @tsv'
+  _due=$(req GET /upkeep | jq '[.results[] | select(.isDue)] | length') || return 1
+  [ "$_due" -eq 0 ] || echo "kan: $_due of the pages you keep up to date are due (run: kan kept)" >&2
   _news=$(req GET /questions/asked | jq '[.results[] | select(.hasNews)] | length') || return 1
   [ "$_news" -eq 0 ] || echo "kan: there is news on $_news of your questions (run: kan questions)" >&2
 }
@@ -948,6 +1062,10 @@ upload_to() {
   [ "$_size" -le "$MAX_UPLOAD" ] || die "file is $_size bytes; Kan's cap is $MAX_UPLOAD (50 MB)"
   _type=$(file -b --mime-type "$_file" 2>/dev/null)
   [ -n "$_type" ] || _type=application/octet-stream
+  # "file" takes a short web page for plain text, and Kan shows it by its type.
+  case "$_file" in
+    *.html | *.htm) _type=text/html ;;
+  esac
   _enc=$(printf '%s' "$_name" | jq -sRr @uri)
   (check_guides "$_to") || exit 1
   _resp=$(curl -sS --max-time 600 -w '\n%{http_code}' -X POST \
@@ -1180,6 +1298,10 @@ main() {
     add-subpage) cmd_add_subpage "$@" ;;
     move-page) cmd_move_page "$@" ;;
     save-page) cmd_save_page "$@" ;;
+    widgets) cmd_widgets "$@" ;;
+    set-widget) cmd_set_widget "$@" ;;
+    keep) cmd_keep "$@" ;;
+    kept) cmd_kept "$@" ;;
     save-note) cmd_save_note "$@" ;;
     delete-note) cmd_delete_note "$@" ;;
     mine) cmd_mine "$@" ;;

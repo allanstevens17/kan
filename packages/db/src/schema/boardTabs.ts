@@ -6,6 +6,7 @@ import {
   bigserial,
   boolean,
   index,
+  integer,
   pgTable,
   text,
   timestamp,
@@ -13,6 +14,8 @@ import {
   uuid,
   varchar,
 } from "drizzle-orm/pg-core";
+
+import type { UpkeepRhythm } from "@kan/shared/upkeep";
 
 import { currentAgent } from "../agent-context";
 import { agentConnections, agents } from "./agents";
@@ -195,6 +198,48 @@ export const pageAgentNotes = pgTable(
   ],
 ).enableRLS();
 
+/**
+ * How often an agent brings a page up to date, for as long as it does. The
+ * agent runs on its own. Kan tells it when one is due, and people when it is
+ * late.
+ */
+export const pageUpkeeps = pgTable(
+  "page_upkeep",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    tabId: bigint("tabId", { mode: "number" })
+      .notNull()
+      .references(() => boardTabs.id, { onDelete: "cascade" }),
+    agentId: bigint("agentId", { mode: "number" })
+      .notNull()
+      .references(() => agents.id, { onDelete: "cascade" }),
+    every: varchar("every", { length: 10 }).$type<UpkeepRhythm>().notNull(),
+    day: integer("day"),
+    // HH:mm in that time zone, and yyyy-MM-dd.
+    time: varchar("time", { length: 5 }).notNull(),
+    timeZone: varchar("timeZone", { length: 64 }).notNull(),
+    until: varchar("until", { length: 10 }),
+    /** What to do each time, for the agent to read. */
+    job: text("job").notNull(),
+    doneAt: timestamp("doneAt").notNull(),
+    // The person the agent works for.
+    createdBy: uuid("createdBy").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    deletedAt: timestamp("deletedAt"),
+    deletedBy: uuid("deletedBy").references(() => users.id, {
+      onDelete: "set null",
+    }),
+  },
+  (table) => [
+    uniqueIndex("page_upkeep_one_for_each_page")
+      .on(table.tabId)
+      .where(sql`${table.deletedAt} is null`),
+    index("page_upkeep_agent_idx").on(table.agentId),
+  ],
+).enableRLS();
+
 export const boardTabsRelations = relations(boardTabs, ({ one, many }) => ({
   board: one(boards, {
     fields: [boardTabs.boardId],
@@ -262,6 +307,22 @@ export const pageAgentNotesRelations = relations(pageAgentNotes, ({ one }) => ({
   agentConnection: one(agentConnections, {
     fields: [pageAgentNotes.agentConnectionId],
     references: [agentConnections.id],
+  }),
+}));
+
+export const pageUpkeepsRelations = relations(pageUpkeeps, ({ one }) => ({
+  tab: one(boardTabs, {
+    fields: [pageUpkeeps.tabId],
+    references: [boardTabs.id],
+  }),
+  agent: one(agents, {
+    fields: [pageUpkeeps.agentId],
+    references: [agents.id],
+  }),
+  author: one(users, {
+    fields: [pageUpkeeps.createdBy],
+    references: [users.id],
+    relationName: "pageUpkeepAuthor",
   }),
 }));
 

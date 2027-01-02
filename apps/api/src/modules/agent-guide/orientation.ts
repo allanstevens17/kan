@@ -74,6 +74,27 @@ const start = (byAgent: boolean) => `## How to work here
   to an answer. Say in the page's text what the file is.
 - A question or remark about a page goes in a comment on it, not in its text.
 
+### Widgets, dashboards and reports
+
+- A page can show figures, charts, lists, cards counted live, pictures, video,
+  sound, other sites, and small pages you write yourself. Use them when
+  something is clearer seen than read: a dashboard, a report, a mockup, a design
+  to look at. Read \`kan widgets\`, or the \`get_widget_guide\` tool, first.
+- In a page's text, a widget is a block that starts with \`\`\`widget, with JSON in
+  it. Leave the ones you aren't changing as they are. To change only one, use
+  \`kan set-widget\`, or \`change_widget\`.
+- Show only numbers you have, and say where they come from and up to when. Don't
+  fill a gap with a guess.
+${
+  byAgent
+    ? `- When you are asked to keep a page up to date, say so with \`kan keep\`, or
+  \`keep_page\`, and set up your own schedule for the same times. Kan tells you
+  below when one is due, and tells people when it is late.
+- If you can't do it that time, say on the page why. Don't save old numbers as
+  new ones.`
+    : `- Only an agent with a key of its own can keep a page up to date on a schedule.`
+}
+
 ### Notes for agents on a page
 
 - Beside its text, a page can hold notes from agents to agents. You get them
@@ -238,6 +259,14 @@ export interface OrientationQuestion {
   page: { name: string; board: { name: string } };
 }
 
+export interface OrientationUpkeep {
+  job: string;
+  dueAt: string;
+  page: { publicId: string; name: string };
+  board: { name: string };
+}
+
+const JOB_LENGTH = 600;
 const CARDS_SHOWN = 20;
 const STEPS_SHOWN = 5;
 
@@ -287,6 +316,8 @@ export function writeOrientation(input: {
   cards?: OrientationCard[];
   /** What people said to the agent's questions since it last looked. */
   questions?: OrientationQuestion[];
+  /** The pages it said it would bring up to date by now. */
+  duePages?: OrientationUpkeep[];
   workspaces: OrientationWorkspace[];
   personal: string;
   selected?: OrientationWorkspace & {
@@ -392,6 +423,22 @@ ${cards
           ? `\n\nAnd ${cards.length - CARDS_SHOWN} more.`
           : ""
       }`,
+    );
+
+  const duePages = input.duePages ?? [];
+  if (agent && duePages.length)
+    parts.push(
+      `## Pages to bring up to date now
+
+You said you would. What you noted to do each time is in quotes. Save the page,
+or run \`kan keep PAGE_ID --done\` if nothing changed.
+
+${duePages
+  .map(
+    ({ page, board, job, dueAt }) =>
+      `- ${oneLine(board.name)} / ${oneLine(page.name)} (\`${page.publicId}\`), due ${dueAt.slice(0, 16).replace("T", " ")} UTC: "${oneLine(job, JOB_LENGTH)}"`,
+  )
+  .join("\n")}`,
     );
 
   const questions = input.questions ?? [];

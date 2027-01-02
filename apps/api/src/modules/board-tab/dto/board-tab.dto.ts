@@ -5,6 +5,7 @@ import { agentTools, boardTabKinds } from "@kan/db/schema";
 
 import { CommentSchema } from "../../card/dto/card.dto.js";
 import { agentNoteSchema } from "../../page-agent-note/dto/page-agent-note.dto.js";
+import { upkeepSchema } from "../../page-upkeep/dto/page-upkeep.dto.js";
 
 export const MAX_PAGE_LENGTH = 100_000;
 const MAX_NAME_LENGTH = 100;
@@ -178,6 +179,9 @@ export class PageDto extends createZodDto(
       .describe(
         "What agents noted on the page for other agents, newest first. Not part of its text, so leave it out when saving.",
       ),
+    upkeep: upkeepSchema
+      .nullable()
+      .describe("How often an agent brings the page up to date, if one does."),
     version: pageVersionSchema
       .nullable()
       .describe(
@@ -245,3 +249,17 @@ export const SavePageSchema = z.object({
 });
 
 export class SavePageDto extends createZodDto(SavePageSchema) {}
+
+export const ChangeWidgetSchema = z.object({
+  change: z
+    .record(z.string(), z.unknown())
+    .describe(
+      "The parts of the widget to change, such as items or series. Each replaces what was there, null takes it out, and the rest stays.",
+    ),
+});
+
+export class ChangeWidgetDto extends createZodDto(ChangeWidgetSchema) {}
+
+export class WidgetChangedDto extends createZodDto(
+  z.object({ pagePublicId: z.string(), name: z.string() }),
+) {}

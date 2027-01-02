@@ -1,5 +1,6 @@
 import type { Readable } from "node:stream";
 import {
+  BadRequestException,
   ForbiddenException,
   Injectable,
   InternalServerErrorException,
@@ -13,6 +14,7 @@ import {
   generateAttachmentUrl,
   generateCoverUrl,
   generateUID,
+  readObject,
   uploadObject,
 } from "@kan/shared/utils";
 
@@ -28,6 +30,7 @@ import { BoardTabService } from "../board-tab/board-tab.service.js";
 
 const MAX_NAME_LENGTH = 255;
 const MAX_TYPE_LENGTH = 100;
+const MAX_TEXT_BYTES = 5 * 1024 * 1024;
 
 interface NewFile {
   body: Readable;
@@ -118,6 +121,41 @@ export class PageAttachmentService {
       "board:view",
     );
     return { results: await this.onPage(page, input.userId) };
+  }
+
+  /** An agent's own widget, for a frame that can't load it from the store. */
+  async getText(input: {
+    pagePublicId: string;
+    attachmentPublicId: string;
+    userId: string;
+  }) {
+    const page = await this.boardTabService.page(
+      input.pagePublicId,
+      input.userId,
+      "board:view",
+    );
+    const files = await pageAttachmentRepo.getByTabId(db, page.id);
+    const file = await assertFound(
+      Promise.resolve(
+        files.find(({ publicId }) => publicId === input.attachmentPublicId),
+      ),
+      "This file isn't on the page",
+    );
+    if (file.size > MAX_TEXT_BYTES)
+      throw new BadRequestException(
+        "This file is too large to show. 5 MB is the most",
+      );
+    if (
+      !/^text\/|json|xml/.test(file.contentType) &&
+      !/\.html?$/i.test(file.originalFilename)
+    )
+      throw new BadRequestException("This file isn't text");
+    const bucket = getBucket();
+    if (!bucket)
+      throw new InternalServerErrorException(
+        "Attachments bucket not configured",
+      );
+    return { text: await readObject(bucket, file.s3Key) };
   }
 
   private async save(page: Page, file: NewFile, userId: string) {

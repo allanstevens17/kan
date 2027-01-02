@@ -11,6 +11,7 @@ import * as boardRepo from "@kan/db/repository/board.repo";
 import * as boardTabRepo from "@kan/db/repository/boardTab.repo";
 import * as agentNoteRepo from "@kan/db/repository/pageAgentNote.repo";
 import * as pageAttachmentRepo from "@kan/db/repository/pageAttachment.repo";
+import * as pageUpkeepRepo from "@kan/db/repository/pageUpkeep.repo";
 import * as questionRepo from "@kan/db/repository/question.repo";
 import { createAvatarUrlResolver } from "@kan/server/utils/avatarUrls";
 import { assertNoNewPausedMentions } from "@kan/server/utils/mention-permissions";
@@ -24,6 +25,13 @@ import {
   assertPermission,
 } from "@kan/server/utils/permissions";
 import { questionIdsIn, withoutQuestions } from "@kan/shared/questions";
+import {
+  widgetFilesIn,
+  widgetProblems,
+  widgetsIn,
+  withoutWidgets,
+  withWidgetChange,
+} from "@kan/shared/widgets";
 
 import { assertFound } from "../../common/assert-found.util.js";
 import { assertOrdinaryBoard } from "../../common/ordinary-board.util.js";
@@ -31,9 +39,12 @@ import { publishBoardChange } from "../../common/realtime.js";
 import { db } from "../../common/session.util.js";
 import { deleteStored } from "../../common/stored-files.util.js";
 import { toAgentNote } from "../page-agent-note/agent-note.util.js";
+import { toUpkeep } from "../page-upkeep/upkeep.util.js";
+import { MAX_PAGE_LENGTH } from "./dto/board-tab.dto.js";
 
 const VERSIONS_SHOWN = 100;
 const EXCERPT_LENGTH = 160;
+const CHANGE_TRIES = 5;
 
 const pageChanged = () =>
   new ConflictException({
@@ -47,7 +58,7 @@ export const noParent = () =>
 
 /** The start of a page as plain words, to tell pages apart by. */
 const toExcerpt = (markdown: string) =>
-  withoutQuestions(markdown)
+  withoutWidgets(withoutQuestions(markdown))
     .slice(0, EXCERPT_LENGTH * 5)
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/^[\s|:-]+$/gm, "")
@@ -209,6 +220,7 @@ export class BoardTabService {
       throw new BadRequestException(
         "A copy goes next to its page. Leave out parentPage",
       );
+    if (currentAgent()) await this.assertWidgetsWork(input.content ?? "");
     const made = await boardTabRepo.createPage(db, {
       board,
       name: input.name,
@@ -379,6 +391,7 @@ export class BoardTabService {
       "board:view",
     );
     const agentNotes = await agentNoteRepo.getByTabId(db, page.id);
+    const upkeep = await pageUpkeepRepo.getByTabId(db, page.id);
     return {
       publicId: page.publicId,
       name: page.name ?? "",
@@ -388,6 +401,7 @@ export class BoardTabService {
       attachmentCount: await pageAttachmentRepo.count(db, page.id),
       content: page.version?.content ?? "",
       agentNotes: agentNotes.map((note) => toAgentNote(note, input.userId)),
+      upkeep: upkeep ? toUpkeep(upkeep, input.userId) : null,
       version: page.version && toVersion(page.version),
       board: {
         publicId: page.board.publicId,
@@ -421,6 +435,95 @@ export class BoardTabService {
       );
   }
 
+  /**
+   * An agent is told what is wrong with a widget before it is on the page. What
+   * was there already isn't its fault.
+   */
+  private async assertWidgetsWork(
+    content: string,
+    page?: Awaited<ReturnType<BoardTabService["page"]>>,
+  ) {
+    const before = page?.version?.content ?? "";
+    const problems = widgetProblems(content, before);
+    const shownBefore = widgetFilesIn(before);
+    const files = widgetFilesIn(content).filter(
+      (file) => !shownBefore.includes(file),
+    );
+    if (files.length && !page)
+      problems.push(
+        "A new page has no files yet. Make the page first, upload the files to it, then save it with the widgets that show them",
+      );
+    else if (files.length && page) {
+      const there = await pageAttachmentRepo.getOnPage(db, {
+        tabId: page.id,
+        publicIds: files,
+      });
+      const missing = files.filter(
+        (file) => !there.some(({ publicId }) => publicId === file),
+      );
+      if (missing.length)
+        problems.push(
+          `There is no file ${missing.join(", ")} on this page. Upload it to the page first and use the ID you get`,
+        );
+    }
+    if (problems.length)
+      throw new BadRequestException(
+        `Nothing was saved. ${problems.join(". ")}.`,
+      );
+  }
+
+  /** Whatever an agent saves on a page it keeps up is that job done. */
+  private async markUpkeepDone(tabId: number) {
+    const agent = currentAgent();
+    if (agent)
+      await pageUpkeepRepo.markDone(db, { tabId, agentId: agent.agentId });
+  }
+
+  /** Changes one widget and nothing else, whoever else writes on the page. */
+  async changeWidget(input: {
+    pagePublicId: string;
+    name: string;
+    change: Record<string, unknown>;
+    userId: string;
+  }) {
+    const { pagePublicId, name, userId } = input;
+    for (let tries = 0; tries < CHANGE_TRIES; tries++) {
+      const page = await this.page(pagePublicId, userId, "card:edit");
+      const before = page.version?.content ?? "";
+      const changed = withWidgetChange(before, name, input.change);
+      if (!changed) {
+        const names = widgetsIn(before).flatMap((widget) => widget.name ?? []);
+        throw new NotFoundException(
+          `No widget on this page is called "${name}". ${
+            names.length
+              ? `There are: ${names.join(", ")}`
+              : "None has a name yet. Give it one in the page's text"
+          }.`,
+        );
+      }
+      const { markdown: content, problem } = changed;
+      if (problem)
+        throw new BadRequestException(`Nothing was saved. ${problem}.`);
+      if (content.length > MAX_PAGE_LENGTH)
+        throw new BadRequestException(
+          "Nothing was saved, because the page would be too long. Put an HTML widget in a file, or show fewer values.",
+        );
+      await this.assertWidgetsWork(content, page);
+      const isSaved = await boardTabRepo.saveVersion(db, {
+        tabId: page.id,
+        content,
+        basedOn: page.version?.publicId ?? null,
+        isRefresh: true,
+        createdBy: userId,
+      });
+      if (!isSaved) continue;
+      await this.markUpkeepDone(page.id);
+      publishBoardChange(page.board.id, undefined, page.publicId);
+      return { pagePublicId, name };
+    }
+    throw pageChanged();
+  }
+
   async savePage(input: {
     pagePublicId: string;
     content: string;
@@ -429,7 +532,10 @@ export class BoardTabService {
     userId: string;
   }) {
     const page = await this.page(input.pagePublicId, input.userId, "card:edit");
-    if (currentAgent()) await this.assertQuestionsStay(page, input.content);
+    if (currentAgent()) {
+      await this.assertQuestionsStay(page, input.content);
+      await this.assertWidgetsWork(input.content, page);
+    }
     const isSaved = await boardTabRepo.saveVersion(db, {
       tabId: page.id,
       content: input.content,
@@ -438,6 +544,7 @@ export class BoardTabService {
       createdBy: input.userId,
     });
     if (!isSaved) throw pageChanged();
+    await this.markUpkeepDone(page.id);
     publishBoardChange(page.board.id, undefined, page.publicId);
     return this.getPage(input);
   }

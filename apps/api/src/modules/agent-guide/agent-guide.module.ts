@@ -1,5 +1,6 @@
 import { Module } from "@nestjs/common";
 
+import { PageUpkeepModule } from "../page-upkeep/page-upkeep.module.js";
 import { QuestionModule } from "../question/question.module.js";
 import {
   AgentGuideController,
@@ -8,7 +9,7 @@ import {
 import { AgentGuideService } from "./agent-guide.service.js";
 
 @Module({
-  imports: [QuestionModule],
+  imports: [QuestionModule, PageUpkeepModule],
   controllers: [WorkspaceAgentGuideController, AgentGuideController],
   providers: [AgentGuideService],
   exports: [AgentGuideService],

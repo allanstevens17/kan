@@ -9,6 +9,7 @@ import { NoContent } from "../../common/decorators/no-content.decorator.js";
 import { BoardTabService } from "./board-tab.service.js";
 import {
   BoardTabsDto,
+  ChangeWidgetDto,
   CreatePageDto,
   PageCommentDetailDto,
   PageCommentDto,
@@ -19,6 +20,7 @@ import {
   RemovedBoardTabsDto,
   SavePageDto,
   UpdateBoardTabDto,
+  WidgetChangedDto,
 } from "./dto/board-tab.dto.js";
 
 @AuthenticatedController("Boards", "boards/:boardPublicId")
@@ -179,6 +181,27 @@ export class PageController {
     return this.boardTabService.savePage({
       ...input,
       pagePublicId,
+      userId: user.id,
+    });
+  }
+
+  @Patch("widgets/:name")
+  @ApiOperation({
+    operationId: "changePageWidget",
+    summary: "Change one widget on a page, by its name, and nothing else",
+  })
+  @ApiParam({ name: "name" })
+  @ZodResponse({ status: 200, type: WidgetChangedDto })
+  async changeWidget(
+    @CurrentUser() user: User,
+    @Param("pagePublicId") pagePublicId: string,
+    @Param("name") name: string,
+    @Body() input: ChangeWidgetDto,
+  ) {
+    return this.boardTabService.changeWidget({
+      change: input.change,
+      pagePublicId,
+      name,
       userId: user.id,
     });
   }

@@ -16,6 +16,7 @@ import { ListModule } from "../list/list.module.js";
 import { MemberModule } from "../member/member.module.js";
 import { PageAgentNoteModule } from "../page-agent-note/page-agent-note.module.js";
 import { PageAttachmentModule } from "../page-attachment/page-attachment.module.js";
+import { PageUpkeepModule } from "../page-upkeep/page-upkeep.module.js";
 import { PagesAreaModule } from "../pages-area/pages-area.module.js";
 import { PermissionModule } from "../permission/permission.module.js";
 import { QuestionModule } from "../question/question.module.js";
@@ -38,6 +39,7 @@ import { ListTools } from "./tools/list.tools.js";
 import { MemberTools } from "./tools/member.tools.js";
 import { PageAgentNoteTools } from "./tools/page-agent-note.tools.js";
 import { PageAttachmentTools } from "./tools/page-attachment.tools.js";
+import { PageWidgetTools } from "./tools/page-widget.tools.js";
 import { PagesAreaTools } from "./tools/pages-area.tools.js";
 import { PermissionTools } from "./tools/permission.tools.js";
 import { QuestionTools } from "./tools/question.tools.js";
@@ -62,6 +64,7 @@ import { WorkspaceTools } from "./tools/workspace.tools.js";
     ListModule,
     MemberModule,
     PageAgentNoteModule,
+    PageUpkeepModule,
     PageAttachmentModule,
     PagesAreaModule,
     PermissionModule,
@@ -86,6 +89,7 @@ import { WorkspaceTools } from "./tools/workspace.tools.js";
     ListTools,
     MemberTools,
     PageAgentNoteTools,
+    PageWidgetTools,
     PageAttachmentTools,
     PagesAreaTools,
     PermissionTools,

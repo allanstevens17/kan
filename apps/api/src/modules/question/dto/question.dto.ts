@@ -22,6 +22,9 @@ const MAX_FILES = 10;
 const day = z.iso.date();
 const text = z.string().trim().max(MAX_TEXT_LENGTH);
 
+/** A file on the page, which is named by its ID. */
+export const FILE_ID = /^[a-z0-9]{12}$/;
+
 const optionSchema = z.object({
   label: z.string().trim().min(1).max(200),
   note: z
@@ -31,10 +34,16 @@ const optionSchema = z.object({
     .optional()
     .describe("What choosing it means, in a few words."),
   image: z
-    .url({ protocol: /^https?$/ })
+    .string()
     .max(2_000)
+    .refine(
+      (image) => FILE_ID.test(image) || /^https?:\/\/[^\s]+$/.test(image),
+      "Give the ID of a picture on the page, or a whole https:// address",
+    )
     .optional()
-    .describe("Address of a picture of it."),
+    .describe(
+      "A picture of it: the 12-character ID of a file on the page, or an address. With one on each option, people see them side by side.",
+    ),
   isSuggested: z
     .boolean()
     .optional()
@@ -235,7 +244,14 @@ const questionSchema = z.object({
   next: z.string(),
   waiting: z.string(),
   content: z.string(),
-  options: z.array(optionSchema),
+  options: z.array(
+    optionSchema.extend({
+      imageUrl: z
+        .string()
+        .nullable()
+        .describe("Where to load the picture now. Works for hours."),
+    }),
+  ),
   isMultiple: z.boolean(),
   input: z.enum(questionInputs),
   dueDate: day.nullable(),

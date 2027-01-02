@@ -3,6 +3,8 @@ import { z } from "zod";
 
 import { agentTools } from "@kan/db/schema";
 
+import { isTimeZone } from "../../../common/time-zone.util.js";
+
 const personSchema = z.object({
   name: z.string().nullable(),
   image: z.string().nullable(),
@@ -15,15 +17,6 @@ export const areaPersonSchema = personSchema.extend({
     .describe("Null once they left the workspace."),
   isYou: z.boolean(),
 });
-
-const isTimeZone = (value: string) => {
-  try {
-    new Intl.DateTimeFormat("en", { timeZone: value });
-    return true;
-  } catch {
-    return false;
-  }
-};
 
 export class ForYouTimeQueryDto extends createZodDto(
   z.object({

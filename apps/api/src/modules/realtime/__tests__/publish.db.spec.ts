@@ -25,6 +25,7 @@ import {
 import * as notifications from "@kan/server/utils/notifications";
 import * as permissions from "@kan/server/utils/permissions";
 import * as sharedUtils from "@kan/shared/utils";
+import { widgetBlock } from "@kan/shared/widgets";
 
 import { openBoardStream } from "../../../common/realtime.js";
 import { db } from "../../../common/session.util.js";
@@ -37,6 +38,7 @@ import { LabelService } from "../../label/label.service.js";
 import { ListService } from "../../list/list.service.js";
 import { PageAgentNoteService } from "../../page-agent-note/page-agent-note.service.js";
 import { PageAttachmentService } from "../../page-attachment/page-attachment.service.js";
+import { PageUpkeepService } from "../../page-upkeep/page-upkeep.service.js";
 import { PagesAreaService } from "../../pages-area/pages-area.service.js";
 import { QuestionService } from "../../question/question.service.js";
 
@@ -51,6 +53,7 @@ const attachment = new AttachmentService();
 const question = new QuestionService(tab);
 const pageAttachment = new PageAttachmentService(tab);
 const agentNote = new PageAgentNoteService(tab);
+const upkeep = new PageUpkeepService(tab);
 
 // Every public method of the services that change boards. A new one has to be
 // added to one of these, so it isn't forgotten.
@@ -79,9 +82,10 @@ const READS = {
   label: ["byPublicId"],
   checklist: ["get"],
   attachment: ["generateUploadUrl"],
-  pageAttachment: ["getForPage"],
+  pageAttachment: ["getForPage", "getText"],
   // Notes are read with their page.
   agentNote: [],
+  upkeep: ["getMine"],
   question: ["get", "getForPage", "getAsked", "getDecisions"],
 };
 const PRIVATE = [
@@ -94,6 +98,8 @@ const PRIVATE = [
   "list",
   "version",
   "assertQuestionsStay",
+  "assertWidgetsWork",
+  "markUpkeepDone",
   "assertHasTree",
   // Of the pages area service, and "place"
   "area",
@@ -106,6 +112,10 @@ const PRIVATE = [
   "change",
   "people",
   "assertRoomFor",
+  "imageUrl",
+  "assertPicturesAreThere",
+  // Of the upkeep service
+  "requireAgent",
   "place",
   "getEditableCard",
   "getViewableCard",
@@ -307,36 +317,56 @@ const addToPage = (pagePublicId: string) =>
   });
 
 /** Only an agent can leave one. */
-const newNote = async (pagePublicId: string) => {
+const byAgent = async () => {
   const { id: agentId } = await newAgent();
   const [connection] = await db
     .insert(agentConnections)
     .values({ publicId: uid(), agentId, tool: "other", profile: "helper" })
     .returning({ id: agentConnections.id });
-  setAgentReader(() => ({
+  const agent = {
     userId,
     agentId,
     connectionId: must(connection).id,
     name: null,
-    tool: "other",
-    otherWorkspaces: "all",
+    tool: "other" as const,
+    otherWorkspaces: "all" as const,
     workspaces: new Map(),
-    boardIds: new Set(),
+    boardIds: new Set<number>(),
     canDelete: false,
     canManagePeople: false,
     canManageSettings: false,
-  }));
-  try {
-    return await agentNote.saveNote({
+  };
+  return async <T>(run: () => Promise<T>) => {
+    setAgentReader(() => agent);
+    try {
+      return await run();
+    } finally {
+      setAgentReader(() => undefined);
+    }
+  };
+};
+
+const newNote = async (pagePublicId: string) =>
+  (await byAgent())(() =>
+    agentNote.saveNote({
       pagePublicId,
       content: "From the price list",
       basedOn: null,
       userId,
-    });
-  } finally {
-    setAgentReader(() => undefined);
-  }
-};
+    }),
+  );
+
+const keepUp = (pagePublicId: string) =>
+  upkeep.keep({
+    pagePublicId,
+    every: "day",
+    day: null,
+    time: "09:00",
+    timeZone: "UTC",
+    until: null,
+    job: "Look",
+    userId,
+  });
 
 const askOn = async (pagePublicId: string) => {
   const { members } = must(
@@ -414,6 +444,22 @@ const WRITES: Record<
     deleteComment: async () => {
       const on = await commentOnPage();
       return () => tab.deleteComment(on);
+    },
+    changeWidget: async () => {
+      const page = await newPage();
+      await tab.savePage({
+        pagePublicId: page.publicId,
+        content: widgetBlock({ type: "callout", name: "top", text: "Hi" }),
+        basedOn: page.version?.publicId ?? null,
+        userId,
+      });
+      return () =>
+        tab.changeWidget({
+          pagePublicId: page.publicId,
+          name: "top",
+          change: { text: "Bye" },
+          userId,
+        });
     },
     savePage: async () => {
       const page = await newPage();
@@ -613,6 +659,25 @@ const WRITES: Record<
         agentNote.delete({ pagePublicId, notePublicId: publicId, userId });
     },
   },
+  upkeep: {
+    keep: async () => {
+      const { publicId } = await newPage();
+      const act = await byAgent();
+      return () => act(() => keepUp(publicId));
+    },
+    markDone: async () => {
+      const pagePublicId = (await newPage()).publicId;
+      const act = await byAgent();
+      await act(() => keepUp(pagePublicId));
+      return () => act(() => upkeep.markDone({ pagePublicId, userId }));
+    },
+    stop: async () => {
+      const pagePublicId = (await newPage()).publicId;
+      const act = await byAgent();
+      await act(() => keepUp(pagePublicId));
+      return () => upkeep.stop({ pagePublicId, userId });
+    },
+  },
   question: {
     ask: async () => {
       const page = await newPage();
@@ -656,6 +721,7 @@ const services = {
   attachment,
   pageAttachment,
   agentNote,
+  upkeep,
   question,
   pages,
 };
