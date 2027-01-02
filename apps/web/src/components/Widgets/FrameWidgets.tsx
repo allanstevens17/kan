@@ -194,8 +194,9 @@ function OwnFrame({
 
   const isBrowser = widget.frame === "browser";
   const scale = isBrowser && width ? Math.min(width / BROWSER_WIDTH, 1) : 1;
+  const browserHeight = widget.height ?? 560;
   const shownHeight = isBrowser
-    ? Math.max((widget.height ?? 560) * scale, MIN_BROWSER_HEIGHT)
+    ? Math.max(browserHeight * scale, MIN_BROWSER_HEIGHT)
     : (widget.height ?? (widget.frame === "phone" ? 720 : height));
 
   const { why } = failed;
@@ -231,7 +232,18 @@ function OwnFrame({
     <>
       {isBrowser ? (
         <BrowserWindow address={widget.address} frame={frame}>
-          <div ref={room} className="relative" style={{ height: shownHeight }}>
+          <div
+            ref={room}
+            className="relative"
+            // The same height as worked out above, but known to the browser
+            // before the width is measured. Otherwise Chrome can keep the
+            // room of the first, higher one.
+            style={{
+              aspectRatio: `${BROWSER_WIDTH} / ${browserHeight}`,
+              minHeight: MIN_BROWSER_HEIGHT,
+              maxHeight: Math.max(browserHeight, MIN_BROWSER_HEIGHT),
+            }}
+          >
             {shown}
           </div>
         </BrowserWindow>
