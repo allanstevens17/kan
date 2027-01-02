@@ -9,6 +9,8 @@ await createJiti(import.meta.url).import("./src/env");
 const publicEnv = Object.fromEntries(
   Object.entries(process.env).filter(([key]) => key.startsWith("NEXT_PUBLIC_")),
 );
+// Fork addition: the site's other addresses, so links to them open here.
+publicEnv.NEXT_PUBLIC_OTHER_ADDRESSES = process.env.BETTER_AUTH_TRUSTED_ORIGINS;
 writeFileSync("public/__ENV.js", `self.__ENV = ${JSON.stringify(publicEnv)};`);
 
 /** @type {import("next").NextConfig} */

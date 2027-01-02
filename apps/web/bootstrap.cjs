@@ -27,6 +27,8 @@ for (const [key, value] of Object.entries(process.env)) {
     envVars[key] = value;
   }
 }
+// Fork addition: the site's other addresses, so links to them open here.
+envVars.NEXT_PUBLIC_OTHER_ADDRESSES = process.env.BETTER_AUTH_TRUSTED_ORIGINS;
 
 writeFileSync(
   path.join(publicDir, "__ENV.js"),

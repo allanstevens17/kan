@@ -2,21 +2,23 @@ import type { EditorView } from "@tiptap/pm/view";
 import Router from "next/router";
 
 import { boardUrlWithCard } from "./board-return-url";
-import { mainUrl, siteUrl } from "./siteUrl";
+import { ownAddresses } from "./siteUrl";
 
 /**
  * Fork addition. Where a link leads on this site, or null if it leads
- * somewhere else. Either of the site's addresses will do, as a link can be
- * written on one and read on the other.
+ * somewhere else. Any of the site's addresses will do, as a link can be
+ * written on one and read on another.
  */
-export function ownPath(href: string, ownAddresses: string[]) {
+export function ownPath(href: string, addresses: string[]) {
   if (!URL.canParse(href)) return null;
   const url = new URL(href);
-  const isOwn = ownAddresses.some(
+  const isOwn = addresses.some(
     (address) =>
       URL.canParse(address) && new URL(address).origin === url.origin,
   );
-  if (!isOwn || url.pathname.startsWith("/api/")) return null;
+  // An app's address, such as kan://, has no origin, and neither has mailto:.
+  if (!isOwn || url.origin === "null" || url.pathname.startsWith("/api/"))
+    return null;
   return `${url.pathname}${url.search}${url.hash}`;
 }
 
@@ -40,7 +42,7 @@ function clickedPath(event: MouseEvent) {
   // Visitors of a public board stay on it.
   if (!isPlain || Router.pathname.startsWith("/[workspaceSlug]")) return null;
   const link = target instanceof Element && target.closest("a");
-  return link ? ownPath(link.href, [siteUrl(), mainUrl()]) : null;
+  return link ? ownPath(link.href, ownAddresses()) : null;
 }
 
 const open = (path: string) =>

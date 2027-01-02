@@ -10,6 +10,16 @@ export const siteUrl = () => window.location.origin;
 
 /** The address the site is set up on. */
 export const mainUrl = () => env("NEXT_PUBLIC_BASE_URL") ?? "";
+
+/** Every address the site answers on. Browser only. */
+export const ownAddresses = () => [
+  siteUrl(),
+  mainUrl(),
+  ...(env("NEXT_PUBLIC_OTHER_ADDRESSES") ?? "")
+    .split(",")
+    .map((address) => address.trim()),
+];
+
 const subscribe = () => () => undefined;
 
 /** The same, starting from the main address to match what the server rendered. */

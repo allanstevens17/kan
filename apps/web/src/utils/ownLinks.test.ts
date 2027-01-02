@@ -4,7 +4,12 @@ import { ownPath, pathFrom } from "./ownLinks";
 
 vi.mock("@kan/shared/env", () => ({ env: () => undefined }));
 
-const own = ["https://kan.example.com", "https://second.example.com", ""];
+const own = [
+  "https://kan.example.com",
+  "https://second.example.com",
+  "kan://",
+  "",
+];
 
 describe("ownPath", () => {
   it("gives where a link leads on this site, on any of its addresses", () => {
