@@ -14,7 +14,7 @@ import PageEditor from "~/components/PageEditor";
 import { PageHead } from "~/components/PageHead";
 import PatternedBackground from "~/components/PatternedBackground";
 import Popup from "~/components/Popup";
-import TabLink, { tabClass, tabName } from "~/components/TabLink";
+import TabLink, { tabClass, tabLabel } from "~/components/TabLink";
 import TabRow from "~/components/TabRow";
 import ThemeToggle from "~/components/ThemeToggle";
 import { useDragToScroll } from "~/hooks/useDragToScroll";
@@ -88,10 +88,11 @@ export default function PublicBoardView() {
   const tabs = useMemo(
     () => [
       { publicId: "board", type: "board" as const, name: null },
-      ...(data?.pages ?? []).map(({ publicId, name }) => ({
+      ...(data?.pages ?? []).map(({ publicId, name, shortName }) => ({
         publicId,
         type: "page" as const,
         name,
+        shortName,
       })),
     ],
     [data?.pages],
@@ -222,7 +223,7 @@ export default function PublicBoardView() {
                       <div key={tab.publicId} className={tabClass(isOpen)}>
                         <TabLink
                           type={tab.type}
-                          name={tabName(tab)}
+                          name={tabLabel(tab)}
                           href={tabUrl(
                             `/${data?.workspace.slug}/${data?.slug}${
                               router.asPath.includes("?")

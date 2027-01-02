@@ -60,6 +60,10 @@ const start = (byAgent: boolean) => `## How to work here
 - A page most people need goes in Pages, under the page it belongs to. One that
   only matters while working a board is a tab on that board. Look for a page
   about the same thing first, and change that one.
+- A page's name is the title over its text, so make it say what the page is. On a
+  board its tab says it too. When it has more than three words, give the tab one
+  to three of its own: \`kan add-page\` with \`--tab\`, \`kan tab-name\`, or
+  \`shortName\`.
 - Everyone in the workspace can read what is in Pages. Move a page there from a
   board or from someone's For you area only when you were asked to. It can't be
   moved back.

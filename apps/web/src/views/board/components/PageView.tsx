@@ -55,6 +55,7 @@ import {
 import QuestionsPanel from "~/components/Questions/QuestionsPanel";
 import { isWaitingForYou } from "~/components/Questions/questionText";
 import { tabName } from "~/components/TabLink";
+import TitleField from "~/components/TitleField";
 import WidgetForm from "~/components/Widgets/WidgetForm";
 import { WidgetsProvider } from "~/components/Widgets/WidgetsContext";
 import { useCopy } from "~/hooks/useCopy";
@@ -69,7 +70,7 @@ import { usePopup } from "~/providers/popup";
 import { actorName } from "~/utils/agents";
 import { getApiErrorStatus } from "~/utils/apiError";
 import { AttachmentThumbnails } from "~/views/card/components/AttachmentThumbnails";
-import { fileName, pageAsMarkdown } from "../boardTabs";
+import { fileName, MAX_TAB_NAME_LENGTH, pageAsMarkdown } from "../boardTabs";
 import DeleteAgentNote from "./DeleteAgentNote";
 import DeletePageAttachment from "./DeletePageAttachment";
 import PageAgentNotes from "./PageAgentNotes";
@@ -655,7 +656,21 @@ function LoadedPage({
           </div>
         )}
         <PageText isNarrow={tab.isNarrow}>
-          <PageTitle>{name}</PageTitle>
+          {canEditBoard ? (
+            <h1>
+              <TitleField
+                key={tab.publicId}
+                title={name}
+                label={t`Page title`}
+                maxLength={MAX_TAB_NAME_LENGTH}
+                canEdit
+                className="text-2xl"
+                onSave={(title) => actions.rename(tab, title)}
+              />
+            </h1>
+          ) : (
+            <PageTitle>{name}</PageTitle>
+          )}
           <p role="status" className={twMerge(mutedClass, "mt-1 mb-5 min-h-4")}>
             {statusText()}
             {attachments.length > 0 && (

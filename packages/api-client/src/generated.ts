@@ -1679,6 +1679,11 @@ export type BoardTabsDtoOutputResultsItem = {
      * @nullable
      */
   name: string | null;
+  /**
+     * What a page's tab on a board says instead of the page's name. Null when it says that name.
+     * @nullable
+     */
+  shortName: string | null;
   /** Whether visitors of a public board can read the page. */
   isPublic: boolean;
   /** Whether the board opens on this tab. When no tab says so, it opens on Board, or My tasks in a For you area. */
@@ -1738,11 +1743,18 @@ export interface RemovedBoardTabsDtoOutput {
 
 export interface CreatePageDto {
   /**
-     * The page's name, shown on its tab.
+     * The page's name. It is the title over its text, and what its tab says.
      * @minLength 1
      * @maxLength 100
      */
   name: string;
+  /**
+     * For a page on a board whose name is long: one to three words for its tab. The title over the text stays the name.
+     * @minLength 1
+     * @maxLength 100
+     * @nullable
+     */
+  shortName?: string | null;
   /**
      * The page's text as markdown. Tables and links work.
      * @maxLength 100000
@@ -1959,11 +1971,18 @@ export interface PageDtoOutput {
 
 export interface UpdateBoardTabDto {
   /**
-     * New name for the tab.
+     * New name for the tab. For a page, also the title over its text.
      * @minLength 1
      * @maxLength 100
      */
   name?: string;
+  /**
+     * Only for a page: what its tab says instead of its name, one to three words. Null to say the name again.
+     * @minLength 1
+     * @maxLength 100
+     * @nullable
+     */
+  shortName?: string | null;
   /** Show a page to visitors of a public board, or stop doing so. */
   isPublic?: boolean;
   /** Open the board on this tab from now on. */
@@ -3205,6 +3224,11 @@ export type BoardDetailDtoOutputTabsItem = {
      * @nullable
      */
   name: string | null;
+  /**
+     * What a page's tab on a board says instead of the page's name. Null when it says that name.
+     * @nullable
+     */
+  shortName: string | null;
   /** Whether visitors of a public board can read the page. */
   isPublic: boolean;
   /** Whether the board opens on this tab. When no tab says so, it opens on Board, or My tasks in a For you area. */
@@ -3514,6 +3538,8 @@ export type BoardBySlugDtoOutputAllListsItem = {
 export type BoardBySlugDtoOutputPagesItem = {
   publicId: string;
   name: string;
+  /** @nullable */
+  shortName: string | null;
   isNarrow: boolean;
   /** The page's text as markdown. */
   content: string;
@@ -5419,6 +5445,11 @@ export type PagesAreaDtoOutputResultsItem = {
      * @nullable
      */
   name: string | null;
+  /**
+     * What a page's tab on a board says instead of the page's name. Null when it says that name.
+     * @nullable
+     */
+  shortName: string | null;
   /** Whether visitors of a public board can read the page. */
   isPublic: boolean;
   /** Whether the board opens on this tab. When no tab says so, it opens on Board, or My tasks in a For you area. */

@@ -94,6 +94,7 @@ export function useTreeActions({
       isNarrow: false,
       isPublic: false,
       isDefault: false,
+      shortName: null,
       parentPublicId: null,
       ...page,
     };
@@ -104,6 +105,7 @@ export function useTreeActions({
 
   const shared: PageActions = {
     removeLabel: t`Remove page`,
+    rename: (page, name) => update(page, { name }),
     setNarrow: (page, isNarrow) => update(page, { isNarrow }),
     duplicate: async (page) => {
       // So the copy has what was typed last.
@@ -163,7 +165,6 @@ export function useTreeActions({
 
   return {
     ...shared,
-    rename: (page: TreePage, name: string) => update(page, { name }),
 
     place: (page: TreePage, place: Place) => {
       if (isAt(pages, page.publicId, place)) return;

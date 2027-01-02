@@ -36,6 +36,11 @@ export const tabName = (tab: {
       ? t`My tasks`
       : t`Board`);
 
+/** What the tab itself says. A page can have a shorter name for it. */
+export const tabLabel = (
+  tab: Parameters<typeof tabName>[0] & { shortName?: string | null },
+) => tab.shortName ?? tabName(tab);
+
 export function TabIcon({
   type,
   className = "h-4 w-4 shrink-0",

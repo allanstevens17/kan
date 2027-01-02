@@ -142,6 +142,7 @@ const plain = {
   name: null,
   isPublic: false,
   isDefault: false,
+  shortName: null,
   isNarrow: false,
   parentPublicId: null,
 };
@@ -470,6 +471,7 @@ describe("a page", () => {
       {
         publicId: page.publicId,
         name: "Links",
+        shortName: null,
         isNarrow: false,
         content: "For all",
       },
@@ -481,6 +483,38 @@ describe("a page", () => {
     await tabs.removeTab(on);
     await tabs.restoreTab(on);
     expect(await visible()).toEqual([]);
+  });
+
+  it("can have a shorter name for its tab", async () => {
+    const on = { boardPublicId, userId: admin };
+    const page = await tabs.createPage({
+      ...on,
+      name: "The new website, first look",
+      shortName: "Website",
+    });
+    const tab = page.publicId;
+    const nameOf = async () => {
+      const { results } = await tabs.getTabs(on);
+      const found = results.find(({ publicId }) => publicId === tab);
+      return [found?.name, found?.shortName];
+    };
+    expect(page.name).toBe("The new website, first look");
+    expect(await nameOf()).toEqual(["The new website, first look", "Website"]);
+
+    await tabs.updateTab({ ...on, tab, name: "The new website" });
+    expect(await nameOf()).toEqual(["The new website", "Website"]);
+
+    // A copy has a name of its own, and its tab says that one.
+    const copy = await tabs.createPage({ ...on, name: "Copy", copyOf: tab });
+    expect((await tabs.getTabs(on)).results).toContainEqual(
+      expect.objectContaining({ publicId: copy.publicId, shortName: null }),
+    );
+
+    await tabs.updateTab({ ...on, tab, shortName: null });
+    expect(await nameOf()).toEqual(["The new website", null]);
+    await expect(
+      tabs.updateTab({ ...on, tab: "board", shortName: "Work" }),
+    ).rejects.toMatchObject({ status: 400 });
   });
 
   it("can be copied, next to the one it came from", async () => {

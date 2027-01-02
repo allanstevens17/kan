@@ -41,6 +41,7 @@ import TabLink, {
   isAdded,
   tabClass,
   TabIcon,
+  tabLabel,
   tabName,
 } from "~/components/TabLink";
 import TabRow from "~/components/TabRow";
@@ -60,7 +61,7 @@ function NameInput({
 }) {
   const input = useRef<HTMLInputElement>(null);
   const isDone = useRef(false);
-  const [name, setName] = useState(tabName(tab));
+  const [name, setName] = useState(tabLabel(tab));
 
   useEffect(() => {
     // After the menu that opened this has given up the focus.
@@ -89,6 +90,7 @@ function NameInput({
         ref={input}
         aria-label={t`Tab name`}
         value={name}
+        placeholder={tabName(tab)}
         maxLength={MAX_TAB_NAME_LENGTH}
         onChange={(event) => setName(event.target.value)}
         onBlur={() => finish(name)}
@@ -97,7 +99,9 @@ function NameInput({
           if (event.key === "Enter") finish(name);
           if (event.key === "Escape") finish();
         }}
-        style={{ width: `${Math.min(30, Math.max(8, name.length + 2))}ch` }}
+        style={{
+          width: `${Math.min(30, Math.max(8, (name || tabName(tab)).length + 2))}ch`,
+        }}
         className={twMerge(
           "h-full border-0 bg-transparent py-0 pr-2.5 pl-2.5 text-sm font-medium focus:ring-0",
           !isAdded(tab) && "pl-1.5",
@@ -138,7 +142,7 @@ function SortableTab({
         >
           <TabLink
             type={tab.type}
-            name={tabName(tab)}
+            name={tabLabel(tab)}
             href={href}
             isOpen={isOpen}
           />
@@ -198,6 +202,8 @@ export default function BoardTabs({
   const { openModal, isOpen, modalContentType, entityId } = useModal();
   const moving = tabs.find(({ publicId }) => publicId === entityId);
   const [renaming, setRenaming] = useState<string | null>(null);
+  // Its first name is the page's too. After that, a tab can have its own.
+  const [newPage, setNewPage] = useState<string | null>(null);
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
     // A quick swipe scrolls the row. Holding still longer opens the menu.
@@ -228,7 +234,8 @@ export default function BoardTabs({
       ...(tab.type !== "tasks"
         ? [
             {
-              label: t`Rename`,
+              // The page's own title is changed on the page.
+              label: tab.type === "page" ? t`Rename tab` : t`Rename`,
               icon: <HiOutlinePencil />,
               action: () => setRenaming(tab.publicId),
             },
@@ -298,7 +305,12 @@ export default function BoardTabs({
               tabClass(false),
               "w-8 justify-center outline-hidden focus-visible:ring-2 focus-visible:ring-light-700 dark:focus-visible:ring-dark-700",
             )}
-            onAddPage={() => actions.addPage(setRenaming)}
+            onAddPage={() =>
+              actions.addPage((publicId) => {
+                setNewPage(publicId);
+                setRenaming(publicId);
+              })
+            }
             onAddFile={filesFrom ? () => openModal(ADD_FILE) : undefined}
           >
             <HiOutlinePlusSmall className="h-5 w-5" aria-hidden="true" />
@@ -325,8 +337,11 @@ export default function BoardTabs({
                 tab={tab}
                 onDone={(name) => {
                   setRenaming(null);
+                  setNewPage(null);
                   const next = name?.trim();
-                  if (next && next !== tabName(tab)) actions.rename(tab, next);
+                  if (next === undefined) return;
+                  if (newPage !== tab.publicId) actions.renameTab(tab, next);
+                  else if (next && next !== tab.name) actions.rename(tab, next);
                 }}
               />
             ) : (

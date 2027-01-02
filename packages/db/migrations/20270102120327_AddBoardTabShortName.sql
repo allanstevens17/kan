@@ -1,0 +1,1 @@
+ALTER TABLE "board_tab" ADD COLUMN "shortName" varchar(255);

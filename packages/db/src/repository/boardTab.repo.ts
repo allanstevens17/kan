@@ -54,6 +54,7 @@ interface Tab {
   publicId: TabKey;
   type: BoardTabKind;
   name: string | null;
+  shortName: string | null;
   isPublic: boolean;
   isDefault: boolean;
   isNarrow: boolean;
@@ -122,6 +123,7 @@ export const getByBoard = async (
       publicId: true,
       type: true,
       name: true,
+      shortName: true,
       isPublic: true,
       isDefault: true,
       isNarrow: true,
@@ -135,6 +137,7 @@ export const getByBoard = async (
       publicId: key,
       type: key as BoardTabKind,
       name: null,
+      shortName: null,
       isPublic: false,
       isDefault: false,
       isNarrow: false,
@@ -286,6 +289,7 @@ export const createPage = async (
   input: {
     board: TabsOwner;
     name: string;
+    shortName?: string | null;
     content: string;
     /** A page to take the text from, and to put the new one next to. */
     copyOf?: TabKey;
@@ -319,6 +323,7 @@ export const createPage = async (
         boardId: input.board.id,
         type: "page",
         name: input.name,
+        shortName: input.shortName,
         parentId,
         position: await positionAt(
           tx,
@@ -398,6 +403,7 @@ export const update = async (
     board: TabsOwner;
     key: TabKey;
     name?: string;
+    shortName?: string | null;
     isPublic?: boolean;
     isDefault?: true;
     isNarrow?: boolean;
@@ -453,6 +459,7 @@ export const update = async (
       .update(boardTabs)
       .set({
         name: input.name,
+        shortName: input.shortName,
         isPublic: input.isPublic,
         isDefault: input.isDefault,
         isNarrow: input.isNarrow,
@@ -944,6 +951,7 @@ export const getPublicPages = async (db: dbClient, boardPublicId: string) => {
     .select({
       publicId: boardTabs.publicId,
       name: boardTabs.name,
+      shortName: boardTabs.shortName,
       isNarrow: boardTabs.isNarrow,
       tabId: boardTabs.id,
     })
@@ -963,8 +971,9 @@ export const getPublicPages = async (db: dbClient, boardPublicId: string) => {
     )
     .orderBy(...inOrder);
   return Promise.all(
-    rows.map(async ({ tabId, publicId, name, isNarrow }) => ({
+    rows.map(async ({ tabId, publicId, name, shortName, isNarrow }) => ({
       publicId,
+      shortName,
       isNarrow,
       name: name ?? "",
       content: forVisitors(withoutQuestions(await currentContent(db, tabId))),
@@ -991,6 +1000,7 @@ export const getForCopy = async (db: dbClient, boardId: number) => {
       id: true,
       type: true,
       name: true,
+      shortName: true,
       position: true,
       isDefault: true,
       isNarrow: true,

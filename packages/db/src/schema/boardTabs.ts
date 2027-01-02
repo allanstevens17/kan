@@ -49,6 +49,8 @@ export const boardTabs = pgTable(
     type: varchar("type", { length: 16 }).$type<BoardTabType>().notNull(),
     // Null for Board and Calendar until someone calls them something else.
     name: varchar("name", { length: 255 }),
+    // What a page's tab says when that isn't the page's own name.
+    shortName: varchar("shortName", { length: 255 }),
     // Among those with the same parent.
     position: positionKey("position").notNull(),
     // The page it is under, in a Pages area. Null at the top and on a board.

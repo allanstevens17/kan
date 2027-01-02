@@ -8,6 +8,7 @@ export const MAX_TAB_NAME_LENGTH = 100;
 
 /** What an open page offers to do with it, on a board and in the Pages area. */
 export interface PageActions {
+  rename: (tab: BoardTab, name: string) => void;
   duplicate: (tab: BoardTab) => Promise<unknown>;
   copyLink: (tab: BoardTab) => Promise<unknown>;
   setNarrow: (tab: BoardTab, isNarrow: boolean) => void;

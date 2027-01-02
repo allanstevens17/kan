@@ -15,7 +15,7 @@ set -u
 # So a refused request fails the command, even when jq reads its answer.
 set -o pipefail
 
-KAN_VERSION=13
+KAN_VERSION=14
 KAN_HOME="${KAN_HOME:-$HOME/.config/kan}"
 MAX_UPLOAD=52428800 # Kan's 50 MB cap per attachment
 UPDATE_EVERY=60     # minutes between looks for a newer version
@@ -412,12 +412,17 @@ Change things
   kan undone CARD_ID                  mark it not done
   kan tick STEP_ID                    tick off a checklist item
   kan untick STEP_ID                  untick it
-  kan add-page BOARD_ID "Name" [TEXT | @file | -]
+  kan add-page BOARD_ID "Name" [--tab "Short"] [TEXT | @file | -]
                                       new page on a board, for things to look
                                       up; markdown with tables and links. The
                                       id of a For you area works too, and the
                                       id "kan pages" gives, for the top of the
-                                      tree
+                                      tree. The name is the title over the
+                                      text. When it is long, --tab gives the
+                                      tab one to three words of its own
+  kan tab-name PAGE_ID "Short" | none
+                                      the same for a page that is there. With
+                                      none, the tab says the page's name again
   kan add-subpage PAGE_ID "Name" [TEXT | @file | -]
                                       new page in Pages, under another one
   kan move-page PAGE_ID top | under PAGE_ID | after PAGE_ID
@@ -584,10 +589,31 @@ text_from() {
 }
 
 cmd_add_page() {
-  [ $# -ge 2 ] || die "usage: kan add-page BOARD_ID \"Name\" [TEXT | @file | -]"
-  _text=$(text_from "${3:-}") || exit 1
-  _body=$(jq -nc --arg n "$2" --arg c "$_text" '{name: $n, content: $c}')
-  req POST "/boards/$1/pages" "$_body" | page_line
+  _usage="usage: kan add-page BOARD_ID \"Name\" [--tab \"Short\"] [TEXT | @file | -]"
+  [ $# -ge 2 ] || die "$_usage"
+  _board="$1" _name="$2" _tab=""
+  shift 2
+  if [ "${1:-}" = --tab ]; then
+    [ -n "${2:-}" ] || die "$_usage"
+    _tab="$2"
+    shift 2
+  fi
+  _text=$(text_from "${1:-}") || exit 1
+  _body=$(jq -nc --arg n "$_name" --arg t "$_tab" --arg c "$_text" \
+    '{name: $n, content: $c} + (if $t == "" then {} else {shortName: $t} end)')
+  req POST "/boards/$_board/pages" "$_body" | page_line
+}
+
+cmd_tab_name() {
+  [ $# -eq 2 ] && [ -n "$2" ] ||
+    die "usage: kan tab-name PAGE_ID \"Short\" | none"
+  _page=$(req GET "/pages/$1") || return 1
+  _board=$(printf '%s' "$_page" | jq -r .board.publicId)
+  _body=$(jq -nc --arg t "$2" \
+    '{shortName: (if $t == "none" then null else $t end)}')
+  req PATCH "/boards/$_board/tabs/$1" "$_body" |
+    jq -r --arg id "$1" '.results[] | select(.publicId == $id)
+      | "PAGE\t\(.publicId)\t\(.name)\ttab \(.shortName // .name)"'
 }
 
 cmd_pages() {
@@ -1295,6 +1321,7 @@ main() {
     files) cmd_files "$@" ;;
     file) cmd_file "$@" ;;
     add-page) cmd_add_page "$@" ;;
+    tab-name) cmd_tab_name "$@" ;;
     add-subpage) cmd_add_subpage "$@" ;;
     move-page) cmd_move_page "$@" ;;
     save-page) cmd_save_page "$@" ;;

@@ -29,6 +29,12 @@ export const boardTabSchema = z.object({
     .describe(
       "Null for Board and Calendar, unless they were renamed, and for My tasks.",
     ),
+  shortName: z
+    .string()
+    .nullable()
+    .describe(
+      "What a page's tab on a board says instead of the page's name. Null when it says that name.",
+    ),
   isPublic: z
     .boolean()
     .describe("Whether visitors of a public board can read the page."),
@@ -78,6 +84,7 @@ export class RemovedBoardTabsDto extends createZodDto(
 ) {}
 
 const nameSchema = z.string().trim().min(1).max(MAX_NAME_LENGTH);
+const shortNameSchema = nameSchema.nullable().optional();
 const contentSchema = z.string().max(MAX_PAGE_LENGTH);
 export const parentPageSchema = z
   .string()
@@ -87,7 +94,12 @@ export const parentPageSchema = z
   );
 
 export const CreatePageSchema = z.object({
-  name: nameSchema.describe("The page's name, shown on its tab."),
+  name: nameSchema.describe(
+    "The page's name. It is the title over its text, and what its tab says.",
+  ),
+  shortName: shortNameSchema.describe(
+    "For a page on a board whose name is long: one to three words for its tab. The title over the text stays the name.",
+  ),
   content: contentSchema
     .optional()
     .describe("The page's text as markdown. Tables and links work."),
@@ -103,7 +115,14 @@ export const CreatePageSchema = z.object({
 export class CreatePageDto extends createZodDto(CreatePageSchema) {}
 
 export const UpdateBoardTabSchema = z.object({
-  name: nameSchema.optional().describe("New name for the tab."),
+  name: nameSchema
+    .optional()
+    .describe(
+      "New name for the tab. For a page, also the title over its text.",
+    ),
+  shortName: shortNameSchema.describe(
+    "Only for a page: what its tab says instead of its name, one to three words. Null to say the name again.",
+  ),
   isPublic: z
     .boolean()
     .optional()

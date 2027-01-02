@@ -470,6 +470,13 @@
       "when": 1798866613024,
       "tag": "20270102051013_AddPageVersionIsRefresh",
       "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1798891407670,
+      "tag": "20270102120327_AddBoardTabShortName",
+      "breakpoints": true
     }
   ]
 }

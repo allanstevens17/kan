@@ -209,6 +209,7 @@ export class BoardTabService {
   async createPage(input: {
     boardPublicId: string;
     name: string;
+    shortName?: string | null;
     content?: string;
     copyOf?: string;
     parentPage?: string | null;
@@ -224,6 +225,7 @@ export class BoardTabService {
     const made = await boardTabRepo.createPage(db, {
       board,
       name: input.name,
+      shortName: input.shortName,
       content: input.content ?? "",
       copyOf: input.copyOf,
       parent: input.parentPage,
@@ -240,6 +242,7 @@ export class BoardTabService {
     boardPublicId: string;
     tab: string;
     name?: string;
+    shortName?: string | null;
     isPublic?: boolean;
     isDefault?: true;
     isNarrow?: boolean;
@@ -262,9 +265,13 @@ export class BoardTabService {
     if (
       !places.length &&
       parentPage === undefined &&
-      [input.name, input.isPublic, input.isDefault, input.isNarrow].every(
-        (value) => value === undefined,
-      )
+      [
+        input.name,
+        input.shortName,
+        input.isPublic,
+        input.isDefault,
+        input.isNarrow,
+      ].every((value) => value === undefined)
     )
       throw new BadRequestException("Nothing to change");
 
@@ -278,6 +285,14 @@ export class BoardTabService {
       throw new BadRequestException("My tasks can't be renamed");
     if (input.isNarrow !== undefined && boardTabRepo.isView(input.tab))
       throw new BadRequestException("Only a page has a width");
+    if (
+      input.shortName !== undefined &&
+      (boardTabRepo.isView(input.tab) ||
+        (await boardTabRepo.isFile(db, board.id, input.tab)))
+    )
+      throw new BadRequestException(
+        "Only a page has a short name. Change the name of this tab instead",
+      );
     if (input.isPublic) {
       assertOrdinaryBoard(board);
       if (boardTabRepo.isView(input.tab))
@@ -299,6 +314,7 @@ export class BoardTabService {
       board,
       key: input.tab,
       name: input.name,
+      shortName: input.shortName,
       isPublic: input.isPublic,
       isDefault: input.isDefault,
       isNarrow: input.isNarrow,

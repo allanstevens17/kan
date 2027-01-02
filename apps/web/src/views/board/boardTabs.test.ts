@@ -13,6 +13,7 @@ const tab = (
   name: null,
   isPublic: false,
   isDefault,
+  shortName: null,
   isNarrow: false,
   parentPublicId: null,
 });

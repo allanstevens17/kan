@@ -98,6 +98,7 @@ export function useTabActions({
         publicId,
         type,
         name,
+        shortName: null,
         isPublic,
         isNarrow,
         isDefault: false,
@@ -112,6 +113,15 @@ export function useTabActions({
 
   return {
     rename: (tab: BoardTab, name: string) => update(tab, { name }),
+    /** A page's own name stays. Left empty, its tab says that name again. */
+    renameTab: (tab: BoardTab, label: string) => {
+      if (tab.type !== "page") {
+        if (label && label !== tabName(tab)) update(tab, { name: label });
+        return;
+      }
+      const shortName = label && label !== tab.name ? label : null;
+      if (shortName !== tab.shortName) update(tab, { shortName });
+    },
     setPublic: (tab: BoardTab, isPublic: boolean) => update(tab, { isPublic }),
     setNarrow: (tab: BoardTab, isNarrow: boolean) => update(tab, { isNarrow }),
 

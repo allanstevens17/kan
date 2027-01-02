@@ -328,6 +328,7 @@ export const BoardBySlugSchema = z.object({
       z.object({
         publicId: z.string(),
         name: z.string(),
+        shortName: z.string().nullable(),
         isNarrow: z.boolean(),
         content: z.string().describe("The page's text as markdown."),
       }),

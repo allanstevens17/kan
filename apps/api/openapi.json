@@ -11789,6 +11789,11 @@
                   "type": "string",
                   "nullable": true
                 },
+                "shortName": {
+                  "description": "What a page's tab on a board says instead of the page's name. Null when it says that name.",
+                  "type": "string",
+                  "nullable": true
+                },
                 "isPublic": {
                   "type": "boolean",
                   "description": "Whether visitors of a public board can read the page."
@@ -11811,6 +11816,7 @@
                 "publicId",
                 "type",
                 "name",
+                "shortName",
                 "isPublic",
                 "isDefault",
                 "isNarrow",
@@ -11884,7 +11890,14 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 100,
-            "description": "The page's name, shown on its tab."
+            "description": "The page's name. It is the title over its text, and what its tab says."
+          },
+          "shortName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "For a page on a board whose name is long: one to three words for its tab. The title over the text stays the name.",
+            "nullable": true
           },
           "content": {
             "description": "The page's text as markdown. Tables and links work.",
@@ -12154,10 +12167,17 @@
         "type": "object",
         "properties": {
           "name": {
-            "description": "New name for the tab.",
+            "description": "New name for the tab. For a page, also the title over its text.",
             "type": "string",
             "minLength": 1,
             "maxLength": 100
+          },
+          "shortName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Only for a page: what its tab says instead of its name, one to three words. Null to say the name again.",
+            "nullable": true
           },
           "isPublic": {
             "description": "Show a page to visitors of a public board, or stop doing so.",
@@ -14120,6 +14140,11 @@
                   "type": "string",
                   "nullable": true
                 },
+                "shortName": {
+                  "description": "What a page's tab on a board says instead of the page's name. Null when it says that name.",
+                  "type": "string",
+                  "nullable": true
+                },
                 "isPublic": {
                   "type": "boolean",
                   "description": "Whether visitors of a public board can read the page."
@@ -14142,6 +14167,7 @@
                 "publicId",
                 "type",
                 "name",
+                "shortName",
                 "isPublic",
                 "isDefault",
                 "isNarrow",
@@ -14765,6 +14791,10 @@
                 "name": {
                   "type": "string"
                 },
+                "shortName": {
+                  "type": "string",
+                  "nullable": true
+                },
                 "isNarrow": {
                   "type": "boolean"
                 },
@@ -14773,7 +14803,13 @@
                   "description": "The page's text as markdown."
                 }
               },
-              "required": ["publicId", "name", "isNarrow", "content"]
+              "required": [
+                "publicId",
+                "name",
+                "shortName",
+                "isNarrow",
+                "content"
+              ]
             },
             "description": "The pages visitors may read."
           }
@@ -17668,6 +17704,11 @@
                   "type": "string",
                   "nullable": true
                 },
+                "shortName": {
+                  "description": "What a page's tab on a board says instead of the page's name. Null when it says that name.",
+                  "type": "string",
+                  "nullable": true
+                },
                 "isPublic": {
                   "type": "boolean",
                   "description": "Whether visitors of a public board can read the page."
@@ -17690,6 +17731,7 @@
                 "publicId",
                 "type",
                 "name",
+                "shortName",
                 "isPublic",
                 "isDefault",
                 "isNarrow",
