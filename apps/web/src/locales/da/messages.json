@@ -164,7 +164,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        59
+        60
       ]
     ],
     "translation": "{0} og {more} mere"
@@ -1509,7 +1509,8 @@
         248
       ]
     ],
-    "translation": "Tilføj eller fjern repositories"
+    "translation": "Tilføj eller fjern repositories",
+    "obsolete": true
   },
   "tT_bSk": {
     "message": "Add row above",
@@ -4485,7 +4486,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        182
+        260
       ]
     ],
     "translation": "Skift"
@@ -4847,10 +4848,26 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        249
+        321
       ]
     ],
     "translation": "Vælg repositories"
+  },
+  "xmqTkI": {
+    "message": "Choose the repositories {0} may show files from. Its admins can show any file in them.",
+    "placeholders": {
+      "0": [
+        "workspace.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        289
+      ]
+    ],
+    "translation": "Vælg de repositories, som {0} må vise filer fra. Administratorerne dér kan vise alle filer i dem."
   },
   "JPZORV": {
     "message": "Choose what {0} may show files from:",
@@ -4866,7 +4883,8 @@
         211
       ]
     ],
-    "translation": "Vælg, hvor {0} må vise filer fra:"
+    "translation": "Vælg, hvor {0} må vise filer fra:",
+    "obsolete": true
   },
   "Vg9ibs": {
     "message": "Choose who the question is for.",
@@ -5350,7 +5368,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        234
+        136
       ]
     ],
     "translation": "Forbind"
@@ -5394,7 +5412,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        182
+        260
       ],
       [
         "src/views/settings/IntegrationsSettings.tsx",
@@ -6869,11 +6887,11 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        200
+        278
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        263
+        335
       ]
     ],
     "translation": "Afbryd"
@@ -6889,7 +6907,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        261
+        333
       ]
     ],
     "translation": "Afbryd forbindelsen til {0}?"
@@ -8280,7 +8298,8 @@
         213
       ]
     ],
-    "translation": "Alt, hvad du kan åbne på GitHub, er forbundet."
+    "translation": "Alt, hvad du kan åbne på GitHub, er forbundet.",
+    "obsolete": true
   },
   "ANyn0x": {
     "message": "Everything you need, free forever. Unlimited boards, unlimited lists, unlimited cards. Upgrade any time.",
@@ -8716,7 +8735,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        214
+        290
       ]
     ],
     "translation": "Vælg først på GitHub, hvilke repositories der må læses."
@@ -9219,7 +9238,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        55
+        56
       ]
     ],
     "translation": "GitHub giver os ikke adgang eller svarede ikke."
@@ -9247,7 +9266,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        166
+        244
       ]
     ],
     "translation": "GitHub-filer"
@@ -9961,6 +9980,18 @@
     ],
     "translation": "Idéer til at forbedre denne side..."
   },
+  "rivGkP": {
+    "message": "If you uncheck one, its files stop showing.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        128
+      ]
+    ],
+    "translation": "Hvis du fravælger et, vises dets filer ikke længere."
+  },
   "l3s5ri": {
     "message": "Import",
     "placeholders": {},
@@ -10467,7 +10498,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        262
+        334
       ]
     ],
     "translation": "Filerne vises ikke længere på tavler og kort. Forbind igen for at få dem tilbage."
@@ -13017,7 +13048,11 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        57
+        58
+      ],
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        121
       ]
     ],
     "translation": "Ingen repositories"
@@ -13125,6 +13160,18 @@
       ]
     ],
     "translation": "Ikke godkendt"
+  },
+  "Q0MEaV": {
+    "message": "Not listed? Add it on GitHub",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        320
+      ]
+    ],
+    "translation": "Ikke på listen? Tilføj det på GitHub"
   },
   "qzsXzo": {
     "message": "Not saved",
@@ -16142,6 +16189,10 @@
       [
         "src/views/settings/components/Avatar.tsx",
         297
+      ],
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        136
       ]
     ],
     "translation": "Gem"
@@ -17124,7 +17175,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        170
+        248
       ]
     ],
     "translation": "Vis Markdown- og tekstfiler fra GitHub på tavler og kort i {0}. De kan kun læses her."
@@ -19574,7 +19625,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        94
+        169
       ]
     ],
     "translation": "Kunne ikke forbinde GitHub"

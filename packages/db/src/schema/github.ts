@@ -30,8 +30,8 @@ export const githubConnections = pgTable(
     // GitHub's own ID for the app being installed on that account.
     installationId: bigint("installationId", { mode: "number" }).notNull(),
     account: varchar("account", { length: 255 }).notNull(),
-    // GitHub's IDs of the repositories the person who connected it can open.
-    // The app may have been given more than them by someone else.
+    // GitHub's IDs of the repositories an admin chose, out of those they can
+    // open. The app may have been given more than them.
     repositoryIds: jsonb("repositoryIds").$type<number[]>().notNull(),
     createdBy: uuid("createdBy").references(() => users.id, {
       onDelete: "set null",

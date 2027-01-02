@@ -5117,7 +5117,7 @@
             "apiKey": []
           }
         ],
-        "summary": "Let a workspace show files from a GitHub account",
+        "summary": "Choose which repositories a workspace may show files from",
         "tags": ["GitHub"],
         "x-internal": true
       }
@@ -15728,10 +15728,19 @@
         "properties": {
           "ticket": {
             "type": "string",
-            "maxLength": 100000
+            "maxLength": 200000
+          },
+          "repositories": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "The ones to show files from, as owner/name. The account's others that this person can open no longer are."
           }
         },
-        "required": ["ticket"]
+        "required": ["ticket", "repositories"]
       },
       "GitHubLinkDto_Output": {
         "type": "object",
@@ -15817,6 +15826,13 @@
                   },
                   "description": "As on GitHub: owner/name."
                 },
+                "connectedRepositories": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Those of them the workspace may show files from now."
+                },
                 "isConnected": {
                   "type": "boolean"
                 },
@@ -15825,7 +15841,13 @@
                   "description": "Proof of having signed in. Good for an hour."
                 }
               },
-              "required": ["account", "repositories", "isConnected", "ticket"]
+              "required": [
+                "account",
+                "repositories",
+                "connectedRepositories",
+                "isConnected",
+                "ticket"
+              ]
             },
             "description": "The accounts this person can connect."
           }

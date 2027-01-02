@@ -20,8 +20,9 @@ export type GitHubConnection = Awaited<
 >[number];
 
 /**
- * Connecting an account again brings its files back. What another admin could
- * open of it stays, as long as it was connected all along.
+ * Also changes which repositories a connected account may show files from. Ones
+ * this person can't open themselves stay as another admin chose them.
+ * Connecting an account again brings its files back.
  */
 export const connect = async (
   db: dbClient,
@@ -29,11 +30,14 @@ export const connect = async (
     workspaceId: number;
     installationId: number;
     account: string;
+    /** The chosen ones, out of those this person can open. */
     repositoryIds: number[];
+    reachableIds: number[];
     createdBy: string;
   },
 ) =>
   db.transaction(async (tx) => {
+    const { reachableIds, ...connection } = input;
     const existing = await tx.query.githubConnections.findFirst({
       where: and(
         eq(githubConnections.workspaceId, input.workspaceId),
@@ -43,7 +47,7 @@ export const connect = async (
     if (!existing) {
       await tx
         .insert(githubConnections)
-        .values({ ...input, publicId: generateUID() });
+        .values({ ...connection, publicId: generateUID() });
       return;
     }
     await tx
@@ -52,7 +56,12 @@ export const connect = async (
         account: input.account,
         repositoryIds: existing.deletedAt
           ? input.repositoryIds
-          : [...new Set([...existing.repositoryIds, ...input.repositoryIds])],
+          : [
+              ...existing.repositoryIds.filter(
+                (id) => !reachableIds.includes(id),
+              ),
+              ...input.repositoryIds,
+            ],
         createdBy: existing.deletedAt ? input.createdBy : undefined,
         deletedAt: null,
       })

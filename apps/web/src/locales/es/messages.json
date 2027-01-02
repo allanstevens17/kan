@@ -164,7 +164,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        59
+        60
       ]
     ],
     "translation": "{0} y {more} más"
@@ -1509,7 +1509,8 @@
         248
       ]
     ],
-    "translation": "Añadir o quitar repositorios"
+    "translation": "Añadir o quitar repositorios",
+    "obsolete": true
   },
   "tT_bSk": {
     "message": "Add row above",
@@ -4485,7 +4486,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        182
+        260
       ]
     ],
     "translation": "Cambiar"
@@ -4847,10 +4848,26 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        249
+        321
       ]
     ],
     "translation": "Elegir repositorios"
+  },
+  "xmqTkI": {
+    "message": "Choose the repositories {0} may show files from. Its admins can show any file in them.",
+    "placeholders": {
+      "0": [
+        "workspace.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        289
+      ]
+    ],
+    "translation": "Elige los repositorios de los que {0} puede mostrar archivos. Sus administradores pueden mostrar cualquier archivo de ellos."
   },
   "JPZORV": {
     "message": "Choose what {0} may show files from:",
@@ -4866,7 +4883,8 @@
         211
       ]
     ],
-    "translation": "Elige de dónde puede mostrar archivos {0}:"
+    "translation": "Elige de dónde puede mostrar archivos {0}:",
+    "obsolete": true
   },
   "Vg9ibs": {
     "message": "Choose who the question is for.",
@@ -5363,7 +5381,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        234
+        136
       ]
     ],
     "translation": "Conectar"
@@ -5407,7 +5425,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        182
+        260
       ],
       [
         "src/views/settings/IntegrationsSettings.tsx",
@@ -6895,11 +6913,11 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        200
+        278
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        263
+        335
       ]
     ],
     "translation": "Desconectar"
@@ -6915,7 +6933,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        261
+        333
       ]
     ],
     "translation": "¿Desconectar {0}?"
@@ -8332,7 +8350,8 @@
         213
       ]
     ],
-    "translation": "Todo lo que puedes abrir en GitHub está conectado."
+    "translation": "Todo lo que puedes abrir en GitHub está conectado.",
+    "obsolete": true
   },
   "ANyn0x": {
     "message": "Everything you need, free forever. Unlimited boards, unlimited lists, unlimited cards. Upgrade any time.",
@@ -8768,7 +8787,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        214
+        290
       ]
     ],
     "translation": "Primero elige en GitHub qué repositorios se pueden leer."
@@ -9271,7 +9290,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        55
+        56
       ]
     ],
     "translation": "GitHub no nos da acceso o no respondió."
@@ -9299,7 +9318,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        166
+        244
       ]
     ],
     "translation": "Archivos de GitHub"
@@ -10013,6 +10032,18 @@
     ],
     "translation": "Ideas para mejorar esta página..."
   },
+  "rivGkP": {
+    "message": "If you uncheck one, its files stop showing.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        128
+      ]
+    ],
+    "translation": "Si desmarcas uno, sus archivos dejan de mostrarse."
+  },
   "l3s5ri": {
     "message": "Import",
     "placeholders": {},
@@ -10532,7 +10563,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        262
+        334
       ]
     ],
     "translation": "Sus archivos dejan de mostrarse en los tableros y tarjetas. Conéctalo de nuevo para recuperarlos."
@@ -13095,7 +13126,11 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        57
+        58
+      ],
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        121
       ]
     ],
     "translation": "Ningún repositorio"
@@ -13203,6 +13238,18 @@
       ]
     ],
     "translation": "No aprobado"
+  },
+  "Q0MEaV": {
+    "message": "Not listed? Add it on GitHub",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        320
+      ]
+    ],
+    "translation": "¿No está? Añádelo en GitHub"
   },
   "qzsXzo": {
     "message": "Not saved",
@@ -16220,6 +16267,10 @@
       [
         "src/views/settings/components/Avatar.tsx",
         297
+      ],
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        136
       ]
     ],
     "translation": "Guardar"
@@ -17202,7 +17253,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        170
+        248
       ]
     ],
     "translation": "Muestra archivos Markdown y de texto de GitHub en los tableros y tarjetas de {0}. Aquí solo se pueden leer."
@@ -19652,7 +19703,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        94
+        169
       ]
     ],
     "translation": "No se pudo conectar GitHub"

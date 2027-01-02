@@ -164,7 +164,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        59
+        60
       ]
     ],
     "translation": "{0} и ещё {more}"
@@ -1509,7 +1509,8 @@
         248
       ]
     ],
-    "translation": "Добавить или убрать репозитории"
+    "translation": "Добавить или убрать репозитории",
+    "obsolete": true
   },
   "tT_bSk": {
     "message": "Add row above",
@@ -4485,7 +4486,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        182
+        260
       ]
     ],
     "translation": "Изменить"
@@ -4847,10 +4848,26 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        249
+        321
       ]
     ],
     "translation": "Выбрать репозитории"
+  },
+  "xmqTkI": {
+    "message": "Choose the repositories {0} may show files from. Its admins can show any file in them.",
+    "placeholders": {
+      "0": [
+        "workspace.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        289
+      ]
+    ],
+    "translation": "Выберите репозитории, из которых {0} может показывать файлы. Администраторы смогут показать любой файл из них."
   },
   "JPZORV": {
     "message": "Choose what {0} may show files from:",
@@ -4866,7 +4883,8 @@
         211
       ]
     ],
-    "translation": "Выберите, откуда {0} может показывать файлы:"
+    "translation": "Выберите, откуда {0} может показывать файлы:",
+    "obsolete": true
   },
   "Vg9ibs": {
     "message": "Choose who the question is for.",
@@ -5363,7 +5381,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        234
+        136
       ]
     ],
     "translation": "Подключить"
@@ -5407,7 +5425,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        182
+        260
       ],
       [
         "src/views/settings/IntegrationsSettings.tsx",
@@ -6895,11 +6913,11 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        200
+        278
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        263
+        335
       ]
     ],
     "translation": "Отключить"
@@ -6915,7 +6933,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        261
+        333
       ]
     ],
     "translation": "Отключить {0}?"
@@ -8332,7 +8350,8 @@
         213
       ]
     ],
-    "translation": "Всё, что вы можете открыть на GitHub, подключено."
+    "translation": "Всё, что вы можете открыть на GitHub, подключено.",
+    "obsolete": true
   },
   "ANyn0x": {
     "message": "Everything you need, free forever. Unlimited boards, unlimited lists, unlimited cards. Upgrade any time.",
@@ -8768,7 +8787,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        214
+        290
       ]
     ],
     "translation": "Сначала выберите на GitHub, какие репозитории можно читать."
@@ -9271,7 +9290,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        55
+        56
       ]
     ],
     "translation": "GitHub не даёт доступ или не ответил."
@@ -9299,7 +9318,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        166
+        244
       ]
     ],
     "translation": "Файлы с GitHub"
@@ -10013,6 +10032,18 @@
     ],
     "translation": "Идеи по улучшению этой страницы..."
   },
+  "rivGkP": {
+    "message": "If you uncheck one, its files stop showing.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        128
+      ]
+    ],
+    "translation": "Если снять отметку, файлы из него перестанут показываться."
+  },
   "l3s5ri": {
     "message": "Import",
     "placeholders": {},
@@ -10532,7 +10563,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        262
+        334
       ]
     ],
     "translation": "Его файлы перестанут показываться на досках и карточках. Подключите снова, чтобы вернуть их."
@@ -13095,7 +13126,11 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        57
+        58
+      ],
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        121
       ]
     ],
     "translation": "Нет репозиториев"
@@ -13203,6 +13238,18 @@
       ]
     ],
     "translation": "Не одобрено"
+  },
+  "Q0MEaV": {
+    "message": "Not listed? Add it on GitHub",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        320
+      ]
+    ],
+    "translation": "Нет в списке? Добавьте на GitHub"
   },
   "qzsXzo": {
     "message": "Not saved",
@@ -16220,6 +16267,10 @@
       [
         "src/views/settings/components/Avatar.tsx",
         297
+      ],
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        136
       ]
     ],
     "translation": "Сохранить"
@@ -17202,7 +17253,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        170
+        248
       ]
     ],
     "translation": "Показывайте файлы Markdown и текстовые файлы с GitHub на досках и карточках в {0}. Здесь их можно только читать."
@@ -19652,7 +19703,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        94
+        169
       ]
     ],
     "translation": "Не удалось подключить GitHub"

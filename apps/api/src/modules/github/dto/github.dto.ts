@@ -72,6 +72,9 @@ export class GitHubSignedInDto extends createZodDto(
         z.object({
           account: z.string(),
           repositories: repositoryNames,
+          connectedRepositories: repositoryNames.describe(
+            "Those of them the workspace may show files from now.",
+          ),
           isConnected: z.boolean(),
           ticket: z
             .string()
@@ -83,7 +86,15 @@ export class GitHubSignedInDto extends createZodDto(
 ) {}
 
 export class ConnectGitHubDto extends createZodDto(
-  z.object({ ticket: z.string().max(100_000) }),
+  z.object({
+    ticket: z.string().max(200_000),
+    repositories: z
+      .array(z.string().max(255))
+      .min(1)
+      .describe(
+        "The ones to show files from, as owner/name. The account's others that this person can open no longer are.",
+      ),
+  }),
 ) {}
 
 export class GitHubFilesQueryDto extends createZodDto(

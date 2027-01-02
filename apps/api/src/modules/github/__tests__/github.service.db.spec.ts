@@ -13,6 +13,7 @@ import {
 import {
   boardMembers,
   boards,
+  githubConnections,
   githubUsers,
   users,
   workspaceMembers,
@@ -212,11 +213,15 @@ const signIn = async (workspacePublicId: string) => {
   });
 };
 
-const connect = async (workspacePublicId: string) => {
+const connect = async (
+  workspacePublicId: string,
+  repositories = [GUIDE.full_name, SITE.full_name],
+) => {
   const { results } = await signIn(workspacePublicId);
   return github.connect({
     workspacePublicId,
     ticket: first(results).ticket,
+    repositories,
     userId: admin,
   });
 };
@@ -311,6 +316,7 @@ describe("connecting an account", () => {
       {
         account: "studio",
         repositories: ["studio/guide", "studio/site"],
+        connectedRepositories: [],
         isConnected: false,
       },
     ]);
@@ -363,6 +369,82 @@ describe("connecting an account", () => {
     }
   });
 
+  it("keeps repositories that weren't chosen out of the workspace", async () => {
+    const { results } = await connect(workspace.publicId, ["studio/site"]);
+    expect(first(results).repositories).toEqual(["studio/site"]);
+    const guide = { response: { code: "not_connected" } };
+    await expect(addTab()).rejects.toMatchObject(guide);
+    await expect(
+      github.searchFiles({
+        workspacePublicId: workspace.publicId,
+        repository: "studio/guide",
+        userId: admin,
+      }),
+    ).rejects.toMatchObject(guide);
+  });
+
+  it("connects nothing by signing in again", async () => {
+    await connect(workspace.publicId, ["studio/site"]);
+    const { results } = await signIn(workspace.publicId);
+    expect(results).toMatchObject([
+      {
+        repositories: ["studio/guide", "studio/site"],
+        connectedRepositories: ["studio/site"],
+        isConnected: true,
+      },
+    ]);
+    const accounts = await github.getAccounts({
+      workspacePublicId: workspace.publicId,
+      userId: admin,
+    });
+    expect(first(accounts.results).repositories).toEqual(["studio/site"]);
+  });
+
+  it("chooses for one workspace at a time", async () => {
+    await connect(workspace.publicId, ["studio/guide"]);
+    await connect(other.publicId, ["studio/site"]);
+    const names = async (workspacePublicId: string) =>
+      first(
+        (await github.getAccounts({ workspacePublicId, userId: admin }))
+          .results,
+      ).repositories;
+    expect(await names(workspace.publicId)).toEqual(["studio/guide"]);
+    expect(await names(other.publicId)).toEqual(["studio/site"]);
+  });
+
+  it("stops showing what is no longer chosen, and keeps what others chose", async () => {
+    await connect(workspace.publicId);
+    const { publicId } = await addTab();
+    // Another admin, who can open it, chose this one.
+    await db
+      .update(githubConnections)
+      .set({ repositoryIds: [GUIDE.id, SITE.id, SECRET.id] })
+      .where(eq(githubConnections.workspaceId, workspace.id));
+    const { results } = await connect(workspace.publicId, ["studio/site"]);
+    expect(first(results).repositories).toEqual([
+      "studio/secret",
+      "studio/site",
+    ]);
+    expect(
+      await github.getFile({ filePublicId: publicId, userId: admin }),
+    ).toMatchObject({ status: "not_connected", content: "" });
+  });
+
+  it("refuses a repository the person can't open, and connects nothing", async () => {
+    for (const repositories of [
+      ["studio/secret"],
+      ["studio/guide", "studio/secret"],
+    ])
+      await expect(
+        connect(workspace.publicId, repositories),
+      ).rejects.toMatchObject({ response: { code: "not_connected" } });
+    const accounts = await github.getAccounts({
+      workspacePublicId: workspace.publicId,
+      userId: admin,
+    });
+    expect(accounts.results).toEqual([]);
+  });
+
   it("refuses a sign-in that someone else started", async () => {
     await join(stranger, other.id, "admin");
     const { url } = await github.startSignIn({
@@ -391,6 +473,7 @@ describe("connecting an account", () => {
       github.connect({
         workspacePublicId: other.publicId,
         ticket: first(results).ticket,
+        repositories: ["studio/guide"],
         userId: admin,
       }),
     ).rejects.toMatchObject({ response: { code: "sign_in_expired" } });

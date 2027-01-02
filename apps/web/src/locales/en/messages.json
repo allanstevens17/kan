@@ -164,7 +164,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        59
+        60
       ]
     ],
     "translation": "{0} and {more} more"
@@ -1509,7 +1509,8 @@
         248
       ]
     ],
-    "translation": "Add or remove repositories"
+    "translation": "Add or remove repositories",
+    "obsolete": true
   },
   "tT_bSk": {
     "message": "Add row above",
@@ -4485,7 +4486,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        182
+        260
       ]
     ],
     "translation": "Change"
@@ -4847,10 +4848,26 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        249
+        321
       ]
     ],
     "translation": "Choose repositories"
+  },
+  "xmqTkI": {
+    "message": "Choose the repositories {0} may show files from. Its admins can show any file in them.",
+    "placeholders": {
+      "0": [
+        "workspace.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        289
+      ]
+    ],
+    "translation": "Choose the repositories {0} may show files from. Its admins can show any file in them."
   },
   "JPZORV": {
     "message": "Choose what {0} may show files from:",
@@ -4866,7 +4883,8 @@
         211
       ]
     ],
-    "translation": "Choose what {0} may show files from:"
+    "translation": "Choose what {0} may show files from:",
+    "obsolete": true
   },
   "Vg9ibs": {
     "message": "Choose who the question is for.",
@@ -5363,7 +5381,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        234
+        136
       ]
     ],
     "translation": "Connect"
@@ -5407,7 +5425,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        182
+        260
       ],
       [
         "src/views/settings/IntegrationsSettings.tsx",
@@ -6895,11 +6913,11 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        200
+        278
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        263
+        335
       ]
     ],
     "translation": "Disconnect"
@@ -6915,7 +6933,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        261
+        333
       ]
     ],
     "translation": "Disconnect {0}?"
@@ -8332,7 +8350,8 @@
         213
       ]
     ],
-    "translation": "Everything you can open on GitHub is connected."
+    "translation": "Everything you can open on GitHub is connected.",
+    "obsolete": true
   },
   "ANyn0x": {
     "message": "Everything you need, free forever. Unlimited boards, unlimited lists, unlimited cards. Upgrade any time.",
@@ -8768,7 +8787,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        214
+        290
       ]
     ],
     "translation": "First choose on GitHub which repositories may be read."
@@ -9271,7 +9290,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        55
+        56
       ]
     ],
     "translation": "GitHub doesn't let us in, or didn't answer."
@@ -9299,7 +9318,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        166
+        244
       ]
     ],
     "translation": "GitHub files"
@@ -10013,6 +10032,18 @@
     ],
     "translation": "Ideas to improve this page..."
   },
+  "rivGkP": {
+    "message": "If you uncheck one, its files stop showing.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        128
+      ]
+    ],
+    "translation": "If you uncheck one, its files stop showing."
+  },
   "l3s5ri": {
     "message": "Import",
     "placeholders": {},
@@ -10532,7 +10563,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        262
+        334
       ]
     ],
     "translation": "Its files stop showing on boards and cards. Connect it again to bring them back."
@@ -13095,7 +13126,11 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        57
+        58
+      ],
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        121
       ]
     ],
     "translation": "No repositories"
@@ -13203,6 +13238,18 @@
       ]
     ],
     "translation": "Not approved"
+  },
+  "Q0MEaV": {
+    "message": "Not listed? Add it on GitHub",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        320
+      ]
+    ],
+    "translation": "Not listed? Add it on GitHub"
   },
   "qzsXzo": {
     "message": "Not saved",
@@ -16220,6 +16267,10 @@
       [
         "src/views/settings/components/Avatar.tsx",
         297
+      ],
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        136
       ]
     ],
     "translation": "Save"
@@ -17202,7 +17253,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        170
+        248
       ]
     ],
     "translation": "Show Markdown and text files from GitHub on the boards and cards of {0}. They can only be read here."
@@ -19652,7 +19703,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        94
+        169
       ]
     ],
     "translation": "Unable to connect GitHub"

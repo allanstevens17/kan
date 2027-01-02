@@ -63,7 +63,7 @@ export class GitHubConnectionController {
   @Post()
   @ApiOperation({
     operationId: "connectGitHubAccount",
-    summary: "Let a workspace show files from a GitHub account",
+    summary: "Choose which repositories a workspace may show files from",
   })
   @ZodResponse({ status: 201, type: GitHubAccountsDto })
   async connect(

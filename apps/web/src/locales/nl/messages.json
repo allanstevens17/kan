@@ -164,7 +164,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        59
+        60
       ]
     ],
     "translation": "{0} en nog {more}"
@@ -1509,7 +1509,8 @@
         248
       ]
     ],
-    "translation": "Repository's toevoegen of verwijderen"
+    "translation": "Repository's toevoegen of verwijderen",
+    "obsolete": true
   },
   "tT_bSk": {
     "message": "Add row above",
@@ -4485,7 +4486,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        182
+        260
       ]
     ],
     "translation": "Wijzigen"
@@ -4847,10 +4848,26 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        249
+        321
       ]
     ],
     "translation": "Repository's kiezen"
+  },
+  "xmqTkI": {
+    "message": "Choose the repositories {0} may show files from. Its admins can show any file in them.",
+    "placeholders": {
+      "0": [
+        "workspace.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        289
+      ]
+    ],
+    "translation": "Kies de repository's waaruit {0} bestanden mag tonen. De beheerders daar kunnen elk bestand eruit tonen."
   },
   "JPZORV": {
     "message": "Choose what {0} may show files from:",
@@ -4866,7 +4883,8 @@
         211
       ]
     ],
-    "translation": "Kies waarvan {0} bestanden mag tonen:"
+    "translation": "Kies waarvan {0} bestanden mag tonen:",
+    "obsolete": true
   },
   "Vg9ibs": {
     "message": "Choose who the question is for.",
@@ -5363,7 +5381,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        234
+        136
       ]
     ],
     "translation": "Verbinden"
@@ -5407,7 +5425,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        182
+        260
       ],
       [
         "src/views/settings/IntegrationsSettings.tsx",
@@ -6895,11 +6913,11 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        200
+        278
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        263
+        335
       ]
     ],
     "translation": "Loskoppelen"
@@ -6915,7 +6933,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        261
+        333
       ]
     ],
     "translation": "{0} loskoppelen?"
@@ -8332,7 +8350,8 @@
         213
       ]
     ],
-    "translation": "Alles wat je op GitHub kunt openen, is gekoppeld."
+    "translation": "Alles wat je op GitHub kunt openen, is gekoppeld.",
+    "obsolete": true
   },
   "ANyn0x": {
     "message": "Everything you need, free forever. Unlimited boards, unlimited lists, unlimited cards. Upgrade any time.",
@@ -8768,7 +8787,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        214
+        290
       ]
     ],
     "translation": "Kies eerst op GitHub welke repository's gelezen mogen worden."
@@ -9271,7 +9290,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        55
+        56
       ]
     ],
     "translation": "GitHub geeft geen toegang of reageerde niet."
@@ -9299,7 +9318,7 @@
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        166
+        244
       ]
     ],
     "translation": "GitHub-bestanden"
@@ -10013,6 +10032,18 @@
     ],
     "translation": "Ideeën om deze pagina te verbeteren..."
   },
+  "rivGkP": {
+    "message": "If you uncheck one, its files stop showing.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        128
+      ]
+    ],
+    "translation": "Als je er een uitvinkt, worden de bestanden niet meer getoond."
+  },
   "l3s5ri": {
     "message": "Import",
     "placeholders": {},
@@ -10532,7 +10563,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        262
+        334
       ]
     ],
     "translation": "De bestanden worden niet meer getoond op borden en kaarten. Koppel opnieuw om ze terug te halen."
@@ -13095,7 +13126,11 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        57
+        58
+      ],
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        121
       ]
     ],
     "translation": "Geen repository's"
@@ -13203,6 +13238,18 @@
       ]
     ],
     "translation": "Niet goedgekeurd"
+  },
+  "Q0MEaV": {
+    "message": "Not listed? Add it on GitHub",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        320
+      ]
+    ],
+    "translation": "Staat het er niet bij? Voeg het toe op GitHub"
   },
   "qzsXzo": {
     "message": "Not saved",
@@ -16220,6 +16267,10 @@
       [
         "src/views/settings/components/Avatar.tsx",
         297
+      ],
+      [
+        "src/views/settings/components/GitHubAccounts.tsx",
+        136
       ]
     ],
     "translation": "Opslaan"
@@ -17202,7 +17253,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        170
+        248
       ]
     ],
     "translation": "Toon Markdown- en tekstbestanden van GitHub op de borden en kaarten van {0}. Hier kun je ze alleen lezen."
@@ -19652,7 +19703,7 @@
     "origin": [
       [
         "src/views/settings/components/GitHubAccounts.tsx",
-        94
+        169
       ]
     ],
     "translation": "GitHub kan niet worden gekoppeld"

@@ -53,7 +53,8 @@ interface Ticket {
   workspacePublicId: string;
   installationId: number;
   account: string;
-  repositoryIds: number[];
+  /** What this person can open of it. */
+  repositories: { id: number; name: string }[];
 }
 
 /** Someone signing in only to show which account is theirs. */
@@ -143,7 +144,7 @@ export class GitHubService {
     return workspace;
   }
 
-  /** What an account gave Kan, as far as who connected it could open it. */
+  /** What an account gave Kan, as far as it was chosen for this workspace. */
   private async repositories(connection: GitHubConnection) {
     const given = await github.getRepositories(connection.installationId);
     return given.filter(({ id }) => connection.repositoryIds.includes(id));
@@ -283,48 +284,47 @@ export class GitHubService {
     github.forgetAll();
     await githubRepo.saveUser(db, { userId, ...person });
 
-    const connected = new Set(
+    const connected = new Map(
       (await githubRepo.getConnections(db, workspace.id)).map(
-        ({ installationId }) => installationId,
+        ({ installationId, repositoryIds }) => [installationId, repositoryIds],
       ),
     );
+    // Signing in changes nothing yet. An account can hold the files of several
+    // workspaces, so each repository has to be chosen for this one.
     return {
       workspacePublicId,
       chooseRepositoriesUrl,
-      results: await Promise.all(
-        found.map(async ({ id, account, repositories }) => {
-          const repositoryIds = repositories.map((repository) => repository.id);
-          // So that what was just added on GitHub is there too.
-          if (connected.has(id))
-            await githubRepo.connect(db, {
-              workspaceId: workspace.id,
-              installationId: id,
-              account,
-              repositoryIds,
-              createdBy: userId,
-            });
-          return {
+      results: found.map(({ id, account, repositories }) => {
+        const names = (some: typeof repositories) =>
+          some.map(({ name }) => name).sort();
+        const chosen = connected.get(id);
+        return {
+          account,
+          repositories: names(repositories),
+          connectedRepositories: names(
+            repositories.filter((repository) =>
+              chosen?.includes(repository.id),
+            ),
+          ),
+          isConnected: !!chosen,
+          ticket: seal({
+            kind: "ticket",
+            until: Date.now() + SIGN_IN_MS,
+            userId,
+            workspacePublicId,
+            installationId: id,
             account,
-            repositories: repositories.map(({ name }) => name).sort(),
-            isConnected: connected.has(id),
-            ticket: seal({
-              kind: "ticket",
-              until: Date.now() + SIGN_IN_MS,
-              userId,
-              workspacePublicId,
-              installationId: id,
-              account,
-              repositoryIds,
-            }),
-          };
-        }),
-      ),
+            repositories: repositories.map(({ id, name }) => ({ id, name })),
+          }),
+        };
+      }),
     };
   }
 
   async connect(input: {
     workspacePublicId: string;
     ticket: string;
+    repositories: string[];
     userId: string;
   }) {
     const workspace = await this.managed(input.workspacePublicId, input.userId);
@@ -334,11 +334,17 @@ export class GitHubService {
       ticket.workspacePublicId !== workspace.publicId
     )
       throw refuse("sign_in_expired", "Connect GitHub again from the settings");
+    const chosen = ticket.repositories.filter(({ name }) =>
+      input.repositories.includes(name),
+    );
+    if (chosen.length !== new Set(input.repositories).size)
+      throw refuse("not_connected", "You can't open that repository on GitHub");
     await githubRepo.connect(db, {
       workspaceId: workspace.id,
       installationId: ticket.installationId,
       account: ticket.account,
-      repositoryIds: ticket.repositoryIds,
+      repositoryIds: chosen.map(({ id }) => id),
+      reachableIds: ticket.repositories.map(({ id }) => id),
       createdBy: input.userId,
     });
     return this.getAccounts(input);

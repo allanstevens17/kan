@@ -16,6 +16,7 @@ import {
 } from "@kan/api-client/hooks";
 
 import Button from "~/components/Button";
+import Checkbox from "~/components/Checkbox";
 import ConfirmDelete from "~/components/ConfirmDelete";
 import { gitHubErrorMessage, gitHubMessage } from "~/components/GitHubFile";
 import Modal from "~/components/modal";
@@ -61,6 +62,80 @@ function Account({
         </p>
       </div>
       {children}
+    </li>
+  );
+}
+
+type OfferedAccount = GitHubSignedInDtoOutput["results"][number];
+
+/** An account's repositories, each to be ticked for this workspace or not. */
+function RepositoryChoice({
+  account: { account, repositories, connectedRepositories, isConnected },
+  isSaving,
+  onSave,
+}: {
+  account: OfferedAccount;
+  isSaving: boolean;
+  onSave: (repositories: string[]) => void;
+}) {
+  const [chosen, setChosen] = useState(connectedRepositories);
+  const isChanged =
+    chosen.length !== connectedRepositories.length ||
+    chosen.some((name) => !connectedRepositories.includes(name));
+
+  return (
+    <li className="px-3 py-2.5">
+      <fieldset>
+        <legend className="flex items-center gap-3 text-sm font-medium text-neutral-900 dark:text-dark-1000">
+          <FaGithub
+            className="h-4 w-4 shrink-0 text-light-1000 dark:text-dark-1000"
+            aria-hidden="true"
+          />
+          {account}
+        </legend>
+        {repositories.length ? (
+          <div className="mt-1.5 max-h-60 overflow-y-auto">
+            {repositories.map((name) => (
+              <label
+                key={name}
+                className="flex cursor-pointer items-center gap-3 rounded-md px-px py-1.5 text-sm text-neutral-900 dark:text-dark-1000"
+              >
+                <Checkbox
+                  checked={chosen.includes(name)}
+                  onChange={({ target }) =>
+                    setChosen((current) =>
+                      target.checked
+                        ? [...current, name]
+                        : current.filter((one) => one !== name),
+                    )
+                  }
+                />
+                <span className="min-w-0 break-words">
+                  {name.split("/").slice(1).join("/") || name}
+                </span>
+              </label>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-1.5 text-xs text-light-900 dark:text-dark-900">
+            {t`No repositories`}
+          </p>
+        )}
+      </fieldset>
+      <div className="mt-2 flex items-center justify-between gap-3">
+        <p className="text-xs text-light-900 dark:text-dark-900">
+          {connectedRepositories.length > 0 &&
+            t`If you uncheck one, its files stop showing.`}
+        </p>
+        <Button
+          size="xs"
+          disabled={!chosen.length || !isChanged}
+          isLoading={isSaving}
+          onClick={() => onSave(chosen)}
+        >
+          {isConnected ? t`Save` : t`Connect`}
+        </Button>
+      </div>
     </li>
   );
 }
@@ -114,14 +189,18 @@ export default function GitHubAccounts() {
   });
   const connect = useConnectGitHubAccount({
     mutation: {
-      onSuccess: (_data, { data: { ticket } }) => {
+      onSuccess: (_data, { data: { ticket, repositories } }) => {
         setSignedIn(
           (current) =>
             current && {
               ...current,
               results: current.results.map((account) =>
                 account.ticket === ticket
-                  ? { ...account, isConnected: true }
+                  ? {
+                      ...account,
+                      isConnected: true,
+                      connectedRepositories: repositories,
+                    }
                   : account,
               ),
             },
@@ -157,7 +236,6 @@ export default function GitHubAccounts() {
   // Of another workspace once someone switches.
   const offered =
     signedIn?.workspacePublicId === workspace.publicId ? signedIn : null;
-  const toConnect = offered?.results.filter(({ isConnected }) => !isConnected);
   const toDisconnect = connected.find(({ publicId }) => publicId === entityId);
 
   return (
@@ -207,33 +285,27 @@ export default function GitHubAccounts() {
       {offered && (
         <div className="mt-4 rounded-lg bg-light-100 p-4 dark:bg-dark-100">
           <p className="text-sm text-neutral-900 dark:text-dark-1000">
-            {toConnect?.length
-              ? t`Choose what ${workspace.name} may show files from:`
-              : offered.results.length
-                ? t`Everything you can open on GitHub is connected.`
-                : t`First choose on GitHub which repositories may be read.`}
+            {offered.results.length
+              ? t`Choose the repositories ${workspace.name} may show files from. Its admins can show any file in them.`
+              : t`First choose on GitHub which repositories may be read.`}
           </p>
-          {!!toConnect?.length && (
+          {offered.results.length > 0 && (
             <ul className={`${listClass} mt-3 bg-light-50 dark:bg-dark-50`}>
-              {toConnect.map(({ account, repositories, ticket }) => (
-                <Account
-                  key={account}
+              {offered.results.map((account) => (
+                <RepositoryChoice
+                  key={account.ticket}
                   account={account}
-                  repositories={repositories}
-                >
-                  <Button
-                    size="xs"
-                    disabled={connect.isPending}
-                    onClick={() =>
-                      connect.mutate({
-                        workspacePublicId: workspace.publicId,
-                        data: { ticket },
-                      })
-                    }
-                  >
-                    {t`Connect`}
-                  </Button>
-                </Account>
+                  isSaving={
+                    connect.isPending &&
+                    connect.variables.data.ticket === account.ticket
+                  }
+                  onSave={(repositories) =>
+                    connect.mutate({
+                      workspacePublicId: workspace.publicId,
+                      data: { ticket: account.ticket, repositories },
+                    })
+                  }
+                />
               ))}
             </ul>
           )}
@@ -245,7 +317,7 @@ export default function GitHubAccounts() {
               iconRight={<HiMiniArrowTopRightOnSquare />}
             >
               {offered.results.length
-                ? t`Add or remove repositories`
+                ? t`Not listed? Add it on GitHub`
                 : t`Choose repositories`}
             </Button>
           </div>

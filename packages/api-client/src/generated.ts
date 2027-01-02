@@ -4338,8 +4338,14 @@ export interface GitHubAccountsDtoOutput {
 }
 
 export interface ConnectGitHubDto {
-  /** @maxLength 100000 */
+  /** @maxLength 200000 */
   ticket: string;
+  /**
+     * The ones to show files from, as owner/name. The account's others that this person can open no longer are.
+     * @minItems 1
+     * @items.maxLength 255
+     */
+  repositories: string[];
 }
 
 export interface GitHubLinkDtoOutput {
@@ -4377,6 +4383,8 @@ export type GitHubSignedInDtoOutputResultsItem = {
   account: string;
   /** As on GitHub: owner/name. */
   repositories: string[];
+  /** Those of them the workspace may show files from now. */
+  connectedRepositories: string[];
   isConnected: boolean;
   /** Proof of having signed in. Good for an hour. */
   ticket: string;
@@ -16350,7 +16358,7 @@ export const getConnectGitHubAccountUrl = (workspacePublicId: string,) => {
 }
 
 /**
- * @summary Let a workspace show files from a GitHub account
+ * @summary Choose which repositories a workspace may show files from
  */
 export const connectGitHubAccount = async (workspacePublicId: string,
     connectGitHubDto: ConnectGitHubDto, options?: Parameters<typeof customFetch>[1]): Promise<connectGitHubAccountResponseSuccess> => {
@@ -16417,7 +16425,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type ConnectGitHubAccountMutationError = ApiError
     export type ConnectGitHubAccountMutationVariables = {workspacePublicId: string;data: ConnectGitHubDto}
 
-    /** @summary Let a workspace show files from a GitHub account */
+    /** @summary Choose which repositories a workspace may show files from */
 export const useConnectGitHubAccount = <TError = ApiError,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof connectGitHubAccount>>, TError,ConnectGitHubAccountMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient): UseMutationResult<
