@@ -12,6 +12,7 @@ import {
   pageComments,
   pageVersions,
 } from "@kan/db/schema";
+import { withoutQuestions } from "@kan/shared/questions";
 import { generateUID } from "@kan/shared/utils";
 
 import type { GitHubFilePlace } from "./github.repo";
@@ -182,7 +183,8 @@ export const createPage = async (
     )
       return null;
     const content = source
-      ? await currentContent(tx, source.id)
+      ? // A question is asked in one place.
+        withoutQuestions(await currentContent(tx, source.id))
       : input.content;
     const publicId = generateUID();
     const [tab] = await tx
@@ -646,7 +648,7 @@ export const getPublicPages = async (db: dbClient, boardPublicId: string) => {
       publicId,
       isNarrow,
       name: name ?? "",
-      content: await currentContent(db, tabId),
+      content: withoutQuestions(await currentContent(db, tabId)),
     })),
   );
 };

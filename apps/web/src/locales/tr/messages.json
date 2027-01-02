@@ -251,7 +251,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        980
+        981
       ]
     ],
     "translation": "{0} bulunamadı"
@@ -271,6 +271,44 @@
       ]
     ],
     "translation": "{0} kaldırıldı"
+  },
+  "NSU3FA": {
+    "message": "{asker} asks {people}",
+    "placeholders": {
+      "asker": [
+        "asker"
+      ],
+      "people": [
+        "people"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        44
+      ]
+    ],
+    "translation": "{asker} soruyor: {people}"
+  },
+  "q7zGkg": {
+    "message": "{asker} asks {peopleNames}",
+    "placeholders": {
+      "asker": [
+        "asker"
+      ],
+      "peopleNames": [
+        "peopleNames"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        762
+      ]
+    ],
+    "translation": "{asker} soruyor: {peopleNames}"
   },
   "UPYBKg": {
     "message": "{board} couldn't be found in Trello.",
@@ -404,6 +442,156 @@
       ]
     ],
     "translation": "{projectCount, plural, one {Projeyi içe aktar (1)} other {Projeleri içe aktar ({projectCount})}}"
+  },
+  "oR9xEY": {
+    "message": "{who} answered",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        390
+      ]
+    ],
+    "translation": "{who} yanıtladı"
+  },
+  "THEPfr": {
+    "message": "{who} asked this",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        386
+      ]
+    ],
+    "translation": "{who} bunu sordu"
+  },
+  "BjTQGF": {
+    "message": "{who} changed the question",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        388
+      ]
+    ],
+    "translation": "{who} soruyu değiştirdi"
+  },
+  "oCT9y2": {
+    "message": "{who} commented",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        398
+      ]
+    ],
+    "translation": "{who} yorum yaptı"
+  },
+  "fTqVpE": {
+    "message": "{who} decided",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        402
+      ]
+    ],
+    "translation": "{who} karar verdi"
+  },
+  "wPMneK": {
+    "message": "{who} passed it on to {people}",
+    "placeholders": {
+      "who": [
+        "who"
+      ],
+      "people": [
+        "people"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        395
+      ]
+    ],
+    "translation": "{who} soruyu şuna iletti: {people}"
+  },
+  "tHsGRR": {
+    "message": "{who} sent it back to {asker}",
+    "placeholders": {
+      "who": [
+        "who"
+      ],
+      "asker": [
+        "asker"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        392
+      ]
+    ],
+    "translation": "{who} soruyu şuna geri gönderdi: {asker}"
+  },
+  "EvjNCX": {
+    "message": "{who} understood",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        400
+      ]
+    ],
+    "translation": "{who} anladı"
+  },
+  "4Tn0nJ": {
+    "message": "{who} withdrew the question",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        404
+      ]
+    ],
+    "translation": "{who} soruyu geri çekti"
   },
   "9lFfqv": {
     "message": "/month",
@@ -618,6 +806,30 @@
     ],
     "translation": "404 - Sayfa Bulunamadı | kan.bn",
     "obsolete": true
+  },
+  "H_rH-s": {
+    "message": "A date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        273
+      ]
+    ],
+    "translation": "Bir tarih"
+  },
+  "27QmIv": {
+    "message": "A number",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        272
+      ]
+    ],
+    "translation": "Bir sayı"
   },
   "_rn4RE": {
     "message": "A powerful, flexible kanban app that helps you organise work, track progress, and deliver results—all in one place.",
@@ -863,6 +1075,18 @@
     ],
     "translation": "Kart ekle"
   },
+  "bIjneJ": {
+    "message": "Add a comment (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        242
+      ]
+    ],
+    "translation": "Yorum ekleyin (isteğe bağlı)"
+  },
   "_Bdkde": {
     "message": "Add a list first",
     "placeholders": {},
@@ -870,7 +1094,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1036
+        1037
       ]
     ],
     "translation": "Önce bir liste ekle"
@@ -959,11 +1183,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        488
+        489
       ],
       [
         "src/views/board/index.tsx",
-        1046
+        1047
       ]
     ],
     "translation": "Kart ekle"
@@ -1020,7 +1244,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        161
+        162
       ]
     ],
     "translation": "Sonrasına sütun ekle"
@@ -1032,7 +1256,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        160
+        161
       ]
     ],
     "translation": "Öncesine sütun ekle"
@@ -1089,7 +1313,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        497
+        498
       ]
     ],
     "translation": "Açıklama ekle..."
@@ -1156,6 +1380,18 @@
     ],
     "translation": "Üye ekle"
   },
+  "Dl5lVI": {
+    "message": "Add option",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        234
+      ]
+    ],
+    "translation": "Seçenek ekle"
+  },
   "VmcXC3": {
     "message": "Add or remove repositories",
     "placeholders": {},
@@ -1175,7 +1411,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        155
+        156
       ]
     ],
     "translation": "Üste satır ekle"
@@ -1187,7 +1423,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        159
+        160
       ]
     ],
     "translation": "Alta satır ekle"
@@ -1506,6 +1742,18 @@
     ],
     "translation": "Büyük kuruluşlar için gelişmiş güvenlik, uyumluluk ve özel destek."
   },
+  "RqbPQj": {
+    "message": "After you answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        792
+      ]
+    ],
+    "translation": "Yanıtınızdan sonra"
+  },
   "x61QEu": {
     "message": "Agent options",
     "placeholders": {},
@@ -1686,6 +1934,18 @@
     ],
     "translation": "Çalışma alanı üyelerinin birbirlerinin e-posta adreslerini görmesine izin ver"
   },
+  "OU0s6v": {
+    "message": "Already answered",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        57
+      ]
+    ],
+    "translation": "Zaten yanıtlandı"
+  },
   "WnEwDO": {
     "message": "Already have an account? <0><1>Sign in</1></0>",
     "placeholders": {},
@@ -1769,6 +2029,30 @@
       ]
     ],
     "translation": "Yıllık"
+  },
+  "m-dASB": {
+    "message": "Answer it after all",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        818
+      ]
+    ],
+    "translation": "Yine de yanıtla"
+  },
+  "pRtCTX": {
+    "message": "Answer now",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        721
+      ]
+    ],
+    "translation": "Şimdi yanıtla"
   },
   "gK_WX0": {
     "message": "Anyone on those boards could ask it for something, and it works with the access you gave it. It might copy a thing they can't open themselves onto a card they can.",
@@ -1905,6 +2189,34 @@
       ]
     ],
     "translation": "Onay"
+  },
+  "Z7ZXbT": {
+    "message": "Approve",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        262
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        67
+      ]
+    ],
+    "translation": "Onayla"
+  },
+  "7kb4LU": {
+    "message": "Approved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        71
+      ]
+    ],
+    "translation": "Onaylandı"
   },
   "aKJHG-": {
     "message": "Archive board",
@@ -2147,6 +2459,46 @@
     ],
     "translation": "{entityLabel} öğesini kaldırmak istediğinizden emin misiniz?"
   },
+  "F-vBv0": {
+    "message": "Ask",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        359
+      ]
+    ],
+    "translation": "Sor"
+  },
+  "_fY1js": {
+    "message": "Ask a question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        368
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        141
+      ]
+    ],
+    "translation": "Soru sor"
+  },
+  "v8oKVq": {
+    "message": "Ask again",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        359
+      ]
+    ],
+    "translation": "Yeniden sor"
+  },
   "MK5ttw": {
     "message": "Ask your agent…",
     "placeholders": {},
@@ -2335,6 +2687,26 @@
     ],
     "translation": "Geri"
   },
+  "BhbNFe": {
+    "message": "Back with {asker}",
+    "placeholders": {
+      "asker": [
+        "asker"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        804
+      ],
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        43
+      ]
+    ],
+    "translation": "Yeniden şu kişide: {asker}"
+  },
   "KNKCTb": {
     "message": "Backlog",
     "placeholders": {},
@@ -2495,11 +2867,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        416
+        417
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        346
+        354
       ]
     ],
     "translation": "Alıntı bloğu"
@@ -2547,7 +2919,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1093
+        1094
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2651,7 +3023,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        968
+        969
       ]
     ],
     "translation": "Pano adı"
@@ -2883,7 +3255,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        284
+        292
       ]
     ],
     "translation": "Kalın"
@@ -2944,7 +3316,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        182
+        204
       ]
     ],
     "translation": "Bu sürümü geri getir"
@@ -3005,11 +3377,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        406
+        407
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        325
+        333
       ]
     ],
     "translation": "Madde İşaretli Liste"
@@ -3056,6 +3428,22 @@
     ],
     "translation": "{archivedByName} tarafından"
   },
+  "FygfL7": {
+    "message": "by {due}",
+    "placeholders": {
+      "due": [
+        "due"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        766
+      ]
+    ],
+    "translation": "son tarih: {due}"
+  },
   "eYw_da": {
     "message": "by {removedBy}",
     "placeholders": {
@@ -3071,6 +3459,18 @@
       ]
     ],
     "translation": "{removedBy} tarafından"
+  },
+  "Z-Dt8a": {
+    "message": "By when (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        337
+      ]
+    ],
+    "translation": "Ne zamana kadar (isteğe bağlı)"
   },
   "AjVXBS": {
     "message": "Calendar",
@@ -3512,6 +3912,18 @@
         56
       ],
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        374
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        480
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        356
+      ],
+      [
         "src/components/YouTubeEmbed/EditYouTubeModal.tsx",
         169
       ],
@@ -3705,7 +4117,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1123
+        1124
       ]
     ],
     "translation": "Kart taşındı"
@@ -3887,6 +4299,22 @@
     ],
     "translation": "Kapak resmini değiştir"
   },
+  "bsgYZH": {
+    "message": "Change it first",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        274
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        72
+      ]
+    ],
+    "translation": "Önce değiştir"
+  },
   "VhMDMg": {
     "message": "Change Password",
     "placeholders": {},
@@ -3922,6 +4350,18 @@
       ]
     ],
     "translation": "Ayarları değiştirme"
+  },
+  "NVuSx6": {
+    "message": "Change the answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        568
+      ]
+    ],
+    "translation": "Yanıtı değiştir"
   },
   "fzGyWs": {
     "message": "Change the application font size.",
@@ -4060,11 +4500,11 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        29
+        41
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        339
+        347
       ]
     ],
     "translation": "Kontrol listesi"
@@ -4101,6 +4541,18 @@
     ],
     "translation": "Kontrol listeleri"
   },
+  "mQr73T": {
+    "message": "Choose",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        66
+      ]
+    ],
+    "translation": "Seç"
+  },
   "zMquA7": {
     "message": "Choose a plan",
     "placeholders": {},
@@ -4124,6 +4576,18 @@
       ]
     ],
     "translation": "En az bir pano seçin."
+  },
+  "ch24Qb": {
+    "message": "Choose one, or write your own answer.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        117
+      ]
+    ],
+    "translation": "Birini seçin veya kendi yanıtınızı yazın."
   },
   "5EMoSo": {
     "message": "Choose plan",
@@ -4168,6 +4632,18 @@
       ]
     ],
     "translation": "{0} çalışma alanının nereden dosya gösterebileceğini seçin:"
+  },
+  "Vg9ibs": {
+    "message": "Choose who the question is for.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        80
+      ]
+    ],
+    "translation": "Sorunun kime olduğunu seçin."
   },
   "VHS0aJ": {
     "message": "Clear all custom permissions?",
@@ -4259,6 +4735,10 @@
         161
       ],
       [
+        "src/components/Questions/QuestionForm.tsx",
+        145
+      ],
+      [
         "src/components/WhatsNew.tsx",
         116
       ],
@@ -4272,11 +4752,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        164
+        186
       ],
       [
         "src/views/board/components/PageView.tsx",
-        509
+        561
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -4316,7 +4796,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        305
+        313
       ]
     ],
     "translation": "Kod"
@@ -4328,7 +4808,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        421
+        422
       ]
     ],
     "translation": "Kod Bloğu"
@@ -4398,6 +4878,30 @@
     "translation": "Çok yakında",
     "obsolete": true
   },
+  "NBdIgR": {
+    "message": "Comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        237
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        464
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        477
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        554
+      ]
+    ],
+    "translation": "Yorum"
+  },
   "dYbQ1T": {
     "message": "Comment options",
     "placeholders": {},
@@ -4416,20 +4920,20 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        796
+      ],
+      [
         "src/utils/permission-category-label.ts",
         18
       ],
       [
         "src/views/board/components/PageView.tsx",
-        404
+        70
       ],
       [
         "src/views/board/components/PageView.tsx",
-        500
-      ],
-      [
-        "src/views/board/components/PageView.tsx",
-        505
+        455
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -4838,7 +5342,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        336
+        377
       ]
     ],
     "translation": "Markdown olarak kopyala"
@@ -4916,7 +5420,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        331
+        372
       ]
     ],
     "translation": "Bağlantıyı kopyala"
@@ -5262,7 +5766,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1225
+        1228
       ]
     ],
     "translation": "Yeni liste oluştur"
@@ -5545,6 +6049,18 @@
     ],
     "translation": "Davet bağlantısını devre dışı bırak"
   },
+  "N9JmqZ": {
+    "message": "Decided",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        88
+      ]
+    ],
+    "translation": "Karar verildi"
+  },
   "bKzM8L": {
     "message": "Dedicated account manager",
     "placeholders": {},
@@ -5713,7 +6229,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        165
+        166
       ]
     ],
     "translation": "Sütunu sil"
@@ -5773,7 +6289,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        164
+        165
       ]
     ],
     "translation": "Satırı sil"
@@ -5785,7 +6301,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        166
+        167
       ]
     ],
     "translation": "Tabloyu sil"
@@ -6129,10 +6645,22 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        34
+        46
       ]
     ],
     "translation": "Ayırıcı"
+  },
+  "U3qF-h": {
+    "message": "Do",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        69
+      ]
+    ],
+    "translation": "Yap"
   },
   "evj0lK": {
     "message": "Do you offer a free plan?",
@@ -6231,6 +6759,10 @@
       [
         "src/components/DoneCheck.tsx",
         42
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        74
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -6337,7 +6869,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        345
+        386
       ]
     ],
     "translation": "Markdown olarak indir"
@@ -6482,7 +7014,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        324
+        365
       ]
     ],
     "translation": "Sayfayı çoğalt"
@@ -6700,6 +7232,22 @@
       ]
     ],
     "translation": "İzinleri düzenle"
+  },
+  "O0CE67": {
+    "message": "Edit question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        579
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        141
+      ]
+    ],
+    "translation": "Soruyu düzenle"
   },
   "fW5sSv": {
     "message": "Edit webhook",
@@ -7870,7 +8418,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        250
+        258
       ]
     ],
     "translation": "Biçimlendirme"
@@ -8038,7 +8586,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1207
+        1210
       ]
     ],
     "translation": "Yeni bir liste oluşturarak başlayın"
@@ -8204,6 +8752,18 @@
       ]
     ],
     "translation": "GitHub projeleri"
+  },
+  "v5mrZ8": {
+    "message": "Give at least two options to choose from.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        76
+      ]
+    ],
+    "translation": "Seçim için en az iki seçenek verin."
   },
   "7eMo-U": {
     "message": "Go Home",
@@ -8433,11 +8993,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        384
+        385
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        260
+        268
       ]
     ],
     "translation": "Başlık 1"
@@ -8449,11 +9009,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        390
+        391
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        267
+        275
       ]
     ],
     "translation": "Başlık 2"
@@ -8465,11 +9025,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        396
+        397
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        274
+        282
       ]
     ],
     "translation": "Başlık 3"
@@ -8554,10 +9114,22 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        361
+        402
       ]
     ],
     "translation": "Ziyaretçilerden gizle"
+  },
+  "p7X_qd": {
+    "message": "Hide history",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        561
+      ]
+    ],
+    "translation": "Geçmişi gizle"
   },
   "CB_NpV": {
     "message": "High Priority",
@@ -8589,16 +9161,16 @@
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/PageView.tsx",
-        413
+        "src/components/Questions/QuestionBlock.tsx",
+        627
       ],
       [
         "src/views/board/components/PageView.tsx",
-        500
+        71
       ],
       [
         "src/views/board/components/PageView.tsx",
-        505
+        464
       ]
     ],
     "translation": "Geçmiş"
@@ -8738,6 +9310,18 @@
     ],
     "translation": "Çalışma alanındaki tüm verilerin kalıcı olarak silineceğini kabul ediyor ve devam etmek istiyorum."
   },
+  "8Vtr9l": {
+    "message": "I need to know more",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        54
+      ]
+    ],
+    "translation": "Daha fazla bilgi gerekli"
+  },
   "5GJW6w": {
     "message": "I understand, allow it",
     "placeholders": {},
@@ -8749,6 +9333,22 @@
       ]
     ],
     "translation": "Anlıyorum, izin ver"
+  },
+  "FaAD56": {
+    "message": "I'm stuck",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        303
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        58
+      ]
+    ],
+    "translation": "Takıldım"
   },
   "8t3k11": {
     "message": "I've fixed the duplicate emails bug. Update the card and let the team know.",
@@ -8967,6 +9567,18 @@
       ]
     ],
     "translation": "Devam ediyor"
+  },
+  "EaRPLw": {
+    "message": "In two weeks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        362
+      ]
+    ],
+    "translation": "İki hafta sonra"
   },
   "NoNwIX": {
     "message": "Inactive",
@@ -9266,6 +9878,18 @@
     ],
     "translation": "Panodaki son sekme."
   },
+  "cYYAZT": {
+    "message": "It's done",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        294
+      ]
+    ],
+    "translation": "Yapıldı"
+  },
   "pzutoc": {
     "message": "Italic",
     "placeholders": {},
@@ -9273,7 +9897,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        291
+        299
       ]
     ],
     "translation": "İtalik"
@@ -9529,7 +10153,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        456
+        507
       ]
     ],
     "translation": "Benimkini koru"
@@ -9571,6 +10195,18 @@
       ]
     ],
     "translation": "Klavye Kısayolları"
+  },
+  "6vgI4C": {
+    "message": "Kind of question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        159
+      ]
+    ],
+    "translation": "Soru türü"
   },
   "-OhFss": {
     "message": "Kullanım sınırı olmadan ücretsiz olarak başlayın. Ekip çalışması için ekibinizin büyüklüğüne uygun bir plana geçin.",
@@ -9727,6 +10363,22 @@
       ]
     ],
     "translation": "Son etkinlik {ago}"
+  },
+  "FIq1Ba": {
+    "message": "Later",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        350
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        367
+      ]
+    ],
+    "translation": "Daha sonra"
   },
   "zwWKhA": {
     "message": "Learn more",
@@ -9899,11 +10551,11 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        124
+        125
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        312
+        320
       ]
     ],
     "translation": "Bağlantı"
@@ -9915,7 +10567,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        107
+        108
       ]
     ],
     "translation": "Bağlantı adresi"
@@ -10532,6 +11184,18 @@
     ],
     "translation": "MCP sunucusu"
   },
+  "upbzgm": {
+    "message": "Me",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        297
+      ]
+    ],
+    "translation": "Ben"
+  },
   "agPptk": {
     "message": "Medium",
     "placeholders": {},
@@ -10747,6 +11411,18 @@
       ]
     ],
     "translation": "Diğer sekmeler"
+  },
+  "ot9jKM": {
+    "message": "More than one can be chosen",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        241
+      ]
+    ],
+    "translation": "Birden fazlası seçilebilir"
   },
   "sZ_WDz": {
     "message": "Move board",
@@ -11142,7 +11818,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1289
+        1292
       ]
     ],
     "translation": "Yeni liste"
@@ -11267,6 +11943,18 @@
     ],
     "translation": "Bülten"
   },
+  "AjCLzf": {
+    "message": "Next Monday",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        358
+      ]
+    ],
+    "translation": "Gelecek pazartesi"
+  },
   "g8JmSC": {
     "message": "Next month",
     "placeholders": {},
@@ -11306,6 +11994,18 @@
       ]
     ],
     "translation": "Gelecek hafta"
+  },
+  "1UzENP": {
+    "message": "No",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        284
+      ]
+    ],
+    "translation": "Hayır"
   },
   "_glL9Q": {
     "message": "No {0}",
@@ -11572,7 +12272,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1203
+        1206
       ]
     ],
     "translation": "Liste yok"
@@ -11584,10 +12284,22 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1208
+        1211
       ]
     ],
     "translation": "Henüz hiç liste oluşturulmadı"
+  },
+  "WDB5b-": {
+    "message": "No longer asked",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        643
+      ]
+    ],
+    "translation": "Artık sorulmuyor"
   },
   "N0UkbH": {
     "message": "No longer here",
@@ -11648,6 +12360,18 @@
       ]
     ],
     "translation": "Proje bulunamadı"
+  },
+  "e4db69": {
+    "message": "No questions on this page. Type / in the text to ask one.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        134
+      ]
+    ],
+    "translation": "Bu sayfada soru yok. Soru sormak için metne / yazın."
   },
   "qxuzUR": {
     "message": "No removed pages",
@@ -11737,6 +12461,18 @@
     ],
     "translation": "Henüz çalışma alanı yok"
   },
+  "tloAtq": {
+    "message": "Nobody else can open this board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        343
+      ]
+    ],
+    "translation": "Bu panoyu başka kimse açamaz"
+  },
   "A7ym6y": {
     "message": "Not allowed: {kept}",
     "placeholders": {
@@ -11753,6 +12489,18 @@
     ],
     "translation": "İzin verilmeyen: {kept}"
   },
+  "lu6cbo": {
+    "message": "Not approved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        73
+      ]
+    ],
+    "translation": "Onaylanmadı"
+  },
   "qzsXzo": {
     "message": "Not saved",
     "placeholders": {},
@@ -11760,7 +12508,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        309
+        350
       ]
     ],
     "translation": "Kaydedilmedi"
@@ -11772,10 +12520,22 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        308
+        349
       ]
     ],
     "translation": "Henüz kaydedilmedi. Yeniden deneniyor..."
+  },
+  "v38wAf": {
+    "message": "Nothing like that was decided yet.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        111
+      ]
+    ],
+    "translation": "Henüz böyle bir karar verilmedi."
   },
   "lScj4z": {
     "message": "Nothing written yet",
@@ -11784,7 +12544,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        83
+        105
       ]
     ],
     "translation": "Henüz bir şey yazılmadı"
@@ -11808,7 +12568,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        101
+        123
       ]
     ],
     "translation": "Şu an sayfada"
@@ -12142,6 +12902,34 @@
     "translation": "Açık Kaynak Dostları",
     "obsolete": true
   },
+  "xFGIwq": {
+    "message": "Option {number}",
+    "placeholders": {
+      "number": [
+        "number"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        201
+      ]
+    ],
+    "translation": "Seçenek {number}"
+  },
+  "0zpgxV": {
+    "message": "Options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        194
+      ]
+    ],
+    "translation": "Seçenekler"
+  },
   "jgjMgx": {
     "message": "Options for {name}",
     "placeholders": {
@@ -12193,11 +12981,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        411
+        412
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        332
+        340
       ]
     ],
     "translation": "Sıralı Liste"
@@ -12274,7 +13062,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        386
+        427
       ]
     ],
     "translation": "Ana hatlar"
@@ -12394,7 +13182,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        340
+        381
       ]
     ],
     "translation": "Sayfa kopyalandı"
@@ -12422,7 +13210,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        421
+        472
       ],
       [
         "src/views/board/removed-pages/index.tsx",
@@ -12480,6 +13268,22 @@
       ]
     ],
     "translation": "Yarı zamanlı"
+  },
+  "hYpT2J": {
+    "message": "Pass on",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        330
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        346
+      ]
+    ],
+    "translation": "İlet"
   },
   "nG7mus": {
     "message": "Password already set",
@@ -12580,7 +13384,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        108
+        109
       ]
     ],
     "translation": "Bağlantı yapıştırın"
@@ -12592,7 +13396,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        341
+        382
       ]
     ],
     "translation": "Markdown okuyabilen her yere yapıştırın."
@@ -13132,11 +13936,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        356
+        357
       ],
       [
         "src/views/board/index.tsx",
-        421
+        422
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -13315,6 +14119,14 @@
         64
       ],
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        59
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        96
+      ],
+      [
         "src/hooks/useCopy.ts",
         17
       ],
@@ -13324,11 +14136,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        176
+        198
       ],
       [
         "src/views/board/components/PageView.tsx",
-        299
+        340
       ],
       [
         "src/views/board/removed-pages/useRemovedPages.ts",
@@ -13664,17 +14476,73 @@
     ],
     "translation": "Mor"
   },
+  "T8RfQw": {
+    "message": "Put away until {until}",
+    "placeholders": {
+      "until": [
+        "until"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        700
+      ]
+    ],
+    "translation": "Şu tarihe kadar ertelendi: {until}"
+  },
   "bfgr_e": {
     "message": "Question",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
+        "src/components/PageEditor/index.tsx",
+        33
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        370
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        181
+      ],
+      [
         "src/views/boards/components/TemplateBoards.tsx",
         73
       ]
     ],
     "translation": "Soru"
+  },
+  "R3d2OL": {
+    "message": "Question options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        609
+      ]
+    ],
+    "translation": "Soru seçenekleri"
+  },
+  "enzGAL": {
+    "message": "Questions",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        69
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        445
+      ]
+    ],
+    "translation": "Sorular"
   },
   "1H5u1m": {
     "message": "Questions?",
@@ -13798,6 +14666,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        897
+      ],
       [
         "src/views/board/components/BoardTabs.tsx",
         260
@@ -13968,7 +14840,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        120
+        121
       ]
     ],
     "translation": "Bağlantıyı kaldır"
@@ -13985,6 +14857,22 @@
     ],
     "translation": "Üyeyi kaldır"
   },
+  "sejC0k": {
+    "message": "Remove option {number}",
+    "placeholders": {
+      "number": [
+        "number"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        210
+      ]
+    ],
+    "translation": "{number}. seçeneği kaldır"
+  },
   "k8od7T": {
     "message": "Remove photo",
     "placeholders": {},
@@ -13997,6 +14885,18 @@
     ],
     "translation": "Fotoğrafı kaldır"
   },
+  "Z3RTej": {
+    "message": "Remove question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        588
+      ]
+    ],
+    "translation": "Soruyu kaldır"
+  },
   "wd9NOB": {
     "message": "Remove tab",
     "placeholders": {},
@@ -14008,7 +14908,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        373
+        414
       ]
     ],
     "translation": "Sekmeyi kaldır"
@@ -14560,7 +15460,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        315
+        356
       ]
     ],
     "translation": "{ago} kaydedildi: {0}"
@@ -14572,7 +15472,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        307
+        348
       ]
     ],
     "translation": "Kaydediliyor..."
@@ -14649,6 +15549,22 @@
       ]
     ],
     "translation": "Pano, kart ve sayfalarda ara..."
+  },
+  "i8zhfT": {
+    "message": "Search decisions in this workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        100
+      ],
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        101
+      ]
+    ],
+    "translation": "Bu çalışma alanındaki kararları ara"
   },
   "-T3JJI": {
     "message": "Search photos",
@@ -14924,6 +15840,34 @@
       ]
     ],
     "translation": "Kendi sunucunuzda mı barındırıyorsunuz? E-posta ve parola ile girişi etkinleştirmek için <0>{CREDENTIALS_ENV_HINT}</0> değerini ayarlayın veya bir OAuth sağlayıcısı yapılandırın. <1>Kendi sunucunuzda barındırma kılavuzuna</1> göz atın."
+  },
+  "Sn44-6": {
+    "message": "Send answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        313
+      ]
+    ],
+    "translation": "Yanıtı gönder"
+  },
+  "u5iE_5": {
+    "message": "Send back",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        319
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        326
+      ]
+    ],
+    "translation": "Geri gönder"
   },
   "RoafuO": {
     "message": "Send feedback",
@@ -15392,6 +16336,18 @@
     ],
     "translation": "Herkesin kartlarını göster"
   },
+  "CBijJT": {
+    "message": "Show history",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        561
+      ]
+    ],
+    "translation": "Geçmişi göster"
+  },
   "6lGV3K": {
     "message": "Show less",
     "placeholders": {},
@@ -15479,7 +16435,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        362
+        403
       ]
     ],
     "translation": "Bu panonun ziyaretçilerine göster"
@@ -15856,16 +16812,32 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        335
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        20
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        20
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        50
+      ],
+      [
         "src/views/board/components/PageComments.tsx",
         99
       ],
       [
         "src/views/board/components/PageView.tsx",
-        56
+        78
       ],
       [
         "src/views/board/components/PageView.tsx",
-        57
+        79
       ]
     ],
     "translation": "Birisi"
@@ -15877,7 +16849,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        462
+        513
       ]
     ],
     "translation": "Siz yazarken başka biri bu sayfayı değiştirdi."
@@ -15887,6 +16859,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        210
+      ],
       [
         "src/views/settings/components/AgentForm.tsx",
         64
@@ -16020,7 +16996,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        298
+        306
       ]
     ],
     "translation": "Üstü çizili"
@@ -16080,6 +17056,18 @@
       ]
     ],
     "translation": "Başarılı"
+  },
+  "nyQWMb": {
+    "message": "Suggested",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        188
+      ]
+    ],
+    "translation": "Önerilen"
   },
   "DBC3t5": {
     "message": "Sunday",
@@ -16153,19 +17141,19 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        23
+        26
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        179
+        180
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        353
+        361
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        357
+        365
       ]
     ],
     "translation": "Tablo"
@@ -16274,11 +17262,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        990
+        991
       ],
       [
         "src/views/board/index.tsx",
-        1093
+        1094
       ]
     ],
     "translation": "Şablon"
@@ -16464,6 +17452,18 @@
     ],
     "translation": "Müşteri Yorumları"
   },
+  "xeiujy": {
+    "message": "Text",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        271
+      ]
+    ],
+    "translation": "Metin"
+  },
   "hJI-V1": {
     "message": "Text, tables and links",
     "placeholders": {},
@@ -16511,6 +17511,18 @@
       ]
     ],
     "translation": "Bu çok uzun sürdü. Lütfen GitHub'ı yeniden bağlayın."
+  },
+  "lT44e6": {
+    "message": "The answer is",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        263
+      ]
+    ],
+    "translation": "Yanıt türü"
   },
   "NcFrgC": {
     "message": "The board has been archived.",
@@ -16592,7 +17604,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1124
+        1125
       ]
     ],
     "translation": "Kart artık {listName} listesinde."
@@ -16639,6 +17651,18 @@
       ]
     ],
     "translation": "Girdiğiniz mevcut parola yanlış."
+  },
+  "7ZMsSS": {
+    "message": "The first answer settles it.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        304
+      ]
+    ],
+    "translation": "İlk yanıt geçerli olur."
   },
   "GShzX6": {
     "message": "The general rules, your instructions and this guide, exactly as an agent gets them.",
@@ -16720,7 +17744,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        188
+        210
       ]
     ],
     "translation": "Sayfanın {when} tarihli hâli, kaydeden: {0}."
@@ -16965,7 +17989,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        473
+        524
       ]
     ],
     "translation": "Bu sayfa kaydedilemiyor. Kaldırılmış olabilir veya artık değiştirme izniniz olmayabilir. Ayrılmadan önce yazdıklarınızı kopyalayın."
@@ -16977,7 +18001,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        472
+        523
       ]
     ],
     "translation": "Bu sayfa kaydedilemeyecek kadar uzun. Bir bölümünü başka bir sayfaya taşıyın."
@@ -16993,7 +18017,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        611
+        686
       ]
     ],
     "translation": "Bu sayfa kaldırıldı."
@@ -17013,6 +18037,30 @@
       ]
     ],
     "translation": "Bu parola sıfırlama bağlantısı geçersiz veya süresi dolmuş."
+  },
+  "VgD--K": {
+    "message": "This question changed. See what it was",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        493
+      ]
+    ],
+    "translation": "Bu soru değişti. Önceki halini görün"
+  },
+  "_6OiuT": {
+    "message": "This question isn't on this page.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        888
+      ]
+    ],
+    "translation": "Bu soru bu sayfada değil."
   },
   "HQVm6e": {
     "message": "This URL has already been taken",
@@ -17037,6 +18085,18 @@
       ]
     ],
     "translation": "Bu URL ayrılmış"
+  },
+  "MbjE3T": {
+    "message": "This was answered already. If you change it, that answer no longer counts and it is asked again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        154
+      ]
+    ],
+    "translation": "Bu zaten yanıtlandı. Değiştirirseniz o yanıt geçersiz olur ve soru yeniden sorulur."
   },
   "OAYToL": {
     "message": "This will remove all custom member permissions in this workspace. Members will inherit permissions only from their roles.",
@@ -17259,6 +18319,10 @@
       [
         "src/components/DateMenu.tsx",
         42
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        354
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -17496,7 +18560,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        496
+        497
       ]
     ],
     "translation": "Komutlar için / yazın, bahsetmek için @ kullanın"
@@ -17570,7 +18634,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        175
+        197
       ]
     ],
     "translation": "Bu sürüm geri getirilemedi"
@@ -17922,10 +18986,22 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        612
+        687
       ]
     ],
     "translation": "Bu sayfa yüklenemedi. Lütfen tekrar deneyin."
+  },
+  "ESIC2x": {
+    "message": "Unable to load this question. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        887
+      ]
+    ],
+    "translation": "Bu soru yüklenemedi. Lütfen tekrar deneyin."
   },
   "d196_6": {
     "message": "Unable to move board",
@@ -18016,6 +19092,18 @@
     ],
     "translation": "İzinler sıfırlanamadı"
   },
+  "_QKy6a": {
+    "message": "Unable to save",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        55
+      ]
+    ],
+    "translation": "Kaydedilemedi"
+  },
   "xkFAg7": {
     "message": "Unable to save the page",
     "placeholders": {},
@@ -18023,7 +19111,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        298
+        339
       ]
     ],
     "translation": "Sayfa kaydedilemedi"
@@ -18140,7 +19228,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        420
+        421
       ],
       [
         "src/views/board/useCardQuickActions.ts",
@@ -18226,7 +19314,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        355
+        356
       ]
     ],
     "translation": "Liste güncellenemedi"
@@ -18431,6 +19519,18 @@
       ]
     ],
     "translation": "İnceleniyor"
+  },
+  "dblERr": {
+    "message": "Understood",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        683
+      ]
+    ],
+    "translation": "Anlaşıldı"
   },
   "1wCGT0": {
     "message": "Unlimited boards",
@@ -18856,7 +19956,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        353
+        394
       ]
     ],
     "translation": "Dar genişlik kullan"
@@ -18908,7 +20008,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        353
+        394
       ]
     ],
     "translation": "Tam genişlik kullan"
@@ -18920,7 +20020,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        449
+        500
       ]
     ],
     "translation": "Diğerini kullan"
@@ -19133,6 +20233,42 @@
       ]
     ],
     "translation": "Yanardağ"
+  },
+  "WvLkEt": {
+    "message": "Waiting for others",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        80
+      ]
+    ],
+    "translation": "Başkalarını bekliyor"
+  },
+  "hUlw-H": {
+    "message": "Waiting for this",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        787
+      ]
+    ],
+    "translation": "Bunu bekleyen"
+  },
+  "N6oHir": {
+    "message": "Waiting for you",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        78
+      ]
+    ],
+    "translation": "Sizi bekliyor"
   },
   "9LRqdV": {
     "message": "Waiting to be set up",
@@ -19380,6 +20516,30 @@
     ],
     "translation": "Bir ajanın okudukları"
   },
+  "VbjOvH": {
+    "message": "What happens next (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        325
+      ]
+    ],
+    "translation": "Sonra ne olacak (isteğe bağlı)"
+  },
+  "jT2Wwe": {
+    "message": "What is to be approved, word for word",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        249
+      ]
+    ],
+    "translation": "Onaylanacak metin, kelimesi kelimesine"
+  },
   "4w8OWp": {
     "message": "What it may do",
     "placeholders": {},
@@ -19404,6 +20564,18 @@
     ],
     "translation": "Hangi lisansı kullanıyorsunuz?",
     "obsolete": true
+  },
+  "-Txhwy": {
+    "message": "What needs doing?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        181
+      ]
+    ],
+    "translation": "Ne yapılması gerekiyor?"
   },
   "ZBwV6N": {
     "message": "What the boards and lists here mean. Agents read it before they change anything. Everyone in this workspace can read it, so keep private things out.",
@@ -19510,6 +20682,18 @@
     ],
     "translation": "Ona kimler kart atayabilir"
   },
+  "-OA45w": {
+    "message": "Who is it for?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        279
+      ]
+    ],
+    "translation": "Kime soruluyor?"
+  },
   "SFnH1j": {
     "message": "Why make an open source Trello?",
     "placeholders": {},
@@ -19522,6 +20706,18 @@
     ],
     "translation": "Neden açık kaynaklı bir Trello yapalım?",
     "obsolete": true
+  },
+  "iiFkQH": {
+    "message": "Why you ask (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        311
+      ]
+    ],
+    "translation": "Neden soruyorsunuz (isteğe bağlı)"
   },
   "T-NyjP": {
     "message": "With both Delete and Change settings on, it can also delete a whole workspace.",
@@ -19836,6 +21032,54 @@
     ],
     "translation": "Daha sonra katılacağınız çalışma alanları"
   },
+  "i4_LY_": {
+    "message": "Write",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        68
+      ]
+    ],
+    "translation": "Yaz"
+  },
+  "P9Tyc7": {
+    "message": "Write a comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        465
+      ]
+    ],
+    "translation": "Yorum yazın"
+  },
+  "vdkIBy": {
+    "message": "Write an answer first.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        122
+      ]
+    ],
+    "translation": "Önce bir yanıt yazın."
+  },
+  "hVeGMo": {
+    "message": "Write exactly what is to be approved.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        78
+      ]
+    ],
+    "translation": "Tam olarak neyin onaylanacağını yazın."
+  },
   "fuCd7E": {
     "message": "Write something, or type / to add a table, heading or list",
     "placeholders": {},
@@ -19843,10 +21087,70 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        76
+        91
       ]
     ],
     "translation": "Bir şeyler yazın veya tablo, başlık ya da liste eklemek için / yazın"
+  },
+  "fYtP4I": {
+    "message": "Write the question first.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        74
+      ]
+    ],
+    "translation": "Önce soruyu yazın."
+  },
+  "9W4Lyp": {
+    "message": "Write what has to change.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        271
+      ]
+    ],
+    "translation": "Neyin değişmesi gerektiğini yazın."
+  },
+  "IYYSFE": {
+    "message": "Write what you are stuck on.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        131
+      ]
+    ],
+    "translation": "Neye takıldığınızı yazın."
+  },
+  "DNi7jz": {
+    "message": "Write your answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        241
+      ]
+    ],
+    "translation": "Yanıtınızı yazın"
+  },
+  "h6Q-eH": {
+    "message": "Write your own answer.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        116
+      ]
+    ],
+    "translation": "Kendi yanıtınızı yazın."
   },
   "4kJRen": {
     "message": "Writing",
@@ -19859,6 +21163,18 @@
       ]
     ],
     "translation": "Yazma"
+  },
+  "uhS0Hd": {
+    "message": "Wrong question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        55
+      ]
+    ],
+    "translation": "Yanlış soru"
   },
   "tOZp9v": {
     "message": "Yapılandırılabilir kullanıcı rolleri ve izinleri",
@@ -19933,6 +21249,18 @@
     ],
     "translation": "Evet, bireysel kullanım için sonsuza dek ücretsiz bir plan sunuyoruz. Kısıtlama yok, ücretli duvar yok, sınır yok.",
     "obsolete": true
+  },
+  "av_PD9": {
+    "message": "you",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        50
+      ]
+    ],
+    "translation": "siz"
   },
   "os37xy": {
     "message": "You always can, on any board it works on. An assigned card is a request to do what it says.",
@@ -20028,7 +21356,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        465
+        516
       ]
     ],
     "translation": "Diğerini Geçmiş'in en üstünde okuyabilirsiniz. Hangisini seçerseniz seçin, öteki orada kalır."
@@ -20058,6 +21386,18 @@
     ],
     "translation": "Pano filtreleri nedeniyle burada görünmüyor."
   },
+  "RU37F-": {
+    "message": "You decide",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        56
+      ]
+    ],
+    "translation": "Siz karar verin"
+  },
   "tUL16u": {
     "message": "You don't have any other workspaces to move this board to.",
     "placeholders": {},
@@ -20085,11 +21425,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        1033
+        1034
       ],
       [
         "src/views/board/index.tsx",
-        1214
+        1217
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -20254,6 +21594,22 @@
       ]
     ],
     "translation": "Ajanlarınız"
+  },
+  "Vtq6ex": {
+    "message": "Your answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        217
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        236
+      ]
+    ],
+    "translation": "Yanıtınız"
   },
   "c4nMcR": {
     "message": "Your avatar",

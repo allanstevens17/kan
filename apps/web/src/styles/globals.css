@@ -194,7 +194,8 @@ html:has(.marketing) {
   scroll-margin-top: 1rem;
 }
 
-.page-content p {
+/* What is in a question isn't the page's text. */
+.page-content p:where(:not(.not-prose p)) {
   margin: 0.6em 0;
 }
 

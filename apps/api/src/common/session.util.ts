@@ -43,7 +43,7 @@ const isRateLimitedApiKeyError = (
 // its rate limit is a 429.
 export async function resolveUserFromHeaders(
   headers: Headers,
-): Promise<{ user: User | null; agent?: CurrentAgent }> {
+): Promise<{ user: User | null; agent?: CurrentAgent; isByKey?: boolean }> {
   let session: Awaited<ReturnType<typeof auth.api.getSession>>;
   try {
     session = await auth.api.getSession({ headers });
@@ -65,8 +65,9 @@ export async function resolveUserFromHeaders(
   if (!session) return { user: null };
 
   // Signed in with a key, the session's token is that key and its id the key's.
+  const isByKey = headers.has("authorization") || headers.has("x-api-key");
   if (!session.session.token.startsWith(AGENT_KEY_PREFIX))
-    return { user: session.user };
+    return { user: session.user, isByKey };
 
   // Fork addition. Without this the key would do whatever its owner can, so a
   // key that no agent answers for is refused rather than let through.
@@ -77,7 +78,7 @@ export async function resolveUserFromHeaders(
     throw new ForbiddenException(
       "This agent is paused. The person you work for can resume it in Kan.",
     );
-  return { user: session.user, agent: found.agent };
+  return { user: session.user, agent: found.agent, isByKey: true };
 }
 
 /** Makes a key for an agent. It is only readable here, once. */

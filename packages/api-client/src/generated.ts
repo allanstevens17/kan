@@ -3152,6 +3152,1506 @@ export interface GetRolePermissionsResponseDtoOutput {
   permissions: string[];
 }
 
+export type PageQuestionsDtoOutputResultsItemPageBoard = {
+  publicId: string;
+  name: string;
+};
+
+export type PageQuestionsDtoOutputResultsItemPage = {
+  publicId: string;
+  name: string;
+  board: PageQuestionsDtoOutputResultsItemPageBoard;
+};
+
+export type PageQuestionsDtoOutputResultsItemKind = typeof PageQuestionsDtoOutputResultsItemKind[keyof typeof PageQuestionsDtoOutputResultsItemKind];
+
+
+export const PageQuestionsDtoOutputResultsItemKind = {
+  choose: 'choose',
+  approve: 'approve',
+  write: 'write',
+  do: 'do',
+} as const;
+
+export type PageQuestionsDtoOutputResultsItemOptionsItem = {
+  /**
+     * @minLength 1
+     * @maxLength 200
+     */
+  label: string;
+  /**
+     * What choosing it means, in a few words.
+     * @maxLength 500
+     */
+  note?: string;
+  /**
+     * Address of a picture of it.
+     * @maxLength 2000
+     */
+  image?: string;
+  /** The one you would choose. Say why in reason. */
+  isSuggested?: boolean;
+};
+
+export type PageQuestionsDtoOutputResultsItemInput = typeof PageQuestionsDtoOutputResultsItemInput[keyof typeof PageQuestionsDtoOutputResultsItemInput];
+
+
+export const PageQuestionsDtoOutputResultsItemInput = {
+  text: 'text',
+  number: 'number',
+  date: 'date',
+} as const;
+
+/**
+ * 'back' is with whoever asked, to be asked better or decided by them.
+ */
+export type PageQuestionsDtoOutputResultsItemStatus = typeof PageQuestionsDtoOutputResultsItemStatus[keyof typeof PageQuestionsDtoOutputResultsItemStatus];
+
+
+export const PageQuestionsDtoOutputResultsItemStatus = {
+  open: 'open',
+  back: 'back',
+  answered: 'answered',
+  withdrawn: 'withdrawn',
+} as const;
+
+export type PageQuestionsDtoOutputResultsItemAskedByAgentTool = typeof PageQuestionsDtoOutputResultsItemAskedByAgentTool[keyof typeof PageQuestionsDtoOutputResultsItemAskedByAgentTool];
+
+
+export const PageQuestionsDtoOutputResultsItemAskedByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent did it for that person.
+ * @nullable
+ */
+export type PageQuestionsDtoOutputResultsItemAskedByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: PageQuestionsDtoOutputResultsItemAskedByAgentTool;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type PageQuestionsDtoOutputResultsItemAskedBy = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Set when an agent did it for that person.
+     * @nullable
+     */
+  agent: PageQuestionsDtoOutputResultsItemAskedByAgent;
+} | null;
+
+export type PageQuestionsDtoOutputResultsItemPeopleItem = {
+  /** @nullable */
+  name: string | null;
+  isYou: boolean;
+};
+
+/**
+ * @nullable
+ */
+export type PageQuestionsDtoOutputResultsItemAnswerOutcome = typeof PageQuestionsDtoOutputResultsItemAnswerOutcome[keyof typeof PageQuestionsDtoOutputResultsItemAnswerOutcome] | null;
+
+
+export const PageQuestionsDtoOutputResultsItemAnswerOutcome = {
+  approved: 'approved',
+  changes: 'changes',
+  declined: 'declined',
+  done: 'done',
+} as const;
+
+export type PageQuestionsDtoOutputResultsItemAnswerByAgentTool = typeof PageQuestionsDtoOutputResultsItemAnswerByAgentTool[keyof typeof PageQuestionsDtoOutputResultsItemAnswerByAgentTool];
+
+
+export const PageQuestionsDtoOutputResultsItemAnswerByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent did it for that person.
+ * @nullable
+ */
+export type PageQuestionsDtoOutputResultsItemAnswerByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: PageQuestionsDtoOutputResultsItemAnswerByAgentTool;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type PageQuestionsDtoOutputResultsItemAnswerBy = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Set when an agent did it for that person.
+     * @nullable
+     */
+  agent: PageQuestionsDtoOutputResultsItemAnswerByAgent;
+} | null;
+
+/**
+ * The answer that counts now. Null unless it is answered.
+ * @nullable
+ */
+export type PageQuestionsDtoOutputResultsItemAnswer = {
+  /** As the options were worded. */
+  choices: string[];
+  /**
+     * A number or a date.
+     * @nullable
+     */
+  value: string | null;
+  /** @nullable */
+  outcome: PageQuestionsDtoOutputResultsItemAnswerOutcome;
+  /** What they wrote, or what the agent decided. */
+  text: string;
+  /** @nullable */
+  by: PageQuestionsDtoOutputResultsItemAnswerBy;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  at: string;
+} | null;
+
+export type PageQuestionsDtoOutputResultsItemSentBackReason = typeof PageQuestionsDtoOutputResultsItemSentBackReason[keyof typeof PageQuestionsDtoOutputResultsItemSentBackReason];
+
+
+export const PageQuestionsDtoOutputResultsItemSentBackReason = {
+  more_info: 'more_info',
+  wrong_question: 'wrong_question',
+  you_decide: 'you_decide',
+  already_answered: 'already_answered',
+  stuck: 'stuck',
+} as const;
+
+export type PageQuestionsDtoOutputResultsItemSentBackByAgentTool = typeof PageQuestionsDtoOutputResultsItemSentBackByAgentTool[keyof typeof PageQuestionsDtoOutputResultsItemSentBackByAgentTool];
+
+
+export const PageQuestionsDtoOutputResultsItemSentBackByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent did it for that person.
+ * @nullable
+ */
+export type PageQuestionsDtoOutputResultsItemSentBackByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: PageQuestionsDtoOutputResultsItemSentBackByAgentTool;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type PageQuestionsDtoOutputResultsItemSentBackBy = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Set when an agent did it for that person.
+     * @nullable
+     */
+  agent: PageQuestionsDtoOutputResultsItemSentBackByAgent;
+} | null;
+
+/**
+ * Why it is back with whoever asked. Null unless it is.
+ * @nullable
+ */
+export type PageQuestionsDtoOutputResultsItemSentBack = {
+  reason: PageQuestionsDtoOutputResultsItemSentBackReason;
+  text: string;
+  /** @nullable */
+  by: PageQuestionsDtoOutputResultsItemSentBackBy;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  at: string;
+} | null;
+
+export type PageQuestionsDtoOutputResultsItemEventsItemType = typeof PageQuestionsDtoOutputResultsItemEventsItemType[keyof typeof PageQuestionsDtoOutputResultsItemEventsItemType];
+
+
+export const PageQuestionsDtoOutputResultsItemEventsItemType = {
+  asked: 'asked',
+  revised: 'revised',
+  answered: 'answered',
+  sent_back: 'sent_back',
+  passed_on: 'passed_on',
+  comment: 'comment',
+  understood: 'understood',
+  decided: 'decided',
+  withdrawn: 'withdrawn',
+} as const;
+
+export type PageQuestionsDtoOutputResultsItemEventsItemByAgentTool = typeof PageQuestionsDtoOutputResultsItemEventsItemByAgentTool[keyof typeof PageQuestionsDtoOutputResultsItemEventsItemByAgentTool];
+
+
+export const PageQuestionsDtoOutputResultsItemEventsItemByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent did it for that person.
+ * @nullable
+ */
+export type PageQuestionsDtoOutputResultsItemEventsItemByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: PageQuestionsDtoOutputResultsItemEventsItemByAgentTool;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type PageQuestionsDtoOutputResultsItemEventsItemBy = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Set when an agent did it for that person.
+     * @nullable
+     */
+  agent: PageQuestionsDtoOutputResultsItemEventsItemByAgent;
+} | null;
+
+/**
+ * @nullable
+ */
+export type PageQuestionsDtoOutputResultsItemEventsItemReason = typeof PageQuestionsDtoOutputResultsItemEventsItemReason[keyof typeof PageQuestionsDtoOutputResultsItemEventsItemReason] | null;
+
+
+export const PageQuestionsDtoOutputResultsItemEventsItemReason = {
+  more_info: 'more_info',
+  wrong_question: 'wrong_question',
+  you_decide: 'you_decide',
+  already_answered: 'already_answered',
+  stuck: 'stuck',
+} as const;
+
+/**
+ * @nullable
+ */
+export type PageQuestionsDtoOutputResultsItemEventsItemOutcome = typeof PageQuestionsDtoOutputResultsItemEventsItemOutcome[keyof typeof PageQuestionsDtoOutputResultsItemEventsItemOutcome] | null;
+
+
+export const PageQuestionsDtoOutputResultsItemEventsItemOutcome = {
+  approved: 'approved',
+  changes: 'changes',
+  declined: 'declined',
+  done: 'done',
+} as const;
+
+/**
+ * What it said before it was changed, or when answered.
+ * @nullable
+ */
+export type PageQuestionsDtoOutputResultsItemEventsItemAsked = {
+  title: string;
+  content: string;
+  options: string[];
+} | null;
+
+export type PageQuestionsDtoOutputResultsItemEventsItem = {
+  publicId: string;
+  type: PageQuestionsDtoOutputResultsItemEventsItemType;
+  revision: number;
+  text: string;
+  /** @nullable */
+  by: PageQuestionsDtoOutputResultsItemEventsItemBy;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  at: string;
+  /** @nullable */
+  reason: PageQuestionsDtoOutputResultsItemEventsItemReason;
+  choices: string[];
+  /** @nullable */
+  value: string | null;
+  /** @nullable */
+  outcome: PageQuestionsDtoOutputResultsItemEventsItemOutcome;
+  passedTo: string[];
+  /**
+     * What it said before it was changed, or when answered.
+     * @nullable
+     */
+  asked: PageQuestionsDtoOutputResultsItemEventsItemAsked;
+};
+
+export type PageQuestionsDtoOutputResultsItem = {
+  publicId: string;
+  page: PageQuestionsDtoOutputResultsItemPage;
+  kind: PageQuestionsDtoOutputResultsItemKind;
+  title: string;
+  reason: string;
+  next: string;
+  waiting: string;
+  content: string;
+  options: PageQuestionsDtoOutputResultsItemOptionsItem[];
+  isMultiple: boolean;
+  input: PageQuestionsDtoOutputResultsItemInput;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+     */
+  dueDate: string | null;
+  revision: number;
+  /** 'back' is with whoever asked, to be asked better or decided by them. */
+  status: PageQuestionsDtoOutputResultsItemStatus;
+  /** Whether the agent that asked hasn't taken this in yet. */
+  hasNews: boolean;
+  /** @nullable */
+  askedBy: PageQuestionsDtoOutputResultsItemAskedBy;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  askedAt: string;
+  /** Whether you asked it, and so may change or withdraw it. */
+  isMine: boolean;
+  /** Who may answer. */
+  people: PageQuestionsDtoOutputResultsItemPeopleItem[];
+  /**
+     * Until when you put it away.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+     */
+  laterUntil: string | null;
+  /**
+     * The answer that counts now. Null unless it is answered.
+     * @nullable
+     */
+  answer: PageQuestionsDtoOutputResultsItemAnswer;
+  /**
+     * Why it is back with whoever asked. Null unless it is.
+     * @nullable
+     */
+  sentBack: PageQuestionsDtoOutputResultsItemSentBack;
+  /** It was sent back so often that it can only be asked again as 'write'. */
+  mustBeOpen: boolean;
+  /** All that happened to it, oldest first. */
+  events: PageQuestionsDtoOutputResultsItemEventsItem[];
+  /** Whether the page's text still has its block. */
+  isOnPage: boolean;
+};
+
+export interface PageQuestionsDtoOutput {
+  /** In the order they were asked. */
+  results: PageQuestionsDtoOutputResultsItem[];
+}
+
+/**
+ * 'choose' one or more options, 'approve' one exact thing, 'write' an answer, or 'do' something only they can.
+ */
+export type AskQuestionDtoKind = typeof AskQuestionDtoKind[keyof typeof AskQuestionDtoKind];
+
+
+export const AskQuestionDtoKind = {
+  choose: 'choose',
+  approve: 'approve',
+  write: 'write',
+  do: 'do',
+} as const;
+
+export type AskQuestionDtoOptionsItem = {
+  /**
+     * @minLength 1
+     * @maxLength 200
+     */
+  label: string;
+  /**
+     * What choosing it means, in a few words.
+     * @maxLength 500
+     */
+  note?: string;
+  /**
+     * Address of a picture of it.
+     * @maxLength 2000
+     */
+  image?: string;
+  /** The one you would choose. Say why in reason. */
+  isSuggested?: boolean;
+};
+
+/**
+ * For 'write': what the answer is. Text, unless you say so.
+ */
+export type AskQuestionDtoInput = typeof AskQuestionDtoInput[keyof typeof AskQuestionDtoInput];
+
+
+export const AskQuestionDtoInput = {
+  text: 'text',
+  number: 'number',
+  date: 'date',
+} as const;
+
+export interface AskQuestionDto {
+  /** 'choose' one or more options, 'approve' one exact thing, 'write' an answer, or 'do' something only they can. */
+  kind: AskQuestionDtoKind;
+  /**
+     * The question itself, in one plain sentence.
+     * @minLength 1
+     * @maxLength 300
+     */
+  title: string;
+  /**
+     * Why you ask, and why you suggest what you suggest. Agents must give it.
+     * @maxLength 2000
+     */
+  reason?: string;
+  /**
+     * What happens once it is answered, such as 'It goes out today'. Agents must give it.
+     * @maxLength 2000
+     */
+  next?: string;
+  /**
+     * What can't go on until it is answered.
+     * @maxLength 2000
+     */
+  waiting?: string;
+  /**
+     * For 'approve': the exact text, or exactly what will be done. Only this is approved, word for word.
+     * @maxLength 20000
+     */
+  content?: string;
+  /**
+     * For 'choose': at least two. People can always write something else, so don't add that.
+     * @maxItems 10
+     */
+  options?: AskQuestionDtoOptionsItem[];
+  /** For 'choose': whether more than one can be chosen. */
+  isMultiple?: boolean;
+  /** For 'write': what the answer is. Text, unless you say so. */
+  input?: AskQuestionDtoInput;
+  /**
+     * By when, as YYYY-MM-DD.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+     */
+  dueDate?: string | null;
+  /**
+     * Public IDs of the workspace members who may answer. The first answer settles it. An agent that leaves it out asks the person it works for.
+     * @minItems 1
+     * @maxItems 10
+     */
+  people?: string[];
+  /**
+     * Words from the page, such as a heading. The question goes right after them. At the end of the page without it.
+     * @maxLength 300
+     */
+  after?: string;
+  /** Leave the page's text as it is, because you add the question's block yourself. */
+  isPlaced?: boolean;
+}
+
+export type QuestionDtoOutputPageBoard = {
+  publicId: string;
+  name: string;
+};
+
+export type QuestionDtoOutputPage = {
+  publicId: string;
+  name: string;
+  board: QuestionDtoOutputPageBoard;
+};
+
+export type QuestionDtoOutputKind = typeof QuestionDtoOutputKind[keyof typeof QuestionDtoOutputKind];
+
+
+export const QuestionDtoOutputKind = {
+  choose: 'choose',
+  approve: 'approve',
+  write: 'write',
+  do: 'do',
+} as const;
+
+export type QuestionDtoOutputOptionsItem = {
+  /**
+     * @minLength 1
+     * @maxLength 200
+     */
+  label: string;
+  /**
+     * What choosing it means, in a few words.
+     * @maxLength 500
+     */
+  note?: string;
+  /**
+     * Address of a picture of it.
+     * @maxLength 2000
+     */
+  image?: string;
+  /** The one you would choose. Say why in reason. */
+  isSuggested?: boolean;
+};
+
+export type QuestionDtoOutputInput = typeof QuestionDtoOutputInput[keyof typeof QuestionDtoOutputInput];
+
+
+export const QuestionDtoOutputInput = {
+  text: 'text',
+  number: 'number',
+  date: 'date',
+} as const;
+
+/**
+ * 'back' is with whoever asked, to be asked better or decided by them.
+ */
+export type QuestionDtoOutputStatus = typeof QuestionDtoOutputStatus[keyof typeof QuestionDtoOutputStatus];
+
+
+export const QuestionDtoOutputStatus = {
+  open: 'open',
+  back: 'back',
+  answered: 'answered',
+  withdrawn: 'withdrawn',
+} as const;
+
+export type QuestionDtoOutputAskedByAgentTool = typeof QuestionDtoOutputAskedByAgentTool[keyof typeof QuestionDtoOutputAskedByAgentTool];
+
+
+export const QuestionDtoOutputAskedByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent did it for that person.
+ * @nullable
+ */
+export type QuestionDtoOutputAskedByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: QuestionDtoOutputAskedByAgentTool;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type QuestionDtoOutputAskedBy = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Set when an agent did it for that person.
+     * @nullable
+     */
+  agent: QuestionDtoOutputAskedByAgent;
+} | null;
+
+export type QuestionDtoOutputPeopleItem = {
+  /** @nullable */
+  name: string | null;
+  isYou: boolean;
+};
+
+/**
+ * @nullable
+ */
+export type QuestionDtoOutputAnswerOutcome = typeof QuestionDtoOutputAnswerOutcome[keyof typeof QuestionDtoOutputAnswerOutcome] | null;
+
+
+export const QuestionDtoOutputAnswerOutcome = {
+  approved: 'approved',
+  changes: 'changes',
+  declined: 'declined',
+  done: 'done',
+} as const;
+
+export type QuestionDtoOutputAnswerByAgentTool = typeof QuestionDtoOutputAnswerByAgentTool[keyof typeof QuestionDtoOutputAnswerByAgentTool];
+
+
+export const QuestionDtoOutputAnswerByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent did it for that person.
+ * @nullable
+ */
+export type QuestionDtoOutputAnswerByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: QuestionDtoOutputAnswerByAgentTool;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type QuestionDtoOutputAnswerBy = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Set when an agent did it for that person.
+     * @nullable
+     */
+  agent: QuestionDtoOutputAnswerByAgent;
+} | null;
+
+/**
+ * The answer that counts now. Null unless it is answered.
+ * @nullable
+ */
+export type QuestionDtoOutputAnswer = {
+  /** As the options were worded. */
+  choices: string[];
+  /**
+     * A number or a date.
+     * @nullable
+     */
+  value: string | null;
+  /** @nullable */
+  outcome: QuestionDtoOutputAnswerOutcome;
+  /** What they wrote, or what the agent decided. */
+  text: string;
+  /** @nullable */
+  by: QuestionDtoOutputAnswerBy;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  at: string;
+} | null;
+
+export type QuestionDtoOutputSentBackReason = typeof QuestionDtoOutputSentBackReason[keyof typeof QuestionDtoOutputSentBackReason];
+
+
+export const QuestionDtoOutputSentBackReason = {
+  more_info: 'more_info',
+  wrong_question: 'wrong_question',
+  you_decide: 'you_decide',
+  already_answered: 'already_answered',
+  stuck: 'stuck',
+} as const;
+
+export type QuestionDtoOutputSentBackByAgentTool = typeof QuestionDtoOutputSentBackByAgentTool[keyof typeof QuestionDtoOutputSentBackByAgentTool];
+
+
+export const QuestionDtoOutputSentBackByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent did it for that person.
+ * @nullable
+ */
+export type QuestionDtoOutputSentBackByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: QuestionDtoOutputSentBackByAgentTool;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type QuestionDtoOutputSentBackBy = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Set when an agent did it for that person.
+     * @nullable
+     */
+  agent: QuestionDtoOutputSentBackByAgent;
+} | null;
+
+/**
+ * Why it is back with whoever asked. Null unless it is.
+ * @nullable
+ */
+export type QuestionDtoOutputSentBack = {
+  reason: QuestionDtoOutputSentBackReason;
+  text: string;
+  /** @nullable */
+  by: QuestionDtoOutputSentBackBy;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  at: string;
+} | null;
+
+export type QuestionDtoOutputEventsItemType = typeof QuestionDtoOutputEventsItemType[keyof typeof QuestionDtoOutputEventsItemType];
+
+
+export const QuestionDtoOutputEventsItemType = {
+  asked: 'asked',
+  revised: 'revised',
+  answered: 'answered',
+  sent_back: 'sent_back',
+  passed_on: 'passed_on',
+  comment: 'comment',
+  understood: 'understood',
+  decided: 'decided',
+  withdrawn: 'withdrawn',
+} as const;
+
+export type QuestionDtoOutputEventsItemByAgentTool = typeof QuestionDtoOutputEventsItemByAgentTool[keyof typeof QuestionDtoOutputEventsItemByAgentTool];
+
+
+export const QuestionDtoOutputEventsItemByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent did it for that person.
+ * @nullable
+ */
+export type QuestionDtoOutputEventsItemByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: QuestionDtoOutputEventsItemByAgentTool;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type QuestionDtoOutputEventsItemBy = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Set when an agent did it for that person.
+     * @nullable
+     */
+  agent: QuestionDtoOutputEventsItemByAgent;
+} | null;
+
+/**
+ * @nullable
+ */
+export type QuestionDtoOutputEventsItemReason = typeof QuestionDtoOutputEventsItemReason[keyof typeof QuestionDtoOutputEventsItemReason] | null;
+
+
+export const QuestionDtoOutputEventsItemReason = {
+  more_info: 'more_info',
+  wrong_question: 'wrong_question',
+  you_decide: 'you_decide',
+  already_answered: 'already_answered',
+  stuck: 'stuck',
+} as const;
+
+/**
+ * @nullable
+ */
+export type QuestionDtoOutputEventsItemOutcome = typeof QuestionDtoOutputEventsItemOutcome[keyof typeof QuestionDtoOutputEventsItemOutcome] | null;
+
+
+export const QuestionDtoOutputEventsItemOutcome = {
+  approved: 'approved',
+  changes: 'changes',
+  declined: 'declined',
+  done: 'done',
+} as const;
+
+/**
+ * What it said before it was changed, or when answered.
+ * @nullable
+ */
+export type QuestionDtoOutputEventsItemAsked = {
+  title: string;
+  content: string;
+  options: string[];
+} | null;
+
+export type QuestionDtoOutputEventsItem = {
+  publicId: string;
+  type: QuestionDtoOutputEventsItemType;
+  revision: number;
+  text: string;
+  /** @nullable */
+  by: QuestionDtoOutputEventsItemBy;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  at: string;
+  /** @nullable */
+  reason: QuestionDtoOutputEventsItemReason;
+  choices: string[];
+  /** @nullable */
+  value: string | null;
+  /** @nullable */
+  outcome: QuestionDtoOutputEventsItemOutcome;
+  passedTo: string[];
+  /**
+     * What it said before it was changed, or when answered.
+     * @nullable
+     */
+  asked: QuestionDtoOutputEventsItemAsked;
+};
+
+export interface QuestionDtoOutput {
+  publicId: string;
+  page: QuestionDtoOutputPage;
+  kind: QuestionDtoOutputKind;
+  title: string;
+  reason: string;
+  next: string;
+  waiting: string;
+  content: string;
+  options: QuestionDtoOutputOptionsItem[];
+  isMultiple: boolean;
+  input: QuestionDtoOutputInput;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+     */
+  dueDate: string | null;
+  revision: number;
+  /** 'back' is with whoever asked, to be asked better or decided by them. */
+  status: QuestionDtoOutputStatus;
+  /** Whether the agent that asked hasn't taken this in yet. */
+  hasNews: boolean;
+  /** @nullable */
+  askedBy: QuestionDtoOutputAskedBy;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  askedAt: string;
+  /** Whether you asked it, and so may change or withdraw it. */
+  isMine: boolean;
+  /** Who may answer. */
+  people: QuestionDtoOutputPeopleItem[];
+  /**
+     * Until when you put it away.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+     */
+  laterUntil: string | null;
+  /**
+     * The answer that counts now. Null unless it is answered.
+     * @nullable
+     */
+  answer: QuestionDtoOutputAnswer;
+  /**
+     * Why it is back with whoever asked. Null unless it is.
+     * @nullable
+     */
+  sentBack: QuestionDtoOutputSentBack;
+  /** It was sent back so often that it can only be asked again as 'write'. */
+  mustBeOpen: boolean;
+  /** All that happened to it, oldest first. */
+  events: QuestionDtoOutputEventsItem[];
+}
+
+export type QuestionsDtoOutputResultsItemPageBoard = {
+  publicId: string;
+  name: string;
+};
+
+export type QuestionsDtoOutputResultsItemPage = {
+  publicId: string;
+  name: string;
+  board: QuestionsDtoOutputResultsItemPageBoard;
+};
+
+export type QuestionsDtoOutputResultsItemKind = typeof QuestionsDtoOutputResultsItemKind[keyof typeof QuestionsDtoOutputResultsItemKind];
+
+
+export const QuestionsDtoOutputResultsItemKind = {
+  choose: 'choose',
+  approve: 'approve',
+  write: 'write',
+  do: 'do',
+} as const;
+
+export type QuestionsDtoOutputResultsItemOptionsItem = {
+  /**
+     * @minLength 1
+     * @maxLength 200
+     */
+  label: string;
+  /**
+     * What choosing it means, in a few words.
+     * @maxLength 500
+     */
+  note?: string;
+  /**
+     * Address of a picture of it.
+     * @maxLength 2000
+     */
+  image?: string;
+  /** The one you would choose. Say why in reason. */
+  isSuggested?: boolean;
+};
+
+export type QuestionsDtoOutputResultsItemInput = typeof QuestionsDtoOutputResultsItemInput[keyof typeof QuestionsDtoOutputResultsItemInput];
+
+
+export const QuestionsDtoOutputResultsItemInput = {
+  text: 'text',
+  number: 'number',
+  date: 'date',
+} as const;
+
+/**
+ * 'back' is with whoever asked, to be asked better or decided by them.
+ */
+export type QuestionsDtoOutputResultsItemStatus = typeof QuestionsDtoOutputResultsItemStatus[keyof typeof QuestionsDtoOutputResultsItemStatus];
+
+
+export const QuestionsDtoOutputResultsItemStatus = {
+  open: 'open',
+  back: 'back',
+  answered: 'answered',
+  withdrawn: 'withdrawn',
+} as const;
+
+export type QuestionsDtoOutputResultsItemAskedByAgentTool = typeof QuestionsDtoOutputResultsItemAskedByAgentTool[keyof typeof QuestionsDtoOutputResultsItemAskedByAgentTool];
+
+
+export const QuestionsDtoOutputResultsItemAskedByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent did it for that person.
+ * @nullable
+ */
+export type QuestionsDtoOutputResultsItemAskedByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: QuestionsDtoOutputResultsItemAskedByAgentTool;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type QuestionsDtoOutputResultsItemAskedBy = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Set when an agent did it for that person.
+     * @nullable
+     */
+  agent: QuestionsDtoOutputResultsItemAskedByAgent;
+} | null;
+
+export type QuestionsDtoOutputResultsItemPeopleItem = {
+  /** @nullable */
+  name: string | null;
+  isYou: boolean;
+};
+
+/**
+ * @nullable
+ */
+export type QuestionsDtoOutputResultsItemAnswerOutcome = typeof QuestionsDtoOutputResultsItemAnswerOutcome[keyof typeof QuestionsDtoOutputResultsItemAnswerOutcome] | null;
+
+
+export const QuestionsDtoOutputResultsItemAnswerOutcome = {
+  approved: 'approved',
+  changes: 'changes',
+  declined: 'declined',
+  done: 'done',
+} as const;
+
+export type QuestionsDtoOutputResultsItemAnswerByAgentTool = typeof QuestionsDtoOutputResultsItemAnswerByAgentTool[keyof typeof QuestionsDtoOutputResultsItemAnswerByAgentTool];
+
+
+export const QuestionsDtoOutputResultsItemAnswerByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent did it for that person.
+ * @nullable
+ */
+export type QuestionsDtoOutputResultsItemAnswerByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: QuestionsDtoOutputResultsItemAnswerByAgentTool;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type QuestionsDtoOutputResultsItemAnswerBy = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Set when an agent did it for that person.
+     * @nullable
+     */
+  agent: QuestionsDtoOutputResultsItemAnswerByAgent;
+} | null;
+
+/**
+ * The answer that counts now. Null unless it is answered.
+ * @nullable
+ */
+export type QuestionsDtoOutputResultsItemAnswer = {
+  /** As the options were worded. */
+  choices: string[];
+  /**
+     * A number or a date.
+     * @nullable
+     */
+  value: string | null;
+  /** @nullable */
+  outcome: QuestionsDtoOutputResultsItemAnswerOutcome;
+  /** What they wrote, or what the agent decided. */
+  text: string;
+  /** @nullable */
+  by: QuestionsDtoOutputResultsItemAnswerBy;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  at: string;
+} | null;
+
+export type QuestionsDtoOutputResultsItemSentBackReason = typeof QuestionsDtoOutputResultsItemSentBackReason[keyof typeof QuestionsDtoOutputResultsItemSentBackReason];
+
+
+export const QuestionsDtoOutputResultsItemSentBackReason = {
+  more_info: 'more_info',
+  wrong_question: 'wrong_question',
+  you_decide: 'you_decide',
+  already_answered: 'already_answered',
+  stuck: 'stuck',
+} as const;
+
+export type QuestionsDtoOutputResultsItemSentBackByAgentTool = typeof QuestionsDtoOutputResultsItemSentBackByAgentTool[keyof typeof QuestionsDtoOutputResultsItemSentBackByAgentTool];
+
+
+export const QuestionsDtoOutputResultsItemSentBackByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent did it for that person.
+ * @nullable
+ */
+export type QuestionsDtoOutputResultsItemSentBackByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: QuestionsDtoOutputResultsItemSentBackByAgentTool;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type QuestionsDtoOutputResultsItemSentBackBy = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Set when an agent did it for that person.
+     * @nullable
+     */
+  agent: QuestionsDtoOutputResultsItemSentBackByAgent;
+} | null;
+
+/**
+ * Why it is back with whoever asked. Null unless it is.
+ * @nullable
+ */
+export type QuestionsDtoOutputResultsItemSentBack = {
+  reason: QuestionsDtoOutputResultsItemSentBackReason;
+  text: string;
+  /** @nullable */
+  by: QuestionsDtoOutputResultsItemSentBackBy;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  at: string;
+} | null;
+
+export type QuestionsDtoOutputResultsItemEventsItemType = typeof QuestionsDtoOutputResultsItemEventsItemType[keyof typeof QuestionsDtoOutputResultsItemEventsItemType];
+
+
+export const QuestionsDtoOutputResultsItemEventsItemType = {
+  asked: 'asked',
+  revised: 'revised',
+  answered: 'answered',
+  sent_back: 'sent_back',
+  passed_on: 'passed_on',
+  comment: 'comment',
+  understood: 'understood',
+  decided: 'decided',
+  withdrawn: 'withdrawn',
+} as const;
+
+export type QuestionsDtoOutputResultsItemEventsItemByAgentTool = typeof QuestionsDtoOutputResultsItemEventsItemByAgentTool[keyof typeof QuestionsDtoOutputResultsItemEventsItemByAgentTool];
+
+
+export const QuestionsDtoOutputResultsItemEventsItemByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent did it for that person.
+ * @nullable
+ */
+export type QuestionsDtoOutputResultsItemEventsItemByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: QuestionsDtoOutputResultsItemEventsItemByAgentTool;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type QuestionsDtoOutputResultsItemEventsItemBy = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Set when an agent did it for that person.
+     * @nullable
+     */
+  agent: QuestionsDtoOutputResultsItemEventsItemByAgent;
+} | null;
+
+/**
+ * @nullable
+ */
+export type QuestionsDtoOutputResultsItemEventsItemReason = typeof QuestionsDtoOutputResultsItemEventsItemReason[keyof typeof QuestionsDtoOutputResultsItemEventsItemReason] | null;
+
+
+export const QuestionsDtoOutputResultsItemEventsItemReason = {
+  more_info: 'more_info',
+  wrong_question: 'wrong_question',
+  you_decide: 'you_decide',
+  already_answered: 'already_answered',
+  stuck: 'stuck',
+} as const;
+
+/**
+ * @nullable
+ */
+export type QuestionsDtoOutputResultsItemEventsItemOutcome = typeof QuestionsDtoOutputResultsItemEventsItemOutcome[keyof typeof QuestionsDtoOutputResultsItemEventsItemOutcome] | null;
+
+
+export const QuestionsDtoOutputResultsItemEventsItemOutcome = {
+  approved: 'approved',
+  changes: 'changes',
+  declined: 'declined',
+  done: 'done',
+} as const;
+
+/**
+ * What it said before it was changed, or when answered.
+ * @nullable
+ */
+export type QuestionsDtoOutputResultsItemEventsItemAsked = {
+  title: string;
+  content: string;
+  options: string[];
+} | null;
+
+export type QuestionsDtoOutputResultsItemEventsItem = {
+  publicId: string;
+  type: QuestionsDtoOutputResultsItemEventsItemType;
+  revision: number;
+  text: string;
+  /** @nullable */
+  by: QuestionsDtoOutputResultsItemEventsItemBy;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  at: string;
+  /** @nullable */
+  reason: QuestionsDtoOutputResultsItemEventsItemReason;
+  choices: string[];
+  /** @nullable */
+  value: string | null;
+  /** @nullable */
+  outcome: QuestionsDtoOutputResultsItemEventsItemOutcome;
+  passedTo: string[];
+  /**
+     * What it said before it was changed, or when answered.
+     * @nullable
+     */
+  asked: QuestionsDtoOutputResultsItemEventsItemAsked;
+};
+
+export type QuestionsDtoOutputResultsItem = {
+  publicId: string;
+  page: QuestionsDtoOutputResultsItemPage;
+  kind: QuestionsDtoOutputResultsItemKind;
+  title: string;
+  reason: string;
+  next: string;
+  waiting: string;
+  content: string;
+  options: QuestionsDtoOutputResultsItemOptionsItem[];
+  isMultiple: boolean;
+  input: QuestionsDtoOutputResultsItemInput;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+     */
+  dueDate: string | null;
+  revision: number;
+  /** 'back' is with whoever asked, to be asked better or decided by them. */
+  status: QuestionsDtoOutputResultsItemStatus;
+  /** Whether the agent that asked hasn't taken this in yet. */
+  hasNews: boolean;
+  /** @nullable */
+  askedBy: QuestionsDtoOutputResultsItemAskedBy;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  askedAt: string;
+  /** Whether you asked it, and so may change or withdraw it. */
+  isMine: boolean;
+  /** Who may answer. */
+  people: QuestionsDtoOutputResultsItemPeopleItem[];
+  /**
+     * Until when you put it away.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+     */
+  laterUntil: string | null;
+  /**
+     * The answer that counts now. Null unless it is answered.
+     * @nullable
+     */
+  answer: QuestionsDtoOutputResultsItemAnswer;
+  /**
+     * Why it is back with whoever asked. Null unless it is.
+     * @nullable
+     */
+  sentBack: QuestionsDtoOutputResultsItemSentBack;
+  /** It was sent back so often that it can only be asked again as 'write'. */
+  mustBeOpen: boolean;
+  /** All that happened to it, oldest first. */
+  events: QuestionsDtoOutputResultsItemEventsItem[];
+};
+
+export interface QuestionsDtoOutput {
+  results: QuestionsDtoOutputResultsItem[];
+}
+
+/**
+ * 'choose' one or more options, 'approve' one exact thing, 'write' an answer, or 'do' something only they can.
+ */
+export type ReviseQuestionDtoKind = typeof ReviseQuestionDtoKind[keyof typeof ReviseQuestionDtoKind];
+
+
+export const ReviseQuestionDtoKind = {
+  choose: 'choose',
+  approve: 'approve',
+  write: 'write',
+  do: 'do',
+} as const;
+
+export type ReviseQuestionDtoOptionsItem = {
+  /**
+     * @minLength 1
+     * @maxLength 200
+     */
+  label: string;
+  /**
+     * What choosing it means, in a few words.
+     * @maxLength 500
+     */
+  note?: string;
+  /**
+     * Address of a picture of it.
+     * @maxLength 2000
+     */
+  image?: string;
+  /** The one you would choose. Say why in reason. */
+  isSuggested?: boolean;
+};
+
+/**
+ * For 'write': what the answer is. Text, unless you say so.
+ */
+export type ReviseQuestionDtoInput = typeof ReviseQuestionDtoInput[keyof typeof ReviseQuestionDtoInput];
+
+
+export const ReviseQuestionDtoInput = {
+  text: 'text',
+  number: 'number',
+  date: 'date',
+} as const;
+
+export interface ReviseQuestionDto {
+  /** 'choose' one or more options, 'approve' one exact thing, 'write' an answer, or 'do' something only they can. */
+  kind?: ReviseQuestionDtoKind;
+  /**
+     * The question itself, in one plain sentence.
+     * @minLength 1
+     * @maxLength 300
+     */
+  title?: string;
+  /**
+     * Why you ask, and why you suggest what you suggest. Agents must give it.
+     * @maxLength 2000
+     */
+  reason?: string;
+  /**
+     * What happens once it is answered, such as 'It goes out today'. Agents must give it.
+     * @maxLength 2000
+     */
+  next?: string;
+  /**
+     * What can't go on until it is answered.
+     * @maxLength 2000
+     */
+  waiting?: string;
+  /**
+     * For 'approve': the exact text, or exactly what will be done. Only this is approved, word for word.
+     * @maxLength 20000
+     */
+  content?: string;
+  /**
+     * For 'choose': at least two. People can always write something else, so don't add that.
+     * @maxItems 10
+     */
+  options?: ReviseQuestionDtoOptionsItem[];
+  /** For 'choose': whether more than one can be chosen. */
+  isMultiple?: boolean;
+  /** For 'write': what the answer is. Text, unless you say so. */
+  input?: ReviseQuestionDtoInput;
+  /**
+     * By when, as YYYY-MM-DD.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+     */
+  dueDate?: string | null;
+  /**
+     * Public IDs of the workspace members who may answer. The first answer settles it. An agent that leaves it out asks the person it works for.
+     * @minItems 1
+     * @maxItems 10
+     */
+  people?: string[];
+}
+
+export type RespondToQuestionDtoResponse = {
+  type: 'answer';
+  /**
+     * Zero-based places of the options that were chosen.
+     * @maxItems 10
+     * @items.minimum 0
+     * @items.maximum 9007199254740991
+     */
+  choices?: number[];
+  /**
+     * The number, or the date as YYYY-MM-DD.
+     * @maxLength 100
+     */
+  value?: string;
+  /** For an approval. */
+  outcome?: 'approved' | 'changes' | 'declined';
+  /**
+     * What they wrote: an answer of its own or a note.
+     * @maxLength 10000
+     */
+  text?: string;
+} | {
+  type: 'send_back';
+  reason: 'more_info' | 'wrong_question' | 'you_decide' | 'already_answered' | 'stuck';
+  /** @maxLength 10000 */
+  text?: string;
+} | {
+  type: 'pass_on';
+  /**
+     * Public IDs of the workspace members who get it instead.
+     * @minItems 1
+     * @maxItems 10
+     */
+  people: string[];
+  /** @maxLength 10000 */
+  text?: string;
+} | {
+  type: 'later';
+  /**
+     * Null to take it out again.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+     */
+  until: string | null;
+};
+
+export interface RespondToQuestionDto {
+  /**
+     * The one they saw. Refused if the question changed since.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  revision: number;
+  response: RespondToQuestionDtoResponse;
+}
+
+/**
+ * 'comment' for a remark. The others are for whoever asked. 'understood': what you take the answer to mean, which also marks it as read. 'decided': what you chose after they told you to decide. 'withdrawn': it no longer needs an answer.
+ */
+export type QuestionNoteDtoType = typeof QuestionNoteDtoType[keyof typeof QuestionNoteDtoType];
+
+
+export const QuestionNoteDtoType = {
+  comment: 'comment',
+  understood: 'understood',
+  decided: 'decided',
+  withdrawn: 'withdrawn',
+} as const;
+
+export interface QuestionNoteDto {
+  /** 'comment' for a remark. The others are for whoever asked. 'understood': what you take the answer to mean, which also marks it as read. 'decided': what you chose after they told you to decide. 'withdrawn': it no longer needs an answer. */
+  type: QuestionNoteDtoType;
+  /** @maxLength 10000 */
+  text?: string;
+}
+
 /**
  * @nullable
  */
@@ -3868,6 +5368,14 @@ export type GetIntegrationAuthorizationUrlProvider = typeof GetIntegrationAuthor
 export const GetIntegrationAuthorizationUrlProvider = {
   trello: 'trello',
 } as const;
+
+export type GetDecisionsParams = {
+  /**
+   * Words to look for, in the questions and the answers.
+   * @maxLength 300
+   */
+  q?: string;
+};
 
 export type CheckSlugAvailabilityParams = {
   /**
@@ -18552,6 +20060,917 @@ export const useRevokeRolePermission = <TError = ApiError,
         TContext
       > => {
       return useMutation(getRevokeRolePermissionMutationOptions(options), queryClient);
+    }
+
+export type getPageQuestionsResponse200 = {
+  data: PageQuestionsDtoOutput
+  status: 200
+}
+
+export type getPageQuestionsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getPageQuestionsResponseSuccess = (getPageQuestionsResponse200) & {
+  headers: Headers;
+};
+export type getPageQuestionsResponseError = (getPageQuestionsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetPageQuestionsUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/questions`
+}
+
+/**
+ * @summary List the questions asked on a page, with their answers
+ */
+export const getPageQuestions = async (pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPageQuestionsResponseSuccess> => {
+
+  return customFetch<getPageQuestionsResponseSuccess>(getGetPageQuestionsUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPageQuestionsQueryKey = (pagePublicId: string,) => {
+    return [
+    `/pages/${pagePublicId}/questions`
+    ] as const;
+    }
+
+
+export const getGetPageQuestionsQueryOptions = <TData = Awaited<ReturnType<typeof getPageQuestions>>, TError = ApiError>(pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPageQuestionsQueryKey(pagePublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPageQuestions>>> = ({ signal }) => getPageQuestions(pagePublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPageQuestionsQueryResult = NonNullable<Awaited<ReturnType<typeof getPageQuestions>>>
+export type GetPageQuestionsQueryError = ApiError
+
+
+/** @summary List the questions asked on a page, with their answers */
+export function useGetPageQuestions<TData = Awaited<ReturnType<typeof getPageQuestions>>, TError = ApiError>(
+ pagePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageQuestions>>,
+          TError,
+          Awaited<ReturnType<typeof getPageQuestions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the questions asked on a page, with their answers */
+export function useGetPageQuestions<TData = Awaited<ReturnType<typeof getPageQuestions>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageQuestions>>,
+          TError,
+          Awaited<ReturnType<typeof getPageQuestions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the questions asked on a page, with their answers */
+export function useGetPageQuestions<TData = Awaited<ReturnType<typeof getPageQuestions>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the questions asked on a page, with their answers */
+export function useGetPageQuestions<TData = Awaited<ReturnType<typeof getPageQuestions>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPageQuestionsQueryOptions(pagePublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type askQuestionResponse201 = {
+  data: QuestionDtoOutput
+  status: 201
+}
+
+export type askQuestionResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type askQuestionResponseSuccess = (askQuestionResponse201) & {
+  headers: Headers;
+};
+export type askQuestionResponseError = (askQuestionResponseDefault) & {
+  headers: Headers;
+};
+
+export const getAskQuestionUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/questions`
+}
+
+/**
+ * @summary Ask people something on a page
+ */
+export const askQuestion = async (pagePublicId: string,
+    askQuestionDto: AskQuestionDto, options?: Parameters<typeof customFetch>[1]): Promise<askQuestionResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<askQuestionResponseSuccess>(getAskQuestionUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(askQuestionDto)
+  }
+);}
+
+
+
+
+
+export const getAskQuestionMutationKey = () => ['askQuestion'] as const;
+
+export const getAskQuestionMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof askQuestion>>, TError,AskQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof askQuestion>>, TError,AskQuestionMutationVariables, TContext> => {
+
+const mutationKey = getAskQuestionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof askQuestion>>, AskQuestionMutationVariables> = (props) => {
+          const {pagePublicId,data} = props ?? {};
+
+          return  askQuestion(pagePublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AskQuestionMutationResult = NonNullable<Awaited<ReturnType<typeof askQuestion>>>
+    export type AskQuestionMutationBody = AskQuestionDto
+    export type AskQuestionMutationError = ApiError
+    export type AskQuestionMutationVariables = {pagePublicId: string;data: AskQuestionDto}
+
+    /** @summary Ask people something on a page */
+export const useAskQuestion = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof askQuestion>>, TError,AskQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof askQuestion>>,
+        TError,
+        AskQuestionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAskQuestionMutationOptions(options), queryClient);
+    }
+
+export type getDecisionsResponse200 = {
+  data: QuestionsDtoOutput
+  status: 200
+}
+
+export type getDecisionsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getDecisionsResponseSuccess = (getDecisionsResponse200) & {
+  headers: Headers;
+};
+export type getDecisionsResponseError = (getDecisionsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetDecisionsUrl = (workspacePublicId: string,
+    params?: GetDecisionsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/workspaces/${workspacePublicId}/decisions?${stringifiedParams}` : `/workspaces/${workspacePublicId}/decisions`
+}
+
+/**
+ * @summary Look up answered questions in a workspace
+ */
+export const getDecisions = async (workspacePublicId: string,
+    params?: GetDecisionsParams, options?: Parameters<typeof customFetch>[1]): Promise<getDecisionsResponseSuccess> => {
+
+  return customFetch<getDecisionsResponseSuccess>(getGetDecisionsUrl(workspacePublicId,params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDecisionsQueryKey = (workspacePublicId: string,
+    params?: GetDecisionsParams,) => {
+    return [
+    `/workspaces/${workspacePublicId}/decisions`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetDecisionsQueryOptions = <TData = Awaited<ReturnType<typeof getDecisions>>, TError = ApiError>(workspacePublicId: string,
+    params?: GetDecisionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDecisionsQueryKey(workspacePublicId,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDecisions>>> = ({ signal }) => getDecisions(workspacePublicId,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: workspacePublicId !== null && workspacePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDecisionsQueryResult = NonNullable<Awaited<ReturnType<typeof getDecisions>>>
+export type GetDecisionsQueryError = ApiError
+
+
+/** @summary Look up answered questions in a workspace */
+export function useGetDecisions<TData = Awaited<ReturnType<typeof getDecisions>>, TError = ApiError>(
+ workspacePublicId: string,
+    params: undefined |  GetDecisionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDecisions>>,
+          TError,
+          Awaited<ReturnType<typeof getDecisions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Look up answered questions in a workspace */
+export function useGetDecisions<TData = Awaited<ReturnType<typeof getDecisions>>, TError = ApiError>(
+ workspacePublicId: string,
+    params?: GetDecisionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDecisions>>,
+          TError,
+          Awaited<ReturnType<typeof getDecisions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Look up answered questions in a workspace */
+export function useGetDecisions<TData = Awaited<ReturnType<typeof getDecisions>>, TError = ApiError>(
+ workspacePublicId: string,
+    params?: GetDecisionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Look up answered questions in a workspace */
+export function useGetDecisions<TData = Awaited<ReturnType<typeof getDecisions>>, TError = ApiError>(
+ workspacePublicId: string,
+    params?: GetDecisionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDecisionsQueryOptions(workspacePublicId,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getAskedQuestionsResponse200 = {
+  data: QuestionsDtoOutput
+  status: 200
+}
+
+export type getAskedQuestionsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getAskedQuestionsResponseSuccess = (getAskedQuestionsResponse200) & {
+  headers: Headers;
+};
+export type getAskedQuestionsResponseError = (getAskedQuestionsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetAskedQuestionsUrl = () => {
+
+
+
+
+  return `/questions/asked`
+}
+
+/**
+ * @summary List the questions you asked that are open, sent back, or have news for you
+ */
+export const getAskedQuestions = async ( options?: Parameters<typeof customFetch>[1]): Promise<getAskedQuestionsResponseSuccess> => {
+
+  return customFetch<getAskedQuestionsResponseSuccess>(getGetAskedQuestionsUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAskedQuestionsQueryKey = () => {
+    return [
+    `/questions/asked`
+    ] as const;
+    }
+
+
+export const getGetAskedQuestionsQueryOptions = <TData = Awaited<ReturnType<typeof getAskedQuestions>>, TError = ApiError>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAskedQuestionsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAskedQuestions>>> = ({ signal }) => getAskedQuestions({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetAskedQuestionsQueryResult = NonNullable<Awaited<ReturnType<typeof getAskedQuestions>>>
+export type GetAskedQuestionsQueryError = ApiError
+
+
+/** @summary List the questions you asked that are open, sent back, or have news for you */
+export function useGetAskedQuestions<TData = Awaited<ReturnType<typeof getAskedQuestions>>, TError = ApiError>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAskedQuestions>>,
+          TError,
+          Awaited<ReturnType<typeof getAskedQuestions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the questions you asked that are open, sent back, or have news for you */
+export function useGetAskedQuestions<TData = Awaited<ReturnType<typeof getAskedQuestions>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAskedQuestions>>,
+          TError,
+          Awaited<ReturnType<typeof getAskedQuestions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the questions you asked that are open, sent back, or have news for you */
+export function useGetAskedQuestions<TData = Awaited<ReturnType<typeof getAskedQuestions>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the questions you asked that are open, sent back, or have news for you */
+export function useGetAskedQuestions<TData = Awaited<ReturnType<typeof getAskedQuestions>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetAskedQuestionsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getQuestionResponse200 = {
+  data: QuestionDtoOutput
+  status: 200
+}
+
+export type getQuestionResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getQuestionResponseSuccess = (getQuestionResponse200) & {
+  headers: Headers;
+};
+export type getQuestionResponseError = (getQuestionResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetQuestionUrl = (questionPublicId: string,) => {
+
+
+
+
+  return `/questions/${questionPublicId}`
+}
+
+/**
+ * @summary Get a question with its answer and all that was said about it
+ */
+export const getQuestion = async (questionPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getQuestionResponseSuccess> => {
+
+  return customFetch<getQuestionResponseSuccess>(getGetQuestionUrl(questionPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetQuestionQueryKey = (questionPublicId: string,) => {
+    return [
+    `/questions/${questionPublicId}`
+    ] as const;
+    }
+
+
+export const getGetQuestionQueryOptions = <TData = Awaited<ReturnType<typeof getQuestion>>, TError = ApiError>(questionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetQuestionQueryKey(questionPublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getQuestion>>> = ({ signal }) => getQuestion(questionPublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: questionPublicId !== null && questionPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetQuestionQueryResult = NonNullable<Awaited<ReturnType<typeof getQuestion>>>
+export type GetQuestionQueryError = ApiError
+
+
+/** @summary Get a question with its answer and all that was said about it */
+export function useGetQuestion<TData = Awaited<ReturnType<typeof getQuestion>>, TError = ApiError>(
+ questionPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getQuestion>>,
+          TError,
+          Awaited<ReturnType<typeof getQuestion>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a question with its answer and all that was said about it */
+export function useGetQuestion<TData = Awaited<ReturnType<typeof getQuestion>>, TError = ApiError>(
+ questionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getQuestion>>,
+          TError,
+          Awaited<ReturnType<typeof getQuestion>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a question with its answer and all that was said about it */
+export function useGetQuestion<TData = Awaited<ReturnType<typeof getQuestion>>, TError = ApiError>(
+ questionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a question with its answer and all that was said about it */
+export function useGetQuestion<TData = Awaited<ReturnType<typeof getQuestion>>, TError = ApiError>(
+ questionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetQuestionQueryOptions(questionPublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type reviseQuestionResponse200 = {
+  data: QuestionDtoOutput
+  status: 200
+}
+
+export type reviseQuestionResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type reviseQuestionResponseSuccess = (reviseQuestionResponse200) & {
+  headers: Headers;
+};
+export type reviseQuestionResponseError = (reviseQuestionResponseDefault) & {
+  headers: Headers;
+};
+
+export const getReviseQuestionUrl = (questionPublicId: string,) => {
+
+
+
+
+  return `/questions/${questionPublicId}`
+}
+
+/**
+ * @summary Change a question you asked and ask it again. An earlier answer no longer counts
+ */
+export const reviseQuestion = async (questionPublicId: string,
+    reviseQuestionDto: ReviseQuestionDto, options?: Parameters<typeof customFetch>[1]): Promise<reviseQuestionResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<reviseQuestionResponseSuccess>(getReviseQuestionUrl(questionPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(reviseQuestionDto)
+  }
+);}
+
+
+
+
+
+export const getReviseQuestionMutationKey = () => ['reviseQuestion'] as const;
+
+export const getReviseQuestionMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reviseQuestion>>, TError,ReviseQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof reviseQuestion>>, TError,ReviseQuestionMutationVariables, TContext> => {
+
+const mutationKey = getReviseQuestionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof reviseQuestion>>, ReviseQuestionMutationVariables> = (props) => {
+          const {questionPublicId,data} = props ?? {};
+
+          return  reviseQuestion(questionPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ReviseQuestionMutationResult = NonNullable<Awaited<ReturnType<typeof reviseQuestion>>>
+    export type ReviseQuestionMutationBody = ReviseQuestionDto
+    export type ReviseQuestionMutationError = ApiError
+    export type ReviseQuestionMutationVariables = {questionPublicId: string;data: ReviseQuestionDto}
+
+    /** @summary Change a question you asked and ask it again. An earlier answer no longer counts */
+export const useReviseQuestion = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reviseQuestion>>, TError,ReviseQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof reviseQuestion>>,
+        TError,
+        ReviseQuestionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getReviseQuestionMutationOptions(options), queryClient);
+    }
+
+export type respondToQuestionResponse201 = {
+  data: QuestionDtoOutput
+  status: 201
+}
+
+export type respondToQuestionResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type respondToQuestionResponseSuccess = (respondToQuestionResponse201) & {
+  headers: Headers;
+};
+export type respondToQuestionResponseError = (respondToQuestionResponseDefault) & {
+  headers: Headers;
+};
+
+export const getRespondToQuestionUrl = (questionPublicId: string,) => {
+
+
+
+
+  return `/questions/${questionPublicId}/responses`
+}
+
+/**
+ * @summary Answer a question for you, send it back, pass it on or put it away. Only in person
+ */
+export const respondToQuestion = async (questionPublicId: string,
+    respondToQuestionDto: RespondToQuestionDto, options?: Parameters<typeof customFetch>[1]): Promise<respondToQuestionResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<respondToQuestionResponseSuccess>(getRespondToQuestionUrl(questionPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(respondToQuestionDto)
+  }
+);}
+
+
+
+
+
+export const getRespondToQuestionMutationKey = () => ['respondToQuestion'] as const;
+
+export const getRespondToQuestionMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof respondToQuestion>>, TError,RespondToQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof respondToQuestion>>, TError,RespondToQuestionMutationVariables, TContext> => {
+
+const mutationKey = getRespondToQuestionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof respondToQuestion>>, RespondToQuestionMutationVariables> = (props) => {
+          const {questionPublicId,data} = props ?? {};
+
+          return  respondToQuestion(questionPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RespondToQuestionMutationResult = NonNullable<Awaited<ReturnType<typeof respondToQuestion>>>
+    export type RespondToQuestionMutationBody = RespondToQuestionDto
+    export type RespondToQuestionMutationError = ApiError
+    export type RespondToQuestionMutationVariables = {questionPublicId: string;data: RespondToQuestionDto}
+
+    /** @summary Answer a question for you, send it back, pass it on or put it away. Only in person */
+export const useRespondToQuestion = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof respondToQuestion>>, TError,RespondToQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof respondToQuestion>>,
+        TError,
+        RespondToQuestionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRespondToQuestionMutationOptions(options), queryClient);
+    }
+
+export type addQuestionNoteResponse201 = {
+  data: QuestionDtoOutput
+  status: 201
+}
+
+export type addQuestionNoteResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type addQuestionNoteResponseSuccess = (addQuestionNoteResponse201) & {
+  headers: Headers;
+};
+export type addQuestionNoteResponseError = (addQuestionNoteResponseDefault) & {
+  headers: Headers;
+};
+
+export const getAddQuestionNoteUrl = (questionPublicId: string,) => {
+
+
+
+
+  return `/questions/${questionPublicId}/notes`
+}
+
+/**
+ * @summary Comment on a question, or as its asker say what you understood, what you decided, or withdraw it
+ */
+export const addQuestionNote = async (questionPublicId: string,
+    questionNoteDto: QuestionNoteDto, options?: Parameters<typeof customFetch>[1]): Promise<addQuestionNoteResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<addQuestionNoteResponseSuccess>(getAddQuestionNoteUrl(questionPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(questionNoteDto)
+  }
+);}
+
+
+
+
+
+export const getAddQuestionNoteMutationKey = () => ['addQuestionNote'] as const;
+
+export const getAddQuestionNoteMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addQuestionNote>>, TError,AddQuestionNoteMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof addQuestionNote>>, TError,AddQuestionNoteMutationVariables, TContext> => {
+
+const mutationKey = getAddQuestionNoteMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addQuestionNote>>, AddQuestionNoteMutationVariables> = (props) => {
+          const {questionPublicId,data} = props ?? {};
+
+          return  addQuestionNote(questionPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AddQuestionNoteMutationResult = NonNullable<Awaited<ReturnType<typeof addQuestionNote>>>
+    export type AddQuestionNoteMutationBody = QuestionNoteDto
+    export type AddQuestionNoteMutationError = ApiError
+    export type AddQuestionNoteMutationVariables = {questionPublicId: string;data: QuestionNoteDto}
+
+    /** @summary Comment on a question, or as its asker say what you understood, what you decided, or withdraw it */
+export const useAddQuestionNote = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addQuestionNote>>, TError,AddQuestionNoteMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof addQuestionNote>>,
+        TError,
+        AddQuestionNoteMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAddQuestionNoteMutationOptions(options), queryClient);
     }
 
 export type getUserResponse200 = {

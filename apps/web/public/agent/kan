@@ -15,7 +15,7 @@ set -u
 # So a refused request fails the command, even when jq reads its answer.
 set -o pipefail
 
-KAN_VERSION=7
+KAN_VERSION=8
 KAN_HOME="${KAN_HOME:-$HOME/.config/kan}"
 MAX_UPLOAD=52428800 # Kan's 50 MB cap per attachment
 UPDATE_EVERY=60     # minutes between looks for a newer version
@@ -338,6 +338,37 @@ Look around
                                       with who assigned each, and the steps
                                       on them that are yours. Done ones are
                                       left out.
+  kan people WORKSPACE                the ids and names of its people
+
+Ask a person
+  kan decisions WORKSPACE [WORDS]     what was decided before. Look here first
+  kan ask PAGE_ID JSON | @file | -    ask on a page, where people answer. If
+                                      something like it was decided before, that
+                                      is shown and nothing is asked; add --new
+                                      if yours is another question.
+                                      JSON: {"kind": "choose", "title": "...",
+                                      "reason": "why, and why you suggest it",
+                                      "next": "what you do once answered",
+                                      "options": [{"label": "...",
+                                      "isSuggested": true}, {"label": "..."}]}
+                                      kind is choose, approve (give "content",
+                                      the exact text to approve), write or do.
+                                      Also: note and image on an option,
+                                      isMultiple, input (number or date),
+                                      waiting, dueDate, people (ids; without it
+                                      your own person), after (words on the
+                                      page it goes after)
+  kan questions [PAGE_ID]             your questions that still need something,
+                                      or all those on a page
+  kan question QUESTION_ID            one question as JSON: its answer, and all
+                                      that was said
+  kan understood QUESTION_ID "TEXT"   say what you take the answer to mean
+  kan revise QUESTION_ID JSON | @file | -
+                                      ask it again, better. Only what you give
+                                      changes, and an answer no longer counts
+  kan decided QUESTION_ID "TEXT"      what you chose, after "You decide"
+  kan remark QUESTION_ID "TEXT"       say something about it
+  kan withdraw QUESTION_ID ["WHY"]    it no longer matters
 
 Change things
   kan add-card LIST_ID "Title" [TEXT | @file | -]
@@ -430,6 +461,10 @@ cmd_page() {
   _page=$(req GET "/pages/$1") || return 1
   printf '%s' "$_page" | page_line >&2
   printf '%s' "$_page" | jq -r .content
+  # In the text they are only blocks with an id.
+  if printf '%s' "$_page" | jq -e '.content | test("```question")' >/dev/null; then
+    { echo "Questions in it:" && cmd_questions "$1"; } >&2
+  fi
 }
 
 # One line about the page on stdin.
@@ -495,12 +530,129 @@ cmd_mine() {
         (.assignedBy // "-"), .title],
       ((.steps // [])[] | ["  STEP", .publicId, "due " + (.dueDate // "-")[0:10], .title])
     | @tsv'
+  _news=$(req GET /questions/asked | jq '[.results[] | select(.hasNews)] | length') || return 1
+  [ "$_news" -eq 0 ] || echo "kan: there is news on $_news of your questions (run: kan questions)" >&2
 }
 
 # set_done CARD_ID true|false
 set_done() {
   req PATCH "/cards/$1" "{\"completed\": $2}" |
     jq -r '"CARD\t\(.publicId)\t#\(.cardNumber // "-")\t\(.title)\t\(if .completedAt then "done" else "not done" end)"'
+}
+
+cmd_people() {
+  [ $# -eq 1 ] || die "usage: kan people WORKSPACE"
+  _ws=$(resolve_ws "$1") || exit 1
+  req GET "/workspaces/$_ws/members" | jq -r '.results[]
+    | select(.status == "active") | [.publicId, .role, .user.name // .email] | @tsv'
+}
+
+# One question on a line: where it stands, and what was said.
+question_lines() {
+  jq -r '.results[] | [.publicId,
+      (if .hasNews then "NEWS " else "" end) + .status,
+      .kind, "\(.page.board.name) / \(.page.name)", .title,
+      (if .answer then
+        [(.answer.choices | join(", ")), .answer.value, .answer.outcome, .answer.text]
+      elif .sentBack then [.sentBack.reason, .sentBack.text]
+      else [] end
+      | map(select(. != null and . != "")) | join(": ") | if . == "" then "-" else . end)]
+    | @tsv'
+}
+
+cmd_questions() {
+  [ $# -le 1 ] || die "usage: kan questions [PAGE_ID]"
+  _path=/questions/asked
+  [ $# -eq 0 ] || _path="/pages/$1/questions"
+  _asked=$(req GET "$_path") || return 1
+  printf 'ID\tSTATUS\tKIND\tPAGE\tQUESTION\tANSWER\n'
+  printf '%s' "$_asked" | question_lines
+}
+
+cmd_question() {
+  [ $# -eq 1 ] || die "usage: kan question QUESTION_ID"
+  req GET "/questions/$1" | jq .
+}
+
+cmd_decisions() {
+  [ $# -ge 1 ] || die "usage: kan decisions WORKSPACE [WORDS]"
+  _ws=$(resolve_ws "$1") || exit 1
+  shift
+  _words=$(printf '%s' "$*" | jq -sRr @uri)
+  _found=$(req GET "/workspaces/$_ws/decisions?q=$_words") || return 1
+  printf 'ID\tSTATUS\tKIND\tPAGE\tQUESTION\tANSWER\n'
+  printf '%s' "$_found" | question_lines
+}
+
+# A question from an argument, a file or stdin, if it is one.
+question_from() {
+  _json=$(text_from "$1") || return 1
+  printf '%s' "$_json" | jq -ce 'select(type == "object")' 2>/dev/null ||
+    die "the question has to be a JSON object (run: kan help)"
+}
+
+cmd_ask() {
+  _new=no
+  _page=""
+  _ask=""
+  for _a in "$@"; do
+    case "$_a" in
+      --new) _new=yes ;;
+      *) if [ -z "$_page" ]; then _page="$_a"; else _ask="$_a"; fi ;;
+    esac
+  done
+  [ -n "$_ask" ] || die "usage: kan ask PAGE_ID JSON | @file | - [--new]"
+  _ask=$(question_from "$_ask") || exit 1
+  if [ "$_new" = no ]; then
+    _ws=$(req GET "/agents/workspaces-of?ids=$_page" | jq -r '.results[0].publicId // empty') || return 1
+    [ -n "$_ws" ] || die "there is no page $_page, or you can't see it"
+    _words=$(printf '%s' "$_ask" | jq -r '.title // "" | tostring | .[0:300] | @uri')
+    _found=$(req GET "/workspaces/$_ws/decisions?q=$_words") || return 1
+    if [ -n "$_words" ] && printf '%s' "$_found" | jq -e '.results | length > 0' >/dev/null; then
+      {
+        echo "kan: not asked yet. This was decided before:"
+        printf '%s' "$_found" | question_lines | head -5
+        echo "If that answers it, go by that. If yours is another question, run it again with --new."
+      } >&2
+      return 1
+    fi
+  fi
+  req POST "/pages/$_page/questions" "$_ask" | question_line
+}
+
+question_line() {
+  jq -r '"QUESTION\t\(.publicId)\t\(.status)\t\(.title)"'
+}
+
+cmd_revise() {
+  [ $# -eq 2 ] || die "usage: kan revise QUESTION_ID JSON | @file | -"
+  _ask=$(question_from "$2") || exit 1
+  req PATCH "/questions/$1" "$_ask" | question_line
+}
+
+# note_on TYPE QUESTION_ID [TEXT]
+note_on() {
+  req POST "/questions/$2/notes" "$(jq -nc --arg type "$1" --arg text "${3:-}" '{type: $type, text: $text}')" | question_line
+}
+
+cmd_understood() {
+  [ $# -eq 2 ] || die "usage: kan understood QUESTION_ID \"What you take the answer to mean\""
+  note_on understood "$@"
+}
+
+cmd_decided() {
+  [ $# -eq 2 ] || die "usage: kan decided QUESTION_ID \"What you chose, and why\""
+  note_on decided "$@"
+}
+
+cmd_remark() {
+  [ $# -eq 2 ] || die "usage: kan remark QUESTION_ID \"TEXT\""
+  note_on comment "$@"
+}
+
+cmd_withdraw() {
+  [ $# -ge 1 ] && [ $# -le 2 ] || die "usage: kan withdraw QUESTION_ID [\"WHY\"]"
+  note_on withdrawn "$@"
 }
 
 cmd_done() {
@@ -824,6 +976,16 @@ main() {
     add-page) cmd_add_page "$@" ;;
     save-page) cmd_save_page "$@" ;;
     mine) cmd_mine "$@" ;;
+    people) cmd_people "$@" ;;
+    decisions) cmd_decisions "$@" ;;
+    ask) cmd_ask "$@" ;;
+    questions) cmd_questions "$@" ;;
+    question) cmd_question "$@" ;;
+    understood) cmd_understood "$@" ;;
+    revise) cmd_revise "$@" ;;
+    decided) cmd_decided "$@" ;;
+    remark) cmd_remark "$@" ;;
+    withdraw) cmd_withdraw "$@" ;;
     start) cmd_start "$@" ;;
     add-card) cmd_add_card "$@" ;;
     done) cmd_done "$@" ;;

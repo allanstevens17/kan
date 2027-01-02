@@ -14,12 +14,15 @@ import {
 
 import { assertFound } from "../../common/assert-found.util.js";
 import { db } from "../../common/session.util.js";
+import { QuestionService } from "../question/question.service.js";
 import { writeOrientation } from "./orientation.js";
 
 const VERSIONS_SHOWN = 20;
 
 @Injectable()
 export class AgentGuideService {
+  constructor(private readonly questions: QuestionService) {}
+
   private async workspaceId(workspacePublicId: string) {
     const workspace = await assertFound(
       workspaceRepo
@@ -127,11 +130,15 @@ export class AgentGuideService {
         )
       : undefined;
 
+    const agent = currentAgent();
+    const asked = agent ? await this.questions.getAsked(input.userId) : null;
+
     return {
       text: writeOrientation({
         userName: user.name ?? user.email,
-        agent: currentAgent(),
+        agent,
         cards: await getAssignedCards(db, input.userId),
+        questions: asked?.results.filter(({ hasNews }) => hasNews),
         workspaces,
         personal: personal?.content ?? "",
         selected: match,

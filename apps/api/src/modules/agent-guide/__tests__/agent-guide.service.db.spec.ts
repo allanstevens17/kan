@@ -18,11 +18,15 @@ import {
 import { generateUID } from "@kan/shared/utils";
 
 import { db } from "../../../common/session.util.js";
+import { BoardTabService } from "../../board-tab/board-tab.service.js";
+import { QuestionService } from "../../question/question.service.js";
 import { AgentGuideService } from "../agent-guide.service.js";
 
 // Runs against the test database with real permission checks.
 
-const service = new AgentGuideService();
+const service = new AgentGuideService(
+  new QuestionService(new BoardTabService()),
+);
 const suffix = crypto.randomUUID().slice(0, 8);
 
 async function addUser(name: string) {

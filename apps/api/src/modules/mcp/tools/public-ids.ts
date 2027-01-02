@@ -25,6 +25,10 @@ export const pagePublicId = publicId(
   "page",
   "Get it from the tabs in get_board.",
 );
+export const questionPublicId = publicId(
+  "question",
+  "Get it from list_page_questions or list_asked_questions.",
+);
 export const labelPublicId = publicId("label", "Get it from get_board.");
 export const checklistPublicId = publicId("checklist", "Get it from get_card.");
 export const checklistItemPublicId = publicId(

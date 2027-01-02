@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import {
   HiOutlineClipboardDocumentCheck,
   HiOutlineMinus,
+  HiOutlineQuestionMarkCircle,
   HiOutlineTableCells,
 } from "react-icons/hi2";
 
@@ -18,13 +19,23 @@ import {
 import { ownLinkProps } from "~/utils/ownLinks";
 import { pageExtensions, pageMarkdown } from "./pageExtensions";
 import { insertTable } from "./PageToolbar";
+import { questionView } from "./QuestionView";
 
-const commandItems = (): SlashCommandItem[] => [
+const commandItems = (onAsk?: () => void): SlashCommandItem[] => [
   {
     title: t`Table`,
     icon: <HiOutlineTableCells />,
     command: ({ editor }) => insertTable(editor),
   },
+  ...(onAsk
+    ? [
+        {
+          title: t`Question`,
+          icon: <HiOutlineQuestionMarkCircle />,
+          command: onAsk,
+        },
+      ]
+    : []),
   ...getCommandItems(false),
   {
     title: t`Checklist`,
@@ -47,6 +58,7 @@ export default function PageEditor({
   onChange,
   onBlur,
   onReady,
+  onAsk,
   label,
   isCompact = false,
 }: {
@@ -55,14 +67,16 @@ export default function PageEditor({
   onBlur?: () => void;
   /** With the editor, for what goes around the text, and null once it's gone. */
   onReady?: (editor: TiptapEditor | null) => void;
+  /** Opens the form to ask a question where the cursor is. */
+  onAsk?: () => void;
   label: string;
   /** As high as its text, for what can only be read. */
   isCompact?: boolean;
 }) {
   const canEdit = !!onChange;
-  const callbacks = useRef({ onChange, onBlur, onReady });
+  const callbacks = useRef({ onChange, onBlur, onReady, onAsk });
   useEffect(() => {
-    callbacks.current = { onChange, onBlur, onReady };
+    callbacks.current = { onChange, onBlur, onReady, onAsk };
   });
   // What was last put in or reported, and what the editor makes of it. They
   // can differ, as the same text can be written in several ways.
@@ -72,7 +86,7 @@ export default function PageEditor({
   const editor = useEditor(
     {
       extensions: [
-        ...pageExtensions(),
+        ...pageExtensions(questionView),
         Placeholder.configure({
           placeholder: t`Write something, or type / to add a table, heading or list`,
         }),
@@ -81,7 +95,13 @@ export default function PageEditor({
             char: "/",
             startOfLine: true,
             items: ({ query }: { query: string }) =>
-              filterSlashCommandItems(commandItems(), query),
+              filterSlashCommandItems(
+                commandItems(
+                  callbacks.current.onAsk &&
+                    (() => callbacks.current.onAsk?.()),
+                ),
+                query,
+              ),
           },
         }),
       ],

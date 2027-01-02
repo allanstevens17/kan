@@ -13,6 +13,7 @@ import {
   HiOutlineEye,
   HiOutlineEyeSlash,
   HiOutlineLink,
+  HiOutlineQuestionMarkCircle,
   HiOutlineTrash,
   HiXMark,
 } from "react-icons/hi2";
@@ -24,20 +25,31 @@ import {
   useGetPageVersion,
   useGetPageVersions,
 } from "@kan/api-client/hooks";
+import { questionIdsIn } from "@kan/shared/questions";
 
 import type { BoardTab } from "../boardTabs";
 import type { MenuEntry } from "~/components/MenuEntries";
 import type { Page } from "~/hooks/usePageSaver";
 import Button from "~/components/Button";
 import Dropdown from "~/components/Dropdown";
+import Modal from "~/components/modal";
 import PageEditor from "~/components/PageEditor";
 import PageOutline from "~/components/PageEditor/PageOutline";
 import PageToolbar from "~/components/PageEditor/PageToolbar";
+import { insertQuestion } from "~/components/PageEditor/questionNode";
+import QuestionForm from "~/components/Questions/QuestionForm";
+import {
+  QuestionsProvider,
+  useQuestionsOnPage,
+} from "~/components/Questions/QuestionsContext";
+import QuestionsPanel from "~/components/Questions/QuestionsPanel";
+import { isWaitingForYou } from "~/components/Questions/questionText";
 import { tabName } from "~/components/TabLink";
 import { useCopy } from "~/hooks/useCopy";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { usePageSaver } from "~/hooks/usePageSaver";
 import { useStoredFlag } from "~/hooks/useStoredFlag";
+import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
 import { actorName } from "~/utils/agents";
 import { getApiErrorStatus } from "~/utils/apiError";
@@ -45,9 +57,19 @@ import { fileName, pageAsMarkdown } from "../boardTabs";
 import { useTabActions } from "../useTabActions";
 import PageComments from "./PageComments";
 
+const ASK_MODAL = "PAGE_QUESTION";
 const MAX_LENGTH = 100_000;
 // As in the classes below: under this there is no room for a panel beside it.
 const PANEL_COVERS_PX = 800;
+
+type Panel = "questions" | "comments" | "history";
+
+const panelName = (panel: Panel) =>
+  ({
+    questions: t`Questions`,
+    comments: t`Comments`,
+    history: t`History`,
+  })[panel];
 
 type Version = NonNullable<Page["version"]>;
 
@@ -259,21 +281,40 @@ function LoadedPage({
   const name = tabName(tab);
   const [editor, setEditor] = useState<Editor | null>(null);
   const [hasOutline, setHasOutline] = useStoredFlag("kan_page-outline");
-  const [panel, setPanel] = useState<"comments" | "history" | null>(() =>
+  const { isOpen, modalContentType, entityId, openModal } = useModal();
+  const questions = useQuestionsOnPage()?.questions;
+  const [panel, setPanel] = useState<Panel | null>(() =>
     // From the email to whoever was mentioned in one.
     window.location.hash === "#comments" ? "comments" : null,
   );
   const [oldVersion, setOldVersion] = useState<string | null>(null);
   const [isResolving, setIsResolving] = useState(false);
 
-  const togglePanel = (which: "comments" | "history") =>
+  const togglePanel = (which: Panel) =>
     setPanel((open) => (open === which ? null : which));
 
-  const chooseVersion = (versionPublicId: string | null) => {
-    setOldVersion(versionPublicId);
-    // There the panel covers the page.
+  const uncoverPage = () => {
     if (sheet.current && sheet.current.offsetWidth <= PANEL_COVERS_PX)
       setPanel(null);
+  };
+  const chooseVersion = (versionPublicId: string | null) => {
+    setOldVersion(versionPublicId);
+    uncoverPage();
+  };
+  const ask =
+    canEdit && !isTemplate && !oldVersion
+      ? () => openModal(ASK_MODAL)
+      : undefined;
+  const idsInText = questionIdsIn(text);
+  const waiting = questions?.filter(
+    (question) =>
+      idsInText.includes(question.publicId) && isWaitingForYou(question),
+  ).length;
+  const showQuestion = (questionPublicId: string) => {
+    sheet.current
+      ?.querySelector(`[data-question="${questionPublicId}"]`)
+      ?.scrollIntoView({ block: "center", behavior: "smooth" });
+    uncoverPage();
   };
   const sheet = useRef<HTMLDivElement>(null);
 
@@ -394,10 +435,20 @@ function LoadedPage({
               aria-hidden="true"
               className="mx-1 h-5 w-px shrink-0 bg-light-500 dark:bg-dark-500"
             />
-            <PageToolbar editor={editor} />
+            <PageToolbar editor={editor} onAsk={ask} />
           </>
         ) : (
           <span className="flex-1" />
+        )}
+        {!isTemplate && (
+          <BarButton
+            label={t`Questions`}
+            icon={<HiOutlineQuestionMarkCircle />}
+            isOn={panel === "questions"}
+            hasText
+            count={waiting}
+            onClick={() => togglePanel("questions")}
+          />
         )}
         {!isTemplate && (
           <BarButton
@@ -492,17 +543,18 @@ function LoadedPage({
               onChange={canEdit ? saver.change : undefined}
               onBlur={() => void saver.flush()}
               onReady={setEditor}
+              onAsk={ask}
             />
           )}
         </PageText>
         {panel && (
           <aside
-            aria-label={panel === "comments" ? t`Comments` : t`History`}
+            aria-label={panelName(panel)}
             className="flex w-[22rem] shrink-0 flex-col border-l border-light-300 bg-light-50 @max-[800px]/page:absolute @max-[800px]/page:inset-0 @max-[800px]/page:z-20 @max-[800px]/page:w-full @max-[800px]/page:border-l-0 dark:border-dark-300 dark:bg-dark-100"
           >
             <div className="flex h-11 shrink-0 items-center justify-between pr-2 pl-5">
               <h2 className="text-sm font-semibold text-neutral-900 dark:text-dark-1000">
-                {panel === "comments" ? t`Comments` : t`History`}
+                {panelName(panel)}
               </h2>
               <button
                 type="button"
@@ -515,6 +567,8 @@ function LoadedPage({
             </div>
             {panel === "comments" ? (
               <PageComments pagePublicId={page.publicId} board={board} />
+            ) : panel === "questions" ? (
+              <QuestionsPanel idsInText={idsInText} onOpen={showQuestion} />
             ) : (
               <History
                 pagePublicId={page.publicId}
@@ -526,6 +580,19 @@ function LoadedPage({
           </aside>
         )}
       </div>
+      <Modal
+        modalSize="md"
+        positionFromTop="sm"
+        closeOnClickOutside={false}
+        isVisible={isOpen && modalContentType === ASK_MODAL}
+      >
+        <QuestionForm
+          pagePublicId={page.publicId}
+          board={board}
+          question={questions?.find(({ publicId }) => publicId === entityId)}
+          onAsked={(publicId) => editor && insertQuestion(editor, publicId)}
+        />
+      </Modal>
     </div>
   );
 }
@@ -597,6 +664,7 @@ interface PageViewProps {
 
 /** Fork addition. One page of a board: read it, write on it, look back. */
 export default function PageView(props: PageViewProps) {
+  const { openModal } = useModal();
   const { data: page, error } = useGetPage(props.tab.publicId, {
     query: { select: (res) => res.data, retry: false },
   });
@@ -604,7 +672,14 @@ export default function PageView(props: PageViewProps) {
   return (
     <PageSheet>
       {page ? (
-        <LoadedPage key={page.publicId} page={page} {...props} />
+        <QuestionsProvider
+          key={page.publicId}
+          pagePublicId={page.publicId}
+          board={props.board}
+          onEdit={props.canEdit ? (id) => openModal(ASK_MODAL, id) : undefined}
+        >
+          <LoadedPage page={page} {...props} />
+        </QuestionsProvider>
       ) : error ? (
         <p className="p-8 text-sm text-light-950 dark:text-dark-950">
           {getApiErrorStatus(error) === 404

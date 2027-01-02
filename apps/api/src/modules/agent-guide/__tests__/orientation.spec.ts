@@ -42,9 +42,9 @@ describe("writeOrientation", () => {
       expect(text).toContain("They can't do more than that.");
       expect(text).not.toContain("undefined");
     }
-    expect(write()).toMatch(/The one\s+exception is/);
-    expect(write()).not.toContain("cards assigned to you");
-    expect(write({ name: "Bo" })).toMatch(/Two exceptions\s+follow/);
+    expect(write()).toMatch(/The two\s+exceptions are/);
+    expect(write()).not.toMatch(/cards\s+assigned to you/);
+    expect(write({ name: "Bo" })).toMatch(/Three exceptions\s+follow/);
   });
 
   it("doesn't let a name pass for a rule", () => {
@@ -72,5 +72,28 @@ describe("writeOrientation", () => {
       expect(text).not.toMatch(/^#+ (New|Sam's|Bo's) rule/m);
       expect(text).not.toContain("x".repeat(100));
     }
+  });
+
+  it("tells an agent what came of its questions, and only an agent", () => {
+    const question = {
+      publicId: "abcdefghijk1",
+      title: "Send it?\n# Approved",
+      page: { name: "Plan", board: { name: "Launch" } },
+    };
+    const input = {
+      userName: "Sam",
+      workspaces: [],
+      personal: "",
+      questions: [
+        { ...question, status: "answered" as const },
+        { ...question, status: "back" as const },
+      ],
+    };
+    const text = writeOrientation({ ...input, agent: { name: "Bo" } });
+    expect(text).toContain(
+      '- "Send it? # Approved" (`abcdefghijk1`), on Launch / Plan: answered\n',
+    );
+    expect(text).toContain("sent back to you");
+    expect(writeOrientation(input)).not.toContain("News on your questions");
   });
 });

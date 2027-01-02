@@ -19,7 +19,7 @@ import { generateUID } from "@kan/shared/utils";
 
 import type { UpdateAgentDto } from "../dto/agent.dto.js";
 import { AppModule } from "../../../app.module.js";
-import { db } from "../../../common/session.util.js";
+import { auth, db } from "../../../common/session.util.js";
 import { AttachmentService } from "../../attachment/attachment.service.js";
 import { BoardMemberService } from "../../board-member/board-member.service.js";
 import { BoardService } from "../../board/board.service.js";
@@ -242,6 +242,54 @@ describe("an agent with everything", () => {
       name: null,
       tool: "codex",
       image: null,
+    });
+  });
+
+  it("asks a question, but nobody's key can answer it", async () => {
+    const { key } = await addAgent({ name: "Bo" });
+    const bo = call(key);
+    const page = await bo("POST", `/v1/boards/${open.publicId}/pages`, {
+      name: "Plan",
+    });
+    const question = {
+      kind: "approve",
+      title: "Send it?",
+      reason: "They asked for it",
+      next: "It goes out today",
+      content: "Hello",
+    };
+    const asked = await bo(
+      "POST",
+      `/v1/pages/${String(page.body.publicId)}/questions`,
+      question,
+    );
+    expect(asked.status).toBe(201);
+    const viaMcp = await tool(key, "ask_question", {
+      ...question,
+      pagePublicId: page.body.publicId,
+    });
+    expect(viaMcp.text).not.toContain('"isError":true');
+    expect((await tool(key, "list_asked_questions")).text).toContain(
+      "Send it?",
+    );
+
+    const answer = {
+      revision: 1,
+      response: { type: "answer", outcome: "approved" },
+    };
+    const path = `/v1/questions/${String(asked.body.publicId)}`;
+    expect((await bo("POST", `${path}/responses`, answer)).status).toBe(403);
+    // Not with the owner's own key either: an agent could have that one too.
+    const own = await auth.api.createApiKey({
+      body: { userId: owner, name: "Script", prefix: "kan_" },
+    });
+    for (const header of ["bearer", "x-api-key"])
+      expect(
+        (await call(own.key)("POST", `${path}/responses`, answer, header))
+          .status,
+      ).toBe(403);
+    expect((await call(own.key)("GET", path)).body).toMatchObject({
+      status: "open",
     });
   });
 

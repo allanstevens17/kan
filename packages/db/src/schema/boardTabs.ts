@@ -18,6 +18,7 @@ import { agentConnections } from "./agents";
 import { boards } from "./boards";
 import { githubFiles } from "./github";
 import { positionKey } from "./position";
+import { pageQuestions } from "./questions";
 import { users } from "./users";
 
 export const boardTabTypes = ["board", "calendar", "page"] as const;
@@ -130,6 +131,7 @@ export const boardTabsRelations = relations(boardTabs, ({ one, many }) => ({
   }),
   versions: many(pageVersions),
   comments: many(pageComments),
+  questions: many(pageQuestions),
   file: one(githubFiles),
 }));
 

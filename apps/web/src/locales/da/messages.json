@@ -240,7 +240,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        980
+        981
       ]
     ],
     "translation": "{0} blev ikke fundet"
@@ -260,6 +260,44 @@
       ]
     ],
     "translation": "{0} fjernet"
+  },
+  "NSU3FA": {
+    "message": "{asker} asks {people}",
+    "placeholders": {
+      "asker": [
+        "asker"
+      ],
+      "people": [
+        "people"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        44
+      ]
+    ],
+    "translation": "{asker} spørger {people}"
+  },
+  "q7zGkg": {
+    "message": "{asker} asks {peopleNames}",
+    "placeholders": {
+      "asker": [
+        "asker"
+      ],
+      "peopleNames": [
+        "peopleNames"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        762
+      ]
+    ],
+    "translation": "{asker} spørger {peopleNames}"
   },
   "UPYBKg": {
     "message": "{board} couldn't be found in Trello.",
@@ -359,6 +397,156 @@
       ]
     ],
     "translation": "{projectCount, plural, one {Importér projekt (1)} other {Importér projekter ({projectCount})}}"
+  },
+  "oR9xEY": {
+    "message": "{who} answered",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        390
+      ]
+    ],
+    "translation": "{who} svarede"
+  },
+  "THEPfr": {
+    "message": "{who} asked this",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        386
+      ]
+    ],
+    "translation": "{who} spurgte om dette"
+  },
+  "BjTQGF": {
+    "message": "{who} changed the question",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        388
+      ]
+    ],
+    "translation": "{who} ændrede spørgsmålet"
+  },
+  "oCT9y2": {
+    "message": "{who} commented",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        398
+      ]
+    ],
+    "translation": "{who} kommenterede"
+  },
+  "fTqVpE": {
+    "message": "{who} decided",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        402
+      ]
+    ],
+    "translation": "{who} besluttede"
+  },
+  "wPMneK": {
+    "message": "{who} passed it on to {people}",
+    "placeholders": {
+      "who": [
+        "who"
+      ],
+      "people": [
+        "people"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        395
+      ]
+    ],
+    "translation": "{who} gav det videre til {people}"
+  },
+  "tHsGRR": {
+    "message": "{who} sent it back to {asker}",
+    "placeholders": {
+      "who": [
+        "who"
+      ],
+      "asker": [
+        "asker"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        392
+      ]
+    ],
+    "translation": "{who} sendte det tilbage til {asker}"
+  },
+  "EvjNCX": {
+    "message": "{who} understood",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        400
+      ]
+    ],
+    "translation": "{who} forstod"
+  },
+  "4Tn0nJ": {
+    "message": "{who} withdrew the question",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        404
+      ]
+    ],
+    "translation": "{who} trak spørgsmålet tilbage"
   },
   "9lFfqv": {
     "message": "/month",
@@ -548,6 +736,30 @@
     "translation": "404 - Siden blev ikke fundet | kan.bn",
     "obsolete": true
   },
+  "H_rH-s": {
+    "message": "A date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        273
+      ]
+    ],
+    "translation": "En dato"
+  },
+  "27QmIv": {
+    "message": "A number",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        272
+      ]
+    ],
+    "translation": "Et tal"
+  },
   "_rn4RE": {
     "message": "A powerful, flexible kanban app that helps you organise work, track progress, and deliver results—all in one place.",
     "placeholders": {},
@@ -736,6 +948,18 @@
     ],
     "translation": "Tilføj et kort"
   },
+  "bIjneJ": {
+    "message": "Add a comment (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        242
+      ]
+    ],
+    "translation": "Tilføj en kommentar (valgfrit)"
+  },
   "_Bdkde": {
     "message": "Add a list first",
     "placeholders": {},
@@ -743,7 +967,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1036
+        1037
       ]
     ],
     "translation": "Tilføj en liste først"
@@ -832,11 +1056,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        488
+        489
       ],
       [
         "src/views/board/index.tsx",
-        1046
+        1047
       ]
     ],
     "translation": ""
@@ -893,7 +1117,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        161
+        162
       ]
     ],
     "translation": "Tilføj kolonne efter"
@@ -905,7 +1129,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        160
+        161
       ]
     ],
     "translation": "Tilføj kolonne før"
@@ -962,7 +1186,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        497
+        498
       ]
     ],
     "translation": ""
@@ -1029,6 +1253,18 @@
     ],
     "translation": "Tilføj medlem"
   },
+  "Dl5lVI": {
+    "message": "Add option",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        234
+      ]
+    ],
+    "translation": "Tilføj valgmulighed"
+  },
   "VmcXC3": {
     "message": "Add or remove repositories",
     "placeholders": {},
@@ -1048,7 +1284,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        155
+        156
       ]
     ],
     "translation": "Tilføj række over"
@@ -1060,7 +1296,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        159
+        160
       ]
     ],
     "translation": "Tilføj række under"
@@ -1379,6 +1615,18 @@
     ],
     "translation": "Avanceret sikkerhed, compliance og dedikeret support til store organisationer."
   },
+  "RqbPQj": {
+    "message": "After you answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        792
+      ]
+    ],
+    "translation": "Når du har svaret"
+  },
   "x61QEu": {
     "message": "Agent options",
     "placeholders": {},
@@ -1572,6 +1820,18 @@
     ],
     "translation": "Tillad medlemmer af arbejdsområdet at se hinandens e-mailadresser"
   },
+  "OU0s6v": {
+    "message": "Already answered",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        57
+      ]
+    ],
+    "translation": "Allerede besvaret"
+  },
   "WnEwDO": {
     "message": "Already have an account? <0><1>Sign in</1></0>",
     "placeholders": {},
@@ -1655,6 +1915,30 @@
       ]
     ],
     "translation": "Årligt"
+  },
+  "m-dASB": {
+    "message": "Answer it after all",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        818
+      ]
+    ],
+    "translation": "Svar alligevel"
+  },
+  "pRtCTX": {
+    "message": "Answer now",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        721
+      ]
+    ],
+    "translation": "Svar nu"
   },
   "gK_WX0": {
     "message": "Anyone on those boards could ask it for something, and it works with the access you gave it. It might copy a thing they can't open themselves onto a card they can.",
@@ -1791,6 +2075,34 @@
       ]
     ],
     "translation": "Godkendelse"
+  },
+  "Z7ZXbT": {
+    "message": "Approve",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        262
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        67
+      ]
+    ],
+    "translation": "Godkend"
+  },
+  "7kb4LU": {
+    "message": "Approved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        71
+      ]
+    ],
+    "translation": "Godkendt"
   },
   "aKJHG-": {
     "message": "Archive board",
@@ -2033,6 +2345,46 @@
     ],
     "translation": ""
   },
+  "F-vBv0": {
+    "message": "Ask",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        359
+      ]
+    ],
+    "translation": "Spørg"
+  },
+  "_fY1js": {
+    "message": "Ask a question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        368
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        141
+      ]
+    ],
+    "translation": "Stil et spørgsmål"
+  },
+  "v8oKVq": {
+    "message": "Ask again",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        359
+      ]
+    ],
+    "translation": "Spørg igen"
+  },
   "MK5ttw": {
     "message": "Ask your agent…",
     "placeholders": {},
@@ -2221,6 +2573,26 @@
     ],
     "translation": "Tilbage"
   },
+  "BhbNFe": {
+    "message": "Back with {asker}",
+    "placeholders": {
+      "asker": [
+        "asker"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        804
+      ],
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        43
+      ]
+    ],
+    "translation": "Tilbage hos {asker}"
+  },
   "KNKCTb": {
     "message": "Backlog",
     "placeholders": {},
@@ -2407,11 +2779,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        416
+        417
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        346
+        354
       ]
     ],
     "translation": ""
@@ -2459,7 +2831,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1093
+        1094
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2576,7 +2948,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        968
+        969
       ]
     ],
     "translation": ""
@@ -2821,7 +3193,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        284
+        292
       ]
     ],
     "translation": "Fed"
@@ -2882,7 +3254,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        182
+        204
       ]
     ],
     "translation": "Hent denne version tilbage"
@@ -2930,11 +3302,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        406
+        407
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        325
+        333
       ]
     ],
     "translation": ""
@@ -2955,6 +3327,22 @@
     ],
     "translation": ""
   },
+  "FygfL7": {
+    "message": "by {due}",
+    "placeholders": {
+      "due": [
+        "due"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        766
+      ]
+    ],
+    "translation": "senest {due}"
+  },
   "eYw_da": {
     "message": "by {removedBy}",
     "placeholders": {
@@ -2970,6 +3358,18 @@
       ]
     ],
     "translation": "af {removedBy}"
+  },
+  "Z-Dt8a": {
+    "message": "By when (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        337
+      ]
+    ],
+    "translation": "Hvornår senest (valgfrit)"
   },
   "AjVXBS": {
     "message": "Calendar",
@@ -3385,6 +3785,18 @@
         56
       ],
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        374
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        480
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        356
+      ],
+      [
         "src/components/YouTubeEmbed/EditYouTubeModal.tsx",
         169
       ],
@@ -3578,7 +3990,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1123
+        1124
       ]
     ],
     "translation": ""
@@ -3760,6 +4172,22 @@
     ],
     "translation": "Skift forsidebillede"
   },
+  "bsgYZH": {
+    "message": "Change it first",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        274
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        72
+      ]
+    ],
+    "translation": "Ret det først"
+  },
   "VhMDMg": {
     "message": "Change Password",
     "placeholders": {},
@@ -3795,6 +4223,18 @@
       ]
     ],
     "translation": "Ændre indstillinger"
+  },
+  "NVuSx6": {
+    "message": "Change the answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        568
+      ]
+    ],
+    "translation": "Ret svaret"
   },
   "fzGyWs": {
     "message": "Change the application font size.",
@@ -3933,11 +4373,11 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        29
+        41
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        339
+        347
       ]
     ],
     "translation": "Tjekliste"
@@ -3974,6 +4414,18 @@
     ],
     "translation": "Tjeklister"
   },
+  "mQr73T": {
+    "message": "Choose",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        66
+      ]
+    ],
+    "translation": "Vælg"
+  },
   "zMquA7": {
     "message": "Choose a plan",
     "placeholders": {},
@@ -3997,6 +4449,18 @@
       ]
     ],
     "translation": "Vælg mindst én tavle."
+  },
+  "ch24Qb": {
+    "message": "Choose one, or write your own answer.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        117
+      ]
+    ],
+    "translation": "Vælg en, eller skriv dit eget svar."
   },
   "5EMoSo": {
     "message": "Choose plan",
@@ -4041,6 +4505,18 @@
       ]
     ],
     "translation": "Vælg, hvor {0} må vise filer fra:"
+  },
+  "Vg9ibs": {
+    "message": "Choose who the question is for.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        80
+      ]
+    ],
+    "translation": "Vælg, hvem spørgsmålet er til."
   },
   "VHS0aJ": {
     "message": "Clear all custom permissions?",
@@ -4132,6 +4608,10 @@
         161
       ],
       [
+        "src/components/Questions/QuestionForm.tsx",
+        145
+      ],
+      [
         "src/components/WhatsNew.tsx",
         116
       ],
@@ -4145,11 +4625,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        164
+        186
       ],
       [
         "src/views/board/components/PageView.tsx",
-        509
+        561
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -4189,7 +4669,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        305
+        313
       ]
     ],
     "translation": "Kode"
@@ -4201,7 +4681,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        421
+        422
       ]
     ],
     "translation": ""
@@ -4271,6 +4751,30 @@
     "translation": "Kommer snart",
     "obsolete": true
   },
+  "NBdIgR": {
+    "message": "Comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        237
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        464
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        477
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        554
+      ]
+    ],
+    "translation": "Kommentar"
+  },
   "dYbQ1T": {
     "message": "Comment options",
     "placeholders": {},
@@ -4289,20 +4793,20 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        796
+      ],
+      [
         "src/utils/permission-category-label.ts",
         18
       ],
       [
         "src/views/board/components/PageView.tsx",
-        404
+        70
       ],
       [
         "src/views/board/components/PageView.tsx",
-        500
-      ],
-      [
-        "src/views/board/components/PageView.tsx",
-        505
+        455
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -4737,7 +5241,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        336
+        377
       ]
     ],
     "translation": "Kopiér som Markdown"
@@ -4815,7 +5319,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        331
+        372
       ]
     ],
     "translation": "Kopiér link"
@@ -5161,7 +5665,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1225
+        1228
       ]
     ],
     "translation": "Opret ny liste"
@@ -5487,6 +5991,18 @@
     ],
     "translation": "Deaktivér invitationslink"
   },
+  "N9JmqZ": {
+    "message": "Decided",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        88
+      ]
+    ],
+    "translation": "Besluttet"
+  },
   "bKzM8L": {
     "message": "Dedicated account manager",
     "placeholders": {},
@@ -5655,7 +6171,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        165
+        166
       ]
     ],
     "translation": "Slet kolonne"
@@ -5715,7 +6231,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        164
+        165
       ]
     ],
     "translation": "Slet række"
@@ -5727,7 +6243,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        166
+        167
       ]
     ],
     "translation": "Slet tabel"
@@ -6071,10 +6587,22 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        34
+        46
       ]
     ],
     "translation": "Skillelinje"
+  },
+  "U3qF-h": {
+    "message": "Do",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        69
+      ]
+    ],
+    "translation": "Gøre"
   },
   "evj0lK": {
     "message": "Do you offer a free plan?",
@@ -6160,6 +6688,10 @@
       [
         "src/components/DoneCheck.tsx",
         42
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        74
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -6266,7 +6798,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        345
+        386
       ]
     ],
     "translation": "Download som Markdown"
@@ -6411,7 +6943,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        324
+        365
       ]
     ],
     "translation": "Duplikér side"
@@ -6616,6 +7148,22 @@
       ]
     ],
     "translation": "Rediger rettigheder"
+  },
+  "O0CE67": {
+    "message": "Edit question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        579
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        141
+      ]
+    ],
+    "translation": "Rediger spørgsmål"
   },
   "fW5sSv": {
     "message": "Edit webhook",
@@ -7812,7 +8360,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        250
+        258
       ]
     ],
     "translation": "Formatering"
@@ -8010,7 +8558,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1207
+        1210
       ]
     ],
     "translation": "Kom i gang ved at oprette en ny liste"
@@ -8189,6 +8737,18 @@
       ]
     ],
     "translation": "GitHub-projekter"
+  },
+  "v5mrZ8": {
+    "message": "Give at least two options to choose from.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        76
+      ]
+    ],
+    "translation": "Angiv mindst to valgmuligheder."
   },
   "7eMo-U": {
     "message": "Go Home",
@@ -8418,11 +8978,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        384
+        385
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        260
+        268
       ]
     ],
     "translation": ""
@@ -8434,11 +8994,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        390
+        391
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        267
+        275
       ]
     ],
     "translation": ""
@@ -8450,11 +9010,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        396
+        397
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        274
+        282
       ]
     ],
     "translation": ""
@@ -8522,10 +9082,22 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        361
+        402
       ]
     ],
     "translation": "Skjul for besøgende"
+  },
+  "p7X_qd": {
+    "message": "Hide history",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        561
+      ]
+    ],
+    "translation": "Skjul historik"
   },
   "CB_NpV": {
     "message": "High Priority",
@@ -8557,16 +9129,16 @@
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/PageView.tsx",
-        413
+        "src/components/Questions/QuestionBlock.tsx",
+        627
       ],
       [
         "src/views/board/components/PageView.tsx",
-        500
+        71
       ],
       [
         "src/views/board/components/PageView.tsx",
-        505
+        464
       ]
     ],
     "translation": "Historik"
@@ -8719,6 +9291,18 @@
     ],
     "translation": "Jeg bekræfter, at alle data i arbejdsområdet slettes permanent, og ønsker at fortsætte."
   },
+  "8Vtr9l": {
+    "message": "I need to know more",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        54
+      ]
+    ],
+    "translation": "Jeg skal vide mere"
+  },
   "5GJW6w": {
     "message": "I understand, allow it",
     "placeholders": {},
@@ -8730,6 +9314,22 @@
       ]
     ],
     "translation": "Jeg forstår, tillad det"
+  },
+  "FaAD56": {
+    "message": "I'm stuck",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        303
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        58
+      ]
+    ],
+    "translation": "Jeg er gået i stå"
   },
   "8t3k11": {
     "message": "I've fixed the duplicate emails bug. Update the card and let the team know.",
@@ -8935,6 +9535,18 @@
       ]
     ],
     "translation": "I gang"
+  },
+  "EaRPLw": {
+    "message": "In two weeks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        362
+      ]
+    ],
+    "translation": "Om to uger"
   },
   "NoNwIX": {
     "message": "Inactive",
@@ -9234,6 +9846,18 @@
     ],
     "translation": "Den er sidst i rækken på tavlen."
   },
+  "cYYAZT": {
+    "message": "It's done",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        294
+      ]
+    ],
+    "translation": "Det er gjort"
+  },
   "pzutoc": {
     "message": "Italic",
     "placeholders": {},
@@ -9241,7 +9865,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        291
+        299
       ]
     ],
     "translation": "Kursiv"
@@ -9484,7 +10108,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        456
+        507
       ]
     ],
     "translation": "Behold min"
@@ -9500,6 +10124,18 @@
       ]
     ],
     "translation": "Tastaturgenveje"
+  },
+  "6vgI4C": {
+    "message": "Kind of question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        159
+      ]
+    ],
+    "translation": "Type spørgsmål"
   },
   "h8DugX": {
     "message": "Labels",
@@ -9604,6 +10240,22 @@
       ]
     ],
     "translation": "Sidst aktiv {ago}"
+  },
+  "FIq1Ba": {
+    "message": "Later",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        350
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        367
+      ]
+    ],
+    "translation": "Senere"
   },
   "8Is1ih": {
     "message": "Launch offer",
@@ -9828,11 +10480,11 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        124
+        125
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        312
+        320
       ]
     ],
     "translation": "Link"
@@ -9844,7 +10496,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        107
+        108
       ]
     ],
     "translation": "Linkadresse"
@@ -10370,6 +11022,18 @@
     ],
     "translation": ""
   },
+  "upbzgm": {
+    "message": "Me",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        297
+      ]
+    ],
+    "translation": "Mig"
+  },
   "agPptk": {
     "message": "Medium",
     "placeholders": {},
@@ -10585,6 +11249,18 @@
       ]
     ],
     "translation": "Flere faner"
+  },
+  "ot9jKM": {
+    "message": "More than one can be chosen",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        241
+      ]
+    ],
+    "translation": "Der kan vælges flere"
   },
   "sZ_WDz": {
     "message": "Move board",
@@ -10980,7 +11656,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1289
+        1292
       ]
     ],
     "translation": "Ny liste"
@@ -11105,6 +11781,18 @@
     ],
     "translation": "Nyhedsbrev"
   },
+  "AjCLzf": {
+    "message": "Next Monday",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        358
+      ]
+    ],
+    "translation": "Næste mandag"
+  },
   "g8JmSC": {
     "message": "Next month",
     "placeholders": {},
@@ -11144,6 +11832,18 @@
       ]
     ],
     "translation": ""
+  },
+  "1UzENP": {
+    "message": "No",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        284
+      ]
+    ],
+    "translation": "Nej"
   },
   "_glL9Q": {
     "message": "No {0}",
@@ -11423,7 +12123,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1203
+        1206
       ]
     ],
     "translation": "Ingen lister"
@@ -11435,10 +12135,22 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1208
+        1211
       ]
     ],
     "translation": "Der er endnu ikke oprettet nogen lister"
+  },
+  "WDB5b-": {
+    "message": "No longer asked",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        643
+      ]
+    ],
+    "translation": "Ikke længere aktuelt"
   },
   "N0UkbH": {
     "message": "No longer here",
@@ -11499,6 +12211,18 @@
       ]
     ],
     "translation": "Ingen projekter fundet"
+  },
+  "e4db69": {
+    "message": "No questions on this page. Type / in the text to ask one.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        134
+      ]
+    ],
+    "translation": "Ingen spørgsmål på denne side. Skriv / i teksten for at stille et."
   },
   "qxuzUR": {
     "message": "No removed pages",
@@ -11588,6 +12312,18 @@
     ],
     "translation": "Intet arbejdsområde endnu"
   },
+  "tloAtq": {
+    "message": "Nobody else can open this board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        343
+      ]
+    ],
+    "translation": "Ingen andre kan åbne denne tavle"
+  },
   "A7ym6y": {
     "message": "Not allowed: {kept}",
     "placeholders": {
@@ -11604,6 +12340,18 @@
     ],
     "translation": "Ikke tilladt: {kept}"
   },
+  "lu6cbo": {
+    "message": "Not approved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        73
+      ]
+    ],
+    "translation": "Ikke godkendt"
+  },
   "qzsXzo": {
     "message": "Not saved",
     "placeholders": {},
@@ -11611,7 +12359,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        309
+        350
       ]
     ],
     "translation": "Ikke gemt"
@@ -11623,10 +12371,22 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        308
+        349
       ]
     ],
     "translation": "Ikke gemt endnu. Prøver igen..."
+  },
+  "v38wAf": {
+    "message": "Nothing like that was decided yet.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        111
+      ]
+    ],
+    "translation": "Der er ikke besluttet noget i den retning endnu."
   },
   "lScj4z": {
     "message": "Nothing written yet",
@@ -11635,7 +12395,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        83
+        105
       ]
     ],
     "translation": "Intet skrevet endnu"
@@ -11659,7 +12419,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        101
+        123
       ]
     ],
     "translation": "Nu på siden"
@@ -11993,6 +12753,34 @@
     "translation": "Open source-venner",
     "obsolete": true
   },
+  "xFGIwq": {
+    "message": "Option {number}",
+    "placeholders": {
+      "number": [
+        "number"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        201
+      ]
+    ],
+    "translation": "Valgmulighed {number}"
+  },
+  "0zpgxV": {
+    "message": "Options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        194
+      ]
+    ],
+    "translation": "Valgmuligheder"
+  },
   "jgjMgx": {
     "message": "Options for {name}",
     "placeholders": {
@@ -12044,11 +12832,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        411
+        412
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        332
+        340
       ]
     ],
     "translation": ""
@@ -12125,7 +12913,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        386
+        427
       ]
     ],
     "translation": "Disposition"
@@ -12202,7 +12990,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        340
+        381
       ]
     ],
     "translation": "Siden er kopieret"
@@ -12230,7 +13018,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        421
+        472
       ],
       [
         "src/views/board/removed-pages/index.tsx",
@@ -12262,6 +13050,22 @@
       ]
     ],
     "translation": "Deltid"
+  },
+  "hYpT2J": {
+    "message": "Pass on",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        330
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        346
+      ]
+    ],
+    "translation": "Giv videre"
   },
   "nG7mus": {
     "message": "Password already set",
@@ -12362,7 +13166,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        108
+        109
       ]
     ],
     "translation": "Indsæt et link"
@@ -12374,7 +13178,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        341
+        382
       ]
     ],
     "translation": "Indsæt den overalt, hvor Markdown kan læses."
@@ -12914,11 +13718,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        356
+        357
       ],
       [
         "src/views/board/index.tsx",
-        421
+        422
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -13097,6 +13901,14 @@
         64
       ],
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        59
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        96
+      ],
+      [
         "src/hooks/useCopy.ts",
         17
       ],
@@ -13106,11 +13918,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        176
+        198
       ],
       [
         "src/views/board/components/PageView.tsx",
-        299
+        340
       ],
       [
         "src/views/board/removed-pages/useRemovedPages.ts",
@@ -13381,14 +14193,70 @@
     ],
     "translation": "Lilla"
   },
+  "T8RfQw": {
+    "message": "Put away until {until}",
+    "placeholders": {
+      "until": [
+        "until"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        700
+      ]
+    ],
+    "translation": "Lagt væk til {until}"
+  },
   "bfgr_e": {
     "message": "Question",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
+        "src/components/PageEditor/index.tsx",
+        33
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        370
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        181
+      ],
+      [
         "src/views/boards/components/TemplateBoards.tsx",
         73
+      ]
+    ],
+    "translation": "Spørgsmål"
+  },
+  "R3d2OL": {
+    "message": "Question options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        609
+      ]
+    ],
+    "translation": "Indstillinger for spørgsmål"
+  },
+  "enzGAL": {
+    "message": "Questions",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        69
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        445
       ]
     ],
     "translation": "Spørgsmål"
@@ -13515,6 +14383,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        897
+      ],
       [
         "src/views/board/components/BoardTabs.tsx",
         260
@@ -13685,7 +14557,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        120
+        121
       ]
     ],
     "translation": "Fjern link"
@@ -13702,6 +14574,22 @@
     ],
     "translation": "Fjern medlem"
   },
+  "sejC0k": {
+    "message": "Remove option {number}",
+    "placeholders": {
+      "number": [
+        "number"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        210
+      ]
+    ],
+    "translation": "Fjern valgmulighed {number}"
+  },
   "k8od7T": {
     "message": "Remove photo",
     "placeholders": {},
@@ -13714,6 +14602,18 @@
     ],
     "translation": "Fjern foto"
   },
+  "Z3RTej": {
+    "message": "Remove question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        588
+      ]
+    ],
+    "translation": "Fjern spørgsmål"
+  },
   "wd9NOB": {
     "message": "Remove tab",
     "placeholders": {},
@@ -13725,7 +14625,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        373
+        414
       ]
     ],
     "translation": "Fjern fane"
@@ -14290,7 +15190,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        315
+        356
       ]
     ],
     "translation": "Gemt {ago} af {0}"
@@ -14302,7 +15202,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        307
+        348
       ]
     ],
     "translation": "Gemmer..."
@@ -14379,6 +15279,22 @@
       ]
     ],
     "translation": "Søg i tavler, kort og sider..."
+  },
+  "i8zhfT": {
+    "message": "Search decisions in this workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        100
+      ],
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        101
+      ]
+    ],
+    "translation": "Søg i beslutninger i dette arbejdsområde"
   },
   "-T3JJI": {
     "message": "Search photos",
@@ -14667,6 +15583,34 @@
       ]
     ],
     "translation": ""
+  },
+  "Sn44-6": {
+    "message": "Send answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        313
+      ]
+    ],
+    "translation": "Send svar"
+  },
+  "u5iE_5": {
+    "message": "Send back",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        319
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        326
+      ]
+    ],
+    "translation": "Send tilbage"
   },
   "RoafuO": {
     "message": "Send feedback",
@@ -15135,6 +16079,18 @@
     ],
     "translation": "Vis alles kort"
   },
+  "CBijJT": {
+    "message": "Show history",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        561
+      ]
+    ],
+    "translation": "Vis historik"
+  },
   "6lGV3K": {
     "message": "Show less",
     "placeholders": {},
@@ -15222,7 +16178,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        362
+        403
       ]
     ],
     "translation": "Vis for besøgende på denne tavle"
@@ -15577,16 +16533,32 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        335
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        20
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        20
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        50
+      ],
+      [
         "src/views/board/components/PageComments.tsx",
         99
       ],
       [
         "src/views/board/components/PageView.tsx",
-        56
+        78
       ],
       [
         "src/views/board/components/PageView.tsx",
-        57
+        79
       ]
     ],
     "translation": "Nogen"
@@ -15598,7 +16570,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        462
+        513
       ]
     ],
     "translation": "En anden ændrede siden, mens du skrev."
@@ -15608,6 +16580,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        210
+      ],
       [
         "src/views/settings/components/AgentForm.tsx",
         64
@@ -15767,7 +16743,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        298
+        306
       ]
     ],
     "translation": "Gennemstreget"
@@ -15827,6 +16803,18 @@
       ]
     ],
     "translation": "Fuldført"
+  },
+  "nyQWMb": {
+    "message": "Suggested",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        188
+      ]
+    ],
+    "translation": "Foreslået"
   },
   "DBC3t5": {
     "message": "Sunday",
@@ -15926,19 +16914,19 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        23
+        26
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        179
+        180
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        353
+        361
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        357
+        365
       ]
     ],
     "translation": "Tabel"
@@ -16034,11 +17022,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        990
+        991
       ],
       [
         "src/views/board/index.tsx",
-        1093
+        1094
       ]
     ],
     "translation": "Skabelon"
@@ -16211,6 +17199,18 @@
     ],
     "translation": "Udtalelser"
   },
+  "xeiujy": {
+    "message": "Text",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        271
+      ]
+    ],
+    "translation": "Tekst"
+  },
   "hJI-V1": {
     "message": "Text, tables and links",
     "placeholders": {},
@@ -16271,6 +17271,18 @@
       ]
     ],
     "translation": "Det tog for lang tid. Forbind GitHub igen."
+  },
+  "lT44e6": {
+    "message": "The answer is",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        263
+      ]
+    ],
+    "translation": "Svaret er"
   },
   "NcFrgC": {
     "message": "The board has been archived.",
@@ -16352,7 +17364,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1124
+        1125
       ]
     ],
     "translation": ""
@@ -16399,6 +17411,18 @@
       ]
     ],
     "translation": "Den nuværende adgangskode, du indtastede, er forkert."
+  },
+  "7ZMsSS": {
+    "message": "The first answer settles it.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        304
+      ]
+    ],
+    "translation": "Det første svar afgør det."
   },
   "GShzX6": {
     "message": "The general rules, your instructions and this guide, exactly as an agent gets them.",
@@ -16480,7 +17504,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        188
+        210
       ]
     ],
     "translation": "Siden, som {0} gemte den {when}."
@@ -16725,7 +17749,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        473
+        524
       ]
     ],
     "translation": "Siden kan ikke gemmes. Den kan være fjernet, eller du må måske ikke længere ændre den. Kopiér det, du har skrevet, før du går."
@@ -16737,7 +17761,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        472
+        523
       ]
     ],
     "translation": "Siden er for lang til at blive gemt. Flyt en del af den til en anden side."
@@ -16753,7 +17777,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        611
+        686
       ]
     ],
     "translation": "Siden er fjernet."
@@ -16773,6 +17797,30 @@
       ]
     ],
     "translation": ""
+  },
+  "VgD--K": {
+    "message": "This question changed. See what it was",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        493
+      ]
+    ],
+    "translation": "Spørgsmålet er ændret. Se, hvad det var"
+  },
+  "_6OiuT": {
+    "message": "This question isn't on this page.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        888
+      ]
+    ],
+    "translation": "Dette spørgsmål er ikke på denne side."
   },
   "HQVm6e": {
     "message": "This URL has already been taken",
@@ -16797,6 +17845,18 @@
       ]
     ],
     "translation": "Denne URL er reserveret"
+  },
+  "MbjE3T": {
+    "message": "This was answered already. If you change it, that answer no longer counts and it is asked again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        154
+      ]
+    ],
+    "translation": "Der er allerede svaret på dette. Hvis du ændrer det, gælder svaret ikke længere, og der spørges igen."
   },
   "OAYToL": {
     "message": "This will remove all custom member permissions in this workspace. Members will inherit permissions only from their roles.",
@@ -17021,11 +18081,15 @@
         42
       ],
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        354
+      ],
+      [
         "src/views/board/components/CardContextMenu.tsx",
         195
       ]
     ],
-    "translation": ""
+    "translation": "I morgen"
   },
   "MKfRT5": {
     "message": "took checklist item <0>{0}</0>",
@@ -17243,7 +18307,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        496
+        497
       ]
     ],
     "translation": ""
@@ -17304,7 +18368,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        175
+        197
       ]
     ],
     "translation": "Kunne ikke hente denne version tilbage"
@@ -17656,10 +18720,22 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        612
+        687
       ]
     ],
     "translation": "Kunne ikke indlæse siden. Prøv igen."
+  },
+  "ESIC2x": {
+    "message": "Unable to load this question. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        887
+      ]
+    ],
+    "translation": "Spørgsmålet kunne ikke indlæses. Prøv igen."
   },
   "d196_6": {
     "message": "Unable to move board",
@@ -17750,6 +18826,18 @@
     ],
     "translation": "Kunne ikke nulstille rettigheder"
   },
+  "_QKy6a": {
+    "message": "Unable to save",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        55
+      ]
+    ],
+    "translation": "Kunne ikke gemme"
+  },
   "xkFAg7": {
     "message": "Unable to save the page",
     "placeholders": {},
@@ -17757,7 +18845,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        298
+        339
       ]
     ],
     "translation": "Kunne ikke gemme siden"
@@ -17874,7 +18962,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        420
+        421
       ],
       [
         "src/views/board/useCardQuickActions.ts",
@@ -17960,7 +19048,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        355
+        356
       ]
     ],
     "translation": "Kunne ikke opdatere liste"
@@ -18165,6 +19253,18 @@
       ]
     ],
     "translation": "Til gennemgang"
+  },
+  "dblERr": {
+    "message": "Understood",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        683
+      ]
+    ],
+    "translation": "Forstået"
   },
   "M9p3Vw": {
     "message": "Unlimited activity log",
@@ -18681,7 +19781,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        353
+        394
       ]
     ],
     "translation": "Brug smal bredde"
@@ -18733,7 +19833,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        353
+        394
       ]
     ],
     "translation": "Brug fuld bredde"
@@ -18745,7 +19845,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        449
+        500
       ]
     ],
     "translation": "Brug den andens"
@@ -18932,6 +20032,42 @@
       ]
     ],
     "translation": "Vulkan"
+  },
+  "WvLkEt": {
+    "message": "Waiting for others",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        80
+      ]
+    ],
+    "translation": "Venter på andre"
+  },
+  "hUlw-H": {
+    "message": "Waiting for this",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        787
+      ]
+    ],
+    "translation": "Venter på dette"
+  },
+  "N6oHir": {
+    "message": "Waiting for you",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        78
+      ]
+    ],
+    "translation": "Venter på dig"
   },
   "9LRqdV": {
     "message": "Waiting to be set up",
@@ -19196,6 +20332,30 @@
     ],
     "translation": "Det læser en agent"
   },
+  "VbjOvH": {
+    "message": "What happens next (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        325
+      ]
+    ],
+    "translation": "Hvad sker der bagefter (valgfrit)"
+  },
+  "jT2Wwe": {
+    "message": "What is to be approved, word for word",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        249
+      ]
+    ],
+    "translation": "Det, der skal godkendes, ord for ord"
+  },
   "4w8OWp": {
     "message": "What it may do",
     "placeholders": {},
@@ -19220,6 +20380,18 @@
     ],
     "translation": "Hvilken licens bruger I?",
     "obsolete": true
+  },
+  "-Txhwy": {
+    "message": "What needs doing?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        181
+      ]
+    ],
+    "translation": "Hvad skal gøres?"
   },
   "ZBwV6N": {
     "message": "What the boards and lists here mean. Agents read it before they change anything. Everyone in this workspace can read it, so keep private things out.",
@@ -19326,6 +20498,18 @@
     ],
     "translation": "Hvem kan tildele den kort"
   },
+  "-OA45w": {
+    "message": "Who is it for?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        279
+      ]
+    ],
+    "translation": "Hvem er det til?"
+  },
   "SFnH1j": {
     "message": "Why make an open source Trello?",
     "placeholders": {},
@@ -19338,6 +20522,18 @@
     ],
     "translation": "Hvorfor lave et open source-alternativ til Trello?",
     "obsolete": true
+  },
+  "iiFkQH": {
+    "message": "Why you ask (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        311
+      ]
+    ],
+    "translation": "Hvorfor du spørger (valgfrit)"
   },
   "T-NyjP": {
     "message": "With both Delete and Change settings on, it can also delete a whole workspace.",
@@ -19652,6 +20848,54 @@
     ],
     "translation": "Arbejdsområder, du bliver medlem af senere"
   },
+  "i4_LY_": {
+    "message": "Write",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        68
+      ]
+    ],
+    "translation": "Skriv"
+  },
+  "P9Tyc7": {
+    "message": "Write a comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        465
+      ]
+    ],
+    "translation": "Skriv en kommentar"
+  },
+  "vdkIBy": {
+    "message": "Write an answer first.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        122
+      ]
+    ],
+    "translation": "Skriv først et svar."
+  },
+  "hVeGMo": {
+    "message": "Write exactly what is to be approved.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        78
+      ]
+    ],
+    "translation": "Skriv præcis, hvad der skal godkendes."
+  },
   "fuCd7E": {
     "message": "Write something, or type / to add a table, heading or list",
     "placeholders": {},
@@ -19659,10 +20903,70 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        76
+        91
       ]
     ],
     "translation": "Skriv noget, eller tryk / for at tilføje en tabel, overskrift eller liste"
+  },
+  "fYtP4I": {
+    "message": "Write the question first.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        74
+      ]
+    ],
+    "translation": "Skriv først spørgsmålet."
+  },
+  "9W4Lyp": {
+    "message": "Write what has to change.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        271
+      ]
+    ],
+    "translation": "Skriv, hvad der skal ændres."
+  },
+  "IYYSFE": {
+    "message": "Write what you are stuck on.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        131
+      ]
+    ],
+    "translation": "Skriv, hvad du er gået i stå med."
+  },
+  "DNi7jz": {
+    "message": "Write your answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        241
+      ]
+    ],
+    "translation": "Skriv dit svar"
+  },
+  "h6Q-eH": {
+    "message": "Write your own answer.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        116
+      ]
+    ],
+    "translation": "Skriv dit eget svar."
   },
   "4kJRen": {
     "message": "Writing",
@@ -19675,6 +20979,18 @@
       ]
     ],
     "translation": "Skrivning"
+  },
+  "uhS0Hd": {
+    "message": "Wrong question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        55
+      ]
+    ],
+    "translation": "Forkert spørgsmål"
   },
   "zkWmBh": {
     "message": "Yearly",
@@ -19736,6 +21052,18 @@
     ],
     "translation": "Ja, vi tilbyder et gratis abonnement for altid til individuel brug. Ingen begrænsninger, ingen betalingsmure, ingen grænser.",
     "obsolete": true
+  },
+  "av_PD9": {
+    "message": "you",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        50
+      ]
+    ],
+    "translation": "dig"
   },
   "os37xy": {
     "message": "You always can, on any board it works on. An assigned card is a request to do what it says.",
@@ -19844,7 +21172,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        465
+        516
       ]
     ],
     "translation": "Du kan læse den andens øverst i Historik. Uanset hvad du vælger, bliver den anden liggende der."
@@ -19874,6 +21202,18 @@
     ],
     "translation": "Du kan ikke se det her på grund af tavlens filtre."
   },
+  "RU37F-": {
+    "message": "You decide",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        56
+      ]
+    ],
+    "translation": "Du bestemmer"
+  },
   "tUL16u": {
     "message": "You don't have any other workspaces to move this board to.",
     "placeholders": {},
@@ -19901,11 +21241,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        1033
+        1034
       ],
       [
         "src/views/board/index.tsx",
-        1214
+        1217
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -20070,6 +21410,22 @@
       ]
     ],
     "translation": "Dine agenter"
+  },
+  "Vtq6ex": {
+    "message": "Your answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        217
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        236
+      ]
+    ],
+    "translation": "Dit svar"
   },
   "c4nMcR": {
     "message": "Your avatar",

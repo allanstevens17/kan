@@ -240,7 +240,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        980
+        981
       ]
     ],
     "translation": "{0} non trovato"
@@ -260,6 +260,44 @@
       ]
     ],
     "translation": "{0}: rimossa"
+  },
+  "NSU3FA": {
+    "message": "{asker} asks {people}",
+    "placeholders": {
+      "asker": [
+        "asker"
+      ],
+      "people": [
+        "people"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        44
+      ]
+    ],
+    "translation": "Domanda di {asker} per {people}"
+  },
+  "q7zGkg": {
+    "message": "{asker} asks {peopleNames}",
+    "placeholders": {
+      "asker": [
+        "asker"
+      ],
+      "peopleNames": [
+        "peopleNames"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        762
+      ]
+    ],
+    "translation": "Domanda di {asker} per {peopleNames}"
   },
   "UPYBKg": {
     "message": "{board} couldn't be found in Trello.",
@@ -359,6 +397,156 @@
       ]
     ],
     "translation": "{projectCount, plural, one {Importa progetto (1)} other {Importa progetti ({projectCount})}}"
+  },
+  "oR9xEY": {
+    "message": "{who} answered",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        390
+      ]
+    ],
+    "translation": "{who} ha risposto"
+  },
+  "THEPfr": {
+    "message": "{who} asked this",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        386
+      ]
+    ],
+    "translation": "{who} ha fatto la domanda"
+  },
+  "BjTQGF": {
+    "message": "{who} changed the question",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        388
+      ]
+    ],
+    "translation": "{who} ha modificato la domanda"
+  },
+  "oCT9y2": {
+    "message": "{who} commented",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        398
+      ]
+    ],
+    "translation": "{who} ha commentato"
+  },
+  "fTqVpE": {
+    "message": "{who} decided",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        402
+      ]
+    ],
+    "translation": "{who} ha deciso"
+  },
+  "wPMneK": {
+    "message": "{who} passed it on to {people}",
+    "placeholders": {
+      "who": [
+        "who"
+      ],
+      "people": [
+        "people"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        395
+      ]
+    ],
+    "translation": "{who} l'ha passata a {people}"
+  },
+  "tHsGRR": {
+    "message": "{who} sent it back to {asker}",
+    "placeholders": {
+      "who": [
+        "who"
+      ],
+      "asker": [
+        "asker"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        392
+      ]
+    ],
+    "translation": "{who} l'ha rimandata a {asker}"
+  },
+  "EvjNCX": {
+    "message": "{who} understood",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        400
+      ]
+    ],
+    "translation": "{who} ha capito"
+  },
+  "4Tn0nJ": {
+    "message": "{who} withdrew the question",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        404
+      ]
+    ],
+    "translation": "{who} ha ritirato la domanda"
   },
   "9lFfqv": {
     "message": "/month",
@@ -548,6 +736,30 @@
     "translation": "404 - Pagina non trovata | kan.bn",
     "obsolete": true
   },
+  "H_rH-s": {
+    "message": "A date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        273
+      ]
+    ],
+    "translation": "Una data"
+  },
+  "27QmIv": {
+    "message": "A number",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        272
+      ]
+    ],
+    "translation": "Un numero"
+  },
   "_rn4RE": {
     "message": "A powerful, flexible kanban app that helps you organise work, track progress, and deliver results—all in one place.",
     "placeholders": {},
@@ -736,6 +948,18 @@
     ],
     "translation": "Aggiungi una card"
   },
+  "bIjneJ": {
+    "message": "Add a comment (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        242
+      ]
+    ],
+    "translation": "Aggiungi un commento (facoltativo)"
+  },
   "_Bdkde": {
     "message": "Add a list first",
     "placeholders": {},
@@ -743,7 +967,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1036
+        1037
       ]
     ],
     "translation": "Aggiungi prima una lista"
@@ -832,11 +1056,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        488
+        489
       ],
       [
         "src/views/board/index.tsx",
-        1046
+        1047
       ]
     ],
     "translation": "Aggiungi scheda"
@@ -893,7 +1117,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        161
+        162
       ]
     ],
     "translation": "Aggiungi colonna dopo"
@@ -905,7 +1129,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        160
+        161
       ]
     ],
     "translation": "Aggiungi colonna prima"
@@ -962,7 +1186,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        497
+        498
       ]
     ],
     "translation": "Aggiungi una descrizione..."
@@ -1029,6 +1253,18 @@
     ],
     "translation": "Aggiungi membro"
   },
+  "Dl5lVI": {
+    "message": "Add option",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        234
+      ]
+    ],
+    "translation": "Aggiungi opzione"
+  },
   "VmcXC3": {
     "message": "Add or remove repositories",
     "placeholders": {},
@@ -1048,7 +1284,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        155
+        156
       ]
     ],
     "translation": "Aggiungi riga sopra"
@@ -1060,7 +1296,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        159
+        160
       ]
     ],
     "translation": "Aggiungi riga sotto"
@@ -1379,6 +1615,18 @@
     ],
     "translation": "Sicurezza avanzata, conformità e supporto dedicato per grandi organizzazioni."
   },
+  "RqbPQj": {
+    "message": "After you answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        792
+      ]
+    ],
+    "translation": "Dopo la tua risposta"
+  },
   "x61QEu": {
     "message": "Agent options",
     "placeholders": {},
@@ -1572,6 +1820,18 @@
     ],
     "translation": "Consenti ai membri del workspace di vedere gli indirizzi email degli altri"
   },
+  "OU0s6v": {
+    "message": "Already answered",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        57
+      ]
+    ],
+    "translation": "Già risposto"
+  },
   "WnEwDO": {
     "message": "Already have an account? <0><1>Sign in</1></0>",
     "placeholders": {},
@@ -1655,6 +1915,30 @@
       ]
     ],
     "translation": "Annuale"
+  },
+  "m-dASB": {
+    "message": "Answer it after all",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        818
+      ]
+    ],
+    "translation": "Rispondi comunque"
+  },
+  "pRtCTX": {
+    "message": "Answer now",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        721
+      ]
+    ],
+    "translation": "Rispondi ora"
   },
   "gK_WX0": {
     "message": "Anyone on those boards could ask it for something, and it works with the access you gave it. It might copy a thing they can't open themselves onto a card they can.",
@@ -1791,6 +2075,34 @@
       ]
     ],
     "translation": "Approvazione"
+  },
+  "Z7ZXbT": {
+    "message": "Approve",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        262
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        67
+      ]
+    ],
+    "translation": "Approva"
+  },
+  "7kb4LU": {
+    "message": "Approved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        71
+      ]
+    ],
+    "translation": "Approvato"
   },
   "aKJHG-": {
     "message": "Archive board",
@@ -2033,6 +2345,46 @@
     ],
     "translation": "Vuoi davvero rimuovere {entityLabel}?"
   },
+  "F-vBv0": {
+    "message": "Ask",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        359
+      ]
+    ],
+    "translation": "Chiedi"
+  },
+  "_fY1js": {
+    "message": "Ask a question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        368
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        141
+      ]
+    ],
+    "translation": "Fai una domanda"
+  },
+  "v8oKVq": {
+    "message": "Ask again",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        359
+      ]
+    ],
+    "translation": "Chiedi di nuovo"
+  },
   "MK5ttw": {
     "message": "Ask your agent…",
     "placeholders": {},
@@ -2221,6 +2573,26 @@
     ],
     "translation": "Indietro"
   },
+  "BhbNFe": {
+    "message": "Back with {asker}",
+    "placeholders": {
+      "asker": [
+        "asker"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        804
+      ],
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        43
+      ]
+    ],
+    "translation": "Di nuovo a {asker}"
+  },
   "KNKCTb": {
     "message": "Backlog",
     "placeholders": {},
@@ -2407,11 +2779,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        416
+        417
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        346
+        354
       ]
     ],
     "translation": "Citazione"
@@ -2459,7 +2831,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1093
+        1094
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2576,7 +2948,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        968
+        969
       ]
     ],
     "translation": "Nome bacheca"
@@ -2821,7 +3193,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        284
+        292
       ]
     ],
     "translation": "Grassetto"
@@ -2882,7 +3254,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        182
+        204
       ]
     ],
     "translation": "Ripristina questa versione"
@@ -2930,11 +3302,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        406
+        407
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        325
+        333
       ]
     ],
     "translation": "Elenco puntato"
@@ -2955,6 +3327,22 @@
     ],
     "translation": "da {archivedByName}"
   },
+  "FygfL7": {
+    "message": "by {due}",
+    "placeholders": {
+      "due": [
+        "due"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        766
+      ]
+    ],
+    "translation": "entro il {due}"
+  },
   "eYw_da": {
     "message": "by {removedBy}",
     "placeholders": {
@@ -2970,6 +3358,18 @@
       ]
     ],
     "translation": "da {removedBy}"
+  },
+  "Z-Dt8a": {
+    "message": "By when (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        337
+      ]
+    ],
+    "translation": "Entro quando (facoltativo)"
   },
   "AjVXBS": {
     "message": "Calendar",
@@ -3385,6 +3785,18 @@
         56
       ],
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        374
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        480
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        356
+      ],
+      [
         "src/components/YouTubeEmbed/EditYouTubeModal.tsx",
         169
       ],
@@ -3578,7 +3990,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1123
+        1124
       ]
     ],
     "translation": "Scheda spostata"
@@ -3760,6 +4172,22 @@
     ],
     "translation": "Cambia immagine di copertina"
   },
+  "bsgYZH": {
+    "message": "Change it first",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        274
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        72
+      ]
+    ],
+    "translation": "Prima modificalo"
+  },
   "VhMDMg": {
     "message": "Change Password",
     "placeholders": {},
@@ -3795,6 +4223,18 @@
       ]
     ],
     "translation": "Modificare le impostazioni"
+  },
+  "NVuSx6": {
+    "message": "Change the answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        568
+      ]
+    ],
+    "translation": "Modifica la risposta"
   },
   "fzGyWs": {
     "message": "Change the application font size.",
@@ -3933,11 +4373,11 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        29
+        41
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        339
+        347
       ]
     ],
     "translation": "Checklist"
@@ -3974,6 +4414,18 @@
     ],
     "translation": "Checklist"
   },
+  "mQr73T": {
+    "message": "Choose",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        66
+      ]
+    ],
+    "translation": "Scegliere"
+  },
   "zMquA7": {
     "message": "Choose a plan",
     "placeholders": {},
@@ -3997,6 +4449,18 @@
       ]
     ],
     "translation": "Scegli almeno una bacheca."
+  },
+  "ch24Qb": {
+    "message": "Choose one, or write your own answer.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        117
+      ]
+    ],
+    "translation": "Scegli un'opzione o scrivi la tua risposta."
   },
   "5EMoSo": {
     "message": "Choose plan",
@@ -4041,6 +4505,18 @@
       ]
     ],
     "translation": "Scegli da dove {0} può mostrare i file:"
+  },
+  "Vg9ibs": {
+    "message": "Choose who the question is for.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        80
+      ]
+    ],
+    "translation": "Scegli per chi è la domanda."
   },
   "VHS0aJ": {
     "message": "Clear all custom permissions?",
@@ -4132,6 +4608,10 @@
         161
       ],
       [
+        "src/components/Questions/QuestionForm.tsx",
+        145
+      ],
+      [
         "src/components/WhatsNew.tsx",
         116
       ],
@@ -4145,11 +4625,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        164
+        186
       ],
       [
         "src/views/board/components/PageView.tsx",
-        509
+        561
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -4189,7 +4669,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        305
+        313
       ]
     ],
     "translation": "Codice"
@@ -4201,7 +4681,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        421
+        422
       ]
     ],
     "translation": "Blocco di codice"
@@ -4271,6 +4751,30 @@
     "translation": "Prossimamente",
     "obsolete": true
   },
+  "NBdIgR": {
+    "message": "Comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        237
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        464
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        477
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        554
+      ]
+    ],
+    "translation": "Commento"
+  },
   "dYbQ1T": {
     "message": "Comment options",
     "placeholders": {},
@@ -4289,20 +4793,20 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        796
+      ],
+      [
         "src/utils/permission-category-label.ts",
         18
       ],
       [
         "src/views/board/components/PageView.tsx",
-        404
+        70
       ],
       [
         "src/views/board/components/PageView.tsx",
-        500
-      ],
-      [
-        "src/views/board/components/PageView.tsx",
-        505
+        455
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -4750,7 +5254,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        336
+        377
       ]
     ],
     "translation": "Copia come Markdown"
@@ -4828,7 +5332,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        331
+        372
       ]
     ],
     "translation": "Copia link"
@@ -5174,7 +5678,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1225
+        1228
       ]
     ],
     "translation": "Crea nuova lista"
@@ -5513,6 +6017,18 @@
     ],
     "translation": "Disattiva link di invito"
   },
+  "N9JmqZ": {
+    "message": "Decided",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        88
+      ]
+    ],
+    "translation": "Deciso"
+  },
   "bKzM8L": {
     "message": "Dedicated account manager",
     "placeholders": {},
@@ -5681,7 +6197,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        165
+        166
       ]
     ],
     "translation": "Elimina colonna"
@@ -5741,7 +6257,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        164
+        165
       ]
     ],
     "translation": "Elimina riga"
@@ -5753,7 +6269,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        166
+        167
       ]
     ],
     "translation": "Elimina tabella"
@@ -6097,10 +6613,22 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        34
+        46
       ]
     ],
     "translation": "Divisore"
+  },
+  "U3qF-h": {
+    "message": "Do",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        69
+      ]
+    ],
+    "translation": "Fare"
   },
   "evj0lK": {
     "message": "Do you offer a free plan?",
@@ -6199,6 +6727,10 @@
       [
         "src/components/DoneCheck.tsx",
         42
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        74
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -6305,7 +6837,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        345
+        386
       ]
     ],
     "translation": "Scarica come Markdown"
@@ -6450,7 +6982,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        324
+        365
       ]
     ],
     "translation": "Duplica pagina"
@@ -6655,6 +7187,22 @@
       ]
     ],
     "translation": "Modifica permessi"
+  },
+  "O0CE67": {
+    "message": "Edit question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        579
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        141
+      ]
+    ],
+    "translation": "Modifica domanda"
   },
   "fW5sSv": {
     "message": "Edit webhook",
@@ -7864,7 +8412,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        250
+        258
       ]
     ],
     "translation": "Formattazione"
@@ -8062,7 +8610,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1207
+        1210
       ]
     ],
     "translation": "Inizia creando una nuova lista"
@@ -8241,6 +8789,18 @@
       ]
     ],
     "translation": "Progetti GitHub"
+  },
+  "v5mrZ8": {
+    "message": "Give at least two options to choose from.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        76
+      ]
+    ],
+    "translation": "Indica almeno due opzioni tra cui scegliere."
   },
   "7eMo-U": {
     "message": "Go Home",
@@ -8470,11 +9030,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        384
+        385
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        260
+        268
       ]
     ],
     "translation": "Titolo 1"
@@ -8486,11 +9046,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        390
+        391
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        267
+        275
       ]
     ],
     "translation": "Titolo 2"
@@ -8502,11 +9062,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        396
+        397
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        274
+        282
       ]
     ],
     "translation": "Titolo 3"
@@ -8574,10 +9134,22 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        361
+        402
       ]
     ],
     "translation": "Nascondi ai visitatori"
+  },
+  "p7X_qd": {
+    "message": "Hide history",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        561
+      ]
+    ],
+    "translation": "Nascondi cronologia"
   },
   "CB_NpV": {
     "message": "High Priority",
@@ -8609,16 +9181,16 @@
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/PageView.tsx",
-        413
+        "src/components/Questions/QuestionBlock.tsx",
+        627
       ],
       [
         "src/views/board/components/PageView.tsx",
-        500
+        71
       ],
       [
         "src/views/board/components/PageView.tsx",
-        505
+        464
       ]
     ],
     "translation": "Cronologia"
@@ -8771,6 +9343,18 @@
     ],
     "translation": "Riconosco che tutti i dati del workspace verranno eliminati definitivamente e voglio procedere."
   },
+  "8Vtr9l": {
+    "message": "I need to know more",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        54
+      ]
+    ],
+    "translation": "Devo saperne di più"
+  },
   "5GJW6w": {
     "message": "I understand, allow it",
     "placeholders": {},
@@ -8782,6 +9366,22 @@
       ]
     ],
     "translation": "Ho capito, consenti"
+  },
+  "FaAD56": {
+    "message": "I'm stuck",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        303
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        58
+      ]
+    ],
+    "translation": "Non riesco ad andare avanti"
   },
   "8t3k11": {
     "message": "I've fixed the duplicate emails bug. Update the card and let the team know.",
@@ -8987,6 +9587,18 @@
       ]
     ],
     "translation": "In corso"
+  },
+  "EaRPLw": {
+    "message": "In two weeks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        362
+      ]
+    ],
+    "translation": "Tra due settimane"
   },
   "NoNwIX": {
     "message": "Inactive",
@@ -9299,6 +9911,18 @@
     ],
     "translation": "È l'ultima scheda della bacheca."
   },
+  "cYYAZT": {
+    "message": "It's done",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        294
+      ]
+    ],
+    "translation": "Fatto"
+  },
   "pzutoc": {
     "message": "Italic",
     "placeholders": {},
@@ -9306,7 +9930,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        291
+        299
       ]
     ],
     "translation": "Corsivo"
@@ -9549,7 +10173,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        456
+        507
       ]
     ],
     "translation": "Mantieni la mia"
@@ -9565,6 +10189,18 @@
       ]
     ],
     "translation": "Scorciatoie da tastiera"
+  },
+  "6vgI4C": {
+    "message": "Kind of question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        159
+      ]
+    ],
+    "translation": "Tipo di domanda"
   },
   "h8DugX": {
     "message": "Labels",
@@ -9669,6 +10305,22 @@
       ]
     ],
     "translation": "Ultima attività {ago}"
+  },
+  "FIq1Ba": {
+    "message": "Later",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        350
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        367
+      ]
+    ],
+    "translation": "Più tardi"
   },
   "8Is1ih": {
     "message": "Launch offer",
@@ -9906,11 +10558,11 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        124
+        125
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        312
+        320
       ]
     ],
     "translation": "Link"
@@ -9922,7 +10574,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        107
+        108
       ]
     ],
     "translation": "Indirizzo del link"
@@ -10448,6 +11100,18 @@
     ],
     "translation": "Server MCP"
   },
+  "upbzgm": {
+    "message": "Me",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        297
+      ]
+    ],
+    "translation": "Io"
+  },
   "agPptk": {
     "message": "Medium",
     "placeholders": {},
@@ -10663,6 +11327,18 @@
       ]
     ],
     "translation": "Altre schede"
+  },
+  "ot9jKM": {
+    "message": "More than one can be chosen",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        241
+      ]
+    ],
+    "translation": "Se ne può scegliere più di una"
   },
   "sZ_WDz": {
     "message": "Move board",
@@ -11058,7 +11734,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1289
+        1292
       ]
     ],
     "translation": "Nuova lista"
@@ -11183,6 +11859,18 @@
     ],
     "translation": "Newsletter"
   },
+  "AjCLzf": {
+    "message": "Next Monday",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        358
+      ]
+    ],
+    "translation": "Lunedì prossimo"
+  },
   "g8JmSC": {
     "message": "Next month",
     "placeholders": {},
@@ -11222,6 +11910,18 @@
       ]
     ],
     "translation": "Settimana prossima"
+  },
+  "1UzENP": {
+    "message": "No",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        284
+      ]
+    ],
+    "translation": "No"
   },
   "_glL9Q": {
     "message": "No {0}",
@@ -11501,7 +12201,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1203
+        1206
       ]
     ],
     "translation": "Nessuna lista"
@@ -11513,10 +12213,22 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1208
+        1211
       ]
     ],
     "translation": "Nessuna lista è stata ancora creata"
+  },
+  "WDB5b-": {
+    "message": "No longer asked",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        643
+      ]
+    ],
+    "translation": "Non più richiesto"
   },
   "N0UkbH": {
     "message": "No longer here",
@@ -11577,6 +12289,18 @@
       ]
     ],
     "translation": "Nessun progetto trovato"
+  },
+  "e4db69": {
+    "message": "No questions on this page. Type / in the text to ask one.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        134
+      ]
+    ],
+    "translation": "Nessuna domanda in questa pagina. Digita / nel testo per farne una."
   },
   "qxuzUR": {
     "message": "No removed pages",
@@ -11666,6 +12390,18 @@
     ],
     "translation": "Ancora nessuna area di lavoro"
   },
+  "tloAtq": {
+    "message": "Nobody else can open this board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        343
+      ]
+    ],
+    "translation": "Nessun altro può aprire questa bacheca"
+  },
   "A7ym6y": {
     "message": "Not allowed: {kept}",
     "placeholders": {
@@ -11682,6 +12418,18 @@
     ],
     "translation": "Non consentito: {kept}"
   },
+  "lu6cbo": {
+    "message": "Not approved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        73
+      ]
+    ],
+    "translation": "Non approvato"
+  },
   "qzsXzo": {
     "message": "Not saved",
     "placeholders": {},
@@ -11689,7 +12437,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        309
+        350
       ]
     ],
     "translation": "Non salvato"
@@ -11701,10 +12449,22 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        308
+        349
       ]
     ],
     "translation": "Non ancora salvato. Nuovo tentativo..."
+  },
+  "v38wAf": {
+    "message": "Nothing like that was decided yet.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        111
+      ]
+    ],
+    "translation": "Non è stato ancora deciso nulla di simile."
   },
   "lScj4z": {
     "message": "Nothing written yet",
@@ -11713,7 +12473,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        83
+        105
       ]
     ],
     "translation": "Ancora niente di scritto"
@@ -11737,7 +12497,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        101
+        123
       ]
     ],
     "translation": "Ora nella pagina"
@@ -12071,6 +12831,34 @@
     "translation": "Open source friends",
     "obsolete": true
   },
+  "xFGIwq": {
+    "message": "Option {number}",
+    "placeholders": {
+      "number": [
+        "number"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        201
+      ]
+    ],
+    "translation": "Opzione {number}"
+  },
+  "0zpgxV": {
+    "message": "Options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        194
+      ]
+    ],
+    "translation": "Opzioni"
+  },
   "jgjMgx": {
     "message": "Options for {name}",
     "placeholders": {
@@ -12122,11 +12910,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        411
+        412
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        332
+        340
       ]
     ],
     "translation": "Elenco numerato"
@@ -12203,7 +12991,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        386
+        427
       ]
     ],
     "translation": "Struttura"
@@ -12280,7 +13068,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        340
+        381
       ]
     ],
     "translation": "Pagina copiata"
@@ -12308,7 +13096,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        421
+        472
       ],
       [
         "src/views/board/removed-pages/index.tsx",
@@ -12340,6 +13128,22 @@
       ]
     ],
     "translation": "Part-time"
+  },
+  "hYpT2J": {
+    "message": "Pass on",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        330
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        346
+      ]
+    ],
+    "translation": "Passa ad altri"
   },
   "nG7mus": {
     "message": "Password already set",
@@ -12440,7 +13244,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        108
+        109
       ]
     ],
     "translation": "Incolla un link"
@@ -12452,7 +13256,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        341
+        382
       ]
     ],
     "translation": "Incollala ovunque si possa leggere il Markdown."
@@ -12992,11 +13796,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        356
+        357
       ],
       [
         "src/views/board/index.tsx",
-        421
+        422
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -13175,6 +13979,14 @@
         64
       ],
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        59
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        96
+      ],
+      [
         "src/hooks/useCopy.ts",
         17
       ],
@@ -13184,11 +13996,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        176
+        198
       ],
       [
         "src/views/board/components/PageView.tsx",
-        299
+        340
       ],
       [
         "src/views/board/removed-pages/useRemovedPages.ts",
@@ -13459,17 +14271,73 @@
     ],
     "translation": "Viola"
   },
+  "T8RfQw": {
+    "message": "Put away until {until}",
+    "placeholders": {
+      "until": [
+        "until"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        700
+      ]
+    ],
+    "translation": "Rimandata al {until}"
+  },
   "bfgr_e": {
     "message": "Question",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
+        "src/components/PageEditor/index.tsx",
+        33
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        370
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        181
+      ],
+      [
         "src/views/boards/components/TemplateBoards.tsx",
         73
       ]
     ],
     "translation": "Domanda"
+  },
+  "R3d2OL": {
+    "message": "Question options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        609
+      ]
+    ],
+    "translation": "Opzioni della domanda"
+  },
+  "enzGAL": {
+    "message": "Questions",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        69
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        445
+      ]
+    ],
+    "translation": "Domande"
   },
   "1H5u1m": {
     "message": "Questions?",
@@ -13593,6 +14461,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        897
+      ],
       [
         "src/views/board/components/BoardTabs.tsx",
         260
@@ -13763,7 +14635,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        120
+        121
       ]
     ],
     "translation": "Rimuovi link"
@@ -13780,6 +14652,22 @@
     ],
     "translation": "Rimuovi membro"
   },
+  "sejC0k": {
+    "message": "Remove option {number}",
+    "placeholders": {
+      "number": [
+        "number"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        210
+      ]
+    ],
+    "translation": "Rimuovi l'opzione {number}"
+  },
   "k8od7T": {
     "message": "Remove photo",
     "placeholders": {},
@@ -13792,6 +14680,18 @@
     ],
     "translation": "Rimuovi foto"
   },
+  "Z3RTej": {
+    "message": "Remove question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        588
+      ]
+    ],
+    "translation": "Rimuovi domanda"
+  },
   "wd9NOB": {
     "message": "Remove tab",
     "placeholders": {},
@@ -13803,7 +14703,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        373
+        414
       ]
     ],
     "translation": "Rimuovi scheda"
@@ -14368,7 +15268,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        315
+        356
       ]
     ],
     "translation": "Salvato {ago} da {0}"
@@ -14380,7 +15280,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        307
+        348
       ]
     ],
     "translation": "Salvataggio..."
@@ -14457,6 +15357,22 @@
       ]
     ],
     "translation": "Cerca board, card e pagine..."
+  },
+  "i8zhfT": {
+    "message": "Search decisions in this workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        100
+      ],
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        101
+      ]
+    ],
+    "translation": "Cerca le decisioni in questo spazio di lavoro"
   },
   "-T3JJI": {
     "message": "Search photos",
@@ -14745,6 +15661,34 @@
       ]
     ],
     "translation": "Self-hosting? Imposta <0>{CREDENTIALS_ENV_HINT}</0> per abilitare l'accesso con email e password, oppure configura un provider OAuth. Consulta la <1>guida al self-hosting</1>."
+  },
+  "Sn44-6": {
+    "message": "Send answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        313
+      ]
+    ],
+    "translation": "Invia risposta"
+  },
+  "u5iE_5": {
+    "message": "Send back",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        319
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        326
+      ]
+    ],
+    "translation": "Rimanda indietro"
   },
   "RoafuO": {
     "message": "Send feedback",
@@ -15213,6 +16157,18 @@
     ],
     "translation": "Mostra le schede di tutti"
   },
+  "CBijJT": {
+    "message": "Show history",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        561
+      ]
+    ],
+    "translation": "Mostra cronologia"
+  },
   "6lGV3K": {
     "message": "Show less",
     "placeholders": {},
@@ -15300,7 +16256,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        362
+        403
       ]
     ],
     "translation": "Mostra ai visitatori di questa board"
@@ -15655,16 +16611,32 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        335
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        20
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        20
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        50
+      ],
+      [
         "src/views/board/components/PageComments.tsx",
         99
       ],
       [
         "src/views/board/components/PageView.tsx",
-        56
+        78
       ],
       [
         "src/views/board/components/PageView.tsx",
-        57
+        79
       ]
     ],
     "translation": "Qualcuno"
@@ -15676,7 +16648,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        462
+        513
       ]
     ],
     "translation": "Qualcun altro ha modificato questa pagina mentre scrivevi."
@@ -15686,6 +16658,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        210
+      ],
       [
         "src/views/settings/components/AgentForm.tsx",
         64
@@ -15845,7 +16821,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        298
+        306
       ]
     ],
     "translation": "Barrato"
@@ -15905,6 +16881,18 @@
       ]
     ],
     "translation": "Successo"
+  },
+  "nyQWMb": {
+    "message": "Suggested",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        188
+      ]
+    ],
+    "translation": "Consigliata"
   },
   "DBC3t5": {
     "message": "Sunday",
@@ -16004,19 +16992,19 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        23
+        26
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        179
+        180
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        353
+        361
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        357
+        365
       ]
     ],
     "translation": "Tabella"
@@ -16112,11 +17100,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        990
+        991
       ],
       [
         "src/views/board/index.tsx",
-        1093
+        1094
       ]
     ],
     "translation": "Template"
@@ -16289,6 +17277,18 @@
     ],
     "translation": "Testimonianze"
   },
+  "xeiujy": {
+    "message": "Text",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        271
+      ]
+    ],
+    "translation": "Testo"
+  },
   "hJI-V1": {
     "message": "Text, tables and links",
     "placeholders": {},
@@ -16349,6 +17349,18 @@
       ]
     ],
     "translation": "Ci è voluto troppo tempo. Collega di nuovo GitHub."
+  },
+  "lT44e6": {
+    "message": "The answer is",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        263
+      ]
+    ],
+    "translation": "La risposta è"
   },
   "NcFrgC": {
     "message": "The board has been archived.",
@@ -16430,7 +17442,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1124
+        1125
       ]
     ],
     "translation": "La scheda è ora in {listName}."
@@ -16477,6 +17489,18 @@
       ]
     ],
     "translation": "La password attuale inserita non è corretta."
+  },
+  "7ZMsSS": {
+    "message": "The first answer settles it.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        304
+      ]
+    ],
+    "translation": "La prima risposta decide."
   },
   "GShzX6": {
     "message": "The general rules, your instructions and this guide, exactly as an agent gets them.",
@@ -16558,7 +17582,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        188
+        210
       ]
     ],
     "translation": "La pagina come l'ha salvata {0} il {when}."
@@ -16803,7 +17827,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        473
+        524
       ]
     ],
     "translation": "Questa pagina non può essere salvata. Potrebbe essere stata rimossa, o forse non puoi più modificarla. Copia quello che hai scritto prima di uscire."
@@ -16815,7 +17839,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        472
+        523
       ]
     ],
     "translation": "Questa pagina è troppo lunga per essere salvata. Spostane una parte in un'altra pagina."
@@ -16831,7 +17855,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        611
+        686
       ]
     ],
     "translation": "Questa pagina è stata rimossa."
@@ -16851,6 +17875,30 @@
       ]
     ],
     "translation": "Questo link per reimpostare la password non è valido o è scaduto."
+  },
+  "VgD--K": {
+    "message": "This question changed. See what it was",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        493
+      ]
+    ],
+    "translation": "Questa domanda è cambiata. Vedi com'era"
+  },
+  "_6OiuT": {
+    "message": "This question isn't on this page.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        888
+      ]
+    ],
+    "translation": "Questa domanda non è in questa pagina."
   },
   "HQVm6e": {
     "message": "This URL has already been taken",
@@ -16875,6 +17923,18 @@
       ]
     ],
     "translation": "Questo URL è riservato"
+  },
+  "MbjE3T": {
+    "message": "This was answered already. If you change it, that answer no longer counts and it is asked again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        154
+      ]
+    ],
+    "translation": "È già stata data una risposta. Se modifichi la domanda, quella risposta non vale più e viene chiesto di nuovo."
   },
   "OAYToL": {
     "message": "This will remove all custom member permissions in this workspace. Members will inherit permissions only from their roles.",
@@ -17099,6 +18159,10 @@
         42
       ],
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        354
+      ],
+      [
         "src/views/board/components/CardContextMenu.tsx",
         195
       ]
@@ -17321,7 +18385,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        496
+        497
       ]
     ],
     "translation": "Digita / per i comandi, @ per menzionare"
@@ -17382,7 +18446,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        175
+        197
       ]
     ],
     "translation": "Impossibile ripristinare questa versione"
@@ -17734,10 +18798,22 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        612
+        687
       ]
     ],
     "translation": "Impossibile caricare questa pagina. Riprova."
+  },
+  "ESIC2x": {
+    "message": "Unable to load this question. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        887
+      ]
+    ],
+    "translation": "Impossibile caricare questa domanda. Riprova."
   },
   "d196_6": {
     "message": "Unable to move board",
@@ -17828,6 +18904,18 @@
     ],
     "translation": "Impossibile ripristinare i permessi"
   },
+  "_QKy6a": {
+    "message": "Unable to save",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        55
+      ]
+    ],
+    "translation": "Impossibile salvare"
+  },
   "xkFAg7": {
     "message": "Unable to save the page",
     "placeholders": {},
@@ -17835,7 +18923,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        298
+        339
       ]
     ],
     "translation": "Impossibile salvare la pagina"
@@ -17952,7 +19040,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        420
+        421
       ],
       [
         "src/views/board/useCardQuickActions.ts",
@@ -18038,7 +19126,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        355
+        356
       ]
     ],
     "translation": "Impossibile aggiornare la lista"
@@ -18243,6 +19331,18 @@
       ]
     ],
     "translation": "In revisione"
+  },
+  "dblERr": {
+    "message": "Understood",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        683
+      ]
+    ],
+    "translation": "Capito"
   },
   "M9p3Vw": {
     "message": "Unlimited activity log",
@@ -18776,7 +19876,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        353
+        394
       ]
     ],
     "translation": "Usa larghezza ridotta"
@@ -18828,7 +19928,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        353
+        394
       ]
     ],
     "translation": "Usa larghezza intera"
@@ -18840,7 +19940,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        449
+        500
       ]
     ],
     "translation": "Usa l'altra"
@@ -19027,6 +20127,42 @@
       ]
     ],
     "translation": "Vulcano"
+  },
+  "WvLkEt": {
+    "message": "Waiting for others",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        80
+      ]
+    ],
+    "translation": "In attesa di altri"
+  },
+  "hUlw-H": {
+    "message": "Waiting for this",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        787
+      ]
+    ],
+    "translation": "In attesa di questo"
+  },
+  "N6oHir": {
+    "message": "Waiting for you",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        78
+      ]
+    ],
+    "translation": "In attesa di te"
   },
   "9LRqdV": {
     "message": "Waiting to be set up",
@@ -19304,6 +20440,30 @@
     ],
     "translation": "Cosa legge un agente"
   },
+  "VbjOvH": {
+    "message": "What happens next (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        325
+      ]
+    ],
+    "translation": "Cosa succede dopo (facoltativo)"
+  },
+  "jT2Wwe": {
+    "message": "What is to be approved, word for word",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        249
+      ]
+    ],
+    "translation": "Cosa va approvato, parola per parola"
+  },
   "4w8OWp": {
     "message": "What it may do",
     "placeholders": {},
@@ -19328,6 +20488,18 @@
     ],
     "translation": "Quale licenza stai utilizzando?",
     "obsolete": true
+  },
+  "-Txhwy": {
+    "message": "What needs doing?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        181
+      ]
+    ],
+    "translation": "Cosa bisogna fare?"
   },
   "ZBwV6N": {
     "message": "What the boards and lists here mean. Agents read it before they change anything. Everyone in this workspace can read it, so keep private things out.",
@@ -19434,6 +20606,18 @@
     ],
     "translation": "Chi può assegnargli schede"
   },
+  "-OA45w": {
+    "message": "Who is it for?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        279
+      ]
+    ],
+    "translation": "Per chi è?"
+  },
   "SFnH1j": {
     "message": "Why make an open source Trello?",
     "placeholders": {},
@@ -19446,6 +20630,18 @@
     ],
     "translation": "Perché creare un Trello open source?",
     "obsolete": true
+  },
+  "iiFkQH": {
+    "message": "Why you ask (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        311
+      ]
+    ],
+    "translation": "Perché lo chiedi (facoltativo)"
   },
   "T-NyjP": {
     "message": "With both Delete and Change settings on, it can also delete a whole workspace.",
@@ -19773,6 +20969,54 @@
     ],
     "translation": "Aree di lavoro a cui ti unirai in seguito"
   },
+  "i4_LY_": {
+    "message": "Write",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        68
+      ]
+    ],
+    "translation": "Scrivere"
+  },
+  "P9Tyc7": {
+    "message": "Write a comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        465
+      ]
+    ],
+    "translation": "Scrivi un commento"
+  },
+  "vdkIBy": {
+    "message": "Write an answer first.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        122
+      ]
+    ],
+    "translation": "Scrivi prima una risposta."
+  },
+  "hVeGMo": {
+    "message": "Write exactly what is to be approved.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        78
+      ]
+    ],
+    "translation": "Scrivi esattamente cosa va approvato."
+  },
   "fuCd7E": {
     "message": "Write something, or type / to add a table, heading or list",
     "placeholders": {},
@@ -19780,10 +21024,70 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        76
+        91
       ]
     ],
     "translation": "Scrivi qualcosa, o digita / per aggiungere una tabella, un titolo o un elenco"
+  },
+  "fYtP4I": {
+    "message": "Write the question first.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        74
+      ]
+    ],
+    "translation": "Scrivi prima la domanda."
+  },
+  "9W4Lyp": {
+    "message": "Write what has to change.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        271
+      ]
+    ],
+    "translation": "Scrivi cosa va cambiato."
+  },
+  "IYYSFE": {
+    "message": "Write what you are stuck on.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        131
+      ]
+    ],
+    "translation": "Scrivi cosa ti blocca."
+  },
+  "DNi7jz": {
+    "message": "Write your answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        241
+      ]
+    ],
+    "translation": "Scrivi la tua risposta"
+  },
+  "h6Q-eH": {
+    "message": "Write your own answer.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        116
+      ]
+    ],
+    "translation": "Scrivi la tua risposta."
   },
   "4kJRen": {
     "message": "Writing",
@@ -19796,6 +21100,18 @@
       ]
     ],
     "translation": "Scrittura"
+  },
+  "uhS0Hd": {
+    "message": "Wrong question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        55
+      ]
+    ],
+    "translation": "Domanda sbagliata"
   },
   "zkWmBh": {
     "message": "Yearly",
@@ -19857,6 +21173,18 @@
     ],
     "translation": "Sì, offriamo un piano gratuito per sempre per uso individuale. Nessuna restrizione, nessun paywall, nessun limite.",
     "obsolete": true
+  },
+  "av_PD9": {
+    "message": "you",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        50
+      ]
+    ],
+    "translation": "te"
   },
   "os37xy": {
     "message": "You always can, on any board it works on. An assigned card is a request to do what it says.",
@@ -19965,7 +21293,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        465
+        516
       ]
     ],
     "translation": "Puoi leggere l'altra in cima alla Cronologia. Qualunque tu scelga, l'altra resta lì."
@@ -19995,6 +21323,18 @@
     ],
     "translation": "Non la vedi qui a causa dei filtri della bacheca."
   },
+  "RU37F-": {
+    "message": "You decide",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        56
+      ]
+    ],
+    "translation": "Decidi tu"
+  },
   "tUL16u": {
     "message": "You don't have any other workspaces to move this board to.",
     "placeholders": {},
@@ -20022,11 +21362,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        1033
+        1034
       ],
       [
         "src/views/board/index.tsx",
-        1214
+        1217
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -20217,6 +21557,22 @@
       ]
     ],
     "translation": "I tuoi agenti"
+  },
+  "Vtq6ex": {
+    "message": "Your answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        217
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        236
+      ]
+    ],
+    "translation": "La tua risposta"
   },
   "c4nMcR": {
     "message": "Your avatar",

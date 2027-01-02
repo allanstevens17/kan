@@ -72,6 +72,14 @@ export const FOR_AGENTS: ReadonlySet<string> = new Set([
   "addPageComment",
   "updatePageComment",
   "deletePageComment",
+  // Questions. Agents ask, people answer.
+  "getPageQuestions",
+  "askQuestion",
+  "getQuestion",
+  "reviseQuestion",
+  "addQuestionNote",
+  "getAskedQuestions",
+  "getDecisions",
   // Files on GitHub. Only people decide which ones are shown.
   "getGitHubFile",
   "getCardGitHubFiles",
@@ -177,6 +185,8 @@ export const NOT_FOR_AGENTS: ReadonlySet<string> = new Set([
   "getGitHubFiles",
   "addGitHubFileToBoard",
   "addGitHubFileToCard",
+  // An answer is a person's own word. InPersonGuard refuses keys as well.
+  "respondToQuestion",
   // Nothing brings such a page back. Agents can remove pages, not delete them.
   "deleteRemovedPage",
   // These answer for workspaces the agent may not know of.
@@ -237,6 +247,13 @@ export const TOOLS_FOR_AGENTS: ReadonlySet<string> = new Set([
   "remove_board_tab",
   "get_page_comments",
   "add_page_comment",
+  "list_page_questions",
+  "ask_question",
+  "get_question",
+  "revise_question",
+  "add_question_note",
+  "list_asked_questions",
+  "search_decisions",
   "create_card",
   "get_card",
   "update_card",

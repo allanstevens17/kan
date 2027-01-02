@@ -240,7 +240,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        980
+        981
       ]
     ],
     "translation": "{0} не найдено"
@@ -260,6 +260,44 @@
       ]
     ],
     "translation": "Вкладка «{0}» убрана"
+  },
+  "NSU3FA": {
+    "message": "{asker} asks {people}",
+    "placeholders": {
+      "asker": [
+        "asker"
+      ],
+      "people": [
+        "people"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        44
+      ]
+    ],
+    "translation": "От: {asker}, кому: {people}"
+  },
+  "q7zGkg": {
+    "message": "{asker} asks {peopleNames}",
+    "placeholders": {
+      "asker": [
+        "asker"
+      ],
+      "peopleNames": [
+        "peopleNames"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        762
+      ]
+    ],
+    "translation": "От: {asker}, кому: {peopleNames}"
   },
   "UPYBKg": {
     "message": "{board} couldn't be found in Trello.",
@@ -359,6 +397,156 @@
       ]
     ],
     "translation": "{projectCount, plural, one {Импортировать проект (1)} few {Импортировать проекта ({projectCount})} many {Импортировать проектов ({projectCount})} other {Импортировать проекта ({projectCount})}}"
+  },
+  "oR9xEY": {
+    "message": "{who} answered",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        390
+      ]
+    ],
+    "translation": "Ответ: {who}"
+  },
+  "THEPfr": {
+    "message": "{who} asked this",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        386
+      ]
+    ],
+    "translation": "Вопрос: {who}"
+  },
+  "BjTQGF": {
+    "message": "{who} changed the question",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        388
+      ]
+    ],
+    "translation": "Вопрос изменён: {who}"
+  },
+  "oCT9y2": {
+    "message": "{who} commented",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        398
+      ]
+    ],
+    "translation": "Комментарий: {who}"
+  },
+  "fTqVpE": {
+    "message": "{who} decided",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        402
+      ]
+    ],
+    "translation": "Решение: {who}"
+  },
+  "wPMneK": {
+    "message": "{who} passed it on to {people}",
+    "placeholders": {
+      "who": [
+        "who"
+      ],
+      "people": [
+        "people"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        395
+      ]
+    ],
+    "translation": "Передано: {who}, кому: {people}"
+  },
+  "tHsGRR": {
+    "message": "{who} sent it back to {asker}",
+    "placeholders": {
+      "who": [
+        "who"
+      ],
+      "asker": [
+        "asker"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        392
+      ]
+    ],
+    "translation": "Возвращено: {who}, кому: {asker}"
+  },
+  "EvjNCX": {
+    "message": "{who} understood",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        400
+      ]
+    ],
+    "translation": "Понято: {who}"
+  },
+  "4Tn0nJ": {
+    "message": "{who} withdrew the question",
+    "placeholders": {
+      "who": [
+        "who"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        404
+      ]
+    ],
+    "translation": "Вопрос отозван: {who}"
   },
   "9lFfqv": {
     "message": "/month",
@@ -548,6 +736,30 @@
     "translation": "404 - Страница не найдена | kan.bn",
     "obsolete": true
   },
+  "H_rH-s": {
+    "message": "A date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        273
+      ]
+    ],
+    "translation": "Дата"
+  },
+  "27QmIv": {
+    "message": "A number",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        272
+      ]
+    ],
+    "translation": "Число"
+  },
   "_rn4RE": {
     "message": "A powerful, flexible kanban app that helps you organise work, track progress, and deliver results—all in one place.",
     "placeholders": {},
@@ -736,6 +948,18 @@
     ],
     "translation": "Добавить карточку"
   },
+  "bIjneJ": {
+    "message": "Add a comment (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        242
+      ]
+    ],
+    "translation": "Добавьте комментарий (необязательно)"
+  },
   "_Bdkde": {
     "message": "Add a list first",
     "placeholders": {},
@@ -743,7 +967,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1036
+        1037
       ]
     ],
     "translation": "Сначала добавьте список"
@@ -832,11 +1056,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        488
+        489
       ],
       [
         "src/views/board/index.tsx",
-        1046
+        1047
       ]
     ],
     "translation": "Добавить карточку"
@@ -893,7 +1117,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        161
+        162
       ]
     ],
     "translation": "Добавить столбец после"
@@ -905,7 +1129,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        160
+        161
       ]
     ],
     "translation": "Добавить столбец перед"
@@ -962,7 +1186,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        497
+        498
       ]
     ],
     "translation": "Добавить описание..."
@@ -1029,6 +1253,18 @@
     ],
     "translation": "Добавить участника"
   },
+  "Dl5lVI": {
+    "message": "Add option",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        234
+      ]
+    ],
+    "translation": "Добавить вариант"
+  },
   "VmcXC3": {
     "message": "Add or remove repositories",
     "placeholders": {},
@@ -1048,7 +1284,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        155
+        156
       ]
     ],
     "translation": "Добавить строку выше"
@@ -1060,7 +1296,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        159
+        160
       ]
     ],
     "translation": "Добавить строку ниже"
@@ -1379,6 +1615,18 @@
     ],
     "translation": "Расширенная безопасность, соответствие требованиям и выделенная поддержка для крупных организаций."
   },
+  "RqbPQj": {
+    "message": "After you answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        792
+      ]
+    ],
+    "translation": "После вашего ответа"
+  },
   "x61QEu": {
     "message": "Agent options",
     "placeholders": {},
@@ -1572,6 +1820,18 @@
     ],
     "translation": "Разрешить участникам рабочего пространства видеть электронные адреса друг друга"
   },
+  "OU0s6v": {
+    "message": "Already answered",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        57
+      ]
+    ],
+    "translation": "Уже есть ответ"
+  },
   "WnEwDO": {
     "message": "Already have an account? <0><1>Sign in</1></0>",
     "placeholders": {},
@@ -1655,6 +1915,30 @@
       ]
     ],
     "translation": "Ежегодно"
+  },
+  "m-dASB": {
+    "message": "Answer it after all",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        818
+      ]
+    ],
+    "translation": "Всё же ответить"
+  },
+  "pRtCTX": {
+    "message": "Answer now",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        721
+      ]
+    ],
+    "translation": "Ответить сейчас"
   },
   "gK_WX0": {
     "message": "Anyone on those boards could ask it for something, and it works with the access you gave it. It might copy a thing they can't open themselves onto a card they can.",
@@ -1791,6 +2075,34 @@
       ]
     ],
     "translation": "Одобрение"
+  },
+  "Z7ZXbT": {
+    "message": "Approve",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        262
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        67
+      ]
+    ],
+    "translation": "Одобрить"
+  },
+  "7kb4LU": {
+    "message": "Approved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        71
+      ]
+    ],
+    "translation": "Одобрено"
   },
   "aKJHG-": {
     "message": "Archive board",
@@ -2033,6 +2345,46 @@
     ],
     "translation": "Вы уверены, что хотите удалить {entityLabel}?"
   },
+  "F-vBv0": {
+    "message": "Ask",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        359
+      ]
+    ],
+    "translation": "Спросить"
+  },
+  "_fY1js": {
+    "message": "Ask a question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        368
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        141
+      ]
+    ],
+    "translation": "Задать вопрос"
+  },
+  "v8oKVq": {
+    "message": "Ask again",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        359
+      ]
+    ],
+    "translation": "Спросить снова"
+  },
   "MK5ttw": {
     "message": "Ask your agent…",
     "placeholders": {},
@@ -2221,6 +2573,26 @@
     ],
     "translation": "Назад"
   },
+  "BhbNFe": {
+    "message": "Back with {asker}",
+    "placeholders": {
+      "asker": [
+        "asker"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        804
+      ],
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        43
+      ]
+    ],
+    "translation": "Снова у: {asker}"
+  },
   "KNKCTb": {
     "message": "Backlog",
     "placeholders": {},
@@ -2407,11 +2779,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        416
+        417
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        346
+        354
       ]
     ],
     "translation": "Цитата"
@@ -2459,7 +2831,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1093
+        1094
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2576,7 +2948,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        968
+        969
       ]
     ],
     "translation": "Название доски"
@@ -2821,7 +3193,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        284
+        292
       ]
     ],
     "translation": "Полужирный"
@@ -2882,7 +3254,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        182
+        204
       ]
     ],
     "translation": "Вернуть эту версию"
@@ -2930,11 +3302,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        406
+        407
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        325
+        333
       ]
     ],
     "translation": "Маркированный список"
@@ -2955,6 +3327,22 @@
     ],
     "translation": "от {archivedByName}"
   },
+  "FygfL7": {
+    "message": "by {due}",
+    "placeholders": {
+      "due": [
+        "due"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        766
+      ]
+    ],
+    "translation": "до {due}"
+  },
   "eYw_da": {
     "message": "by {removedBy}",
     "placeholders": {
@@ -2970,6 +3358,18 @@
       ]
     ],
     "translation": "от {removedBy}"
+  },
+  "Z-Dt8a": {
+    "message": "By when (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        337
+      ]
+    ],
+    "translation": "К какому сроку (необязательно)"
   },
   "AjVXBS": {
     "message": "Calendar",
@@ -3385,6 +3785,18 @@
         56
       ],
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        374
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        480
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        356
+      ],
+      [
         "src/components/YouTubeEmbed/EditYouTubeModal.tsx",
         169
       ],
@@ -3578,7 +3990,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1123
+        1124
       ]
     ],
     "translation": "Карточка перемещена"
@@ -3760,6 +4172,22 @@
     ],
     "translation": "Сменить обложку"
   },
+  "bsgYZH": {
+    "message": "Change it first",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        274
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        72
+      ]
+    ],
+    "translation": "Сначала изменить"
+  },
   "VhMDMg": {
     "message": "Change Password",
     "placeholders": {},
@@ -3795,6 +4223,18 @@
       ]
     ],
     "translation": "Изменять настройки"
+  },
+  "NVuSx6": {
+    "message": "Change the answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        568
+      ]
+    ],
+    "translation": "Изменить ответ"
   },
   "fzGyWs": {
     "message": "Change the application font size.",
@@ -3933,11 +4373,11 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        29
+        41
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        339
+        347
       ]
     ],
     "translation": "Чек-лист"
@@ -3974,6 +4414,18 @@
     ],
     "translation": "Чек-листы"
   },
+  "mQr73T": {
+    "message": "Choose",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        66
+      ]
+    ],
+    "translation": "Выбрать"
+  },
   "zMquA7": {
     "message": "Choose a plan",
     "placeholders": {},
@@ -3997,6 +4449,18 @@
       ]
     ],
     "translation": "Выберите хотя бы одну доску."
+  },
+  "ch24Qb": {
+    "message": "Choose one, or write your own answer.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        117
+      ]
+    ],
+    "translation": "Выберите вариант или напишите свой ответ."
   },
   "5EMoSo": {
     "message": "Choose plan",
@@ -4041,6 +4505,18 @@
       ]
     ],
     "translation": "Выберите, откуда {0} может показывать файлы:"
+  },
+  "Vg9ibs": {
+    "message": "Choose who the question is for.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        80
+      ]
+    ],
+    "translation": "Выберите, кому адресован вопрос."
   },
   "VHS0aJ": {
     "message": "Clear all custom permissions?",
@@ -4132,6 +4608,10 @@
         161
       ],
       [
+        "src/components/Questions/QuestionForm.tsx",
+        145
+      ],
+      [
         "src/components/WhatsNew.tsx",
         116
       ],
@@ -4145,11 +4625,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        164
+        186
       ],
       [
         "src/views/board/components/PageView.tsx",
-        509
+        561
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -4189,7 +4669,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        305
+        313
       ]
     ],
     "translation": "Код"
@@ -4201,7 +4681,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        421
+        422
       ]
     ],
     "translation": "Блок кода"
@@ -4271,6 +4751,30 @@
     "translation": "Скоро появится",
     "obsolete": true
   },
+  "NBdIgR": {
+    "message": "Comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        237
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        464
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        477
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        554
+      ]
+    ],
+    "translation": "Комментарий"
+  },
   "dYbQ1T": {
     "message": "Comment options",
     "placeholders": {},
@@ -4289,20 +4793,20 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        796
+      ],
+      [
         "src/utils/permission-category-label.ts",
         18
       ],
       [
         "src/views/board/components/PageView.tsx",
-        404
+        70
       ],
       [
         "src/views/board/components/PageView.tsx",
-        500
-      ],
-      [
-        "src/views/board/components/PageView.tsx",
-        505
+        455
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -4750,7 +5254,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        336
+        377
       ]
     ],
     "translation": "Скопировать как Markdown"
@@ -4828,7 +5332,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        331
+        372
       ]
     ],
     "translation": "Скопировать ссылку"
@@ -5174,7 +5678,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1225
+        1228
       ]
     ],
     "translation": "Создать новый список"
@@ -5513,6 +6017,18 @@
     ],
     "translation": "Деактивировать ссылку-приглашение"
   },
+  "N9JmqZ": {
+    "message": "Decided",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        88
+      ]
+    ],
+    "translation": "Решено"
+  },
   "bKzM8L": {
     "message": "Dedicated account manager",
     "placeholders": {},
@@ -5681,7 +6197,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        165
+        166
       ]
     ],
     "translation": "Удалить столбец"
@@ -5741,7 +6257,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        164
+        165
       ]
     ],
     "translation": "Удалить строку"
@@ -5753,7 +6269,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        166
+        167
       ]
     ],
     "translation": "Удалить таблицу"
@@ -6097,10 +6613,22 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        34
+        46
       ]
     ],
     "translation": "Разделитель"
+  },
+  "U3qF-h": {
+    "message": "Do",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        69
+      ]
+    ],
+    "translation": "Сделать"
   },
   "evj0lK": {
     "message": "Do you offer a free plan?",
@@ -6199,6 +6727,10 @@
       [
         "src/components/DoneCheck.tsx",
         42
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        74
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -6305,7 +6837,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        345
+        386
       ]
     ],
     "translation": "Скачать как Markdown"
@@ -6450,7 +6982,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        324
+        365
       ]
     ],
     "translation": "Дублировать страницу"
@@ -6655,6 +7187,22 @@
       ]
     ],
     "translation": "Изменить права доступа"
+  },
+  "O0CE67": {
+    "message": "Edit question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        579
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        141
+      ]
+    ],
+    "translation": "Изменить вопрос"
   },
   "fW5sSv": {
     "message": "Edit webhook",
@@ -7864,7 +8412,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        250
+        258
       ]
     ],
     "translation": "Форматирование"
@@ -8062,7 +8610,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1207
+        1210
       ]
     ],
     "translation": "Начните с создания нового списка"
@@ -8241,6 +8789,18 @@
       ]
     ],
     "translation": "Проекты GitHub"
+  },
+  "v5mrZ8": {
+    "message": "Give at least two options to choose from.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        76
+      ]
+    ],
+    "translation": "Укажите хотя бы два варианта."
   },
   "7eMo-U": {
     "message": "Go Home",
@@ -8470,11 +9030,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        384
+        385
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        260
+        268
       ]
     ],
     "translation": "Заголовок 1"
@@ -8486,11 +9046,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        390
+        391
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        267
+        275
       ]
     ],
     "translation": "Заголовок 2"
@@ -8502,11 +9062,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        396
+        397
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        274
+        282
       ]
     ],
     "translation": "Заголовок 3"
@@ -8574,10 +9134,22 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        361
+        402
       ]
     ],
     "translation": "Скрыть от посетителей"
+  },
+  "p7X_qd": {
+    "message": "Hide history",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        561
+      ]
+    ],
+    "translation": "Скрыть историю"
   },
   "CB_NpV": {
     "message": "High Priority",
@@ -8609,16 +9181,16 @@
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/PageView.tsx",
-        413
+        "src/components/Questions/QuestionBlock.tsx",
+        627
       ],
       [
         "src/views/board/components/PageView.tsx",
-        500
+        71
       ],
       [
         "src/views/board/components/PageView.tsx",
-        505
+        464
       ]
     ],
     "translation": "История"
@@ -8771,6 +9343,18 @@
     ],
     "translation": "Я подтверждаю, что все данные рабочего пространства будут безвозвратно удалены, и хочу продолжить."
   },
+  "8Vtr9l": {
+    "message": "I need to know more",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        54
+      ]
+    ],
+    "translation": "Мне нужно знать больше"
+  },
   "5GJW6w": {
     "message": "I understand, allow it",
     "placeholders": {},
@@ -8782,6 +9366,22 @@
       ]
     ],
     "translation": "Понимаю, разрешить"
+  },
+  "FaAD56": {
+    "message": "I'm stuck",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        303
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        58
+      ]
+    ],
+    "translation": "Не получается"
   },
   "8t3k11": {
     "message": "I've fixed the duplicate emails bug. Update the card and let the team know.",
@@ -8987,6 +9587,18 @@
       ]
     ],
     "translation": "В процессе"
+  },
+  "EaRPLw": {
+    "message": "In two weeks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        362
+      ]
+    ],
+    "translation": "Через две недели"
   },
   "NoNwIX": {
     "message": "Inactive",
@@ -9299,6 +9911,18 @@
     ],
     "translation": "Это последняя вкладка на доске."
   },
+  "cYYAZT": {
+    "message": "It's done",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        294
+      ]
+    ],
+    "translation": "Сделано"
+  },
   "pzutoc": {
     "message": "Italic",
     "placeholders": {},
@@ -9306,7 +9930,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        291
+        299
       ]
     ],
     "translation": "Курсив"
@@ -9549,7 +10173,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        456
+        507
       ]
     ],
     "translation": "Оставить мою"
@@ -9565,6 +10189,18 @@
       ]
     ],
     "translation": "Горячие клавиши"
+  },
+  "6vgI4C": {
+    "message": "Kind of question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        159
+      ]
+    ],
+    "translation": "Тип вопроса"
   },
   "h8DugX": {
     "message": "Labels",
@@ -9669,6 +10305,22 @@
       ]
     ],
     "translation": "Последняя активность {ago}"
+  },
+  "FIq1Ba": {
+    "message": "Later",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        350
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        367
+      ]
+    ],
+    "translation": "Позже"
   },
   "8Is1ih": {
     "message": "Launch offer",
@@ -9906,11 +10558,11 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        124
+        125
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        312
+        320
       ]
     ],
     "translation": "Ссылка"
@@ -9922,7 +10574,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        107
+        108
       ]
     ],
     "translation": "Адрес ссылки"
@@ -10448,6 +11100,18 @@
     ],
     "translation": "MCP-сервер"
   },
+  "upbzgm": {
+    "message": "Me",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        297
+      ]
+    ],
+    "translation": "Я"
+  },
   "agPptk": {
     "message": "Medium",
     "placeholders": {},
@@ -10663,6 +11327,18 @@
       ]
     ],
     "translation": "Ещё вкладки"
+  },
+  "ot9jKM": {
+    "message": "More than one can be chosen",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        241
+      ]
+    ],
+    "translation": "Можно выбрать несколько"
   },
   "sZ_WDz": {
     "message": "Move board",
@@ -11058,7 +11734,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1289
+        1292
       ]
     ],
     "translation": "Новый список"
@@ -11183,6 +11859,18 @@
     ],
     "translation": "Рассылка"
   },
+  "AjCLzf": {
+    "message": "Next Monday",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        358
+      ]
+    ],
+    "translation": "В следующий понедельник"
+  },
   "g8JmSC": {
     "message": "Next month",
     "placeholders": {},
@@ -11222,6 +11910,18 @@
       ]
     ],
     "translation": "На следующей неделе"
+  },
+  "1UzENP": {
+    "message": "No",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        284
+      ]
+    ],
+    "translation": "Нет"
   },
   "_glL9Q": {
     "message": "No {0}",
@@ -11501,7 +12201,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1203
+        1206
       ]
     ],
     "translation": "Нет списков"
@@ -11513,10 +12213,22 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1208
+        1211
       ]
     ],
     "translation": "Списки ещё не созданы"
+  },
+  "WDB5b-": {
+    "message": "No longer asked",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        643
+      ]
+    ],
+    "translation": "Больше не актуально"
   },
   "N0UkbH": {
     "message": "No longer here",
@@ -11577,6 +12289,18 @@
       ]
     ],
     "translation": "Проекты не найдены"
+  },
+  "e4db69": {
+    "message": "No questions on this page. Type / in the text to ask one.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        134
+      ]
+    ],
+    "translation": "На этой странице нет вопросов. Введите / в тексте, чтобы задать вопрос."
   },
   "qxuzUR": {
     "message": "No removed pages",
@@ -11666,6 +12390,18 @@
     ],
     "translation": "Пока нет рабочего пространства"
   },
+  "tloAtq": {
+    "message": "Nobody else can open this board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        343
+      ]
+    ],
+    "translation": "Больше никто не может открыть эту доску"
+  },
   "A7ym6y": {
     "message": "Not allowed: {kept}",
     "placeholders": {
@@ -11682,6 +12418,18 @@
     ],
     "translation": "Не разрешено: {kept}"
   },
+  "lu6cbo": {
+    "message": "Not approved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        73
+      ]
+    ],
+    "translation": "Не одобрено"
+  },
   "qzsXzo": {
     "message": "Not saved",
     "placeholders": {},
@@ -11689,7 +12437,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        309
+        350
       ]
     ],
     "translation": "Не сохранено"
@@ -11701,10 +12449,22 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        308
+        349
       ]
     ],
     "translation": "Ещё не сохранено. Повторяем попытку..."
+  },
+  "v38wAf": {
+    "message": "Nothing like that was decided yet.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        111
+      ]
+    ],
+    "translation": "Ничего подобного пока не решали."
   },
   "lScj4z": {
     "message": "Nothing written yet",
@@ -11713,7 +12473,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        83
+        105
       ]
     ],
     "translation": "Пока ничего не написано"
@@ -11737,7 +12497,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        101
+        123
       ]
     ],
     "translation": "Сейчас на странице"
@@ -12071,6 +12831,34 @@
     "translation": "Друзья Open Source",
     "obsolete": true
   },
+  "xFGIwq": {
+    "message": "Option {number}",
+    "placeholders": {
+      "number": [
+        "number"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        201
+      ]
+    ],
+    "translation": "Вариант {number}"
+  },
+  "0zpgxV": {
+    "message": "Options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        194
+      ]
+    ],
+    "translation": "Варианты"
+  },
   "jgjMgx": {
     "message": "Options for {name}",
     "placeholders": {
@@ -12122,11 +12910,11 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        411
+        412
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        332
+        340
       ]
     ],
     "translation": "Нумерованный список"
@@ -12203,7 +12991,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        386
+        427
       ]
     ],
     "translation": "Структура"
@@ -12280,7 +13068,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        340
+        381
       ]
     ],
     "translation": "Страница скопирована"
@@ -12308,7 +13096,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        421
+        472
       ],
       [
         "src/views/board/removed-pages/index.tsx",
@@ -12340,6 +13128,22 @@
       ]
     ],
     "translation": "Частичная занятость"
+  },
+  "hYpT2J": {
+    "message": "Pass on",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        330
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        346
+      ]
+    ],
+    "translation": "Передать"
   },
   "nG7mus": {
     "message": "Password already set",
@@ -12440,7 +13244,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        108
+        109
       ]
     ],
     "translation": "Вставьте ссылку"
@@ -12452,7 +13256,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        341
+        382
       ]
     ],
     "translation": "Вставьте её везде, где поддерживается Markdown."
@@ -12992,11 +13796,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        356
+        357
       ],
       [
         "src/views/board/index.tsx",
-        421
+        422
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -13175,6 +13979,14 @@
         64
       ],
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        59
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        96
+      ],
+      [
         "src/hooks/useCopy.ts",
         17
       ],
@@ -13184,11 +13996,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        176
+        198
       ],
       [
         "src/views/board/components/PageView.tsx",
-        299
+        340
       ],
       [
         "src/views/board/removed-pages/useRemovedPages.ts",
@@ -13459,17 +14271,73 @@
     ],
     "translation": "Фиолетовый"
   },
+  "T8RfQw": {
+    "message": "Put away until {until}",
+    "placeholders": {
+      "until": [
+        "until"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        700
+      ]
+    ],
+    "translation": "Отложено до {until}"
+  },
   "bfgr_e": {
     "message": "Question",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
+        "src/components/PageEditor/index.tsx",
+        33
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        370
+      ],
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        181
+      ],
+      [
         "src/views/boards/components/TemplateBoards.tsx",
         73
       ]
     ],
     "translation": "Вопрос"
+  },
+  "R3d2OL": {
+    "message": "Question options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        609
+      ]
+    ],
+    "translation": "Действия с вопросом"
+  },
+  "enzGAL": {
+    "message": "Questions",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        69
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        445
+      ]
+    ],
+    "translation": "Вопросы"
   },
   "1H5u1m": {
     "message": "Questions?",
@@ -13593,6 +14461,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        897
+      ],
       [
         "src/views/board/components/BoardTabs.tsx",
         260
@@ -13763,7 +14635,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        120
+        121
       ]
     ],
     "translation": "Убрать ссылку"
@@ -13780,6 +14652,22 @@
     ],
     "translation": "Удалить участника"
   },
+  "sejC0k": {
+    "message": "Remove option {number}",
+    "placeholders": {
+      "number": [
+        "number"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        210
+      ]
+    ],
+    "translation": "Удалить вариант {number}"
+  },
   "k8od7T": {
     "message": "Remove photo",
     "placeholders": {},
@@ -13792,6 +14680,18 @@
     ],
     "translation": "Удалить фото"
   },
+  "Z3RTej": {
+    "message": "Remove question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        588
+      ]
+    ],
+    "translation": "Удалить вопрос"
+  },
   "wd9NOB": {
     "message": "Remove tab",
     "placeholders": {},
@@ -13803,7 +14703,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        373
+        414
       ]
     ],
     "translation": "Убрать вкладку"
@@ -14368,7 +15268,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        315
+        356
       ]
     ],
     "translation": "Сохранено {ago}, автор: {0}"
@@ -14380,7 +15280,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        307
+        348
       ]
     ],
     "translation": "Сохранение..."
@@ -14457,6 +15357,22 @@
       ]
     ],
     "translation": "Поиск досок, карточек и страниц..."
+  },
+  "i8zhfT": {
+    "message": "Search decisions in this workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        100
+      ],
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        101
+      ]
+    ],
+    "translation": "Поиск решений в этом рабочем пространстве"
   },
   "-T3JJI": {
     "message": "Search photos",
@@ -14745,6 +15661,34 @@
       ]
     ],
     "translation": "Используете самостоятельный хостинг? Задайте <0>{CREDENTIALS_ENV_HINT}</0>, чтобы включить вход по электронной почте и паролю, или настройте провайдера OAuth. См. <1>руководство по самостоятельному хостингу</1>."
+  },
+  "Sn44-6": {
+    "message": "Send answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        313
+      ]
+    ],
+    "translation": "Отправить ответ"
+  },
+  "u5iE_5": {
+    "message": "Send back",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        319
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        326
+      ]
+    ],
+    "translation": "Вернуть"
   },
   "RoafuO": {
     "message": "Send feedback",
@@ -15213,6 +16157,18 @@
     ],
     "translation": "Показать карточки всех"
   },
+  "CBijJT": {
+    "message": "Show history",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        561
+      ]
+    ],
+    "translation": "Показать историю"
+  },
   "6lGV3K": {
     "message": "Show less",
     "placeholders": {},
@@ -15300,7 +16256,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        362
+        403
       ]
     ],
     "translation": "Показывать посетителям этой доски"
@@ -15655,16 +16611,32 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        335
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        20
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        20
+      ],
+      [
+        "src/components/Questions/questionText.ts",
+        50
+      ],
+      [
         "src/views/board/components/PageComments.tsx",
         99
       ],
       [
         "src/views/board/components/PageView.tsx",
-        56
+        78
       ],
       [
         "src/views/board/components/PageView.tsx",
-        57
+        79
       ]
     ],
     "translation": "Кто-то"
@@ -15676,7 +16648,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        462
+        513
       ]
     ],
     "translation": "Кто-то изменил эту страницу, пока вы писали."
@@ -15686,6 +16658,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        210
+      ],
       [
         "src/views/settings/components/AgentForm.tsx",
         64
@@ -15845,7 +16821,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        298
+        306
       ]
     ],
     "translation": "Зачёркнутый"
@@ -15905,6 +16881,18 @@
       ]
     ],
     "translation": "Успех"
+  },
+  "nyQWMb": {
+    "message": "Suggested",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        188
+      ]
+    ],
+    "translation": "Рекомендуется"
   },
   "DBC3t5": {
     "message": "Sunday",
@@ -16004,19 +16992,19 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        23
+        26
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        179
+        180
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        353
+        361
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        357
+        365
       ]
     ],
     "translation": "Таблица"
@@ -16112,11 +17100,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        990
+        991
       ],
       [
         "src/views/board/index.tsx",
-        1093
+        1094
       ]
     ],
     "translation": "Шаблон"
@@ -16289,6 +17277,18 @@
     ],
     "translation": "Отзывы"
   },
+  "xeiujy": {
+    "message": "Text",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        271
+      ]
+    ],
+    "translation": "Текст"
+  },
   "hJI-V1": {
     "message": "Text, tables and links",
     "placeholders": {},
@@ -16349,6 +17349,18 @@
       ]
     ],
     "translation": "Прошло слишком много времени. Подключите GitHub ещё раз."
+  },
+  "lT44e6": {
+    "message": "The answer is",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        263
+      ]
+    ],
+    "translation": "Ответ: это"
   },
   "NcFrgC": {
     "message": "The board has been archived.",
@@ -16430,7 +17442,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1124
+        1125
       ]
     ],
     "translation": "Теперь карточка находится в списке {listName}."
@@ -16477,6 +17489,18 @@
       ]
     ],
     "translation": "Введённый вами текущий пароль неверен."
+  },
+  "7ZMsSS": {
+    "message": "The first answer settles it.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        304
+      ]
+    ],
+    "translation": "Решает первый ответ."
   },
   "GShzX6": {
     "message": "The general rules, your instructions and this guide, exactly as an agent gets them.",
@@ -16558,7 +17582,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        188
+        210
       ]
     ],
     "translation": "Страница в версии от {when}, автор: {0}."
@@ -16803,7 +17827,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        473
+        524
       ]
     ],
     "translation": "Эту страницу нельзя сохранить. Возможно, её убрали или у вас больше нет права её менять. Скопируйте написанное, прежде чем уйти."
@@ -16815,7 +17839,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        472
+        523
       ]
     ],
     "translation": "Эта страница слишком длинная, её нельзя сохранить. Перенесите часть на другую страницу."
@@ -16831,7 +17855,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        611
+        686
       ]
     ],
     "translation": "Эту страницу убрали."
@@ -16851,6 +17875,30 @@
       ]
     ],
     "translation": "Эта ссылка для сброса пароля недействительна или срок её действия истёк."
+  },
+  "VgD--K": {
+    "message": "This question changed. See what it was",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        493
+      ]
+    ],
+    "translation": "Вопрос изменился. Посмотреть, как было"
+  },
+  "_6OiuT": {
+    "message": "This question isn't on this page.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        888
+      ]
+    ],
+    "translation": "Этого вопроса нет на этой странице."
   },
   "HQVm6e": {
     "message": "This URL has already been taken",
@@ -16875,6 +17923,18 @@
       ]
     ],
     "translation": "Этот URL зарезервирован"
+  },
+  "MbjE3T": {
+    "message": "This was answered already. If you change it, that answer no longer counts and it is asked again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        154
+      ]
+    ],
+    "translation": "На этот вопрос уже ответили. Если изменить его, ответ перестанет действовать и вопрос будет задан снова."
   },
   "OAYToL": {
     "message": "This will remove all custom member permissions in this workspace. Members will inherit permissions only from their roles.",
@@ -17099,6 +18159,10 @@
         42
       ],
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        354
+      ],
+      [
         "src/views/board/components/CardContextMenu.tsx",
         195
       ]
@@ -17321,7 +18385,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        496
+        497
       ]
     ],
     "translation": "Введите / для вызова команд, @ для упоминания"
@@ -17382,7 +18446,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        175
+        197
       ]
     ],
     "translation": "Не удалось вернуть эту версию"
@@ -17734,10 +18798,22 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        612
+        687
       ]
     ],
     "translation": "Не удалось загрузить страницу. Попробуйте ещё раз."
+  },
+  "ESIC2x": {
+    "message": "Unable to load this question. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        887
+      ]
+    ],
+    "translation": "Не удалось загрузить вопрос. Попробуйте ещё раз."
   },
   "d196_6": {
     "message": "Unable to move board",
@@ -17828,6 +18904,18 @@
     ],
     "translation": "Не удалось сбросить разрешения"
   },
+  "_QKy6a": {
+    "message": "Unable to save",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        55
+      ]
+    ],
+    "translation": "Не удалось сохранить"
+  },
   "xkFAg7": {
     "message": "Unable to save the page",
     "placeholders": {},
@@ -17835,7 +18923,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        298
+        339
       ]
     ],
     "translation": "Не удалось сохранить страницу"
@@ -17952,7 +19040,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        420
+        421
       ],
       [
         "src/views/board/useCardQuickActions.ts",
@@ -18038,7 +19126,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        355
+        356
       ]
     ],
     "translation": "Не удалось обновить список"
@@ -18243,6 +19331,18 @@
       ]
     ],
     "translation": "На рассмотрении"
+  },
+  "dblERr": {
+    "message": "Understood",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        683
+      ]
+    ],
+    "translation": "Понято"
   },
   "M9p3Vw": {
     "message": "Unlimited activity log",
@@ -18776,7 +19876,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        353
+        394
       ]
     ],
     "translation": "Сделать узкой"
@@ -18828,7 +19928,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        353
+        394
       ]
     ],
     "translation": "Сделать на всю ширину"
@@ -18840,7 +19940,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        449
+        500
       ]
     ],
     "translation": "Взять чужую"
@@ -19027,6 +20127,42 @@
       ]
     ],
     "translation": "Вулкан"
+  },
+  "WvLkEt": {
+    "message": "Waiting for others",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        80
+      ]
+    ],
+    "translation": "Ждут других"
+  },
+  "hUlw-H": {
+    "message": "Waiting for this",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        787
+      ]
+    ],
+    "translation": "Ждёт этого"
+  },
+  "N6oHir": {
+    "message": "Waiting for you",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionsPanel.tsx",
+        78
+      ]
+    ],
+    "translation": "Ждут вас"
   },
   "9LRqdV": {
     "message": "Waiting to be set up",
@@ -19304,6 +20440,30 @@
     ],
     "translation": "Что читает агент"
   },
+  "VbjOvH": {
+    "message": "What happens next (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        325
+      ]
+    ],
+    "translation": "Что будет дальше (необязательно)"
+  },
+  "jT2Wwe": {
+    "message": "What is to be approved, word for word",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        249
+      ]
+    ],
+    "translation": "Что нужно одобрить, слово в слово"
+  },
   "4w8OWp": {
     "message": "What it may do",
     "placeholders": {},
@@ -19328,6 +20488,18 @@
     ],
     "translation": "Какую лицензию вы используете?",
     "obsolete": true
+  },
+  "-Txhwy": {
+    "message": "What needs doing?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        181
+      ]
+    ],
+    "translation": "Что нужно сделать?"
   },
   "ZBwV6N": {
     "message": "What the boards and lists here mean. Agents read it before they change anything. Everyone in this workspace can read it, so keep private things out.",
@@ -19434,6 +20606,18 @@
     ],
     "translation": "Кто может назначать ему карточки"
   },
+  "-OA45w": {
+    "message": "Who is it for?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        279
+      ]
+    ],
+    "translation": "Для кого?"
+  },
   "SFnH1j": {
     "message": "Why make an open source Trello?",
     "placeholders": {},
@@ -19446,6 +20630,18 @@
     ],
     "translation": "Зачем делать open source Trello?",
     "obsolete": true
+  },
+  "iiFkQH": {
+    "message": "Why you ask (optional)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        311
+      ]
+    ],
+    "translation": "Почему вы спрашиваете (необязательно)"
   },
   "T-NyjP": {
     "message": "With both Delete and Change settings on, it can also delete a whole workspace.",
@@ -19773,6 +20969,54 @@
     ],
     "translation": "Рабочие пространства, в которые вы вступите позже"
   },
+  "i4_LY_": {
+    "message": "Write",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        68
+      ]
+    ],
+    "translation": "Написать"
+  },
+  "P9Tyc7": {
+    "message": "Write a comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        465
+      ]
+    ],
+    "translation": "Напишите комментарий"
+  },
+  "vdkIBy": {
+    "message": "Write an answer first.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        122
+      ]
+    ],
+    "translation": "Сначала напишите ответ."
+  },
+  "hVeGMo": {
+    "message": "Write exactly what is to be approved.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        78
+      ]
+    ],
+    "translation": "Напишите точно, что нужно одобрить."
+  },
   "fuCd7E": {
     "message": "Write something, or type / to add a table, heading or list",
     "placeholders": {},
@@ -19780,10 +21024,70 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        76
+        91
       ]
     ],
     "translation": "Напишите что-нибудь или введите /, чтобы добавить таблицу, заголовок или список"
+  },
+  "fYtP4I": {
+    "message": "Write the question first.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionForm.tsx",
+        74
+      ]
+    ],
+    "translation": "Сначала напишите вопрос."
+  },
+  "9W4Lyp": {
+    "message": "Write what has to change.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        271
+      ]
+    ],
+    "translation": "Напишите, что нужно изменить."
+  },
+  "IYYSFE": {
+    "message": "Write what you are stuck on.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        131
+      ]
+    ],
+    "translation": "Напишите, что мешает."
+  },
+  "DNi7jz": {
+    "message": "Write your answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        241
+      ]
+    ],
+    "translation": "Напишите ответ"
+  },
+  "h6Q-eH": {
+    "message": "Write your own answer.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        116
+      ]
+    ],
+    "translation": "Напишите свой ответ."
   },
   "4kJRen": {
     "message": "Writing",
@@ -19796,6 +21100,18 @@
       ]
     ],
     "translation": "Письмо"
+  },
+  "uhS0Hd": {
+    "message": "Wrong question",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        55
+      ]
+    ],
+    "translation": "Не тот вопрос"
   },
   "zkWmBh": {
     "message": "Yearly",
@@ -19857,6 +21173,18 @@
     ],
     "translation": "Да, мы предлагаем бессрочный бесплатный тариф для индивидуального использования. Без ограничений, без платных функций, без лимитов.",
     "obsolete": true
+  },
+  "av_PD9": {
+    "message": "you",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        50
+      ]
+    ],
+    "translation": "вам"
   },
   "os37xy": {
     "message": "You always can, on any board it works on. An assigned card is a request to do what it says.",
@@ -19965,7 +21293,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        465
+        516
       ]
     ],
     "translation": "Другую версию можно прочитать вверху Истории. Что бы вы ни выбрали, вторая останется там."
@@ -19995,6 +21323,18 @@
     ],
     "translation": "Она не видна здесь из-за фильтров доски."
   },
+  "RU37F-": {
+    "message": "You decide",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/questionText.ts",
+        56
+      ]
+    ],
+    "translation": "Решайте сами"
+  },
   "tUL16u": {
     "message": "You don't have any other workspaces to move this board to.",
     "placeholders": {},
@@ -20022,11 +21362,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        1033
+        1034
       ],
       [
         "src/views/board/index.tsx",
-        1214
+        1217
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -20217,6 +21557,22 @@
       ]
     ],
     "translation": "Ваши агенты"
+  },
+  "Vtq6ex": {
+    "message": "Your answer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        217
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        236
+      ]
+    ],
+    "translation": "Ваш ответ"
   },
   "c4nMcR": {
     "message": "Your avatar",

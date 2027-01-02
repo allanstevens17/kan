@@ -12,6 +12,7 @@ export * from "./github";
 export * from "./imports";
 export * from "./labels";
 export * from "./lists";
+export * from "./questions";
 export * from "./users";
 export * from "./integrations";
 export * from "./workspaces";

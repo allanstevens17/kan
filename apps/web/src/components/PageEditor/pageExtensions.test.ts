@@ -41,6 +41,11 @@ describe("a page kept as markdown", () => {
     ["pipes in a table", "| a | b |\n| --- | --- |\n| x \\| y | `p\\|q` |"],
     ["new lines in a table", "| a |\n| --- |\n| one<br>**two** |"],
     ["an empty header", "|  |  |\n| --- | --- |\n| a | b |"],
+    [
+      "a question between text",
+      "# Plan\n\n```question\nabcdefghijk1\n```\n\nMore\n\n```question\nabcdefghijk2\n```",
+    ],
+    ["code that only looks like a question", "```question\nwhat?\n```"],
     ["text in angle brackets", "Write to \\<name> or a < b"],
   ])("keeps %s", (_what, markdown) => {
     expect(reopened(markdown)).toBe(markdown);
@@ -142,5 +147,21 @@ describe("a page kept as markdown", () => {
     expect(html.markdown.parser.parse("| a |\n| --- |\n| b |")).toContain(
       "<td>",
     );
+  });
+
+  it("keeps a question when deleting next to it", () => {
+    const question = "```question\nabcdefghijk1\n```";
+    const editor = open(`One\n\n${question}\n\nTwo`);
+    const press = (key: string, at: number) => {
+      editor.commands.setTextSelection(at);
+      editor.commands.keyboardShortcut(key);
+    };
+    press("Backspace", 7); // the start of "Two"
+    press("Delete", 4); // the end of "One"
+    expect(pageMarkdown(editor)).toBe(`One\n\n${question}\n\nTwo`);
+
+    editor.commands.deleteRange({ from: 7, to: 10 });
+    press("Backspace", 7);
+    expect(pageMarkdown(editor)).toBe(`One\n\n${question}`);
   });
 });

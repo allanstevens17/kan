@@ -13,6 +13,7 @@ import {
   checklists,
   labels,
   lists,
+  pageQuestions,
   workspaces,
 } from "@kan/db/schema";
 import { generateUID } from "@kan/shared/utils";
@@ -87,6 +88,13 @@ export const getWorkspacesHolding = async (
       .innerJoin(boards, eq(boardTabs.boardId, boards.id))
       .innerJoin(workspaces, inWorkspace)
       .where(holds(boardTabs.publicId)),
+    db
+      .select(columns)
+      .from(pageQuestions)
+      .innerJoin(boardTabs, eq(pageQuestions.tabId, boardTabs.id))
+      .innerJoin(boards, eq(boardTabs.boardId, boards.id))
+      .innerJoin(workspaces, inWorkspace)
+      .where(holds(pageQuestions.publicId)),
     db
       .select(columns)
       .from(labels)

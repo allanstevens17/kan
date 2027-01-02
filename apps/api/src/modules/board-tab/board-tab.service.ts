@@ -6,8 +6,10 @@ import {
 } from "@nestjs/common";
 
 import type { AgentTool } from "@kan/db/schema";
+import { currentAgent } from "@kan/db/agent-context";
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as boardTabRepo from "@kan/db/repository/boardTab.repo";
+import * as questionRepo from "@kan/db/repository/question.repo";
 import { createAvatarUrlResolver } from "@kan/server/utils/avatarUrls";
 import { assertNoNewPausedMentions } from "@kan/server/utils/mention-permissions";
 import { sendPageMentionEmails } from "@kan/server/utils/notifications";
@@ -18,6 +20,7 @@ import {
   assertNotRevoked,
   assertPermission,
 } from "@kan/server/utils/permissions";
+import { questionIdsIn, withoutQuestions } from "@kan/shared/questions";
 
 import { assertFound } from "../../common/assert-found.util.js";
 import { publishBoardChange } from "../../common/realtime.js";
@@ -28,7 +31,7 @@ const EXCERPT_LENGTH = 160;
 
 /** The start of a page as plain words, to tell pages apart by. */
 const toExcerpt = (markdown: string) =>
-  markdown
+  withoutQuestions(markdown)
     .slice(0, EXCERPT_LENGTH * 5)
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/^[\s|:-]+$/gm, "")
@@ -122,7 +125,8 @@ export class BoardTabService {
     return board;
   }
 
-  private async page(
+  /** A page with text, for someone who may do this on its board. */
+  async page(
     pagePublicId: string,
     userId: string,
     permission: "board:view" | "card:edit" | "comment:view" | "comment:create",
@@ -316,6 +320,30 @@ export class BoardTabService {
     };
   }
 
+  /**
+   * People see what they take off a page. An agent that writes it anew could
+   * lose a question without noticing, and nobody would ever answer it.
+   */
+  private async assertQuestionsStay(
+    page: Awaited<ReturnType<BoardTabService["page"]>>,
+    content: string,
+  ) {
+    const kept = questionIdsIn(content);
+    const missing = questionIdsIn(page.version?.content ?? "").filter(
+      (publicId) => !kept.includes(publicId),
+    );
+    if (!missing.length) return;
+    const unsettled = await questionRepo.getUnsettled(db, page.id, missing);
+    if (unsettled.length)
+      throw new BadRequestException(
+        `Nothing was saved, because your text leaves out a question that isn't answered yet: ${unsettled
+          .map(({ publicId, title }) => `"${title}" (${publicId})`)
+          .join(
+            ", ",
+          )}. Keep its \`\`\`question block where it was, or withdraw it first if it is yours.`,
+      );
+  }
+
   async savePage(input: {
     pagePublicId: string;
     content: string;
@@ -324,6 +352,7 @@ export class BoardTabService {
     userId: string;
   }) {
     const page = await this.page(input.pagePublicId, input.userId, "card:edit");
+    if (currentAgent()) await this.assertQuestionsStay(page, input.content);
     const isSaved = await boardTabRepo.saveVersion(db, {
       tabId: page.id,
       content: input.content,

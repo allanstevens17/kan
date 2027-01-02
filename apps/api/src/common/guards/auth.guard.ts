@@ -14,7 +14,7 @@ export class AuthGuard implements CanActivate {
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
 
-    const { user, agent } = await resolveUserFromHeaders(
+    const { user, agent, isByKey } = await resolveUserFromHeaders(
       headersFromRaw(request.headers),
     );
     if (!user) throw new UnauthorizedException();
@@ -22,6 +22,7 @@ export class AuthGuard implements CanActivate {
     admitAgent(context, agent);
 
     request.user = user;
+    request.isByKey = isByKey;
     return true;
   }
 }

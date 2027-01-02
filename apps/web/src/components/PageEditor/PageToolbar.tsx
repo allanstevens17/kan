@@ -17,6 +17,7 @@ import {
   HiOutlineLink,
   HiOutlineListBullet,
   HiOutlineNumberedList,
+  HiOutlineQuestionMarkCircle,
   HiOutlineStrikethrough,
   HiOutlineTableCells,
 } from "react-icons/hi2";
@@ -214,7 +215,14 @@ export const insertTable = (editor: Editor) =>
     .insertTable({ rows: 3, cols: 3, withHeaderRow: true })
     .run();
 
-export default function PageToolbar({ editor }: { editor: Editor }) {
+export default function PageToolbar({
+  editor,
+  onAsk,
+}: {
+  editor: Editor;
+  /** Opens the form to ask a question where the cursor is. */
+  onAsk?: () => void;
+}) {
   const [isLinking, setIsLinking] = useState(false);
   const active = useEditorState({
     editor,
@@ -356,6 +364,12 @@ export default function PageToolbar({ editor }: { editor: Editor }) {
                 <HiOutlineTableCells className={icon} />
                 <span className="text-xs font-medium">{t`Table`}</span>
               </ToolbarButton>
+              {onAsk && (
+                <ToolbarButton label={t`Ask a question`} onClick={onAsk}>
+                  <HiOutlineQuestionMarkCircle className={icon} />
+                  <span className="text-xs font-medium">{t`Question`}</span>
+                </ToolbarButton>
+              )}
             </>
           )}
         </>

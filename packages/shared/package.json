@@ -23,6 +23,10 @@
     "./analytics": {
       "types": "./src/analytics.ts",
       "default": "./src/analytics.ts"
+    },
+    "./questions": {
+      "types": "./src/questions.ts",
+      "default": "./src/questions.ts"
     }
   },
   "license": "GPL-3.0",

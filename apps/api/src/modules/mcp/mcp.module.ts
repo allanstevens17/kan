@@ -14,6 +14,7 @@ import { LabelModule } from "../label/label.module.js";
 import { ListModule } from "../list/list.module.js";
 import { MemberModule } from "../member/member.module.js";
 import { PermissionModule } from "../permission/permission.module.js";
+import { QuestionModule } from "../question/question.module.js";
 import { UserModule } from "../user/user.module.js";
 import { WebhookModule } from "../webhook/webhook.module.js";
 import { WorkspaceModule } from "../workspace/workspace.module.js";
@@ -31,6 +32,7 @@ import { LabelTools } from "./tools/label.tools.js";
 import { ListTools } from "./tools/list.tools.js";
 import { MemberTools } from "./tools/member.tools.js";
 import { PermissionTools } from "./tools/permission.tools.js";
+import { QuestionTools } from "./tools/question.tools.js";
 import { UserTools } from "./tools/user.tools.js";
 import { WebhookTools } from "./tools/webhook.tools.js";
 import { WorkspaceTools } from "./tools/workspace.tools.js";
@@ -51,6 +53,7 @@ import { WorkspaceTools } from "./tools/workspace.tools.js";
     ListModule,
     MemberModule,
     PermissionModule,
+    QuestionModule,
     UserModule,
     WebhookModule,
     WorkspaceModule,
@@ -70,6 +73,7 @@ import { WorkspaceTools } from "./tools/workspace.tools.js";
     ListTools,
     MemberTools,
     PermissionTools,
+    QuestionTools,
     UserTools,
     WebhookTools,
     WorkspaceTools,

@@ -29,6 +29,23 @@ describe("resolveUserFromHeaders", () => {
 
     expect(await resolveUserFromHeaders(new Headers())).toEqual({
       user: { id: "user_1" },
+      isByKey: false,
+    });
+  });
+
+  it.each([
+    ["authorization", "Bearer kan_x"],
+    ["x-api-key", "kan_x"],
+  ])("tells a person's key from the person, in %s", async (header, value) => {
+    getSession.mockResolvedValue({
+      user: { id: "user_1" },
+      session: { id: "1", token: "kan_x" },
+    });
+
+    expect(
+      await resolveUserFromHeaders(new Headers([[header, value]])),
+    ).toMatchObject({
+      isByKey: true,
     });
   });
 

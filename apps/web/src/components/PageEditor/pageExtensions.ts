@@ -1,4 +1,4 @@
-import type { AnyExtension } from "@tiptap/core";
+import type { AnyExtension, NodeViewRenderer } from "@tiptap/core";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import type MarkdownIt from "markdown-it";
 import Image from "@tiptap/extension-image";
@@ -13,6 +13,8 @@ import {
 import { TableMap } from "@tiptap/pm/tables";
 import StarterKit from "@tiptap/starter-kit";
 import { Markdown } from "tiptap-markdown";
+
+import { QuestionNode } from "./questionNode";
 
 // Fork addition. What a page can hold, and how each part is kept as markdown.
 // Everything here has to survive being saved and opened again.
@@ -153,7 +155,10 @@ const PageStarterKit = StarterKit.extend({
 // A cell is one line of markdown, so no lists or headings in it.
 const cell = { content: "paragraph+" };
 
-export const pageExtensions = (): AnyExtension[] => [
+export const pageExtensions = (
+  /** Without it, a question is only the block that stands for it. */
+  questionView?: NodeViewRenderer,
+): AnyExtension[] => [
   PageStarterKit.configure({ link: false, underline: false }),
   Link.configure({
     openOnClick: true,
@@ -172,6 +177,9 @@ export const pageExtensions = (): AnyExtension[] => [
   TableRow,
   TableHeader.extend(cell),
   TableCell.extend(cell),
+  questionView
+    ? QuestionNode.extend({ addNodeView: () => questionView })
+    : QuestionNode,
   Markdown.configure({
     html: false,
     linkify: true,

@@ -33,6 +33,7 @@ import { CardService } from "../../card/card.service.js";
 import { ChecklistService } from "../../checklist/checklist.service.js";
 import { LabelService } from "../../label/label.service.js";
 import { ListService } from "../../list/list.service.js";
+import { QuestionService } from "../../question/question.service.js";
 
 const board = new BoardService();
 const tab = new BoardTabService();
@@ -41,6 +42,7 @@ const card = new CardService();
 const label = new LabelService();
 const checklist = new ChecklistService();
 const attachment = new AttachmentService();
+const question = new QuestionService(tab);
 
 // Every public method of the services that change boards. A new one has to be
 // added to one of these, so it isn't forgotten.
@@ -67,6 +69,7 @@ const READS = {
   label: ["byPublicId"],
   checklist: ["get"],
   attachment: ["generateUploadUrl"],
+  question: ["get", "getForPage", "getAsked", "getDecisions"],
 };
 const PRIVATE = [
   "constructor",
@@ -77,6 +80,16 @@ const PRIVATE = [
   "comment",
   "list",
   "version",
+  "assertQuestionsStay",
+  // Of the question service
+  "find",
+  "actor",
+  "present",
+  "presentAll",
+  "change",
+  "people",
+  "assertRoomFor",
+  "place",
   "getEditableCard",
   "getViewableCard",
   "summary",
@@ -261,6 +274,24 @@ const newAttachment = () =>
     s3Key: `${workspacePublicId}/${cardPublicId}/a.txt`,
     ...byCard(),
   });
+
+const askOn = async (pagePublicId: string) => {
+  const { members } = must(
+    await db.query.workspaces.findFirst({
+      columns: {},
+      where: eq(workspaces.publicId, workspacePublicId),
+      with: { members: { columns: { publicId: true } } },
+    }),
+  );
+  return question.ask({
+    kind: "do",
+    title: "Sign it",
+    people: members.map(({ publicId }) => publicId),
+    pagePublicId,
+    userId,
+  });
+};
+const newQuestion = async () => askOn((await newPage()).publicId);
 
 // Returns the call to make once the board is set up for it.
 const WRITES: Record<
@@ -480,9 +511,49 @@ const WRITES: Record<
       return () => attachment.delete({ attachmentPublicId: publicId, userId });
     },
   },
+  question: {
+    ask: async () => {
+      const page = await newPage();
+      return () => askOn(page.publicId);
+    },
+    revise: async () => {
+      const { publicId } = await newQuestion();
+      return () =>
+        question.revise({ questionPublicId: publicId, title: "New", userId });
+    },
+    respond: async () => {
+      const { publicId, revision } = await newQuestion();
+      return () =>
+        question.respond({
+          questionPublicId: publicId,
+          revision,
+          response: { type: "answer" },
+          userId,
+        });
+    },
+    addNote: async () => {
+      const { publicId } = await newQuestion();
+      return () =>
+        question.addNote({
+          questionPublicId: publicId,
+          type: "comment",
+          text: "Hi",
+          userId,
+        });
+    },
+  },
 };
 
-const services = { board, tab, list, card, label, checklist, attachment };
+const services = {
+  board,
+  tab,
+  list,
+  card,
+  label,
+  checklist,
+  attachment,
+  question,
+};
 const serviceNames = Object.keys(services) as (keyof typeof services)[];
 
 it.each(serviceNames)("every %s method is listed here", (name) => {
