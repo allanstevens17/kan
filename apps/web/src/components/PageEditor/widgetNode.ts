@@ -63,6 +63,29 @@ export const WidgetNode = Node.create({
 export const insertWidget = (editor: Editor, source: string) =>
   insertBlock(editor, { type: "widget", attrs: { source } });
 
+/**
+ * Changes the widget that has this text. The page can be another one by now,
+ * with an agent's new numbers in it: then it changes nothing and says so.
+ */
+export const changeWidget = (
+  editor: Editor,
+  before: string,
+  after: string,
+): boolean => {
+  if (editor.isDestroyed) return false;
+  const places: number[] = [];
+  editor.state.doc.descendants((node, position) => {
+    if (node.type.name === "widget" && node.attrs.source === before)
+      places.push(position);
+  });
+  const [place] = places;
+  if (place === undefined) return false;
+  editor.view.dispatch(
+    editor.state.tr.setNodeAttribute(place, "source", after),
+  );
+  return true;
+};
+
 /** Trades places with what is above or under it, if there is anything. */
 export const moveBlock = (
   editor: Editor,

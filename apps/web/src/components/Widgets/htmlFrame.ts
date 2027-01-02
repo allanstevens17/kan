@@ -73,11 +73,14 @@ const inScript = (value: unknown) =>
     .replace(/\u2028/g, "\\u2028")
     .replace(/\u2029/g, "\\u2029");
 
+// A page made to fill the window would otherwise grow with it, without end.
+const OWN_HEIGHT = `<style>html,body{min-height:0!important;height:auto!important}</style>`;
+
 /** Tells Kan how high it is and what went wrong in it, and hears about light and dark. */
 const script = (data: unknown, theme: FrameTheme, sendsHeight: boolean) =>
   `<script>(()=>{const fail=m=>parent.postMessage({kanError:String(m)},"*");addEventListener("error",e=>{if(e.message)fail(e.message)});addEventListener("unhandledrejection",e=>fail(e.reason&&e.reason.message||e.reason));const root=document.documentElement;window.kan={data:${inScript(data ?? null)},theme:${inScript(theme)}};root.dataset.theme=kan.theme;addEventListener("message",e=>{if(e.source!==parent||!e.data||!e.data.kanTheme)return;kan.theme=root.dataset.theme=e.data.kanTheme;dispatchEvent(new Event("kan:theme"))});${
     sendsHeight
-      ? `addEventListener("DOMContentLoaded",()=>{let last;const send=()=>{const height=Math.ceil(Math.max(document.body.getBoundingClientRect().bottom+parseFloat(getComputedStyle(document.body).marginBottom),0));if(height!==last)parent.postMessage({kanHeight:last=height},"*")};new ResizeObserver(send).observe(document.body);addEventListener("load",send);send()});`
+      ? `addEventListener("DOMContentLoaded",()=>{let last,by,times=0,at=0;const send=()=>{const height=Math.ceil(Math.max(document.body.getBoundingClientRect().bottom+parseFloat(getComputedStyle(document.body).marginBottom),0));if(height===last)return;const now=Date.now();times=now-at<300&&height-last===by?times+1:0;by=height-last;at=now;if(times<5)parent.postMessage({kanHeight:last=height},"*")};new ResizeObserver(send).observe(document.body);addEventListener("load",send);send()});`
       : ""
   }})()</script>`;
 
@@ -100,6 +103,7 @@ export function frameDocument({
   const head = [
     '<base target="_blank">',
     !isMockup && `<style>${VARIABLES}</style>`,
+    sendsHeight && OWN_HEIGHT,
     script(data, theme, sendsHeight),
   ]
     .filter(Boolean)
@@ -107,7 +111,8 @@ export function frameDocument({
   if (!isWholePage(html))
     return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}${isMockup ? "" : `<style>${BASE}</style>`}</head><body>${html}</body></html>`;
   // First in the head, so that the page's own code finds it there.
-  const opening = /<head[^>]*>/i.exec(html) ?? /<html[^>]*>/i.exec(html);
+  const opening =
+    /<head(?=[\s>])[^>]*>/i.exec(html) ?? /<html[^>]*>/i.exec(html);
   const at = opening
     ? opening.index + opening[0].length
     : (/<!doctype html[^>]*>/i.exec(html)?.[0].length ?? 0);

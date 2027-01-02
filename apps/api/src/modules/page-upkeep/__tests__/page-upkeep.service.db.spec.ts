@@ -222,7 +222,10 @@ const change = (
   as(who, (userId) =>
     tabs.changeWidget({ pagePublicId: page, name, change: part, userId }),
   );
-const keep = (who: CurrentAgent | string, more: { until?: string } = {}) =>
+const keep = (
+  who: CurrentAgent | string,
+  more: { until?: string; every?: "month"; day?: number } = {},
+) =>
   as(who, (userId) =>
     upkeep.keep({
       pagePublicId: page,
@@ -325,6 +328,12 @@ describe("a page's widgets", () => {
     expect(await versions()).toHaveLength(2);
     await change(boOnPhone, { note: "Three" });
     expect(await versions()).toHaveLength(3);
+
+    // What it wrote itself can always be found again.
+    const { content } = await read();
+    await write(bo, `${content}\n\nAll of it`);
+    await change(bo, { note: "Four" });
+    expect(await versions()).toHaveLength(5);
   });
 });
 
@@ -399,8 +408,19 @@ describe("keeping a page up to date", () => {
       .set({ deletedAt: new Date() })
       .where(eq(agents.id, gone.agentId));
     expect((await read()).upkeep?.agent).toBeNull();
+    await longAgo();
     await keep(kit);
     expect((await read()).upkeep?.agent).toEqual({ name: "Kit" });
+    expect(await mine(kit)).toMatchObject([{ isDue: false }]);
+  });
+
+  it("doesn't get more time by saying the same again", async () => {
+    await keep(bo);
+    await longAgo();
+    await keep(bo);
+    expect(await mine(bo)).toMatchObject([{ isDue: true }]);
+    await keep(bo, { every: "month", day: 1 });
+    expect(await mine(bo)).toMatchObject([{ isDue: false }]);
   });
 });
 

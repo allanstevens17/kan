@@ -34,7 +34,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        661
+        674
       ]
     ],
     "translation": "{0, plural, one {# pièce jointe} other {# pièces jointes}}"
@@ -50,7 +50,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        765
+        778
       ]
     ],
     "translation": "{0, plural, one {# fichier affiché plus haut sur la page} other {# fichiers affichés plus haut sur la page}}"
@@ -580,7 +580,7 @@
     "origin": [
       [
         "src/components/Widgets/CardsWidget.tsx",
-        184
+        188
       ]
     ],
     "translation": "{more, plural, one {Et # de plus} other {Et # de plus}}"
@@ -1138,7 +1138,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        47
+        49
       ]
     ],
     "translation": "Une page de Kan ne peut pas s’afficher dans elle-même."
@@ -1313,7 +1313,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        243
+        253
       ]
     ],
     "translation": "Ajouter"
@@ -1418,7 +1418,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        101
+        111
       ]
     ],
     "translation": "Ajouter un site web ou une vidéo"
@@ -1523,7 +1523,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        100
+        110
       ]
     ],
     "translation": "Ajouter des cartes d’un tableau"
@@ -1978,7 +1978,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        127
+        137
       ]
     ],
     "translation": "Adresse"
@@ -2218,7 +2218,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        177
+        187
       ]
     ],
     "translation": "Toutes"
@@ -3051,7 +3051,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        486
+        499
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -3100,11 +3100,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        744
+        757
       ],
       [
         "src/views/board/components/PageView.tsx",
-        748
+        761
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -3120,7 +3120,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        211
+        229
       ]
     ],
     "translation": "Audio"
@@ -3423,11 +3423,11 @@
       ],
       [
         "src/components/Widgets/CardsWidget.tsx",
-        83
+        87
       ],
       [
         "src/components/Widgets/WidgetForm.tsx",
-        147
+        157
       ],
       [
         "src/views/board/components/ArchivePage.tsx",
@@ -3866,7 +3866,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        229
+        230
       ]
     ],
     "translation": "Rétablir cette version"
@@ -4923,7 +4923,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        216
+        226
       ]
     ],
     "translation": "Modifiez les mots ou les nombres. Un agent peut aussi le faire pour vous."
@@ -5008,7 +5008,7 @@
     "origin": [
       [
         "src/components/Widgets/ChartWidget.tsx",
-        727
+        723
       ]
     ],
     "translation": "Graphique"
@@ -5137,7 +5137,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        155
+        165
       ]
     ],
     "translation": "Choisir un tableau"
@@ -5149,7 +5149,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        90
+        94
       ]
     ],
     "translation": "Choisissez d’abord un tableau."
@@ -5366,7 +5366,7 @@
       ],
       [
         "src/components/Widgets/WidgetForm.tsx",
-        116
+        126
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
@@ -5378,11 +5378,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        211
+        212
       ],
       [
         "src/views/board/components/PageView.tsx",
-        791
+        804
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -5563,11 +5563,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        95
+        96
       ],
       [
         "src/views/board/components/PageView.tsx",
-        614
+        627
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -6015,7 +6015,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        508
+        521
       ]
     ],
     "translation": "Copier en Markdown"
@@ -6097,7 +6097,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        503
+        516
       ],
       [
         "src/views/pages/index.tsx",
@@ -7563,11 +7563,11 @@
       ],
       [
         "src/components/Widgets/CardsWidget.tsx",
-        151
+        155
       ],
       [
         "src/components/Widgets/WidgetForm.tsx",
-        176
+        186
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -7686,7 +7686,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        517
+        530
       ]
     ],
     "translation": "Télécharger en Markdown"
@@ -7835,7 +7835,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        496
+        509
       ]
     ],
     "translation": "Dupliquer la page"
@@ -7924,7 +7924,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        59
+        53
       ],
       [
         "src/components/YouTubeEmbed/YouTubeDropdown.tsx",
@@ -8080,7 +8080,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        98
+        108
       ]
     ],
     "translation": "Modifier le widget"
@@ -9099,11 +9099,11 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        118
+        120
       ],
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        119
+        121
       ]
     ],
     "translation": "Plein écran"
@@ -9775,7 +9775,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        88
+        92
       ]
     ],
     "translation": "Donnez une adresse complète qui commence par https://"
@@ -9928,15 +9928,15 @@
     "origin": [
       [
         "src/components/Widgets/ChartWidget.tsx",
-        434
+        431
       ],
       [
         "src/components/Widgets/ChartWidget.tsx",
-        561
+        557
       ],
       [
         "src/components/Widgets/ChartWidget.tsx",
-        711
+        707
       ],
       [
         "src/components/Widgets/NumbersWidget.tsx",
@@ -10172,7 +10172,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        542
+        555
       ]
     ],
     "translation": "Masquer aux visiteurs"
@@ -10240,11 +10240,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        96
+        97
       ],
       [
         "src/views/board/components/PageView.tsx",
-        623
+        636
       ]
     ],
     "translation": "Historique"
@@ -10368,7 +10368,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        191
+        201
       ]
     ],
     "translation": "Combien"
@@ -10380,7 +10380,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        192
+        202
       ]
     ],
     "translation": "Combien dans chaque liste"
@@ -11299,7 +11299,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        696
+        709
       ]
     ],
     "translation": "Garder la mienne"
@@ -11439,7 +11439,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        175
+        185
       ],
       [
         "src/views/board/components/MyTasks.tsx",
@@ -12468,7 +12468,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        113
+        115
       ]
     ],
     "translation": "Maquette"
@@ -12616,7 +12616,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        79
+        73
       ]
     ],
     "translation": "Descendre"
@@ -12732,7 +12732,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        74
+        68
       ]
     ],
     "translation": "Monter"
@@ -13383,11 +13383,11 @@
     "origin": [
       [
         "src/components/Widgets/CardsWidget.tsx",
-        129
+        133
       ],
       [
         "src/components/Widgets/CardsWidget.tsx",
-        182
+        186
       ]
     ],
     "translation": "Aucune carte"
@@ -13858,7 +13858,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        174
+        184
       ]
     ],
     "translation": "Pas encore faites"
@@ -13882,7 +13882,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        462
+        475
       ]
     ],
     "translation": "Non enregistré"
@@ -13894,7 +13894,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        461
+        474
       ]
     ],
     "translation": "Pas encore enregistré. Nouvel essai..."
@@ -14002,7 +14002,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        130
+        131
       ]
     ],
     "translation": "Rien d'écrit pour l'instant"
@@ -14026,7 +14026,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        148
+        149
       ]
     ],
     "translation": "Actuellement sur la page"
@@ -14298,7 +14298,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        156
+        176
       ]
     ],
     "translation": "L’ouvrir à part"
@@ -14326,7 +14326,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        85
+        87
       ]
     ],
     "translation": "Ouvrir sur {site}"
@@ -14580,7 +14580,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        580
+        593
       ]
     ],
     "translation": "Plan"
@@ -14657,7 +14657,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        512
+        525
       ]
     ],
     "translation": "Page copiée"
@@ -14697,7 +14697,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        631
+        644
       ],
       [
         "src/views/board/removed-pages/index.tsx",
@@ -14905,7 +14905,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        513
+        526
       ]
     ],
     "translation": "Collez-la partout où le Markdown est pris en charge."
@@ -14929,7 +14929,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        222
+        240
       ],
       [
         "src/views/settings/components/AgentList.tsx",
@@ -15317,7 +15317,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        222
+        240
       ]
     ],
     "translation": "Lire"
@@ -15685,11 +15685,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        223
+        224
       ],
       [
         "src/views/board/components/PageView.tsx",
-        452
+        465
       ],
       [
         "src/views/board/components/StopUpkeep.tsx",
@@ -16051,11 +16051,11 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        94
+        95
       ],
       [
         "src/views/board/components/PageView.tsx",
-        604
+        617
       ]
     ],
     "translation": "Questions"
@@ -16196,7 +16196,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        86
+        80
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
@@ -16986,7 +16986,7 @@
       ],
       [
         "src/components/Widgets/WidgetForm.tsx",
-        243
+        253
       ],
       [
         "src/components/YouTubeEmbed/EditYouTubeModal.tsx",
@@ -17061,7 +17061,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        468
+        481
       ]
     ],
     "translation": "Enregistré {ago} par {0}"
@@ -17073,7 +17073,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        460
+        473
       ]
     ],
     "translation": "Enregistrement..."
@@ -17841,7 +17841,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        182
+        192
       ],
       [
         "src/views/settings/AgentSettings.tsx",
@@ -18093,7 +18093,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        543
+        556
       ]
     ],
     "translation": "Montrer aux visiteurs de ce tableau"
@@ -18509,11 +18509,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        103
+        104
       ],
       [
         "src/views/board/components/PageView.tsx",
-        104
+        105
       ],
       [
         "src/views/board/components/ViewAs.tsx",
@@ -18533,7 +18533,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        702
+        715
       ]
     ],
     "translation": "Quelqu'un d'autre a modifié cette page pendant que vous écriviez."
@@ -18565,7 +18565,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        242
+        244
       ]
     ],
     "translation": "Quelque chose ne fonctionne pas dans ce widget : {why}"
@@ -18778,7 +18778,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        525
+        538
       ]
     ],
     "translation": "Arrêter les mises à jour par un agent"
@@ -19442,7 +19442,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        190
+        200
       ]
     ],
     "translation": "Les cartes"
@@ -19563,7 +19563,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        235
+        236
       ]
     ],
     "translation": "La page telle que {0} l'a enregistrée le {when}."
@@ -19656,7 +19656,7 @@
     "origin": [
       [
         "src/components/Widgets/CardsWidget.tsx",
-        45
+        49
       ]
     ],
     "translation": "Ces cartes sont sur un tableau que vous ne pouvez pas ouvrir."
@@ -19808,7 +19808,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        269
+        271
       ],
       [
         "src/components/Widgets/MediaWidgets.tsx",
@@ -19848,7 +19848,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        713
+        726
       ]
     ],
     "translation": "Cette page ne peut pas être enregistrée. Elle a peut-être été retirée, ou vous n'avez plus le droit de la modifier. Copiez votre texte avant de quitter."
@@ -19860,7 +19860,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        712
+        725
       ]
     ],
     "translation": "Cette page est trop longue pour être enregistrée. Déplacez-en une partie vers une autre page."
@@ -19888,7 +19888,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        993
+        1006
       ]
     ],
     "translation": "Cette page a été retirée."
@@ -19992,6 +19992,18 @@
       ]
     ],
     "translation": "Ce widget ne peut pas s’afficher"
+  },
+  "qgD_B-": {
+    "message": "This widget was changed in the meantime. Close this and open it again to see how it is now.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        102
+      ]
+    ],
+    "translation": "Ce widget a été modifié entre-temps. Fermez ceci et rouvrez-le pour voir où il en est."
   },
   "OAYToL": {
     "message": "This will remove all custom member permissions in this workspace. Members will inherit permissions only from their roles.",
@@ -20144,7 +20156,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        222
+        232
       ]
     ],
     "translation": "Titre (facultatif)"
@@ -20296,7 +20308,7 @@
       ],
       [
         "src/components/Widgets/ChartWidget.tsx",
-        635
+        631
       ]
     ],
     "translation": "Total"
@@ -20526,7 +20538,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        222
+        223
       ]
     ],
     "translation": "Impossible de rétablir cette version"
@@ -20914,7 +20926,7 @@
     "origin": [
       [
         "src/components/Widgets/CardsWidget.tsx",
-        46
+        50
       ]
     ],
     "translation": "Impossible de charger ces cartes."
@@ -20954,7 +20966,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        994
+        1007
       ]
     ],
     "translation": "Impossible de charger cette page. Veuillez réessayer."
@@ -21107,7 +21119,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        451
+        464
       ]
     ],
     "translation": "Impossible d'enregistrer la page"
@@ -22088,7 +22100,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        534
+        547
       ]
     ],
     "translation": "Utiliser une largeur réduite"
@@ -22140,7 +22152,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        534
+        547
       ]
     ],
     "translation": "Utiliser toute la largeur"
@@ -22152,7 +22164,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        689
+        702
       ]
     ],
     "translation": "Utiliser l'autre"
@@ -22204,7 +22216,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        173
+        192
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -22824,7 +22836,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        201
+        211
       ]
     ],
     "translation": "De quoi le widget est fait"
@@ -22929,7 +22941,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        242
+        261
       ]
     ],
     "translation": "Position de lecture"
@@ -22941,7 +22953,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        166
+        176
       ]
     ],
     "translation": "Quelles cartes"
@@ -23002,7 +23014,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        205
+        207
       ]
     ],
     "translation": "Widget"
@@ -23014,7 +23026,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        52
+        46
       ]
     ],
     "translation": "Options du widget"
@@ -23436,7 +23448,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        69
+        63
       ]
     ],
     "translation": "Écrire en dessous"
@@ -23729,7 +23741,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        705
+        718
       ]
     ],
     "translation": "Vous pouvez lire l'autre en haut de l'historique. Quel que soit votre choix, l'autre y reste."
@@ -24053,7 +24065,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        154
+        174
       ]
     ],
     "translation": "Votre navigateur ne peut pas lire ce fichier."
@@ -24389,7 +24401,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        139
+        149
       ]
     ],
     "translation": "YouTube, Vimeo, Loom, Figma, Google Docs, Spotify, une carte ou tout site qui l’autorise."

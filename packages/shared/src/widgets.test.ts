@@ -10,6 +10,7 @@ import {
   widgetProblems,
   widgetsIn,
   withoutWidgets,
+  withTheirWidgets,
   withWidgetChange,
 } from "./widgets";
 
@@ -133,6 +134,64 @@ describe("widgets on a page", () => {
   });
 });
 
+describe("a widget in another kind of block", () => {
+  const source = JSON.stringify(cards);
+  const odd = [
+    `\`\`\`\`widget\n${source}\n\`\`\`\``,
+    `~~~widget\n${source}\n~~~`,
+    `\`\`\` widget\n${source}\n\`\`\``,
+    `\`\`\`widget x\n${source}\n\`\`\``,
+    `> \`\`\`widget\n> ${source}\n> \`\`\``,
+    `- a\n    - \`\`\`widget\n      ${source}\n      \`\`\``,
+    `\`\`\`widget\n${source}`,
+  ];
+  it.each(odd)("is refused, and kept from visitors: %s", (block) => {
+    const page = `One\n\n${block}`;
+    expect(widgetProblems(page)).toHaveLength(1);
+    expect(widgetProblems(page, page)).toEqual([]);
+    expect(forVisitors(page)).not.toContain(cards.board);
+    expect(forVisitors(page)).toContain("One");
+  });
+
+  it("isn't every word that starts with it", () => {
+    const page = "```widgets\na\n```\n\nA widget, and `widget`.";
+    expect(widgetProblems(page)).toEqual([]);
+    expect(forVisitors(page)).toBe(page);
+  });
+
+  it("is looked for quickly", () => {
+    const start = Date.now();
+    forVisitors(`${" ".repeat(100_000)}x\n${"- ".repeat(50_000)}\n`.repeat(3));
+    expect(Date.now() - start).toBeLessThan(1000);
+  });
+});
+
+describe("writing while an agent brings widgets up to date", () => {
+  const [one, two, other] = [
+    { ...numbers, items: [{ label: "Sales", value: 1 }] },
+    { ...numbers, items: [{ label: "Sales", value: 2 }] },
+    callout,
+  ].map(widgetBlock);
+  const base = `A\n\n${one}\n\n${other}\n\nB`;
+  const theirs = base.replace(one ?? "", two ?? "");
+
+  it("keeps both", () => {
+    expect(withTheirWidgets(base, theirs, `New\n\n${base} and more`)).toBe(
+      `New\n\n${theirs} and more`,
+    );
+  });
+
+  it("asks when the text or the same widget changed too", () => {
+    expect(withTheirWidgets(base, `${theirs}!`, base)).toBeNull();
+    expect(
+      withTheirWidgets(base, theirs, base.replace('"value":1', '"value":3')),
+    ).toBeNull();
+    expect(
+      withTheirWidgets(base, theirs, base.replace(one ?? "", "")),
+    ).toBeNull();
+  });
+});
+
 describe("changing one widget", () => {
   const text = page(callout, { row: [callout, { ...numbers, note: "Old" }] });
 
@@ -158,6 +217,11 @@ describe("changing one widget", () => {
 });
 
 describe("an address to show", () => {
+  it.each(["https:/invite/abc", "https:invite", "https:\\\\a.b", "http://a.b"])(
+    "has to be a whole one: %s",
+    (url) => expect(problem({ type: "embed", url })).toBeDefined(),
+  );
+
   it.each([
     [
       "https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=3",

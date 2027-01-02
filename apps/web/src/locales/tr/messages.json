@@ -45,7 +45,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        661
+        674
       ]
     ],
     "translation": "{0, plural, one {# ek} other {# ek}}"
@@ -61,7 +61,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        765
+        778
       ]
     ],
     "translation": "{0, plural, one {Yukarıda sayfada gösterilen # dosya} other {Yukarıda sayfada gösterilen # dosya}}"
@@ -608,7 +608,7 @@
     "origin": [
       [
         "src/components/Widgets/CardsWidget.tsx",
-        184
+        188
       ]
     ],
     "translation": "{more, plural, one {Ve # tane daha} other {Ve # tane daha}}"
@@ -1209,7 +1209,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        47
+        49
       ]
     ],
     "translation": "Bir Kan sayfası kendi içinde gösterilemez."
@@ -1440,7 +1440,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        243
+        253
       ]
     ],
     "translation": "Ekle"
@@ -1545,7 +1545,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        101
+        111
       ]
     ],
     "translation": "Web sitesi veya video ekle"
@@ -1650,7 +1650,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        100
+        110
       ]
     ],
     "translation": "Bir panodan kart ekle"
@@ -2105,7 +2105,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        127
+        137
       ]
     ],
     "translation": "Adres"
@@ -2345,7 +2345,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        177
+        187
       ]
     ],
     "translation": "Tümü"
@@ -3165,7 +3165,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        486
+        499
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -3214,11 +3214,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        744
+        757
       ],
       [
         "src/views/board/components/PageView.tsx",
-        748
+        761
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -3234,7 +3234,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        211
+        229
       ]
     ],
     "translation": "Ses"
@@ -3511,11 +3511,11 @@
       ],
       [
         "src/components/Widgets/CardsWidget.tsx",
-        83
+        87
       ],
       [
         "src/components/Widgets/WidgetForm.tsx",
-        147
+        157
       ],
       [
         "src/views/board/components/ArchivePage.tsx",
@@ -3928,7 +3928,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        229
+        230
       ]
     ],
     "translation": "Bu sürümü geri getir"
@@ -5050,7 +5050,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        216
+        226
       ]
     ],
     "translation": "İçindeki sözcükleri veya sayıları değiştirin. Bunu sizin için bir ajan da yapabilir."
@@ -5135,7 +5135,7 @@
     "origin": [
       [
         "src/components/Widgets/ChartWidget.tsx",
-        727
+        723
       ]
     ],
     "translation": "Grafik"
@@ -5264,7 +5264,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        155
+        165
       ]
     ],
     "translation": "Bir pano seçin"
@@ -5276,7 +5276,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        90
+        94
       ]
     ],
     "translation": "Önce bir pano seçin."
@@ -5493,7 +5493,7 @@
       ],
       [
         "src/components/Widgets/WidgetForm.tsx",
-        116
+        126
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
@@ -5505,11 +5505,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        211
+        212
       ],
       [
         "src/views/board/components/PageView.tsx",
-        791
+        804
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -5690,11 +5690,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        95
+        96
       ],
       [
         "src/views/board/components/PageView.tsx",
-        614
+        627
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -6103,7 +6103,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        508
+        521
       ]
     ],
     "translation": "Markdown olarak kopyala"
@@ -6185,7 +6185,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        503
+        516
       ],
       [
         "src/views/pages/index.tsx",
@@ -7595,11 +7595,11 @@
       ],
       [
         "src/components/Widgets/CardsWidget.tsx",
-        151
+        155
       ],
       [
         "src/components/Widgets/WidgetForm.tsx",
-        176
+        186
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -7718,7 +7718,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        517
+        530
       ]
     ],
     "translation": "Markdown olarak indir"
@@ -7867,7 +7867,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        496
+        509
       ]
     ],
     "translation": "Sayfayı çoğalt"
@@ -7969,7 +7969,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        59
+        53
       ],
       [
         "src/components/YouTubeEmbed/YouTubeDropdown.tsx",
@@ -8125,7 +8125,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        98
+        108
       ]
     ],
     "translation": "Widget'ı düzenle"
@@ -9105,11 +9105,11 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        118
+        120
       ],
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        119
+        121
       ]
     ],
     "translation": "Tam ekran"
@@ -9738,7 +9738,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        88
+        92
       ]
     ],
     "translation": "https:// ile başlayan tam bir adres girin"
@@ -9891,15 +9891,15 @@
     "origin": [
       [
         "src/components/Widgets/ChartWidget.tsx",
-        434
+        431
       ],
       [
         "src/components/Widgets/ChartWidget.tsx",
-        561
+        557
       ],
       [
         "src/components/Widgets/ChartWidget.tsx",
-        711
+        707
       ],
       [
         "src/components/Widgets/NumbersWidget.tsx",
@@ -10152,7 +10152,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        542
+        555
       ]
     ],
     "translation": "Ziyaretçilerden gizle"
@@ -10220,11 +10220,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        96
+        97
       ],
       [
         "src/views/board/components/PageView.tsx",
-        623
+        636
       ]
     ],
     "translation": "Geçmiş"
@@ -10335,7 +10335,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        191
+        201
       ]
     ],
     "translation": "Kaç tane"
@@ -10347,7 +10347,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        192
+        202
       ]
     ],
     "translation": "Her listede kaç tane"
@@ -11279,7 +11279,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        696
+        709
       ]
     ],
     "translation": "Benimkini koru"
@@ -11497,7 +11497,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        175
+        185
       ],
       [
         "src/views/board/components/MyTasks.tsx",
@@ -12552,7 +12552,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        113
+        115
       ]
     ],
     "translation": "Taslak"
@@ -12700,7 +12700,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        79
+        73
       ]
     ],
     "translation": "Aşağı taşı"
@@ -12816,7 +12816,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        74
+        68
       ]
     ],
     "translation": "Yukarı taşı"
@@ -13467,11 +13467,11 @@
     "origin": [
       [
         "src/components/Widgets/CardsWidget.tsx",
-        129
+        133
       ],
       [
         "src/components/Widgets/CardsWidget.tsx",
-        182
+        186
       ]
     ],
     "translation": "Kart yok"
@@ -13929,7 +13929,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        174
+        184
       ]
     ],
     "translation": "Henüz yapılmamış"
@@ -13953,7 +13953,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        462
+        475
       ]
     ],
     "translation": "Kaydedilmedi"
@@ -13965,7 +13965,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        461
+        474
       ]
     ],
     "translation": "Henüz kaydedilmedi. Yeniden deneniyor..."
@@ -14073,7 +14073,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        130
+        131
       ]
     ],
     "translation": "Henüz bir şey yazılmadı"
@@ -14097,7 +14097,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        148
+        149
       ]
     ],
     "translation": "Şu an sayfada"
@@ -14369,7 +14369,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        156
+        176
       ]
     ],
     "translation": "Ayrı aç"
@@ -14397,7 +14397,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        85
+        87
       ]
     ],
     "translation": "{site} üzerinde aç"
@@ -14651,7 +14651,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        580
+        593
       ]
     ],
     "translation": "Ana hatlar"
@@ -14771,7 +14771,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        512
+        525
       ]
     ],
     "translation": "Sayfa kopyalandı"
@@ -14811,7 +14811,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        631
+        644
       ],
       [
         "src/views/board/removed-pages/index.tsx",
@@ -15045,7 +15045,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        513
+        526
       ]
     ],
     "translation": "Markdown okuyabilen her yere yapıştırın."
@@ -15069,7 +15069,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        222
+        240
       ],
       [
         "src/views/settings/components/AgentList.tsx",
@@ -15457,7 +15457,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        222
+        240
       ]
     ],
     "translation": "Oynat"
@@ -15825,11 +15825,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        223
+        224
       ],
       [
         "src/views/board/components/PageView.tsx",
-        452
+        465
       ],
       [
         "src/views/board/components/StopUpkeep.tsx",
@@ -16256,11 +16256,11 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        94
+        95
       ],
       [
         "src/views/board/components/PageView.tsx",
-        604
+        617
       ]
     ],
     "translation": "Sorular"
@@ -16401,7 +16401,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        86
+        80
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
@@ -17178,7 +17178,7 @@
       ],
       [
         "src/components/Widgets/WidgetForm.tsx",
-        243
+        253
       ],
       [
         "src/components/YouTubeEmbed/EditYouTubeModal.tsx",
@@ -17253,7 +17253,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        468
+        481
       ]
     ],
     "translation": "{ago} kaydedildi: {0}"
@@ -17265,7 +17265,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        460
+        473
       ]
     ],
     "translation": "Kaydediliyor..."
@@ -18020,7 +18020,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        182
+        192
       ],
       [
         "src/views/settings/AgentSettings.tsx",
@@ -18272,7 +18272,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        543
+        556
       ]
     ],
     "translation": "Bu panonun ziyaretçilerine göster"
@@ -18710,11 +18710,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        103
+        104
       ],
       [
         "src/views/board/components/PageView.tsx",
-        104
+        105
       ],
       [
         "src/views/board/components/ViewAs.tsx",
@@ -18734,7 +18734,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        702
+        715
       ]
     ],
     "translation": "Siz yazarken başka biri bu sayfayı değiştirdi."
@@ -18766,7 +18766,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        242
+        244
       ]
     ],
     "translation": "Bu widget'ta bir şey çalışmıyor: {why}"
@@ -18953,7 +18953,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        525
+        538
       ]
     ],
     "translation": "Ajan güncellemelerini durdur"
@@ -19604,7 +19604,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        190
+        200
       ]
     ],
     "translation": "Kartlar"
@@ -19725,7 +19725,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        235
+        236
       ]
     ],
     "translation": "Sayfanın {when} tarihli hâli, kaydeden: {0}."
@@ -19818,7 +19818,7 @@
     "origin": [
       [
         "src/components/Widgets/CardsWidget.tsx",
-        45
+        49
       ]
     ],
     "translation": "Bu kartlar açamayacağınız bir panoda."
@@ -19970,7 +19970,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        269
+        271
       ],
       [
         "src/components/Widgets/MediaWidgets.tsx",
@@ -20010,7 +20010,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        713
+        726
       ]
     ],
     "translation": "Bu sayfa kaydedilemiyor. Kaldırılmış olabilir veya artık değiştirme izniniz olmayabilir. Ayrılmadan önce yazdıklarınızı kopyalayın."
@@ -20022,7 +20022,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        712
+        725
       ]
     ],
     "translation": "Bu sayfa kaydedilemeyecek kadar uzun. Bir bölümünü başka bir sayfaya taşıyın."
@@ -20050,7 +20050,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        993
+        1006
       ]
     ],
     "translation": "Bu sayfa kaldırıldı."
@@ -20154,6 +20154,18 @@
       ]
     ],
     "translation": "Bu widget gösterilemiyor"
+  },
+  "qgD_B-": {
+    "message": "This widget was changed in the meantime. Close this and open it again to see how it is now.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        102
+      ]
+    ],
+    "translation": "Bu widget bu arada değiştirildi. Şu anki hâlini görmek için bunu kapatıp yeniden açın."
   },
   "OAYToL": {
     "message": "This will remove all custom member permissions in this workspace. Members will inherit permissions only from their roles.",
@@ -20306,7 +20318,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        222
+        232
       ]
     ],
     "translation": "Başlık (isteğe bağlı)"
@@ -20458,7 +20470,7 @@
       ],
       [
         "src/components/Widgets/ChartWidget.tsx",
-        635
+        631
       ]
     ],
     "translation": "Toplam"
@@ -20714,7 +20726,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        222
+        223
       ]
     ],
     "translation": "Bu sürüm geri getirilemedi"
@@ -21102,7 +21114,7 @@
     "origin": [
       [
         "src/components/Widgets/CardsWidget.tsx",
-        46
+        50
       ]
     ],
     "translation": "Bu kartlar yüklenemedi."
@@ -21142,7 +21154,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        994
+        1007
       ]
     ],
     "translation": "Bu sayfa yüklenemedi. Lütfen tekrar deneyin."
@@ -21295,7 +21307,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        451
+        464
       ]
     ],
     "translation": "Sayfa kaydedilemedi"
@@ -22168,7 +22180,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        534
+        547
       ]
     ],
     "translation": "Dar genişlik kullan"
@@ -22220,7 +22232,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        534
+        547
       ]
     ],
     "translation": "Tam genişlik kullan"
@@ -22232,7 +22244,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        689
+        702
       ]
     ],
     "translation": "Diğerini kullan"
@@ -22323,7 +22335,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        173
+        192
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -22900,7 +22912,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        201
+        211
       ]
     ],
     "translation": "Widget'ın içeriği"
@@ -23005,7 +23017,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        242
+        261
       ]
     ],
     "translation": "Nereden oynatılacağı"
@@ -23017,7 +23029,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        166
+        176
       ]
     ],
     "translation": "Hangi kartlar"
@@ -23078,7 +23090,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        205
+        207
       ]
     ],
     "translation": "Widget"
@@ -23090,7 +23102,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        52
+        46
       ]
     ],
     "translation": "Widget seçenekleri"
@@ -23499,7 +23511,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        69
+        63
       ]
     ],
     "translation": "Altına yaz"
@@ -23792,7 +23804,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        705
+        718
       ]
     ],
     "translation": "Diğerini Geçmiş'in en üstünde okuyabilirsiniz. Hangisini seçerseniz seçin, öteki orada kalır."
@@ -24090,7 +24102,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        154
+        174
       ]
     ],
     "translation": "Tarayıcınız bu dosyayı oynatamıyor."
@@ -24387,7 +24399,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        139
+        149
       ]
     ],
     "translation": "YouTube, Vimeo, Loom, Figma, Google Docs, Spotify, harita veya buna izin veren herhangi bir site."

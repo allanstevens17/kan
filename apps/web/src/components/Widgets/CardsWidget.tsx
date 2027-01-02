@@ -11,6 +11,7 @@ import { useLocalisation } from "~/hooks/useLocalisation";
 import { getApiErrorStatus } from "~/utils/apiError";
 import { HorizontalBars } from "./ChartWidget";
 import { mutedClass, toneTextClass } from "./styles";
+import { useWidgetsPage } from "./WidgetsContext";
 
 const SHOWN = 10;
 const REFRESH_MS = 60_000;
@@ -30,18 +31,21 @@ export default function CardsWidget({ widget }: { widget: WidgetOf<"cards"> }) {
     which = "open",
     limit = SHOWN,
   } = widget;
+  // Visitors have no account to read it with, and would be asked to sign in.
+  const canAsk = !!useWidgetsPage();
   const { data: board, error } = useGetBoard(boardPublicId, undefined, {
     query: {
+      enabled: canAsk,
       select: (res) => res.data,
       retry: false,
       refetchInterval: REFRESH_MS,
     },
   });
 
-  if (error)
+  if (error || !canAsk)
     return (
       <p className={mutedClass}>
-        {[403, 404].includes(getApiErrorStatus(error) ?? 0)
+        {!canAsk || [403, 404].includes(getApiErrorStatus(error) ?? 0)
           ? t`These cards are on a board you can't open.`
           : t`Unable to load these cards.`}
       </p>

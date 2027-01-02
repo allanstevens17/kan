@@ -12,6 +12,8 @@ const fileId = z
 
 const address = z
   .url({ protocol: /^https$/, error: "Give a whole https:// address" })
+  // With one slash it counts as one of Kan's own pages, and not as it reads.
+  .regex(/^https:\/\/[^/\\\s]/i, "Give a whole https:// address")
   .max(2000);
 
 const words = (max: number) => z.string().trim().min(1).max(max);
@@ -156,6 +158,8 @@ const hasOneSource = (it: { file?: string; url?: string }) =>
   !it.file !== !it.url;
 const ONE_SOURCE = "Give either file or url";
 
+export const MAX_PICTURES = 24;
+
 const pictures = z
   .strictObject({
     type: z.literal("pictures"),
@@ -172,7 +176,7 @@ const pictures = z
           .refine(hasOneSource, ONE_SOURCE),
       )
       .min(1)
-      .max(24),
+      .max(MAX_PICTURES),
   })
   .refine((it) => it.show !== "compare" || it.items.length === 2, {
     message: "Comparing takes exactly two pictures: before, then after",
@@ -285,6 +289,18 @@ export function parseWidget(source: string): Read {
 const everyBlock = () =>
   /^ {0,3}```widget[ \t]*\r?\n([\s\S]*?)\r?\n {0,3}```[ \t]*$/gm;
 
+/**
+ * Also in a list or a quote, or between other marks. A page shows those as
+ * widgets too, but they can't be found again to change them.
+ */
+const everyLooseBlock = () =>
+  /^(?:[ \t>]|[-*+][ \t]|\d{1,9}[.)][ \t])*(`{3,}|~{3,})[ \t]*widget(?![^\s`])[^\n`]*(?:\r?\n[\s\S]*?(?:\r?\n[ \t>]*\1[`~]*[ \t]*$|(?![\s\S]))|(?![\s\S]))/gm;
+
+const isLoose = (whole: string) => everyBlock().exec(whole)?.[0] !== whole;
+
+const withoutLoose = (markdown: string) =>
+  markdown.replace(everyLooseBlock(), (whole) => (isLoose(whole) ? "" : whole));
+
 /** How a widget stands in a page's markdown. */
 export const widgetBlock = (block: unknown) => {
   // Short ones on one line, others with a line for each part, to read and compare.
@@ -326,6 +342,14 @@ export const widgetFilesIn = (markdown: string) => [
 export function widgetProblems(markdown: string, before = ""): string[] {
   const old = new Set(sourcesIn(before));
   const names = new Set<string>();
+  const oldLoose: string[] = before.match(everyLooseBlock()) ?? [];
+  const loose = (markdown.match(everyLooseBlock()) ?? []).filter(
+    (whole) => isLoose(whole) && !oldLoose.includes(whole),
+  );
+  if (loose.length)
+    return [
+      "A widget isn't written as one: put ```widget at the start of a line of its own, outside lists and quotes, and ``` under it",
+    ];
   return sourcesIn(markdown).flatMap((source, index) => {
     const which = `Widget ${index + 1}`;
     const { block, problem } = parseWidget(source);
@@ -349,9 +373,9 @@ export const withoutWidgets = (markdown: string) =>
 
 /** With only the widgets that pass, and the rest of a row if one doesn't. */
 function onlyWidgets(markdown: string, isKept: (widget: Widget) => boolean) {
-  if (!everyBlock().test(markdown)) return markdown;
+  if (!everyLooseBlock().test(markdown)) return markdown;
   return tidy(
-    markdown.replace(everyBlock(), (whole, source: string) => {
+    withoutLoose(markdown).replace(everyBlock(), (whole, source: string) => {
       const { block } = parseWidget(source);
       if (!block) return "";
       const all = widgetsOf(block);
@@ -412,6 +436,34 @@ export function withWidgetChange(
   });
   const [match] = found;
   return match ? { markdown: changed, ...match } : null;
+}
+
+/**
+ * What someone wrote on a page, with the widgets that changed on it meanwhile.
+ * Null if more than widgets changed, or they changed or removed the same one.
+ */
+export function withTheirWidgets(
+  base: string,
+  theirs: string,
+  mine: string,
+): string | null {
+  const textOf = (markdown: string) => markdown.replace(everyBlock(), "\0");
+  const old = sourcesIn(base);
+  const now = sourcesIn(theirs);
+  if (textOf(base) !== textOf(theirs) || old.length !== now.length) return null;
+  const changed = new Map<string, string>();
+  for (const [place, source] of old.entries()) {
+    const next = now[place] ?? "";
+    if (next === source) continue;
+    const isOnlyOne = (all: string[]) =>
+      all.filter((one) => one === source).length === 1;
+    if (!isOnlyOne(old) || !isOnlyOne(sourcesIn(mine))) return null;
+    changed.set(source, next);
+  }
+  return mine.replace(everyBlock(), (whole, source: string) => {
+    const next = changed.get(source);
+    return next === undefined ? whole : `\`\`\`widget\n${next}\n\`\`\``;
+  });
 }
 
 /** Services with a player or viewer of their own, and how to get to it. */

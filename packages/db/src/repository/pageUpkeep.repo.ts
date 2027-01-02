@@ -4,6 +4,7 @@ import { and, asc, eq, isNotNull, isNull } from "drizzle-orm";
 import type { dbClient } from "@kan/db/client";
 import type { UpkeepTimes } from "@kan/shared/upkeep";
 import { agents, boardTabs, pageUpkeeps } from "@kan/db/schema";
+import { nextDue } from "@kan/shared/upkeep";
 
 const active = isNull(pageUpkeeps.deletedAt);
 
@@ -25,7 +26,16 @@ export const getByAgentId = (db: dbClient, agentId: number) =>
     orderBy: [asc(pageUpkeeps.id)],
   });
 
-/** Null if the page is another agent's to keep up. */
+/** The same agent still at it, at the same times. */
+const goesOn = (
+  last: UpkeepTimes & { agentId: number; doneAt: Date },
+  next: UpkeepTimes & { agentId: number },
+) =>
+  (["agentId", "every", "day", "time", "timeZone"] as const).every(
+    (part) => last[part] === next[part],
+  ) && !!nextDue(last, last.doneAt);
+
+/** False if the page is another agent's to keep up. */
 export const save = async (
   db: dbClient,
   input: UpkeepTimes & {
@@ -44,19 +54,23 @@ export const save = async (
       .for("no key update");
     const [last] = await tx
       .select({
-        id: pageUpkeeps.id,
-        agentId: pageUpkeeps.agentId,
+        upkeep: pageUpkeeps,
         isGone: isNotNull(agents.deletedAt),
       })
       .from(pageUpkeeps)
       .innerJoin(agents, eq(agents.id, pageUpkeeps.agentId))
       .where(and(eq(pageUpkeeps.tabId, input.tabId), active));
-    if (last && last.agentId !== input.agentId && !last.isGone) return false;
+    if (last && last.upkeep.agentId !== input.agentId && !last.isGone)
+      return false;
     if (last)
       await tx
         .update(pageUpkeeps)
-        .set(input)
-        .where(eq(pageUpkeeps.id, last.id));
+        .set({
+          ...input,
+          // Never late for a time it didn't agree to.
+          ...(!goesOn(last.upkeep, input) && { doneAt: new Date() }),
+        })
+        .where(eq(pageUpkeeps.id, last.upkeep.id));
     else await tx.insert(pageUpkeeps).values({ ...input, doneAt: new Date() });
     return true;
   });

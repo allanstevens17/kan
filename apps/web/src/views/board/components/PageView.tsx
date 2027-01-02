@@ -31,11 +31,12 @@ import {
   useGetPageVersions,
 } from "@kan/api-client/hooks";
 import { questionIdsIn } from "@kan/shared/questions";
-import { widgetFilesIn } from "@kan/shared/widgets";
+import { MAX_PICTURES, widgetFilesIn } from "@kan/shared/widgets";
 
 import type { BoardTab, PageActions } from "../boardTabs";
 import type { MenuEntry } from "~/components/MenuEntries";
 import type { PageAddition } from "~/components/PageEditor";
+import type { SaveWidget } from "~/components/Widgets/WidgetsContext";
 import type { Page } from "~/hooks/usePageSaver";
 import Button from "~/components/Button";
 import Dropdown from "~/components/Dropdown";
@@ -287,8 +288,13 @@ export function BarButton({
 interface WidgetInForm {
   kind?: "embed" | "cards";
   source?: string;
-  onSave: (source: string) => void;
+  onSave: SaveWidget;
 }
+
+const inGroups = <T,>(all: T[], size: number) =>
+  Array.from({ length: Math.ceil(all.length / size) }, (_, place) =>
+    all.slice(place * size, (place + 1) * size),
+  );
 
 /** Which widget shows each of these files, in the order they come. */
 const byWidgetType = (files: File[]) => {
@@ -371,7 +377,7 @@ function LoadedPage({
   const [widget, setWidget] = useState<WidgetInForm | null>(null);
   const mediaInput = useRef<HTMLInputElement>(null);
   const editWidget = useCallback(
-    (source: string, onSave: (changed: string) => void) => {
+    (source: string, onSave: SaveWidget) => {
       setWidget({ source, onSave });
       openModal(WIDGET_MODAL);
     },
@@ -381,7 +387,11 @@ function LoadedPage({
     if (what === "media") return mediaInput.current?.click();
     setWidget({
       kind: what,
-      onSave: (source) => editor && insertWidget(editor, source),
+      onSave: (source) => {
+        if (!editor) return false;
+        insertWidget(editor, source);
+        return true;
+      },
     });
     openModal(WIDGET_MODAL);
   };
@@ -390,7 +400,10 @@ function LoadedPage({
       const ids = await upload(chosen);
       if (!editor || !ids.length) continue;
       for (const source of type === "pictures"
-        ? [{ type, items: ids.map((file) => ({ file })) }]
+        ? inGroups(ids, MAX_PICTURES).map((some) => ({
+            type,
+            items: some.map((file) => ({ file })),
+          }))
         : type
           ? ids.map((file) => ({ type, file }))
           : [])

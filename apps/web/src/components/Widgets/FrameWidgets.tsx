@@ -10,6 +10,7 @@ import { useGetPageAttachmentText } from "@kan/api-client/hooks";
 import { embedOf } from "@kan/shared/widgets";
 
 import type { FrameTheme } from "./htmlFrame";
+import { ownAddresses } from "~/utils/siteUrl";
 import { frameDocument } from "./htmlFrame";
 import { mutedClass } from "./styles";
 import { useSize } from "./useSize";
@@ -21,12 +22,13 @@ const MAX_HEIGHT = 4000;
 const BROWSER_WIDTH = 1024;
 const MIN_BROWSER_HEIGHT = 300;
 
+/** Read as the frame would. Kan refuses to be shown in one too. */
 const isOwnSite = (src: string) => {
-  try {
-    return new URL(src).origin === window.location.origin;
-  } catch {
-    return true;
-  }
+  if (!URL.canParse(src, window.location.href)) return true;
+  const { origin } = new URL(src, window.location.href);
+  return ownAddresses().some(
+    (address) => URL.canParse(address) && new URL(address).origin === origin,
+  );
 };
 
 /** Another site, which keeps its own sign-in and can't take this page over. */

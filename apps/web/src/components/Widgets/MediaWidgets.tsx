@@ -149,6 +149,26 @@ export function PicturesWidget({ widget }: { widget: WidgetOf<"pictures"> }) {
   );
 }
 
+/**
+ * What to play. The address of a file is another one each time the page's files
+ * are loaded: it is only taken when this one doesn't play, as it starts over.
+ */
+function usePlayable(widget: { file?: string; url?: string }) {
+  const { src, downloadUrl, isLoading } = useSource(widget);
+  const id = widget.file ?? widget.url;
+  const [held, setHeld] = useState({ id, src });
+  const [failed, setFailed] = useState<string | null>(null);
+  const isOther = held.id !== id || !held.src || held.src === failed;
+  if (isOther && (held.id !== id || held.src !== src)) setHeld({ id, src });
+  return {
+    src: held.src,
+    downloadUrl,
+    isLoading,
+    hasFailed: !!held.src && held.src === failed,
+    fail: () => setFailed(held.src),
+  };
+}
+
 const DownloadInstead = ({ href }: { href: string }) => (
   <p className={mutedClass}>
     {t`Your browser can't play this file.`}{" "}
@@ -160,8 +180,7 @@ const DownloadInstead = ({ href }: { href: string }) => (
 
 /** Fork addition. A file on the page, or a video on the internet. */
 export function VideoWidget({ widget }: { widget: WidgetOf<"video"> }) {
-  const { src, downloadUrl, isLoading } = useSource(widget);
-  const [hasFailed, setHasFailed] = useState(false);
+  const { src, downloadUrl, isLoading, hasFailed, fail } = usePlayable(widget);
   if (!src)
     return <NoSource isLoading={isLoading} className="aspect-video h-auto" />;
   const player = widget.url ? embedOf(widget.url) : null;
@@ -182,7 +201,7 @@ export function VideoWidget({ widget }: { widget: WidgetOf<"video"> }) {
       playsInline
       preload="metadata"
       aria-label={widget.title}
-      onError={() => setHasFailed(true)}
+      onError={fail}
       className="m-0 mx-auto block max-h-[70vh] max-w-full rounded-md bg-black"
     />
   );
@@ -195,12 +214,11 @@ const clock = (seconds: number) => {
 
 /** Fork addition. */
 export function AudioWidget({ widget }: { widget: WidgetOf<"audio"> }) {
-  const { src, downloadUrl, isLoading } = useSource(widget);
+  const { src, downloadUrl, isLoading, hasFailed, fail } = usePlayable(widget);
   const audio = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [at, setAt] = useState(0);
   const [length, setLength] = useState(0);
-  const [hasFailed, setHasFailed] = useState(false);
   if (!src) return <NoSource isLoading={isLoading} className="h-12 min-h-12" />;
   const player = widget.url ? embedOf(widget.url) : null;
   if (player && player.src !== widget.url)
@@ -223,7 +241,8 @@ export function AudioWidget({ widget }: { widget: WidgetOf<"audio"> }) {
         onClick={() =>
           isPlaying
             ? audio.current?.pause()
-            : void audio.current?.play().catch(() => setHasFailed(true))
+            : // Stopped before it began, or not allowed. A bad file says so itself.
+              void audio.current?.play().catch(() => undefined)
         }
         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-white outline-hidden hover:bg-neutral-700 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:bg-dark-1000 dark:text-dark-50 dark:ring-offset-dark-100 dark:hover:bg-dark-950"
       >
@@ -263,7 +282,7 @@ export function AudioWidget({ widget }: { widget: WidgetOf<"audio"> }) {
         onTimeUpdate={({ currentTarget }) => setAt(currentTarget.currentTime)}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
-        onError={() => setHasFailed(true)}
+        onError={fail}
       />
     </div>
   );

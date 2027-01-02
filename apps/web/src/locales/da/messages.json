@@ -34,7 +34,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        661
+        674
       ]
     ],
     "translation": "{0, plural, one {# vedhæftet fil} other {# vedhæftede filer}}"
@@ -50,7 +50,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        765
+        778
       ]
     ],
     "translation": "{0, plural, one {# fil vist på siden ovenfor} other {# filer vist på siden ovenfor}}"
@@ -580,7 +580,7 @@
     "origin": [
       [
         "src/components/Widgets/CardsWidget.tsx",
-        184
+        188
       ]
     ],
     "translation": "{more, plural, one {Og # mere} other {Og # mere}}"
@@ -1138,7 +1138,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        47
+        49
       ]
     ],
     "translation": "En side fra Kan kan ikke vises inde i sig selv."
@@ -1313,7 +1313,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        243
+        253
       ]
     ],
     "translation": "Tilføj"
@@ -1418,7 +1418,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        101
+        111
       ]
     ],
     "translation": "Tilføj et websted eller en video"
@@ -1523,7 +1523,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        100
+        110
       ]
     ],
     "translation": "Tilføj kort fra en tavle"
@@ -1978,7 +1978,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        127
+        137
       ]
     ],
     "translation": "Adresse"
@@ -2218,7 +2218,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        177
+        187
       ]
     ],
     "translation": "Alle"
@@ -3051,7 +3051,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        486
+        499
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -3100,11 +3100,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        744
+        757
       ],
       [
         "src/views/board/components/PageView.tsx",
-        748
+        761
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -3120,7 +3120,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        211
+        229
       ]
     ],
     "translation": "Lyd"
@@ -3423,11 +3423,11 @@
       ],
       [
         "src/components/Widgets/CardsWidget.tsx",
-        83
+        87
       ],
       [
         "src/components/Widgets/WidgetForm.tsx",
-        147
+        157
       ],
       [
         "src/views/board/components/ArchivePage.tsx",
@@ -3866,7 +3866,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        229
+        230
       ]
     ],
     "translation": "Hent denne version tilbage"
@@ -4923,7 +4923,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        216
+        226
       ]
     ],
     "translation": "Ret ordene eller tallene i den. En agent kan også gøre det for dig."
@@ -5008,7 +5008,7 @@
     "origin": [
       [
         "src/components/Widgets/ChartWidget.tsx",
-        727
+        723
       ]
     ],
     "translation": "Diagram"
@@ -5137,7 +5137,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        155
+        165
       ]
     ],
     "translation": "Vælg en tavle"
@@ -5149,7 +5149,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        90
+        94
       ]
     ],
     "translation": "Vælg først en tavle."
@@ -5366,7 +5366,7 @@
       ],
       [
         "src/components/Widgets/WidgetForm.tsx",
-        116
+        126
       ],
       [
         "src/views/board/components/BackgroundPicker.tsx",
@@ -5378,11 +5378,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        211
+        212
       ],
       [
         "src/views/board/components/PageView.tsx",
-        791
+        804
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -5563,11 +5563,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        95
+        96
       ],
       [
         "src/views/board/components/PageView.tsx",
-        614
+        627
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -6002,7 +6002,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        508
+        521
       ]
     ],
     "translation": "Kopiér som Markdown"
@@ -6084,7 +6084,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        503
+        516
       ],
       [
         "src/views/pages/index.tsx",
@@ -7524,11 +7524,11 @@
       ],
       [
         "src/components/Widgets/CardsWidget.tsx",
-        151
+        155
       ],
       [
         "src/components/Widgets/WidgetForm.tsx",
-        176
+        186
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -7647,7 +7647,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        517
+        530
       ]
     ],
     "translation": "Download som Markdown"
@@ -7796,7 +7796,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        496
+        509
       ]
     ],
     "translation": "Duplikér side"
@@ -7885,7 +7885,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        59
+        53
       ],
       [
         "src/components/YouTubeEmbed/YouTubeDropdown.tsx",
@@ -8041,7 +8041,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        98
+        108
       ]
     ],
     "translation": "Rediger widget"
@@ -9047,11 +9047,11 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        118
+        120
       ],
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        119
+        121
       ]
     ],
     "translation": "Fyld skærmen"
@@ -9723,7 +9723,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        88
+        92
       ]
     ],
     "translation": "Angiv en hel adresse, der starter med https://"
@@ -9876,15 +9876,15 @@
     "origin": [
       [
         "src/components/Widgets/ChartWidget.tsx",
-        434
+        431
       ],
       [
         "src/components/Widgets/ChartWidget.tsx",
-        561
+        557
       ],
       [
         "src/components/Widgets/ChartWidget.tsx",
-        711
+        707
       ],
       [
         "src/components/Widgets/NumbersWidget.tsx",
@@ -10120,7 +10120,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        542
+        555
       ]
     ],
     "translation": "Skjul for besøgende"
@@ -10188,11 +10188,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        96
+        97
       ],
       [
         "src/views/board/components/PageView.tsx",
-        623
+        636
       ]
     ],
     "translation": "Historik"
@@ -10316,7 +10316,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        191
+        201
       ]
     ],
     "translation": "Hvor mange"
@@ -10328,7 +10328,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        192
+        202
       ]
     ],
     "translation": "Hvor mange i hver liste"
@@ -11234,7 +11234,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        696
+        709
       ]
     ],
     "translation": "Behold min"
@@ -11374,7 +11374,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        175
+        185
       ],
       [
         "src/views/board/components/MyTasks.tsx",
@@ -12390,7 +12390,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        113
+        115
       ]
     ],
     "translation": "Skitse"
@@ -12538,7 +12538,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        79
+        73
       ]
     ],
     "translation": "Flyt ned"
@@ -12654,7 +12654,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        74
+        68
       ]
     ],
     "translation": "Flyt op"
@@ -13305,11 +13305,11 @@
     "origin": [
       [
         "src/components/Widgets/CardsWidget.tsx",
-        129
+        133
       ],
       [
         "src/components/Widgets/CardsWidget.tsx",
-        182
+        186
       ]
     ],
     "translation": "Ingen kort"
@@ -13780,7 +13780,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        174
+        184
       ]
     ],
     "translation": "Ikke færdige endnu"
@@ -13804,7 +13804,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        462
+        475
       ]
     ],
     "translation": "Ikke gemt"
@@ -13816,7 +13816,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        461
+        474
       ]
     ],
     "translation": "Ikke gemt endnu. Prøver igen..."
@@ -13924,7 +13924,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        130
+        131
       ]
     ],
     "translation": "Intet skrevet endnu"
@@ -13948,7 +13948,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        148
+        149
       ]
     ],
     "translation": "Nu på siden"
@@ -14220,7 +14220,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        156
+        176
       ]
     ],
     "translation": "Åbn den for sig selv"
@@ -14248,7 +14248,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        85
+        87
       ]
     ],
     "translation": "Åbn på {site}"
@@ -14502,7 +14502,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        580
+        593
       ]
     ],
     "translation": "Disposition"
@@ -14579,7 +14579,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        512
+        525
       ]
     ],
     "translation": "Siden er kopieret"
@@ -14619,7 +14619,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        631
+        644
       ],
       [
         "src/views/board/removed-pages/index.tsx",
@@ -14827,7 +14827,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        513
+        526
       ]
     ],
     "translation": "Indsæt den overalt, hvor Markdown kan læses."
@@ -14851,7 +14851,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        222
+        240
       ],
       [
         "src/views/settings/components/AgentList.tsx",
@@ -15239,7 +15239,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        222
+        240
       ]
     ],
     "translation": "Afspil"
@@ -15607,11 +15607,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        223
+        224
       ],
       [
         "src/views/board/components/PageView.tsx",
-        452
+        465
       ],
       [
         "src/views/board/components/StopUpkeep.tsx",
@@ -15973,11 +15973,11 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        94
+        95
       ],
       [
         "src/views/board/components/PageView.tsx",
-        604
+        617
       ]
     ],
     "translation": "Spørgsmål"
@@ -16118,7 +16118,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        86
+        80
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
@@ -16908,7 +16908,7 @@
       ],
       [
         "src/components/Widgets/WidgetForm.tsx",
-        243
+        253
       ],
       [
         "src/components/YouTubeEmbed/EditYouTubeModal.tsx",
@@ -16983,7 +16983,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        468
+        481
       ]
     ],
     "translation": "Gemt {ago} af {0}"
@@ -16995,7 +16995,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        460
+        473
       ]
     ],
     "translation": "Gemmer..."
@@ -17763,7 +17763,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        182
+        192
       ],
       [
         "src/views/settings/AgentSettings.tsx",
@@ -18015,7 +18015,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        543
+        556
       ]
     ],
     "translation": "Vis for besøgende på denne tavle"
@@ -18431,11 +18431,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        103
+        104
       ],
       [
         "src/views/board/components/PageView.tsx",
-        104
+        105
       ],
       [
         "src/views/board/components/ViewAs.tsx",
@@ -18455,7 +18455,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        702
+        715
       ]
     ],
     "translation": "En anden ændrede siden, mens du skrev."
@@ -18487,7 +18487,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        242
+        244
       ]
     ],
     "translation": "Noget i denne widget virker ikke: {why}"
@@ -18700,7 +18700,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        525
+        538
       ]
     ],
     "translation": "Stop opdateringerne fra en agent"
@@ -19364,7 +19364,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        190
+        200
       ]
     ],
     "translation": "Kortene"
@@ -19485,7 +19485,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        235
+        236
       ]
     ],
     "translation": "Siden, som {0} gemte den {when}."
@@ -19578,7 +19578,7 @@
     "origin": [
       [
         "src/components/Widgets/CardsWidget.tsx",
-        45
+        49
       ]
     ],
     "translation": "Disse kort er på en tavle, du ikke kan åbne."
@@ -19730,7 +19730,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        269
+        271
       ],
       [
         "src/components/Widgets/MediaWidgets.tsx",
@@ -19770,7 +19770,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        713
+        726
       ]
     ],
     "translation": "Siden kan ikke gemmes. Den kan være fjernet, eller du må måske ikke længere ændre den. Kopiér det, du har skrevet, før du går."
@@ -19782,7 +19782,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        712
+        725
       ]
     ],
     "translation": "Siden er for lang til at blive gemt. Flyt en del af den til en anden side."
@@ -19810,7 +19810,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        993
+        1006
       ]
     ],
     "translation": "Siden er fjernet."
@@ -19914,6 +19914,18 @@
       ]
     ],
     "translation": "Denne widget kan ikke vises"
+  },
+  "qgD_B-": {
+    "message": "This widget was changed in the meantime. Close this and open it again to see how it is now.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        102
+      ]
+    ],
+    "translation": "Denne widget er blevet ændret i mellemtiden. Luk dette, og åbn det igen for at se, hvordan den er nu."
   },
   "OAYToL": {
     "message": "This will remove all custom member permissions in this workspace. Members will inherit permissions only from their roles.",
@@ -20066,7 +20078,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        222
+        232
       ]
     ],
     "translation": "Titel (valgfrit)"
@@ -20218,7 +20230,7 @@
       ],
       [
         "src/components/Widgets/ChartWidget.tsx",
-        635
+        631
       ]
     ],
     "translation": "I alt"
@@ -20448,7 +20460,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        222
+        223
       ]
     ],
     "translation": "Kunne ikke hente denne version tilbage"
@@ -20836,7 +20848,7 @@
     "origin": [
       [
         "src/components/Widgets/CardsWidget.tsx",
-        46
+        50
       ]
     ],
     "translation": "Kortene kunne ikke indlæses."
@@ -20876,7 +20888,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        994
+        1007
       ]
     ],
     "translation": "Kunne ikke indlæse siden. Prøv igen."
@@ -21029,7 +21041,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        451
+        464
       ]
     ],
     "translation": "Kunne ikke gemme siden"
@@ -21993,7 +22005,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        534
+        547
       ]
     ],
     "translation": "Brug smal bredde"
@@ -22045,7 +22057,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        534
+        547
       ]
     ],
     "translation": "Brug fuld bredde"
@@ -22057,7 +22069,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        689
+        702
       ]
     ],
     "translation": "Brug den andens"
@@ -22109,7 +22121,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        173
+        192
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -22716,7 +22728,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        201
+        211
       ]
     ],
     "translation": "Hvad widgetten består af"
@@ -22821,7 +22833,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        242
+        261
       ]
     ],
     "translation": "Hvor afspilning starter"
@@ -22833,7 +22845,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        166
+        176
       ]
     ],
     "translation": "Hvilke kort"
@@ -22894,7 +22906,7 @@
     "origin": [
       [
         "src/components/Widgets/FrameWidgets.tsx",
-        205
+        207
       ]
     ],
     "translation": "Widget"
@@ -22906,7 +22918,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        52
+        46
       ]
     ],
     "translation": "Indstillinger for widget"
@@ -23315,7 +23327,7 @@
     "origin": [
       [
         "src/components/PageEditor/WidgetView.tsx",
-        69
+        63
       ]
     ],
     "translation": "Skriv under den"
@@ -23608,7 +23620,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        705
+        718
       ]
     ],
     "translation": "Du kan læse den andens øverst i Historik. Uanset hvad du vælger, bliver den anden liggende der."
@@ -23906,7 +23918,7 @@
     "origin": [
       [
         "src/components/Widgets/MediaWidgets.tsx",
-        154
+        174
       ]
     ],
     "translation": "Din browser kan ikke afspille denne fil."
@@ -24229,7 +24241,7 @@
     "origin": [
       [
         "src/components/Widgets/WidgetForm.tsx",
-        139
+        149
       ]
     ],
     "translation": "YouTube, Vimeo, Loom, Figma, Google Docs, Spotify, et kort eller ethvert websted, der tillader det."

@@ -24,21 +24,33 @@ export const withUnit = (text: string, unit?: string) => {
 export const showNumber = (
   value: number,
   { formatNumber }: Localisation,
-  { unit, isShort }: { unit?: string; isShort?: boolean } = {},
+  {
+    unit,
+    isShort,
+    digits = 0,
+  }: {
+    unit?: string;
+    isShort?: boolean;
+    /** At least this many after the point, where the value has them. */
+    digits?: number;
+  } = {},
 ) => {
   const size = Math.abs(value);
   const isCompact = isShort && size >= 10_000;
+  // Two that say something, however small it is.
+  const ofSmall =
+    size > 0 && size < 1 ? Math.min(1 - Math.floor(Math.log10(size)), 12) : 0;
+  // An amount with cents has two digits for them.
+  const hasCents =
+    !isCompact && !!unit && IN_FRONT.includes(unit) && !Number.isInteger(value);
   const text = formatNumber(value, {
     notation: isCompact ? "compact" : "standard",
-    maximumFractionDigits: isCompact || size >= 100 ? 1 : 2,
-    // An amount with cents has two digits for them.
-    ...(!isCompact &&
-      unit &&
-      IN_FRONT.includes(unit) &&
-      !Number.isInteger(value) && {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      }),
+    minimumFractionDigits: hasCents ? 2 : 0,
+    maximumFractionDigits: Math.max(
+      digits,
+      ofSmall,
+      hasCents || (!isCompact && size < 100) ? 2 : 1,
+    ),
   });
   return withUnit(text, unit);
 };
@@ -77,6 +89,22 @@ export const niceTicks = (low: number, high: number, about = 4): number[] => {
     // Without what is left over from adding up, as in 0.30000000000000004.
     Number(((first + index) * step).toPrecision(12)),
   );
+};
+
+/** How many digits it takes to tell the steps of a scale apart in short. */
+export const digitsFor = (ticks: number[]) => {
+  const step = Math.abs((ticks[1] ?? 1) - (ticks[0] ?? 0)) || 1;
+  const isExact = (digits: number) =>
+    ticks.every((tick) => {
+      const size = Math.abs(tick);
+      const whole =
+        size >= 10_000 ? 1000 ** Math.floor(Math.log10(size) / 3 + 1e-9) : 1;
+      const shown = Number((tick / whole).toFixed(digits)) * whole;
+      return Math.abs(shown - tick) < step / 100;
+    });
+  let digits = 0;
+  while (digits < 12 && !isExact(digits)) digits++;
+  return digits;
 };
 
 /** Where a scale goes from and to. Only a line may start above zero. */

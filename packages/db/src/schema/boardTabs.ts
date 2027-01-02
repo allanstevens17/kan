@@ -90,6 +90,8 @@ export const pageVersions = pgTable(
       .notNull()
       .references(() => boardTabs.id, { onDelete: "cascade" }),
     content: text("content").notNull(),
+    // Started by an agent that only changed a widget, such as with new numbers.
+    isRefresh: boolean("isRefresh").notNull().default(false),
     createdBy: uuid("createdBy").references(() => users.id, {
       onDelete: "set null",
     }),

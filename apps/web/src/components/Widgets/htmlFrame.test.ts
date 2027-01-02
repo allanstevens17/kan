@@ -28,10 +28,15 @@ describe("the page in a widget's frame", () => {
     "<!doctype html><html><head><title>A</title></head><body></body></html>",
     "<!doctype html><html lang='en'><body></body></html>",
     "<!doctype html><title>A</title>",
+    "<html><script>let a</script><header>A</header></html>",
   ])("keeps a whole page whole, with the data first: %s", (html) => {
     const page = make({ html, data: 1 });
-    expect(page.match(/<!doctype html/gi)).toHaveLength(1);
-    expect(page.startsWith("<!doctype html>")).toBe(true);
+    expect(page.slice(0, 6)).toBe(html.slice(0, 6));
+    expect(page.match(/<!doctype html/gi) ?? []).toHaveLength(
+      html.startsWith("<!") ? 1 : 0,
+    );
+    const code = page.indexOf("let a");
+    if (code > 0) expect(page.indexOf("window.kan")).toBeLessThan(code);
     const title = page.indexOf("<title>");
     if (title > 0) expect(page.indexOf("window.kan")).toBeLessThan(title);
   });

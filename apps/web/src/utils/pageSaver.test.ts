@@ -128,6 +128,25 @@ describe("someone else's change", () => {
     expect(saver.getState().text).toBe("Two");
   });
 
+  it.each([true, false])(
+    "goes on by itself when an agent only changed a widget (live: %s)",
+    async (live) => {
+      const widget = (value: number) =>
+        `\`\`\`widget\n{"type":"callout","text":"${value}"}\n\`\`\``;
+      remote = Object.assign(server(`A\n\n${widget(1)}`), {
+        save: remote.save,
+      });
+      const saver = start();
+      saver.change(`A and B\n\n${widget(1)}`);
+      remote.write(`A\n\n${widget(2)}`);
+      if (live) saver.receive(remote.page());
+      await pass(2 * SAVE_DELAY_MS + 300);
+      const both = `A and B\n\n${widget(2)}`;
+      expect(saver.getState()).toEqual({ text: both, status: "saved" });
+      expect(remote.history.at(-1)).toBe(both);
+    },
+  );
+
   const inConflict = async (live: boolean) => {
     const saver = start();
     saver.change("Mine");

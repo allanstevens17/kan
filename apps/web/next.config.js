@@ -77,6 +77,20 @@ const config = {
     swcPlugins: [["@lingui/swc-plugin", {}]],
   },
 
+  // Fork addition. Kan is never shown inside another page, not even its own: a
+  // page an agent made could otherwise have whoever opens it do something.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+          { key: "X-Frame-Options", value: "DENY" },
+        ],
+      },
+    ];
+  },
+
   async rewrites() {
     return [
       {

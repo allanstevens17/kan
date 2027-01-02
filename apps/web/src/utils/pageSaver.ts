@@ -1,6 +1,8 @@
 // Fork addition: saves a page while someone writes on it. It lives outside
 // React, so text still on its way is safe when another tab of the board opens.
 
+import { withTheirWidgets } from "@kan/shared/widgets";
+
 export interface SavedPage {
   content: string;
   version: { publicId: string; savedAt: string } | null;
@@ -62,6 +64,17 @@ export function createPageSaver(page: SavedPage, requests: Requests) {
     timer = setTimeout(() => void flush(), ms);
   };
 
+  /** Goes on writing on theirs, if only widgets that nobody touched here changed. */
+  const takeWidgets = (theirs: SavedPage) => {
+    const text = withTheirWidgets(saved.content, theirs.content, state.text);
+    if (text === null) return false;
+    saved = theirs;
+    firstChange = Date.now();
+    set({ text, status: "unsaved" });
+    wait(SAVE_DELAY_MS);
+    return true;
+  };
+
   const run = async (keepPrevious?: boolean) => {
     const content = state.text;
     set({ status: "saving" });
@@ -78,7 +91,11 @@ export function createPageSaver(page: SavedPage, requests: Requests) {
         wait(SAVE_DELAY_MS);
       }
     } catch (error) {
-      if (isConflict(error)) return set({ status: "conflict" });
+      if (isConflict(error)) {
+        const theirs = await requests.load().catch(() => null);
+        if (!theirs || !takeWidgets(theirs)) set({ status: "conflict" });
+        return;
+      }
       const status = statusOf(error);
       if (status && status >= 400 && status < 500 && status !== 429)
         return set({ status: "refused" });
@@ -139,7 +156,9 @@ export function createPageSaver(page: SavedPage, requests: Requests) {
       if (running) return;
       if (isDirty() && next.content !== state.text) {
         clearTimeout(timer);
-        return set({ status: "conflict" });
+        if (state.status === "conflict" || !takeWidgets(next))
+          set({ status: "conflict" });
+        return;
       }
       clearTimeout(timer);
       saved = next;

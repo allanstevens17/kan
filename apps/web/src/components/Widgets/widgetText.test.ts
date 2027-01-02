@@ -1,7 +1,13 @@
 import { enGB } from "date-fns/locale";
 import { describe, expect, it } from "vitest";
 
-import { niceTicks, scaleFor, showLabel, showNumber } from "./widgetText";
+import {
+  digitsFor,
+  niceTicks,
+  scaleFor,
+  showLabel,
+  showNumber,
+} from "./widgetText";
 
 const local = {
   dateLocale: enGB,
@@ -17,6 +23,9 @@ describe("numbers in a widget", () => {
     [-12.5, { unit: "$" }, "-$12.50"],
     [91, { unit: "%" }, "91%"],
     [3, { unit: "pts" }, "3 pts"],
+    [0.004, {}, "0.004"],
+    [0.0125, { unit: "$" }, "$0.013"],
+    [0.5, { unit: "$" }, "$0.50"],
   ])("shows %s with %o as %s", (value, how, expected) => {
     expect(showNumber(value, local, how)).toBe(expected);
   });
@@ -33,6 +42,19 @@ describe("a scale", () => {
     expect(niceTicks(0, 97)).toEqual([0, 25, 50, 75, 100]);
     expect(niceTicks(0, 0.35)).toEqual([0, 0.1, 0.2, 0.3, 0.4]);
     expect(new Set(niceTicks(0, 0)).size).toBeGreaterThan(1);
+  });
+
+  it.each([
+    [[12_010, 12_040]],
+    [[1_250_000, 1_270_000]],
+    [[0.001, 0.004]],
+    [[0, 0.5]],
+    [[1_250_000, 1_750_000]],
+  ])("has another text at each step, and the right one: %s", (values) => {
+    const ticks = scaleFor(values, true);
+    const how = { isShort: true, digits: digitsFor(ticks) };
+    const texts = ticks.map((tick) => showNumber(tick, local, how));
+    expect(new Set(texts).size).toBe(ticks.length);
   });
 
   it("starts at zero, unless a line moves little", () => {

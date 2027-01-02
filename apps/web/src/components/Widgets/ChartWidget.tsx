@@ -8,7 +8,7 @@ import type { WidgetOf } from "@kan/shared/widgets";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { mutedClass, seriesColor } from "./styles";
 import { useSize } from "./useSize";
-import { scaleFor, showLabel, showNumber } from "./widgetText";
+import { digitsFor, scaleFor, showLabel, showNumber } from "./widgetText";
 
 type Chart = WidgetOf<"chart">;
 
@@ -123,7 +123,7 @@ const through = (points: [number, number][]) =>
 
 function Plot({ chart, label }: { chart: Chart; label: string }) {
   const local = useLocalisation();
-  const { ref, width, height } = useSize();
+  const { ref, box, width, height } = useSize();
   const [at, setAt] = useState<number | null>(null);
   const { kind, labels, series, stacked, unit, goal } = chart;
   const isBar = kind === "bar";
@@ -146,9 +146,8 @@ function Plot({ chart, label }: { chart: Chart; label: string }) {
   );
   const low = ticks[0] ?? 0;
   const high = ticks.at(-1) ?? 1;
-  const tickTexts = ticks.map((tick) =>
-    showNumber(tick, local, { unit, isShort: true }),
-  );
+  const how = { unit, isShort: true, digits: digitsFor(ticks) };
+  const tickTexts = ticks.map((tick) => showNumber(tick, local, how));
   const left = Math.max(...tickTexts.map(({ length }) => length)) * LETTER + 10;
   const bottom = height - AXIS_HEIGHT;
   const inner = Math.max(width - left - RIGHT, 1);
@@ -169,14 +168,13 @@ function Plot({ chart, label }: { chart: Chart; label: string }) {
   const every = Math.max(Math.ceil(widest / band), 1);
 
   const columns = stacked ? 1 : series.length;
-  const bar = Math.max(
-    Math.min(MAX_BAR, (band * 0.76 - GAP * (columns - 1)) / columns),
-    1,
-  );
+  // So many that there is no room between them, they stay within their own.
+  const gap = band * 0.76 < columns * 2 * GAP ? 0 : GAP;
+  const bar = Math.min(MAX_BAR, (band * 0.76 - gap * (columns - 1)) / columns);
   const isAlone = series.length === 1;
   const valueTexts = isAlone
     ? series[0]?.values.map((value) =>
-        value === null ? "" : showNumber(value, local, { unit, isShort: true }),
+        value === null ? "" : showNumber(value, local, how),
       )
     : undefined;
   const showsValues =
@@ -205,9 +203,8 @@ function Plot({ chart, label }: { chart: Chart; label: string }) {
       .reduce((atStart, atEnd) => atEnd - atStart) > 0;
 
   const move = (clientX: number) => {
-    const box = ref.current?.getBoundingClientRect();
     if (!box) return;
-    const x = clientX - box.left - left;
+    const x = clientX - box.getBoundingClientRect().left - left;
     setAt(
       Math.min(
         Math.max(isBar ? Math.floor(x / band) : Math.round(x / band), 0),
@@ -315,8 +312,8 @@ function Plot({ chart, label }: { chart: Chart; label: string }) {
                     if (!span || span[0] === span[1]) return null;
                     const x =
                       xOf(index) -
-                      (bar * columns + GAP * (columns - 1)) / 2 +
-                      (stacked ? 0 : place * (bar + GAP));
+                      (bar * columns + gap * (columns - 1)) / 2 +
+                      (stacked ? 0 : place * (bar + gap));
                     if (!stacked)
                       return (
                         <path
@@ -431,8 +428,7 @@ function Plot({ chart, label }: { chart: Chart; label: string }) {
                 textAnchor={goalIsRight ? "end" : "start"}
                 className="fill-light-950 stroke-light-50 stroke-[3px] font-medium [paint-order:stroke] dark:fill-dark-950 dark:stroke-dark-100"
               >
-                {goal.label ?? t`Goal`}{" "}
-                {showNumber(goal.value, local, { unit, isShort: true })}
+                {goal.label ?? t`Goal`} {showNumber(goal.value, local, how)}
               </text>
             </g>
           )}

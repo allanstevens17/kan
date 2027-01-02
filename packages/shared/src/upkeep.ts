@@ -103,5 +103,9 @@ export function nextDue(upkeep: UpkeepTimes, doneAt: Date): Date | null {
   return null;
 }
 
+/** From a little before, as an agent's schedule is never on the second. */
+export const isDue = (every: UpkeepRhythm, dueAt: Date, now = new Date()) =>
+  now.getTime() >= dueAt.getTime() - early(every);
+
 export const isLate = (every: UpkeepRhythm, dueAt: Date, now = new Date()) =>
   now.getTime() > dueAt.getTime() + lateAfter(every);

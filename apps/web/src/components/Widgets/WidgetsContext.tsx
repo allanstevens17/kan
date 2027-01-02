@@ -11,12 +11,15 @@ interface PageFile {
   contentType: string;
 }
 
+/** False when it isn't on the page anymore as it was. */
+export type SaveWidget = (changed: string) => boolean;
+
 interface WidgetsOnPage {
   pagePublicId: string;
   /** Undefined until they are loaded. */
   files?: PageFile[];
   /** Opens the form to change one. Not there without the right to. */
-  onEdit?: (source: string, save: (changed: string) => void) => void;
+  onEdit?: (source: string, save: SaveWidget) => void;
 }
 
 const WidgetsContext = createContext<WidgetsOnPage | null>(null);

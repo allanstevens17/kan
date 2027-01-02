@@ -32,7 +32,8 @@ import { neighbours } from "./position";
 
 /** Saving again within this time goes on with the same version. */
 const SAME_VERSION_MS = 10 * 60_000;
-const SAME_REFRESH_MS = 24 * 60 * 60 * 1000;
+/** Well under a day, so that each day of a daily page can be found again. */
+const SAME_REFRESH_MS = 12 * 60 * 60 * 1000;
 
 /** The tabs Kan fills itself. They are always there. */
 const VIEWS = ["board", "calendar"] as const;
@@ -868,7 +869,7 @@ export const saveVersion = async (
     /** The version the text was written from. Undefined to skip the check. */
     basedOn?: string | null;
     keepPrevious?: boolean;
-    /** Only new numbers: one version a day is enough of an agent's own. */
+    /** Only new numbers: a few versions a day are enough of an agent's own. */
     isRefresh?: boolean;
     createdBy: string;
   },
@@ -896,8 +897,9 @@ export const saveVersion = async (
     const now = new Date();
     const connectionId = currentAgent()?.connectionId ?? null;
     // An agent saves once it is done, not while it is writing.
+    const isRefresh = !!input.isRefresh && !!connectionId;
     const sameVersionFor =
-      input.isRefresh && connectionId
+      isRefresh && latest?.isRefresh
         ? SAME_REFRESH_MS
         : connectionId
           ? 0
@@ -925,6 +927,7 @@ export const saveVersion = async (
         publicId: generateUID(),
         tabId: input.tabId,
         content: input.content,
+        isRefresh,
         createdBy: input.createdBy,
         createdAt: now,
         savedAt: now,

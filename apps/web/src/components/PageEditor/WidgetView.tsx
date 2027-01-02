@@ -13,15 +13,9 @@ import {
 import Dropdown from "~/components/Dropdown";
 import WidgetBlock from "~/components/Widgets/WidgetBlock";
 import { useWidgetsPage } from "~/components/Widgets/WidgetsContext";
-import { moveBlock } from "./widgetNode";
+import { changeWidget, moveBlock } from "./widgetNode";
 
-function WidgetView({
-  node,
-  editor,
-  getPos,
-  deleteNode,
-  updateAttributes,
-}: NodeViewProps) {
+function WidgetView({ node, editor, getPos, deleteNode }: NodeViewProps) {
   const source = String(node.attrs.source);
   const onEdit = useWidgetsPage()?.onEdit;
   const move = (way: "up" | "down") => {
@@ -60,7 +54,7 @@ function WidgetView({
                         icon: <HiOutlinePencil />,
                         action: () =>
                           onEdit(source, (changed) =>
-                            updateAttributes({ source: changed }),
+                            changeWidget(editor, source, changed),
                           ),
                       },
                     ]

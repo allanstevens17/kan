@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 
 /** Fork addition. How much room a box has, as it changes. */
 export function useSize() {
-  const ref = useRef<HTMLDivElement>(null);
+  // Kept as state, as the box can come later than what measures it.
+  const [box, ref] = useState<HTMLDivElement | null>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
-  useEffect(() => {
-    const box = ref.current;
+  // Before it is drawn, so that nothing jumps.
+  useLayoutEffect(() => {
     if (!box) return;
     const measure = () =>
       setSize({ width: box.clientWidth, height: box.clientHeight });
@@ -13,6 +14,6 @@ export function useSize() {
     observer.observe(box);
     measure();
     return () => observer.disconnect();
-  }, []);
-  return { ref, ...size };
+  }, [box]);
+  return { ref, box, ...size };
 }

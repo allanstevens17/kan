@@ -3,6 +3,7 @@ import { Editor } from "@tiptap/core";
 import { describe, expect, it } from "vitest";
 
 import { pageExtensions, pageMarkdown } from "./pageExtensions";
+import { changeWidget } from "./widgetNode";
 
 const open = (content: unknown) =>
   new Editor({
@@ -167,5 +168,25 @@ describe("a page kept as markdown", () => {
     editor.commands.deleteRange({ from: 7, to: 10 });
     press("Backspace", 7);
     expect(pageMarkdown(editor)).toBe(`One\n\n${question}`);
+  });
+});
+
+describe("changing a widget", () => {
+  const one = '```widget\n{"a":1}\n```';
+  const two = '```widget\n{"a":2}\n```';
+
+  it("changes the one that was opened, wherever it is by now", () => {
+    const editor = open(one);
+    editor.commands.setContent(`${two}\n\nNew\n\n${one}`);
+    expect(changeWidget(editor, '{"a":1}', '{"a":3}')).toBe(true);
+    expect(pageMarkdown(editor)).toBe(
+      `${two}\n\nNew\n\n${one.replace("1", "3")}`,
+    );
+  });
+
+  it("leaves the page alone when it isn't there as it was", () => {
+    const editor = open(two);
+    expect(changeWidget(editor, '{"a":1}', '{"a":3}')).toBe(false);
+    expect(pageMarkdown(editor)).toBe(two);
   });
 });

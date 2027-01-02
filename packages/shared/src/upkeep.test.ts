@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { UpkeepTimes } from "./upkeep";
-import { isLate, nextDue } from "./upkeep";
+import { isDue, isLate, nextDue } from "./upkeep";
 
 const times = (more: Partial<UpkeepTimes>): UpkeepTimes => ({
   every: "day",
@@ -90,6 +90,12 @@ describe("when a page is due next", () => {
     ],
   ])("is %s", (_what, more, doneAt, expected) => {
     expect(due(more, doneAt)).toBe(expected);
+  });
+
+  it("is there to do a little before it is due", () => {
+    const due = new Date("2027-01-08T11:01:30Z");
+    expect(isDue("hour", due, new Date("2027-01-08T11:00:00Z"))).toBe(true);
+    expect(isDue("hour", due, new Date("2027-01-08T10:30:00Z"))).toBe(false);
   });
 
   it("is late only some hours after", () => {

@@ -7,7 +7,7 @@ import {
 
 import { agentActingAs } from "@kan/db/agent-context";
 import * as pageUpkeepRepo from "@kan/db/repository/pageUpkeep.repo";
-import { nextDue } from "@kan/shared/upkeep";
+import { isDue, nextDue } from "@kan/shared/upkeep";
 
 import type { SaveUpkeepDto } from "./dto/page-upkeep.dto.js";
 import { assertFound } from "../../common/assert-found.util.js";
@@ -48,7 +48,8 @@ export class PageUpkeepService {
     );
     const isSaved = await pageUpkeepRepo.save(db, {
       ...upkeep,
-      day: upkeep.every === "week" || upkeep.every === "month" ? upkeep.day : null,
+      day:
+        upkeep.every === "week" || upkeep.every === "month" ? upkeep.day : null,
       tabId: page.id,
       agentId: this.requireAgent(userId).agentId,
       createdBy: userId,
@@ -135,7 +136,7 @@ export class PageUpkeepService {
             job: upkeep.job,
             doneAt: upkeep.doneAt.toISOString(),
             dueAt: dueAt.toISOString(),
-            isDue: dueAt <= now,
+            isDue: isDue(upkeep.every, dueAt, now),
             page: { publicId: page.publicId, name: page.name ?? "" },
             board: { publicId: page.board.publicId, name: page.board.name },
           }

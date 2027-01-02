@@ -5,6 +5,7 @@ import { HiXMark } from "react-icons/hi2";
 import { useGetBoards } from "@kan/api-client/hooks";
 import { embedOf, parseWidget, widgetBlock } from "@kan/shared/widgets";
 
+import type { SaveWidget } from "./WidgetsContext";
 import Button from "~/components/Button";
 import { useModal } from "~/providers/modal";
 
@@ -47,7 +48,7 @@ export default function WidgetForm({
   /** The one to change. */
   source?: string;
   workspacePublicId: string;
-  onSave: (source: string) => void;
+  onSave: SaveWidget;
 }) {
   const id = useId();
   const { closeModal } = useModal();
@@ -72,12 +73,15 @@ export default function WidgetForm({
     const typed = valueOf("url").trim();
     const url = !typed || typed.includes("://") ? typed : `https://${typed}`;
     const isVideo = embedOf(url).height === "video";
+    // A video is as high as it is wide asks for.
+    const { height, ...others } = parts;
     const made =
       shape === "text"
         ? text
         : JSON.stringify(
             filled({
-              ...parts,
+              ...others,
+              ...(shape === "embed" && isVideo ? {} : { height }),
               ...(shape === "embed"
                 ? { type: isVideo ? "video" : "embed", url }
                 : { type: "cards" }),
@@ -90,7 +94,13 @@ export default function WidgetForm({
       return setProblem(t`Choose a board first.`);
     if (!block) return setProblem(problem);
     // Written as agents write it, without the marks of a block around it.
-    onSave(widgetBlock(block).split("\n").slice(1, -1).join("\n"));
+    const isSaved = onSave(
+      widgetBlock(block).split("\n").slice(1, -1).join("\n"),
+    );
+    if (!isSaved)
+      return setProblem(
+        t`This widget was changed in the meantime. Close this and open it again to see how it is now.`,
+      );
     closeModal();
   };
 
