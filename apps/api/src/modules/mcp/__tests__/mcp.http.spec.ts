@@ -161,7 +161,7 @@ it("registers every @Tool in the tools folder with the MCP module", async () => 
     .sort();
 
   const list = await rpc("tools/list", {});
-  expect(declared).toHaveLength(104);
+  expect(declared).toHaveLength(106);
   expect(list.body.result.tools?.map((t) => t.name).sort()).toEqual(declared);
 });
 

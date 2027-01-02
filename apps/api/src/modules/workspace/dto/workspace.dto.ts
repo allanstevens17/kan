@@ -303,6 +303,9 @@ export const SearchPageResultSchema = z.object({
   title: z.string(),
   boardPublicId: z.string(),
   boardName: z.string(),
+  isInPages: z
+    .boolean()
+    .describe("Whether it is in the workspace's Pages area, not on a board."),
   updatedAt: z.iso.datetime().nullable(),
   createdAt: z.iso.datetime(),
 });

@@ -76,6 +76,10 @@ export const boards = pgTable(
     forYouUserId: uuid("forYouUserId").references(() => users.id, {
       onDelete: "cascade",
     }),
+    // Fork addition: whether this is the workspace's Pages area. Like a For you
+    // area it is kept out of every list of boards. Everyone in the workspace
+    // can open it, and its pages form a tree.
+    isPagesArea: boolean("isPagesArea").notNull().default(false),
   },
   (table) => [
     index("board_is_archived_idx").on(table.isArchived),
@@ -88,6 +92,9 @@ export const boards = pgTable(
     uniqueIndex("board_for_you_idx")
       .on(table.forYouUserId, table.workspaceId)
       .where(sql`${table.forYouUserId} IS NOT NULL`),
+    uniqueIndex("board_pages_area_idx")
+      .on(table.workspaceId)
+      .where(sql`${table.isPagesArea}`),
   ],
 ).enableRLS();
 

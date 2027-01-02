@@ -297,6 +297,7 @@ export class QuestionService {
         board: {
           publicId: question.tab.board.publicId,
           name: question.tab.board.name,
+          isPagesArea: question.tab.board.isPagesArea,
         },
       },
       kind: question.kind,

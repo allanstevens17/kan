@@ -14,6 +14,7 @@ const tab = (
   isPublic: false,
   isDefault,
   isNarrow: false,
+  parentPublicId: null,
 });
 const tabs = [tab("p1"), tab("board", "board"), tab("calendar", "calendar")];
 const opensOnPage = [tab("board", "board"), tab("p1", "page", true)];

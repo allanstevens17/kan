@@ -566,6 +566,7 @@ describe("WorkspaceService.search", () => {
       cardNumber: 1,
       updatedAt: null,
       createdAt: new Date("2026-01-01T00:00:00.000Z"),
+      isInPages: false,
       tier: 0,
       score: 1,
     });

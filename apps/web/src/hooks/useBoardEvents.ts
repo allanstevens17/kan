@@ -44,7 +44,10 @@ export function useBoardEvents(boardPublicId: string | undefined) {
             predicate: ({ queryKey: [url] }) =>
               typeof url === "string" &&
               (everything
-                ? url.startsWith("/pages/") || url.endsWith("/github-files")
+                ? url.startsWith("/pages/") ||
+                  url.endsWith("/github-files") ||
+                  // The tree of a Pages area.
+                  /^\/workspaces\/[^/]+\/pages$/.test(url)
                 : pagePublicIds.some((id) => url.startsWith(`/pages/${id}`)) ||
                   cardPublicIds.some(
                     (id) => url === `/cards/${id}/github-files`,

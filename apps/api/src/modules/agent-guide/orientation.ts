@@ -51,9 +51,19 @@ const start = (byAgent: boolean) => `## How to work here
 
 ### What goes on a page
 
-- A board can have pages next to its lists. A card is work that gets done. A
-  page is for things people look up: links, contacts, prices, how something is
-  done. Keep those out of cards when the board has a page for them.
+- A card is work: it gets done, or it moves along. A page is for things people
+  look up: links, contacts, prices, how something is done. Keep those out of
+  cards.
+- Each workspace has one tree of pages, called Pages. \`kan pages WORKSPACE\`, or
+  the \`get_pages_area\` tool, lists it. Look there before you ask how something
+  is done.
+- A page most people need goes in Pages, under the page it belongs to. One that
+  only matters while working a board is a tab on that board. Look for a page
+  about the same thing first, and change that one.
+- Everyone in the workspace can read what is in Pages. Move a page there from a
+  board or from someone's For you area only when you were asked to. It can't be
+  moved back.
+- A file on GitHub can be a page too. It is changed on GitHub, not here.
 - Read a page right before you change it, and save with the version you read. If
   Kan answers that it changed, read it again and put your change in the new text.
 - Saving replaces the whole page, so send all of it back with only your change

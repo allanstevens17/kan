@@ -16,6 +16,7 @@ import {
 
 vi.mock("@kan/db/repository/boardMember.repo", () => ({
   getWorkspaceMemberIds: vi.fn(),
+  isOpenToWorkspace: vi.fn(),
 }));
 vi.mock("@kan/db/repository/member.repo", () => ({}));
 vi.mock("@kan/db/repository/permission.repo", () => ({
@@ -42,6 +43,15 @@ describe("filterBoardAssignable", () => {
         offBoard,
       ]),
     ).resolves.toEqual([admin, onBoard]);
+  });
+
+  it("leaves a Pages area open to the whole workspace", async () => {
+    vi.mocked(boardMemberRepo.getWorkspaceMemberIds).mockResolvedValueOnce([]);
+    vi.mocked(boardMemberRepo.isOpenToWorkspace).mockResolvedValueOnce(true);
+
+    await expect(
+      filterBoardAssignable(db, { id: 9, type: "regular" }, [offBoard]),
+    ).resolves.toEqual([offBoard]);
   });
 
   it("leaves template boards open to the whole workspace", async () => {

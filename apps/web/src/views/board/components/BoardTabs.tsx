@@ -16,9 +16,9 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import { t } from "@lingui/core/macro";
 import * as ContextMenu from "@radix-ui/react-context-menu";
-import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { useEffect, useRef, useState } from "react";
 import {
+  HiOutlineArrowRightCircle,
   HiOutlineDocumentDuplicate,
   HiOutlineEye,
   HiOutlineEyeSlash,
@@ -32,9 +32,10 @@ import { twMerge } from "tailwind-merge";
 
 import type { BoardTab } from "../boardTabs";
 import type { MenuEntry } from "~/components/MenuEntries";
+import AddPageMenu from "~/components/AddPageMenu";
 import GitHubFilePicker from "~/components/GitHubFilePicker";
 import MenuEntries from "~/components/MenuEntries";
-import { menuContentClass, menuItemClass } from "~/components/menuStyles";
+import { menuContentClass } from "~/components/menuStyles";
 import Modal from "~/components/modal";
 import TabLink, {
   isAdded,
@@ -44,8 +45,9 @@ import TabLink, {
 } from "~/components/TabLink";
 import TabRow from "~/components/TabRow";
 import { useModal } from "~/providers/modal";
-import { tabUrl } from "../boardTabs";
-import { MAX_TAB_NAME_LENGTH, useTabActions } from "../useTabActions";
+import MoveToPages from "~/views/pages/components/MoveToPages";
+import { MAX_TAB_NAME_LENGTH, tabUrl } from "../boardTabs";
+import { MOVE_TO_PAGES, useTabActions } from "../useTabActions";
 
 const ADD_FILE = "ADD_GITHUB_TAB";
 
@@ -169,6 +171,7 @@ export default function BoardTabs({
   openTabId,
   canEdit,
   filesFrom,
+  pagesOf,
   isPublicBoard,
   isTemplate,
 }: {
@@ -178,6 +181,8 @@ export default function BoardTabs({
   canEdit: boolean;
   /** The workspace to add files on GitHub from, for who may do that. */
   filesFrom?: string;
+  /** The workspace whose Pages a page can go to, for who may do that. */
+  pagesOf?: string;
   isPublicBoard: boolean;
   isTemplate: boolean;
 }) {
@@ -187,8 +192,11 @@ export default function BoardTabs({
     tabs,
     openTabId,
     isTemplate,
+    canMoveToPages: !!pagesOf,
   });
-  const { openModal, isOpen, modalContentType } = useModal();
+  const { moveTo } = actions;
+  const { openModal, isOpen, modalContentType, entityId } = useModal();
+  const moving = tabs.find(({ publicId }) => publicId === entityId);
   const [renaming, setRenaming] = useState<string | null>(null);
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
@@ -260,6 +268,15 @@ export default function BoardTabs({
     ],
     isAdded(tab)
       ? [
+          ...(moveTo && (tab.type !== "file" || filesFrom)
+            ? [
+                {
+                  label: moveTo.label,
+                  icon: <HiOutlineArrowRightCircle />,
+                  action: () => moveTo.open(tab),
+                },
+              ]
+            : []),
           {
             label: t`Remove`,
             icon: <HiOutlineTrash />,
@@ -275,55 +292,17 @@ export default function BoardTabs({
       openTabId={openTabId}
       after={
         canEdit && (
-          <DropdownMenu.Root modal={false}>
-            <DropdownMenu.Trigger
-              aria-label={t`Add a tab`}
-              title={t`Add a tab`}
-              className={twMerge(
-                tabClass(false),
-                "w-8 justify-center outline-hidden focus-visible:ring-2 focus-visible:ring-light-700 dark:focus-visible:ring-dark-700",
-              )}
-            >
-              <HiOutlinePlusSmall className="h-5 w-5" aria-hidden="true" />
-            </DropdownMenu.Trigger>
-            <DropdownMenu.Content
-              align="start"
-              sideOffset={6}
-              collisionPadding={8}
-              className={twMerge(menuContentClass, "w-64")}
-              // The new tab's name has it.
-              onCloseAutoFocus={(event) => event.preventDefault()}
-              onKeyDown={(event) => event.stopPropagation()}
-              onEscapeKeyDown={(event) => event.stopPropagation()}
-            >
-              <DropdownMenu.Item
-                onSelect={() => actions.addPage(setRenaming)}
-                className={twMerge(menuItemClass, "items-start gap-2.5 py-2")}
-              >
-                <TabIcon type="page" className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>
-                  <span className="block font-medium">{t`Page`}</span>
-                  <span className="block text-[11px] text-light-900 dark:text-dark-900">
-                    {t`Text, tables and links`}
-                  </span>
-                </span>
-              </DropdownMenu.Item>
-              {filesFrom && (
-                <DropdownMenu.Item
-                  onSelect={() => openModal(ADD_FILE)}
-                  className={twMerge(menuItemClass, "items-start gap-2.5 py-2")}
-                >
-                  <TabIcon type="file" className="mt-0.5 h-4 w-4 shrink-0" />
-                  <span>
-                    <span className="block font-medium">{t`GitHub file`}</span>
-                    <span className="block text-[11px] text-light-900 dark:text-dark-900">
-                      {t`Markdown or text, read-only`}
-                    </span>
-                  </span>
-                </DropdownMenu.Item>
-              )}
-            </DropdownMenu.Content>
-          </DropdownMenu.Root>
+          <AddPageMenu
+            label={t`Add a tab`}
+            className={twMerge(
+              tabClass(false),
+              "w-8 justify-center outline-hidden focus-visible:ring-2 focus-visible:ring-light-700 dark:focus-visible:ring-dark-700",
+            )}
+            onAddPage={() => actions.addPage(setRenaming)}
+            onAddFile={filesFrom ? () => openModal(ADD_FILE) : undefined}
+          >
+            <HiOutlinePlusSmall className="h-5 w-5" aria-hidden="true" />
+          </AddPageMenu>
         )
       }
     >
@@ -371,6 +350,20 @@ export default function BoardTabs({
             workspacePublicId={filesFrom}
             onPick={actions.addFile}
           />
+        </Modal>
+      )}
+      {pagesOf && (
+        <Modal
+          modalSize="md"
+          isVisible={isOpen && modalContentType === MOVE_TO_PAGES && !!moving}
+        >
+          {moving && (
+            <MoveToPages
+              tab={moving}
+              boardPublicId={boardPublicId}
+              workspacePublicId={pagesOf}
+            />
+          )}
         </Modal>
       )}
     </TabRow>

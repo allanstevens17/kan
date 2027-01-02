@@ -8,6 +8,7 @@ import { useGetDecisions } from "@kan/api-client/hooks";
 import type { Question } from "./questionText";
 import { useDebounce } from "~/hooks/useDebounce";
 import { useLocalisation } from "~/hooks/useLocalisation";
+import { pageUrl } from "~/utils/pageUrl";
 import { useQuestionsOnPage } from "./QuestionsContext";
 import {
   answerText,
@@ -116,12 +117,19 @@ export default function QuestionsPanel({
             return (
               <Link
                 key={publicId}
-                href={`/boards/${on.board.publicId}?view=${on.publicId}#question-${publicId}`}
+                href={pageUrl(
+                  {
+                    publicId: on.publicId,
+                    boardPublicId: on.board.publicId,
+                    isInPages: on.board.isPagesArea,
+                  },
+                  `#question-${publicId}`,
+                )}
                 className={rowClass}
               >
                 <Row question={question} />
                 <span className={`${mutedClass} block truncate`}>
-                  {`${on.board.name} / ${on.name}`}
+                  {`${on.board.isPagesArea ? t`Pages` : on.board.name} / ${on.name}`}
                 </span>
               </Link>
             );

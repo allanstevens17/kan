@@ -47,6 +47,16 @@ describe("writeOrientation", () => {
     expect(write({ name: "Bo" })).toMatch(/Three exceptions\s+follow/);
   });
 
+  it("says where a page goes", () => {
+    const text = writeOrientation({
+      userName: "Sam",
+      workspaces: [],
+      personal: "",
+    });
+    expect(text).toContain("`kan pages WORKSPACE`");
+    expect(text).toMatch(/Everyone in the workspace can read what is in Pages/);
+  });
+
   it("doesn't let a name pass for a rule", () => {
     const workspace = {
       publicId: "w",

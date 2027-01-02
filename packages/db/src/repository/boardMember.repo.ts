@@ -2,7 +2,7 @@ import { and, asc, count, eq, isNotNull, isNull, ne } from "drizzle-orm";
 
 import type { dbClient } from "@kan/db/client";
 import type { BoardMemberRole } from "@kan/db/schema";
-import { boardMembers, workspaceMembers } from "@kan/db/schema";
+import { boardMembers, boards, workspaceMembers } from "@kan/db/schema";
 
 type DbOrTx = Pick<dbClient, "select" | "insert" | "update" | "delete">;
 
@@ -67,7 +67,9 @@ const lockAdminRows = async (tx: DbOrTx, boardId: number) => {
   return tx
     .select({ workspaceMemberId: boardMembers.workspaceMemberId })
     .from(boardMembers)
-    .where(and(eq(boardMembers.boardId, boardId), eq(boardMembers.role, "admin")))
+    .where(
+      and(eq(boardMembers.boardId, boardId), eq(boardMembers.role, "admin")),
+    )
     .for("update");
 };
 
@@ -263,22 +265,45 @@ export const getMemberBoardIds = async (
   db: dbClient,
   args: { workspaceId: number; userId: string },
 ) => {
-  const result = await db
-    .select({ boardId: boardMembers.boardId })
-    .from(boardMembers)
-    .innerJoin(
-      workspaceMembers,
-      eq(workspaceMembers.id, boardMembers.workspaceMemberId),
-    )
-    .where(
-      and(
-        eq(workspaceMembers.workspaceId, args.workspaceId),
-        eq(workspaceMembers.userId, args.userId),
-        isNull(workspaceMembers.deletedAt),
+  const [result, areas] = await Promise.all([
+    db
+      .select({ boardId: boardMembers.boardId })
+      .from(boardMembers)
+      .innerJoin(
+        workspaceMembers,
+        eq(workspaceMembers.id, boardMembers.workspaceMemberId),
+      )
+      .where(
+        and(
+          eq(workspaceMembers.workspaceId, args.workspaceId),
+          eq(workspaceMembers.userId, args.userId),
+          isNull(workspaceMembers.deletedAt),
+        ),
       ),
-    );
+    // Fork addition: everyone in the workspace is on its Pages area.
+    db
+      .select({ boardId: boards.id })
+      .from(boards)
+      .where(
+        and(
+          eq(boards.workspaceId, args.workspaceId),
+          eq(boards.isPagesArea, true),
+        ),
+      ),
+  ]);
 
-  return result.map((row) => row.boardId);
+  return [...result, ...areas].map((row) => row.boardId);
+};
+
+/** Fork addition. True for a Pages area, which nobody has to be added to. */
+export const isOpenToWorkspace = async (db: dbClient, boardId: number) => {
+  const [board] = await db
+    .select({ isPagesArea: boards.isPagesArea })
+    .from(boards)
+    .where(eq(boards.id, boardId))
+    .limit(1);
+
+  return board?.isPagesArea ?? false;
 };
 
 export const countAdmins = async (db: dbClient, boardId: number) => {

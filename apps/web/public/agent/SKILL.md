@@ -1,6 +1,6 @@
 ---
 name: kan
-description: Read and write Kanban boards in Kan with the `kan` command - list boards and cards, add or move cards, read and write pages, read files from GitHub, ask people questions or for approval on a page and read their answers, comment, mark cards done, archive, attach and download files, see which cards are assigned to you, and open what is on someone's plate and the pages only they see (For you). Use for "/kan", "what's assigned to you", "check your cards", "add a card", "put this on the board", "what's on the board", "kanban", "attach this to the card", "what does the page say", "ask me in Kan", "did they answer", "what's on my plate", "make a page just for me", or when a board, card or page is named.
+description: Read and write Kanban boards in Kan with the `kan` command - list boards and cards, add or move cards, read and write pages, look things up in a workspace's Pages, read files from GitHub, ask people questions or for approval on a page and read their answers, comment, mark cards done, archive, attach and download files, see which cards are assigned to you, and open what is on someone's plate and the pages only they see (For you). Use for "/kan", "what's assigned to you", "check your cards", "add a card", "put this on the board", "what's on the board", "kanban", "attach this to the card", "what does the page say", "look it up in Pages", "where do we keep", "ask me in Kan", "did they answer", "what's on my plate", "make a page just for me", or when a board, card or page is named.
 ---
 
 <!-- kan-agent-skill: installed and kept current by the kan command -->
@@ -22,9 +22,12 @@ key, so you never handle it.
    `kan questions` for what people answered.
 5. When you need a decision, an approval or something only a person can do, put
    it on the page it is about with `kan ask`. Then go on with the rest.
-6. For what one person has to do, or a page only for them, open their For you
+6. To look something up, such as prices, contacts or how something is done, see
+   the workspace's Pages with `kan pages WORKSPACE`. What people look up goes
+   there too.
+7. For what one person has to do, or a page only for them, open their For you
    area with `kan for-you WORKSPACE [PERSON]`.
-7. Run `kan help` for the commands, and `kan spec WORD` to look up anything that
+8. Run `kan help` for the commands, and `kan spec WORD` to look up anything that
    has no command of its own.
 
 If more than one agent is set up on this computer, `kan agents` shows which one

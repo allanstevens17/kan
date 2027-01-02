@@ -37,6 +37,9 @@ const pageChanged = () =>
       "Someone changed this page since you read it. Nothing was saved. Read it again and make your change on the new version.",
   });
 
+export const noParent = () =>
+  new NotFoundException("The page to put it under wasn't found");
+
 /** The start of a page as plain words, to tell pages apart by. */
 const toExcerpt = (markdown: string) =>
   withoutQuestions(markdown)
@@ -156,6 +159,16 @@ export class BoardTabService {
     return page;
   }
 
+  private assertHasTree(
+    board: boardTabRepo.TabsOwner,
+    parentPage?: string | null,
+  ) {
+    if (parentPage && !board.isPagesArea)
+      throw new BadRequestException(
+        "Only pages in a workspace's Pages area can be under another page",
+      );
+  }
+
   private async list(board: boardTabRepo.TabsOwner) {
     return { results: await boardTabRepo.getByBoard(db, board) };
   }
@@ -182,19 +195,28 @@ export class BoardTabService {
     name: string;
     content?: string;
     copyOf?: string;
+    parentPage?: string | null;
     userId: string;
   }) {
     const board = await this.editableBoard(input.boardPublicId, input.userId);
-    const publicId = await boardTabRepo.createPage(db, {
+    this.assertHasTree(board, input.parentPage);
+    if (input.copyOf && input.parentPage !== undefined)
+      throw new BadRequestException(
+        "A copy goes next to its page. Leave out parentPage",
+      );
+    const made = await boardTabRepo.createPage(db, {
       board,
       name: input.name,
       content: input.content ?? "",
       copyOf: input.copyOf,
+      parent: input.parentPage,
       createdBy: input.userId,
     });
-    if (!publicId) throw new NotFoundException("Page to copy not found");
+    if (made === "no-source")
+      throw new NotFoundException("Page to copy not found");
+    if (made === "no-parent") throw noParent();
     publishBoardChange(board.id);
-    return this.getPage({ pagePublicId: publicId, userId: input.userId });
+    return this.getPage({ pagePublicId: made.publicId, userId: input.userId });
   }
 
   async updateTab(input: {
@@ -207,16 +229,22 @@ export class BoardTabService {
     index?: number;
     afterTab?: string;
     beforeTab?: string;
+    parentPage?: string | null;
     userId: string;
   }) {
-    const { index, afterTab, beforeTab } = input;
+    const { index, afterTab, beforeTab, parentPage } = input;
     const places = [index, afterTab, beforeTab].filter((v) => v !== undefined);
     if (places.length > 1)
       throw new BadRequestException(
         "Pass only one of index, afterTab or beforeTab",
       );
+    if (parentPage !== undefined && (afterTab ?? beforeTab))
+      throw new BadRequestException(
+        "Next to another page it is under the same one. Leave out parentPage",
+      );
     if (
       !places.length &&
+      parentPage === undefined &&
       [input.name, input.isPublic, input.isDefault, input.isNarrow].every(
         (value) => value === undefined,
       )
@@ -224,6 +252,11 @@ export class BoardTabService {
       throw new BadRequestException("Nothing to change");
 
     const board = await this.editableBoard(input.boardPublicId, input.userId);
+    this.assertHasTree(board, parentPage);
+    if (input.isDefault && board.isPagesArea)
+      throw new BadRequestException(
+        "Pages opens on its first page. Move this one to the top instead",
+      );
     if (input.name !== undefined && input.tab === "tasks")
       throw new BadRequestException("My tasks can't be renamed");
     if (input.isNarrow !== undefined && boardTabRepo.isView(input.tab))
@@ -252,12 +285,18 @@ export class BoardTabService {
       isPublic: input.isPublic,
       isDefault: input.isDefault,
       isNarrow: input.isNarrow,
-      place: places.length
-        ? { index, after: afterTab, before: beforeTab }
-        : undefined,
+      place:
+        places.length || parentPage !== undefined
+          ? { index, after: afterTab, before: beforeTab, parent: parentPage }
+          : undefined,
       updatedBy: input.userId,
     });
     if (result === "missing") throw new NotFoundException("Tab not found");
+    if (result === "no-parent") throw noParent();
+    if (result === "inside-itself")
+      throw new BadRequestException(
+        "A page can't go under itself or a page that is under it",
+      );
     if (result === "no-anchor")
       throw new BadRequestException(
         `${afterTab ?? beforeTab} must be another tab on the same board`,
@@ -335,7 +374,11 @@ export class BoardTabService {
       commentCount: await boardTabRepo.countComments(db, page.id),
       content: page.version?.content ?? "",
       version: page.version && toVersion(page.version),
-      board: { publicId: page.board.publicId, name: page.board.name },
+      board: {
+        publicId: page.board.publicId,
+        name: page.board.name,
+        isPagesArea: page.board.isPagesArea,
+      },
     };
   }
 

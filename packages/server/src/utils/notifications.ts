@@ -55,7 +55,7 @@ export async function sendPageMentionEmails({
   page: {
     publicId: string;
     name: string | null;
-    board: { publicId: string; name: string };
+    board: { publicId: string; name: string; isPagesArea: boolean };
   };
 }) {
   try {
@@ -64,7 +64,7 @@ export async function sendPageMentionEmails({
     await emailMentioned(input, {
       board: page.board,
       title: page.name ?? "",
-      path: `/boards/${page.board.publicId}?view=${page.publicId}#comments`,
+      path: `${page.board.isPagesArea ? `/pages/${page.publicId}` : `/boards/${page.board.publicId}?view=${page.publicId}`}#comments`,
       buttonLabel: "View page",
     });
   } catch (error) {

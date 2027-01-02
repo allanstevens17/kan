@@ -79,6 +79,8 @@ export interface AgentWorkspacesOfResponseDtoOutput {
 export type PageQuestionsDtoOutputResultsItemPageBoard = {
   publicId: string;
   name: string;
+  /** Whether it is the workspace's Pages area, not a board. */
+  isPagesArea: boolean;
 };
 
 export type PageQuestionsDtoOutputResultsItemPage = {
@@ -594,6 +596,8 @@ export interface AskQuestionDto {
 export type QuestionDtoOutputPageBoard = {
   publicId: string;
   name: string;
+  /** Whether it is the workspace's Pages area, not a board. */
+  isPagesArea: boolean;
 };
 
 export type QuestionDtoOutputPage = {
@@ -998,6 +1002,8 @@ export interface QuestionDtoOutput {
 export type QuestionsDtoOutputResultsItemPageBoard = {
   publicId: string;
   name: string;
+  /** Whether it is the workspace's Pages area, not a board. */
+  isPagesArea: boolean;
 };
 
 export type QuestionsDtoOutputResultsItemPage = {
@@ -1606,10 +1612,15 @@ export type BoardTabsDtoOutputResultsItem = {
   isDefault: boolean;
   /** Whether the page keeps to a readable width. */
   isNarrow: boolean;
+  /**
+     * The page it is under, in a workspace's Pages area. Null at the top of it, and on a board.
+     * @nullable
+     */
+  parentPublicId: string | null;
 };
 
 export interface BoardTabsDtoOutput {
-  /** The board's tabs, in order. */
+  /** The board's tabs, in order. In a Pages area, what is under a page comes right after it. */
   results: BoardTabsDtoOutputResultsItem[];
 }
 
@@ -1639,6 +1650,8 @@ export type RemovedBoardTabsDtoOutputResultsItem = {
   name: string | null;
   /** How the page's text starts, or where its file is. */
   excerpt: string;
+  /** How many pages under it were removed along with it. They come back with it, or are deleted with it. */
+  subpageCount: number;
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
   removedAt: string;
   /** @nullable */
@@ -1664,6 +1677,11 @@ export interface CreatePageDto {
   content?: string;
   /** Public ID of a page on the same board to copy. Its text is used instead of content, and the new page goes right after it. */
   copyOf?: string;
+  /**
+     * Public ID of the page to put it under, or null for the top. Only in a workspace's Pages area, where it goes at the end of what is there.
+     * @nullable
+     */
+  parentPage?: string | null;
 }
 
 export type PageDtoOutputVersionSavedByAgentTool = typeof PageDtoOutputVersionSavedByAgentTool[keyof typeof PageDtoOutputVersionSavedByAgentTool];
@@ -1714,6 +1732,8 @@ export type PageDtoOutputVersion = {
 export type PageDtoOutputBoard = {
   publicId: string;
   name: string;
+  /** Whether it is the workspace's Pages area, not a board. */
+  isPagesArea: boolean;
 };
 
 export interface PageDtoOutput {
@@ -1745,8 +1765,13 @@ export interface UpdateBoardTabDto {
   isDefault?: true;
   /** Keep a page to a readable width, or let it fill the screen. */
   isNarrow?: boolean;
-  /** Zero-based place in the row of tabs. */
+  /** Zero-based place in the row of tabs, or among the pages under the same one. */
   index?: number;
+  /**
+     * Public ID of the page to put it under, or null for the top. Only in a workspace's Pages area, where it goes at the end of what is there.
+     * @nullable
+     */
+  parentPage?: string | null;
   /** Put the tab straight after this one: a page's public ID, 'board' or 'calendar'. Use instead of index. */
   afterTab?: string;
   /** Put the tab straight before this one: a page's public ID, 'board' or 'calendar'. Use instead of index. */
@@ -2802,6 +2827,11 @@ export type BoardDetailDtoOutputTabsItem = {
   isDefault: boolean;
   /** Whether the page keeps to a readable width. */
   isNarrow: boolean;
+  /**
+     * The page it is under, in a workspace's Pages area. Null at the top of it, and on a board.
+     * @nullable
+     */
+  parentPublicId: string | null;
 };
 
 export interface BoardDetailDtoOutput {
@@ -2828,6 +2858,8 @@ export interface BoardDetailDtoOutput {
      * @nullable
      */
   forYou: BoardDetailDtoOutputForYou;
+  /** Whether this is the workspace's Pages area, which has a tree of pages and no lists. */
+  isPagesArea: boolean;
   /** What the board can be looked at through, in order. Read a page's text by its public ID. */
   tabs: BoardDetailDtoOutputTabsItem[];
 }
@@ -4105,12 +4137,17 @@ export interface CreateFeedbackResponseDtoOutput {
   success: boolean;
 }
 
-export interface AddGitHubFileDto {
+export interface AddGitHubPageDto {
   /**
      * The file's address on GitHub, as the browser shows it.
      * @maxLength 2000
      */
   url: string;
+  /**
+     * Public ID of the page to put it under, or null for the top. Only in a workspace's Pages area, where it goes at the end of what is there.
+     * @nullable
+     */
+  parentPage?: string | null;
 }
 
 export type GitHubFileDtoOutputStatus = typeof GitHubFileDtoOutputStatus[keyof typeof GitHubFileDtoOutputStatus];
@@ -4177,6 +4214,14 @@ export type CardGitHubFilesDtoOutputResultsItem = {
 export interface CardGitHubFilesDtoOutput {
   /** In the order they were added. */
   results: CardGitHubFilesDtoOutputResultsItem[];
+}
+
+export interface AddGitHubFileDto {
+  /**
+     * The file's address on GitHub, as the browser shows it.
+     * @maxLength 2000
+     */
+  url: string;
 }
 
 export type GitHubAccountsDtoOutputResultsItem = {
@@ -4487,6 +4532,190 @@ export interface UpdateListDto {
   beforeListPublicId?: string;
 }
 
+export type ForYouDtoOutputPerson = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Null once they left the workspace.
+     * @nullable
+     */
+  memberPublicId: string | null;
+  isYou: boolean;
+};
+
+export interface ForYouDtoOutput {
+  /** The area's public ID. Use it where a board's is asked for: to read it with getBoard, and to list, add and change its pages. */
+  boardPublicId: string;
+  person: ForYouDtoOutputPerson;
+}
+
+export type ForYouPeopleDtoOutputResultsItem = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  memberPublicId: string;
+  isYou: boolean;
+  /**
+     * Their area's public ID. Null if it was never opened: getForYou makes it.
+     * @nullable
+     */
+  boardPublicId: string | null;
+};
+
+export interface ForYouPeopleDtoOutput {
+  /** Whose areas you can open: everyone's as a workspace admin, otherwise only your own. */
+  results: ForYouPeopleDtoOutputResultsItem[];
+}
+
+export type ForYouCountsDtoOutputResultsItem = {
+  workspacePublicId: string;
+  /** Pages with questions for you. */
+  pages: number;
+  /** Cards and steps that are late. */
+  late: number;
+  /** Cards and steps due today. */
+  today: number;
+};
+
+export interface ForYouCountsDtoOutput {
+  /** What needs you now, for each of your workspaces. */
+  results: ForYouCountsDtoOutputResultsItem[];
+}
+
+export type ForYouTasksDtoOutputPerson = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Null once they left the workspace.
+     * @nullable
+     */
+  memberPublicId: string | null;
+  isYou: boolean;
+};
+
+export type ForYouTasksDtoOutputPagesItemBoard = {
+  publicId: string;
+  name: string;
+  /** Whether it is a For you area. */
+  isForYou: boolean;
+  /** Whether it is the workspace's Pages area. */
+  isPagesArea: boolean;
+};
+
+export type ForYouTasksDtoOutputPagesItemAskedByItemAgentTool = typeof ForYouTasksDtoOutputPagesItemAskedByItemAgentTool[keyof typeof ForYouTasksDtoOutputPagesItemAskedByItemAgentTool];
+
+
+export const ForYouTasksDtoOutputPagesItemAskedByItemAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent asked for that person.
+ * @nullable
+ */
+export type ForYouTasksDtoOutputPagesItemAskedByItemAgent = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  tool: ForYouTasksDtoOutputPagesItemAskedByItemAgentTool;
+} | null;
+
+export type ForYouTasksDtoOutputPagesItemAskedByItem = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Set when an agent asked for that person.
+     * @nullable
+     */
+  agent: ForYouTasksDtoOutputPagesItemAskedByItemAgent;
+};
+
+export type ForYouTasksDtoOutputPagesItem = {
+  publicId: string;
+  name: string;
+  board: ForYouTasksDtoOutputPagesItemBoard;
+  /** The questions that wait for an answer, as they are on the page. */
+  questionPublicIds: string[];
+  /** Everyone who asked one of them. */
+  askedBy: ForYouTasksDtoOutputPagesItemAskedByItem[];
+  /**
+     * When the oldest of them was asked.
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  since: string;
+  /**
+     * The first day an answer is needed by, if any.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+     */
+  dueDate: string | null;
+};
+
+/**
+ * A card with their name on it, or a checklist item on a card.
+ */
+export type ForYouTasksDtoOutputTasksItemType = typeof ForYouTasksDtoOutputTasksItemType[keyof typeof ForYouTasksDtoOutputTasksItemType];
+
+
+export const ForYouTasksDtoOutputTasksItemType = {
+  card: 'card',
+  step: 'step',
+} as const;
+
+export type ForYouTasksDtoOutputTasksItemCard = {
+  publicId: string;
+  title: string;
+  /** @nullable */
+  cardNumber: number | null;
+  listName: string;
+};
+
+export type ForYouTasksDtoOutputTasksItemBoard = {
+  publicId: string;
+  name: string;
+};
+
+export type ForYouTasksDtoOutputTasksItem = {
+  /** A card with their name on it, or a checklist item on a card. */
+  type: ForYouTasksDtoOutputTasksItemType;
+  /** Of the card, or of the checklist item. */
+  publicId: string;
+  title: string;
+  /**
+     * A step without a date of its own is due when its card is.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  card: ForYouTasksDtoOutputTasksItemCard;
+  board: ForYouTasksDtoOutputTasksItemBoard;
+};
+
+export interface ForYouTasksDtoOutput {
+  person: ForYouTasksDtoOutputPerson;
+  /** Goes before a card's number. */
+  cardPrefix: string;
+  /** Whether you may mark these cards and steps done. */
+  canCheckOff: boolean;
+  /** Pages with questions that wait for them, oldest first. */
+  pages: ForYouTasksDtoOutputPagesItem[];
+  /** What isn't done yet, on every board both you and they can open. By due date, the ones without last. */
+  tasks: ForYouTasksDtoOutputTasksItem[];
+}
+
 export interface InviteMemberDto {
   /**
      * Email address to invite.
@@ -4589,6 +4818,66 @@ export interface AcceptInviteLinkDto {
 export interface AcceptInviteLinkResponseDtoOutput {
   workspacePublicId: string;
   workspaceSlug: string;
+}
+
+/**
+ * 'file' is a page that shows a file on GitHub. Read it with getGitHubFile. 'tasks' is My tasks in a For you area. Read it with getForYouTasks.
+ */
+export type PagesAreaDtoOutputResultsItemType = typeof PagesAreaDtoOutputResultsItemType[keyof typeof PagesAreaDtoOutputResultsItemType];
+
+
+export const PagesAreaDtoOutputResultsItemType = {
+  board: 'board',
+  calendar: 'calendar',
+  page: 'page',
+  file: 'file',
+  tasks: 'tasks',
+} as const;
+
+export type PagesAreaDtoOutputResultsItem = {
+  /** A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of. A For you area has 'tasks' instead. */
+  publicId: string;
+  /** 'file' is a page that shows a file on GitHub. Read it with getGitHubFile. 'tasks' is My tasks in a For you area. Read it with getForYouTasks. */
+  type: PagesAreaDtoOutputResultsItemType;
+  /**
+     * Null for Board and Calendar, unless they were renamed, and for My tasks.
+     * @nullable
+     */
+  name: string | null;
+  /** Whether visitors of a public board can read the page. */
+  isPublic: boolean;
+  /** Whether the board opens on this tab. When no tab says so, it opens on Board, or My tasks in a For you area. */
+  isDefault: boolean;
+  /** Whether the page keeps to a readable width. */
+  isNarrow: boolean;
+  /**
+     * The page it is under, in a workspace's Pages area. Null at the top of it, and on a board.
+     * @nullable
+     */
+  parentPublicId: string | null;
+};
+
+export interface PagesAreaDtoOutput {
+  /** The board's tabs, in order. In a Pages area, what is under a page comes right after it. */
+  results: PagesAreaDtoOutputResultsItem[];
+  /** The area's public ID. Use it where a board's is asked for, to add, change, move and remove its pages. */
+  boardPublicId: string;
+}
+
+export interface PagePlaceDtoOutput {
+  publicId: string;
+  boardPublicId: string;
+  workspacePublicId: string;
+  /** Whether it is in the workspace's Pages area, not on a board. */
+  isInPages: boolean;
+}
+
+export interface MovePageToPagesDto {
+  /**
+     * Public ID of the page to put it under, or null for the top. Only in a workspace's Pages area, where it goes at the end of what is there.
+     * @nullable
+     */
+  parentPage?: string | null;
 }
 
 export interface GetMyPermissionsResponseDtoOutput {
@@ -5067,6 +5356,8 @@ export type SearchResponseDtoOutputResultsItem = {
   title: string;
   boardPublicId: string;
   boardName: string;
+  /** Whether it is in the workspace's Pages area, not on a board. */
+  isInPages: boolean;
   /**
      * @nullable
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
@@ -5161,188 +5452,6 @@ export interface UpdateWorkspaceDto {
 
 export interface WorkspaceSlugExistsResponseDtoOutput {
   exists: boolean;
-}
-
-export type ForYouDtoOutputPerson = {
-  /** @nullable */
-  name: string | null;
-  /** @nullable */
-  image: string | null;
-  /**
-     * Null once they left the workspace.
-     * @nullable
-     */
-  memberPublicId: string | null;
-  isYou: boolean;
-};
-
-export interface ForYouDtoOutput {
-  /** The area's public ID. Use it where a board's is asked for: to read it with getBoard, and to list, add and change its pages. */
-  boardPublicId: string;
-  person: ForYouDtoOutputPerson;
-}
-
-export type ForYouPeopleDtoOutputResultsItem = {
-  /** @nullable */
-  name: string | null;
-  /** @nullable */
-  image: string | null;
-  memberPublicId: string;
-  isYou: boolean;
-  /**
-     * Their area's public ID. Null if it was never opened: getForYou makes it.
-     * @nullable
-     */
-  boardPublicId: string | null;
-};
-
-export interface ForYouPeopleDtoOutput {
-  /** Whose areas you can open: everyone's as a workspace admin, otherwise only your own. */
-  results: ForYouPeopleDtoOutputResultsItem[];
-}
-
-export type ForYouCountsDtoOutputResultsItem = {
-  workspacePublicId: string;
-  /** Pages with questions for you. */
-  pages: number;
-  /** Cards and steps that are late. */
-  late: number;
-  /** Cards and steps due today. */
-  today: number;
-};
-
-export interface ForYouCountsDtoOutput {
-  /** What needs you now, for each of your workspaces. */
-  results: ForYouCountsDtoOutputResultsItem[];
-}
-
-export type ForYouTasksDtoOutputPerson = {
-  /** @nullable */
-  name: string | null;
-  /** @nullable */
-  image: string | null;
-  /**
-     * Null once they left the workspace.
-     * @nullable
-     */
-  memberPublicId: string | null;
-  isYou: boolean;
-};
-
-export type ForYouTasksDtoOutputPagesItemBoard = {
-  publicId: string;
-  name: string;
-  /** Whether it is a For you area. */
-  isForYou: boolean;
-};
-
-export type ForYouTasksDtoOutputPagesItemAskedByItemAgentTool = typeof ForYouTasksDtoOutputPagesItemAskedByItemAgentTool[keyof typeof ForYouTasksDtoOutputPagesItemAskedByItemAgentTool];
-
-
-export const ForYouTasksDtoOutputPagesItemAskedByItemAgentTool = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-/**
- * Set when an agent asked for that person.
- * @nullable
- */
-export type ForYouTasksDtoOutputPagesItemAskedByItemAgent = {
-  /** @nullable */
-  name: string | null;
-  /** @nullable */
-  image: string | null;
-  tool: ForYouTasksDtoOutputPagesItemAskedByItemAgentTool;
-} | null;
-
-export type ForYouTasksDtoOutputPagesItemAskedByItem = {
-  /** @nullable */
-  name: string | null;
-  /** @nullable */
-  image: string | null;
-  /**
-     * Set when an agent asked for that person.
-     * @nullable
-     */
-  agent: ForYouTasksDtoOutputPagesItemAskedByItemAgent;
-};
-
-export type ForYouTasksDtoOutputPagesItem = {
-  publicId: string;
-  name: string;
-  board: ForYouTasksDtoOutputPagesItemBoard;
-  /** The questions that wait for an answer, as they are on the page. */
-  questionPublicIds: string[];
-  /** Everyone who asked one of them. */
-  askedBy: ForYouTasksDtoOutputPagesItemAskedByItem[];
-  /**
-     * When the oldest of them was asked.
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  since: string;
-  /**
-     * The first day an answer is needed by, if any.
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
-     */
-  dueDate: string | null;
-};
-
-/**
- * A card with their name on it, or a checklist item on a card.
- */
-export type ForYouTasksDtoOutputTasksItemType = typeof ForYouTasksDtoOutputTasksItemType[keyof typeof ForYouTasksDtoOutputTasksItemType];
-
-
-export const ForYouTasksDtoOutputTasksItemType = {
-  card: 'card',
-  step: 'step',
-} as const;
-
-export type ForYouTasksDtoOutputTasksItemCard = {
-  publicId: string;
-  title: string;
-  /** @nullable */
-  cardNumber: number | null;
-  listName: string;
-};
-
-export type ForYouTasksDtoOutputTasksItemBoard = {
-  publicId: string;
-  name: string;
-};
-
-export type ForYouTasksDtoOutputTasksItem = {
-  /** A card with their name on it, or a checklist item on a card. */
-  type: ForYouTasksDtoOutputTasksItemType;
-  /** Of the card, or of the checklist item. */
-  publicId: string;
-  title: string;
-  /**
-     * A step without a date of its own is due when its card is.
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  dueDate: string | null;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  createdAt: string;
-  card: ForYouTasksDtoOutputTasksItemCard;
-  board: ForYouTasksDtoOutputTasksItemBoard;
-};
-
-export interface ForYouTasksDtoOutput {
-  person: ForYouTasksDtoOutputPerson;
-  /** Goes before a card's number. */
-  cardPrefix: string;
-  /** Whether you may mark these cards and steps done. */
-  canCheckOff: boolean;
-  /** Pages with questions that wait for them, oldest first. */
-  pages: ForYouTasksDtoOutputPagesItem[];
-  /** What isn't done yet, on every board both you and they can open. By due date, the ones without last. */
-  tasks: ForYouTasksDtoOutputTasksItem[];
 }
 
 export interface StatsDtoOutput {
@@ -5584,6 +5693,27 @@ export const GetIntegrationAuthorizationUrlProvider = {
   trello: 'trello',
 } as const;
 
+export type GetForYouParams = {
+  /** Public ID of the workspace member whose area to open. Yours without it. Only workspace admins can open someone else's. */
+  member?: string;
+};
+
+export type GetForYouCountsParams = {
+  /**
+   * Where it is today, such as 'America/New_York'. Decides what was put away until today, and what is due.
+   * @maxLength 64
+   */
+  timeZone?: string;
+};
+
+export type GetForYouTasksParams = {
+  /**
+   * Where it is today, such as 'America/New_York'. Decides what was put away until today, and what is due.
+   * @maxLength 64
+   */
+  timeZone?: string;
+};
+
 export type CheckSlugAvailabilityParams = {
   /**
    * The slug to check.
@@ -5637,27 +5767,6 @@ export const SearchWorkspaceType = {
   card: 'card',
   page: 'page',
 } as const;
-
-export type GetForYouParams = {
-  /** Public ID of the workspace member whose area to open. Yours without it. Only workspace admins can open someone else's. */
-  member?: string;
-};
-
-export type GetForYouCountsParams = {
-  /**
-   * Where it is today, such as 'America/New_York'. Decides what was put away until today, and what is due.
-   * @maxLength 64
-   */
-  timeZone?: string;
-};
-
-export type GetForYouTasksParams = {
-  /**
-   * Where it is today, such as 'America/New_York'. Decides what was put away until today, and what is due.
-   * @maxLength 64
-   */
-  timeZone?: string;
-};
 
 export type HTTPStatusCode1xx = 100 | 101 | 102 | 103;
 export type HTTPStatusCode2xx = 200 | 201 | 202 | 203 | 204 | 205 | 206 | 207;
@@ -15428,7 +15537,7 @@ export const getAddGitHubFileToBoardUrl = (boardPublicId: string,) => {
  * @summary Show a file on GitHub as a tab of a board
  */
 export const addGitHubFileToBoard = async (boardPublicId: string,
-    addGitHubFileDto: AddGitHubFileDto, options?: Parameters<typeof customFetch>[1]): Promise<addGitHubFileToBoardResponseSuccess> => {
+    addGitHubPageDto: AddGitHubPageDto, options?: Parameters<typeof customFetch>[1]): Promise<addGitHubFileToBoardResponseSuccess> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
@@ -15450,7 +15559,7 @@ return customFetch<addGitHubFileToBoardResponseSuccess>(getAddGitHubFileToBoardU
     ...options,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(addGitHubFileDto)
+    body: JSON.stringify(addGitHubPageDto)
   }
 );}
 
@@ -15488,9 +15597,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type AddGitHubFileToBoardMutationResult = NonNullable<Awaited<ReturnType<typeof addGitHubFileToBoard>>>
-    export type AddGitHubFileToBoardMutationBody = AddGitHubFileDto
+    export type AddGitHubFileToBoardMutationBody = AddGitHubPageDto
     export type AddGitHubFileToBoardMutationError = ApiError
-    export type AddGitHubFileToBoardMutationVariables = {boardPublicId: string;data: AddGitHubFileDto}
+    export type AddGitHubFileToBoardMutationVariables = {boardPublicId: string;data: AddGitHubPageDto}
 
     /** @summary Show a file on GitHub as a tab of a board */
 export const useAddGitHubFileToBoard = <TError = ApiError,
@@ -19154,6 +19263,519 @@ export const useUpdateList = <TError = ApiError,
       return useMutation(getUpdateListMutationOptions(options), queryClient);
     }
 
+export type getForYouResponse200 = {
+  data: ForYouDtoOutput
+  status: 200
+}
+
+export type getForYouResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getForYouResponseSuccess = (getForYouResponse200) & {
+  headers: Headers;
+};
+export type getForYouResponseError = (getForYouResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetForYouUrl = (workspacePublicId: string,
+    params?: GetForYouParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/workspaces/${workspacePublicId}/for-you?${stringifiedParams}` : `/workspaces/${workspacePublicId}/for-you`
+}
+
+/**
+ * @summary Open your For you area in a workspace, or a member's as an admin
+ */
+export const getForYou = async (workspacePublicId: string,
+    params?: GetForYouParams, options?: Parameters<typeof customFetch>[1]): Promise<getForYouResponseSuccess> => {
+
+  return customFetch<getForYouResponseSuccess>(getGetForYouUrl(workspacePublicId,params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetForYouQueryKey = (workspacePublicId: string,
+    params?: GetForYouParams,) => {
+    return [
+    `/workspaces/${workspacePublicId}/for-you`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetForYouQueryOptions = <TData = Awaited<ReturnType<typeof getForYou>>, TError = ApiError>(workspacePublicId: string,
+    params?: GetForYouParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetForYouQueryKey(workspacePublicId,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getForYou>>> = ({ signal }) => getForYou(workspacePublicId,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: workspacePublicId !== null && workspacePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetForYouQueryResult = NonNullable<Awaited<ReturnType<typeof getForYou>>>
+export type GetForYouQueryError = ApiError
+
+
+/** @summary Open your For you area in a workspace, or a member's as an admin */
+export function useGetForYou<TData = Awaited<ReturnType<typeof getForYou>>, TError = ApiError>(
+ workspacePublicId: string,
+    params: undefined |  GetForYouParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getForYou>>,
+          TError,
+          Awaited<ReturnType<typeof getForYou>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Open your For you area in a workspace, or a member's as an admin */
+export function useGetForYou<TData = Awaited<ReturnType<typeof getForYou>>, TError = ApiError>(
+ workspacePublicId: string,
+    params?: GetForYouParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getForYou>>,
+          TError,
+          Awaited<ReturnType<typeof getForYou>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Open your For you area in a workspace, or a member's as an admin */
+export function useGetForYou<TData = Awaited<ReturnType<typeof getForYou>>, TError = ApiError>(
+ workspacePublicId: string,
+    params?: GetForYouParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Open your For you area in a workspace, or a member's as an admin */
+export function useGetForYou<TData = Awaited<ReturnType<typeof getForYou>>, TError = ApiError>(
+ workspacePublicId: string,
+    params?: GetForYouParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetForYouQueryOptions(workspacePublicId,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getForYouPeopleResponse200 = {
+  data: ForYouPeopleDtoOutput
+  status: 200
+}
+
+export type getForYouPeopleResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getForYouPeopleResponseSuccess = (getForYouPeopleResponse200) & {
+  headers: Headers;
+};
+export type getForYouPeopleResponseError = (getForYouPeopleResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetForYouPeopleUrl = (workspacePublicId: string,) => {
+
+
+
+
+  return `/workspaces/${workspacePublicId}/for-you/people`
+}
+
+/**
+ * @summary List whose For you areas you can open in a workspace
+ */
+export const getForYouPeople = async (workspacePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getForYouPeopleResponseSuccess> => {
+
+  return customFetch<getForYouPeopleResponseSuccess>(getGetForYouPeopleUrl(workspacePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetForYouPeopleQueryKey = (workspacePublicId: string,) => {
+    return [
+    `/workspaces/${workspacePublicId}/for-you/people`
+    ] as const;
+    }
+
+
+export const getGetForYouPeopleQueryOptions = <TData = Awaited<ReturnType<typeof getForYouPeople>>, TError = ApiError>(workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetForYouPeopleQueryKey(workspacePublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getForYouPeople>>> = ({ signal }) => getForYouPeople(workspacePublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: workspacePublicId !== null && workspacePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetForYouPeopleQueryResult = NonNullable<Awaited<ReturnType<typeof getForYouPeople>>>
+export type GetForYouPeopleQueryError = ApiError
+
+
+/** @summary List whose For you areas you can open in a workspace */
+export function useGetForYouPeople<TData = Awaited<ReturnType<typeof getForYouPeople>>, TError = ApiError>(
+ workspacePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getForYouPeople>>,
+          TError,
+          Awaited<ReturnType<typeof getForYouPeople>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List whose For you areas you can open in a workspace */
+export function useGetForYouPeople<TData = Awaited<ReturnType<typeof getForYouPeople>>, TError = ApiError>(
+ workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getForYouPeople>>,
+          TError,
+          Awaited<ReturnType<typeof getForYouPeople>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List whose For you areas you can open in a workspace */
+export function useGetForYouPeople<TData = Awaited<ReturnType<typeof getForYouPeople>>, TError = ApiError>(
+ workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List whose For you areas you can open in a workspace */
+export function useGetForYouPeople<TData = Awaited<ReturnType<typeof getForYouPeople>>, TError = ApiError>(
+ workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetForYouPeopleQueryOptions(workspacePublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getForYouCountsResponse200 = {
+  data: ForYouCountsDtoOutput
+  status: 200
+}
+
+export type getForYouCountsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getForYouCountsResponseSuccess = (getForYouCountsResponse200) & {
+  headers: Headers;
+};
+export type getForYouCountsResponseError = (getForYouCountsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetForYouCountsUrl = (params?: GetForYouCountsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/for-you/counts?${stringifiedParams}` : `/for-you/counts`
+}
+
+/**
+ * @summary Count what needs you now in each of your workspaces
+ */
+export const getForYouCounts = async (params?: GetForYouCountsParams, options?: Parameters<typeof customFetch>[1]): Promise<getForYouCountsResponseSuccess> => {
+
+  return customFetch<getForYouCountsResponseSuccess>(getGetForYouCountsUrl(params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetForYouCountsQueryKey = (params?: GetForYouCountsParams,) => {
+    return [
+    `/for-you/counts`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetForYouCountsQueryOptions = <TData = Awaited<ReturnType<typeof getForYouCounts>>, TError = ApiError>(params?: GetForYouCountsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetForYouCountsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getForYouCounts>>> = ({ signal }) => getForYouCounts(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetForYouCountsQueryResult = NonNullable<Awaited<ReturnType<typeof getForYouCounts>>>
+export type GetForYouCountsQueryError = ApiError
+
+
+/** @summary Count what needs you now in each of your workspaces */
+export function useGetForYouCounts<TData = Awaited<ReturnType<typeof getForYouCounts>>, TError = ApiError>(
+ params: undefined |  GetForYouCountsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getForYouCounts>>,
+          TError,
+          Awaited<ReturnType<typeof getForYouCounts>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Count what needs you now in each of your workspaces */
+export function useGetForYouCounts<TData = Awaited<ReturnType<typeof getForYouCounts>>, TError = ApiError>(
+ params?: GetForYouCountsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getForYouCounts>>,
+          TError,
+          Awaited<ReturnType<typeof getForYouCounts>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Count what needs you now in each of your workspaces */
+export function useGetForYouCounts<TData = Awaited<ReturnType<typeof getForYouCounts>>, TError = ApiError>(
+ params?: GetForYouCountsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Count what needs you now in each of your workspaces */
+export function useGetForYouCounts<TData = Awaited<ReturnType<typeof getForYouCounts>>, TError = ApiError>(
+ params?: GetForYouCountsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetForYouCountsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getForYouTasksResponse200 = {
+  data: ForYouTasksDtoOutput
+  status: 200
+}
+
+export type getForYouTasksResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getForYouTasksResponseSuccess = (getForYouTasksResponse200) & {
+  headers: Headers;
+};
+export type getForYouTasksResponseError = (getForYouTasksResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetForYouTasksUrl = (boardPublicId: string,
+    params?: GetForYouTasksParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/for-you/${boardPublicId}/tasks?${stringifiedParams}` : `/for-you/${boardPublicId}/tasks`
+}
+
+/**
+ * @summary List what has someone's name on it, and pages that wait for them
+ */
+export const getForYouTasks = async (boardPublicId: string,
+    params?: GetForYouTasksParams, options?: Parameters<typeof customFetch>[1]): Promise<getForYouTasksResponseSuccess> => {
+
+  return customFetch<getForYouTasksResponseSuccess>(getGetForYouTasksUrl(boardPublicId,params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetForYouTasksQueryKey = (boardPublicId: string,
+    params?: GetForYouTasksParams,) => {
+    return [
+    `/for-you/${boardPublicId}/tasks`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetForYouTasksQueryOptions = <TData = Awaited<ReturnType<typeof getForYouTasks>>, TError = ApiError>(boardPublicId: string,
+    params?: GetForYouTasksParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetForYouTasksQueryKey(boardPublicId,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getForYouTasks>>> = ({ signal }) => getForYouTasks(boardPublicId,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: boardPublicId !== null && boardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetForYouTasksQueryResult = NonNullable<Awaited<ReturnType<typeof getForYouTasks>>>
+export type GetForYouTasksQueryError = ApiError
+
+
+/** @summary List what has someone's name on it, and pages that wait for them */
+export function useGetForYouTasks<TData = Awaited<ReturnType<typeof getForYouTasks>>, TError = ApiError>(
+ boardPublicId: string,
+    params: undefined |  GetForYouTasksParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getForYouTasks>>,
+          TError,
+          Awaited<ReturnType<typeof getForYouTasks>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List what has someone's name on it, and pages that wait for them */
+export function useGetForYouTasks<TData = Awaited<ReturnType<typeof getForYouTasks>>, TError = ApiError>(
+ boardPublicId: string,
+    params?: GetForYouTasksParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getForYouTasks>>,
+          TError,
+          Awaited<ReturnType<typeof getForYouTasks>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List what has someone's name on it, and pages that wait for them */
+export function useGetForYouTasks<TData = Awaited<ReturnType<typeof getForYouTasks>>, TError = ApiError>(
+ boardPublicId: string,
+    params?: GetForYouTasksParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List what has someone's name on it, and pages that wait for them */
+export function useGetForYouTasks<TData = Awaited<ReturnType<typeof getForYouTasks>>, TError = ApiError>(
+ boardPublicId: string,
+    params?: GetForYouTasksParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetForYouTasksQueryOptions(boardPublicId,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
 export type inviteMemberResponse201 = {
   data: MemberInviteResponseDtoOutput
   status: 201
@@ -19978,6 +20600,349 @@ export const useAcceptInviteLink = <TError = ApiError,
         TContext
       > => {
       return useMutation(getAcceptInviteLinkMutationOptions(options), queryClient);
+    }
+
+export type getPagesAreaResponse200 = {
+  data: PagesAreaDtoOutput
+  status: 200
+}
+
+export type getPagesAreaResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getPagesAreaResponseSuccess = (getPagesAreaResponse200) & {
+  headers: Headers;
+};
+export type getPagesAreaResponseError = (getPagesAreaResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetPagesAreaUrl = (workspacePublicId: string,) => {
+
+
+
+
+  return `/workspaces/${workspacePublicId}/pages`
+}
+
+/**
+ * @summary Open a workspace's Pages area, and list its tree of pages
+ */
+export const getPagesArea = async (workspacePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPagesAreaResponseSuccess> => {
+
+  return customFetch<getPagesAreaResponseSuccess>(getGetPagesAreaUrl(workspacePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPagesAreaQueryKey = (workspacePublicId: string,) => {
+    return [
+    `/workspaces/${workspacePublicId}/pages`
+    ] as const;
+    }
+
+
+export const getGetPagesAreaQueryOptions = <TData = Awaited<ReturnType<typeof getPagesArea>>, TError = ApiError>(workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPagesArea>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPagesAreaQueryKey(workspacePublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPagesArea>>> = ({ signal }) => getPagesArea(workspacePublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: workspacePublicId !== null && workspacePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPagesArea>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPagesAreaQueryResult = NonNullable<Awaited<ReturnType<typeof getPagesArea>>>
+export type GetPagesAreaQueryError = ApiError
+
+
+/** @summary Open a workspace's Pages area, and list its tree of pages */
+export function useGetPagesArea<TData = Awaited<ReturnType<typeof getPagesArea>>, TError = ApiError>(
+ workspacePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPagesArea>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPagesArea>>,
+          TError,
+          Awaited<ReturnType<typeof getPagesArea>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Open a workspace's Pages area, and list its tree of pages */
+export function useGetPagesArea<TData = Awaited<ReturnType<typeof getPagesArea>>, TError = ApiError>(
+ workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPagesArea>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPagesArea>>,
+          TError,
+          Awaited<ReturnType<typeof getPagesArea>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Open a workspace's Pages area, and list its tree of pages */
+export function useGetPagesArea<TData = Awaited<ReturnType<typeof getPagesArea>>, TError = ApiError>(
+ workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPagesArea>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Open a workspace's Pages area, and list its tree of pages */
+export function useGetPagesArea<TData = Awaited<ReturnType<typeof getPagesArea>>, TError = ApiError>(
+ workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPagesArea>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPagesAreaQueryOptions(workspacePublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getPagePlaceResponse200 = {
+  data: PagePlaceDtoOutput
+  status: 200
+}
+
+export type getPagePlaceResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getPagePlaceResponseSuccess = (getPagePlaceResponse200) & {
+  headers: Headers;
+};
+export type getPagePlaceResponseError = (getPagePlaceResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetPagePlaceUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/place`
+}
+
+/**
+ * @summary Find the board or Pages area a page is in now
+ */
+export const getPagePlace = async (pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPagePlaceResponseSuccess> => {
+
+  return customFetch<getPagePlaceResponseSuccess>(getGetPagePlaceUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPagePlaceQueryKey = (pagePublicId: string,) => {
+    return [
+    `/pages/${pagePublicId}/place`
+    ] as const;
+    }
+
+
+export const getGetPagePlaceQueryOptions = <TData = Awaited<ReturnType<typeof getPagePlace>>, TError = ApiError>(pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPagePlace>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPagePlaceQueryKey(pagePublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPagePlace>>> = ({ signal }) => getPagePlace(pagePublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPagePlace>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPagePlaceQueryResult = NonNullable<Awaited<ReturnType<typeof getPagePlace>>>
+export type GetPagePlaceQueryError = ApiError
+
+
+/** @summary Find the board or Pages area a page is in now */
+export function useGetPagePlace<TData = Awaited<ReturnType<typeof getPagePlace>>, TError = ApiError>(
+ pagePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPagePlace>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPagePlace>>,
+          TError,
+          Awaited<ReturnType<typeof getPagePlace>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Find the board or Pages area a page is in now */
+export function useGetPagePlace<TData = Awaited<ReturnType<typeof getPagePlace>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPagePlace>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPagePlace>>,
+          TError,
+          Awaited<ReturnType<typeof getPagePlace>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Find the board or Pages area a page is in now */
+export function useGetPagePlace<TData = Awaited<ReturnType<typeof getPagePlace>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPagePlace>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Find the board or Pages area a page is in now */
+export function useGetPagePlace<TData = Awaited<ReturnType<typeof getPagePlace>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPagePlace>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPagePlaceQueryOptions(pagePublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type movePageToPagesResponse201 = {
+  data: PagePlaceDtoOutput
+  status: 201
+}
+
+export type movePageToPagesResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type movePageToPagesResponseSuccess = (movePageToPagesResponse201) & {
+  headers: Headers;
+};
+export type movePageToPagesResponseError = (movePageToPagesResponseDefault) & {
+  headers: Headers;
+};
+
+export const getMovePageToPagesUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/move-to-pages`
+}
+
+/**
+ * @summary Move a page from its board to the workspace's Pages area. It keeps its ID, history, comments and questions, and everyone in the workspace can read it there
+ */
+export const movePageToPages = async (pagePublicId: string,
+    movePageToPagesDto: MovePageToPagesDto, options?: Parameters<typeof customFetch>[1]): Promise<movePageToPagesResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<movePageToPagesResponseSuccess>(getMovePageToPagesUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(movePageToPagesDto)
+  }
+);}
+
+
+
+
+
+export const getMovePageToPagesMutationKey = () => ['movePageToPages'] as const;
+
+export const getMovePageToPagesMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof movePageToPages>>, TError,MovePageToPagesMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof movePageToPages>>, TError,MovePageToPagesMutationVariables, TContext> => {
+
+const mutationKey = getMovePageToPagesMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof movePageToPages>>, MovePageToPagesMutationVariables> = (props) => {
+          const {pagePublicId,data} = props ?? {};
+
+          return  movePageToPages(pagePublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type MovePageToPagesMutationResult = NonNullable<Awaited<ReturnType<typeof movePageToPages>>>
+    export type MovePageToPagesMutationBody = MovePageToPagesDto
+    export type MovePageToPagesMutationError = ApiError
+    export type MovePageToPagesMutationVariables = {pagePublicId: string;data: MovePageToPagesDto}
+
+    /** @summary Move a page from its board to the workspace's Pages area. It keeps its ID, history, comments and questions, and everyone in the workspace can read it there */
+export const useMovePageToPages = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof movePageToPages>>, TError,MovePageToPagesMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof movePageToPages>>,
+        TError,
+        MovePageToPagesMutationVariables,
+        TContext
+      > => {
+      return useMutation(getMovePageToPagesMutationOptions(options), queryClient);
     }
 
 export type getMyPermissionsResponse200 = {
@@ -23669,519 +24634,6 @@ export function useCheckWorkspaceSlugExists<TData = Awaited<ReturnType<typeof ch
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getCheckWorkspaceSlugExistsQueryOptions(workspaceSlug,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
-
-export type getForYouResponse200 = {
-  data: ForYouDtoOutput
-  status: 200
-}
-
-export type getForYouResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type getForYouResponseSuccess = (getForYouResponse200) & {
-  headers: Headers;
-};
-export type getForYouResponseError = (getForYouResponseDefault) & {
-  headers: Headers;
-};
-
-export const getGetForYouUrl = (workspacePublicId: string,
-    params?: GetForYouParams,) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value))
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0 ? `/workspaces/${workspacePublicId}/for-you?${stringifiedParams}` : `/workspaces/${workspacePublicId}/for-you`
-}
-
-/**
- * @summary Open your For you area in a workspace, or a member's as an admin
- */
-export const getForYou = async (workspacePublicId: string,
-    params?: GetForYouParams, options?: Parameters<typeof customFetch>[1]): Promise<getForYouResponseSuccess> => {
-
-  return customFetch<getForYouResponseSuccess>(getGetForYouUrl(workspacePublicId,params),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
-
-export const getGetForYouQueryKey = (workspacePublicId: string,
-    params?: GetForYouParams,) => {
-    return [
-    `/workspaces/${workspacePublicId}/for-you`, ...(params ? [params] : [])
-    ] as const;
-    }
-
-
-export const getGetForYouQueryOptions = <TData = Awaited<ReturnType<typeof getForYou>>, TError = ApiError>(workspacePublicId: string,
-    params?: GetForYouParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetForYouQueryKey(workspacePublicId,params);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getForYou>>> = ({ signal }) => getForYou(workspacePublicId,params, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: workspacePublicId !== null && workspacePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetForYouQueryResult = NonNullable<Awaited<ReturnType<typeof getForYou>>>
-export type GetForYouQueryError = ApiError
-
-
-/** @summary Open your For you area in a workspace, or a member's as an admin */
-export function useGetForYou<TData = Awaited<ReturnType<typeof getForYou>>, TError = ApiError>(
- workspacePublicId: string,
-    params: undefined |  GetForYouParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getForYou>>,
-          TError,
-          Awaited<ReturnType<typeof getForYou>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Open your For you area in a workspace, or a member's as an admin */
-export function useGetForYou<TData = Awaited<ReturnType<typeof getForYou>>, TError = ApiError>(
- workspacePublicId: string,
-    params?: GetForYouParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getForYou>>,
-          TError,
-          Awaited<ReturnType<typeof getForYou>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Open your For you area in a workspace, or a member's as an admin */
-export function useGetForYou<TData = Awaited<ReturnType<typeof getForYou>>, TError = ApiError>(
- workspacePublicId: string,
-    params?: GetForYouParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Open your For you area in a workspace, or a member's as an admin */
-export function useGetForYou<TData = Awaited<ReturnType<typeof getForYou>>, TError = ApiError>(
- workspacePublicId: string,
-    params?: GetForYouParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getGetForYouQueryOptions(workspacePublicId,params,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
-
-export type getForYouPeopleResponse200 = {
-  data: ForYouPeopleDtoOutput
-  status: 200
-}
-
-export type getForYouPeopleResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type getForYouPeopleResponseSuccess = (getForYouPeopleResponse200) & {
-  headers: Headers;
-};
-export type getForYouPeopleResponseError = (getForYouPeopleResponseDefault) & {
-  headers: Headers;
-};
-
-export const getGetForYouPeopleUrl = (workspacePublicId: string,) => {
-
-
-
-
-  return `/workspaces/${workspacePublicId}/for-you/people`
-}
-
-/**
- * @summary List whose For you areas you can open in a workspace
- */
-export const getForYouPeople = async (workspacePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getForYouPeopleResponseSuccess> => {
-
-  return customFetch<getForYouPeopleResponseSuccess>(getGetForYouPeopleUrl(workspacePublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
-
-export const getGetForYouPeopleQueryKey = (workspacePublicId: string,) => {
-    return [
-    `/workspaces/${workspacePublicId}/for-you/people`
-    ] as const;
-    }
-
-
-export const getGetForYouPeopleQueryOptions = <TData = Awaited<ReturnType<typeof getForYouPeople>>, TError = ApiError>(workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetForYouPeopleQueryKey(workspacePublicId);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getForYouPeople>>> = ({ signal }) => getForYouPeople(workspacePublicId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: workspacePublicId !== null && workspacePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetForYouPeopleQueryResult = NonNullable<Awaited<ReturnType<typeof getForYouPeople>>>
-export type GetForYouPeopleQueryError = ApiError
-
-
-/** @summary List whose For you areas you can open in a workspace */
-export function useGetForYouPeople<TData = Awaited<ReturnType<typeof getForYouPeople>>, TError = ApiError>(
- workspacePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getForYouPeople>>,
-          TError,
-          Awaited<ReturnType<typeof getForYouPeople>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List whose For you areas you can open in a workspace */
-export function useGetForYouPeople<TData = Awaited<ReturnType<typeof getForYouPeople>>, TError = ApiError>(
- workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getForYouPeople>>,
-          TError,
-          Awaited<ReturnType<typeof getForYouPeople>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List whose For you areas you can open in a workspace */
-export function useGetForYouPeople<TData = Awaited<ReturnType<typeof getForYouPeople>>, TError = ApiError>(
- workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List whose For you areas you can open in a workspace */
-export function useGetForYouPeople<TData = Awaited<ReturnType<typeof getForYouPeople>>, TError = ApiError>(
- workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getGetForYouPeopleQueryOptions(workspacePublicId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
-
-export type getForYouCountsResponse200 = {
-  data: ForYouCountsDtoOutput
-  status: 200
-}
-
-export type getForYouCountsResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type getForYouCountsResponseSuccess = (getForYouCountsResponse200) & {
-  headers: Headers;
-};
-export type getForYouCountsResponseError = (getForYouCountsResponseDefault) & {
-  headers: Headers;
-};
-
-export const getGetForYouCountsUrl = (params?: GetForYouCountsParams,) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value))
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0 ? `/for-you/counts?${stringifiedParams}` : `/for-you/counts`
-}
-
-/**
- * @summary Count what needs you now in each of your workspaces
- */
-export const getForYouCounts = async (params?: GetForYouCountsParams, options?: Parameters<typeof customFetch>[1]): Promise<getForYouCountsResponseSuccess> => {
-
-  return customFetch<getForYouCountsResponseSuccess>(getGetForYouCountsUrl(params),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
-
-export const getGetForYouCountsQueryKey = (params?: GetForYouCountsParams,) => {
-    return [
-    `/for-you/counts`, ...(params ? [params] : [])
-    ] as const;
-    }
-
-
-export const getGetForYouCountsQueryOptions = <TData = Awaited<ReturnType<typeof getForYouCounts>>, TError = ApiError>(params?: GetForYouCountsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetForYouCountsQueryKey(params);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getForYouCounts>>> = ({ signal }) => getForYouCounts(params, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetForYouCountsQueryResult = NonNullable<Awaited<ReturnType<typeof getForYouCounts>>>
-export type GetForYouCountsQueryError = ApiError
-
-
-/** @summary Count what needs you now in each of your workspaces */
-export function useGetForYouCounts<TData = Awaited<ReturnType<typeof getForYouCounts>>, TError = ApiError>(
- params: undefined |  GetForYouCountsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getForYouCounts>>,
-          TError,
-          Awaited<ReturnType<typeof getForYouCounts>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Count what needs you now in each of your workspaces */
-export function useGetForYouCounts<TData = Awaited<ReturnType<typeof getForYouCounts>>, TError = ApiError>(
- params?: GetForYouCountsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getForYouCounts>>,
-          TError,
-          Awaited<ReturnType<typeof getForYouCounts>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Count what needs you now in each of your workspaces */
-export function useGetForYouCounts<TData = Awaited<ReturnType<typeof getForYouCounts>>, TError = ApiError>(
- params?: GetForYouCountsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Count what needs you now in each of your workspaces */
-export function useGetForYouCounts<TData = Awaited<ReturnType<typeof getForYouCounts>>, TError = ApiError>(
- params?: GetForYouCountsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getGetForYouCountsQueryOptions(params,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
-
-export type getForYouTasksResponse200 = {
-  data: ForYouTasksDtoOutput
-  status: 200
-}
-
-export type getForYouTasksResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type getForYouTasksResponseSuccess = (getForYouTasksResponse200) & {
-  headers: Headers;
-};
-export type getForYouTasksResponseError = (getForYouTasksResponseDefault) & {
-  headers: Headers;
-};
-
-export const getGetForYouTasksUrl = (boardPublicId: string,
-    params?: GetForYouTasksParams,) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value))
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0 ? `/for-you/${boardPublicId}/tasks?${stringifiedParams}` : `/for-you/${boardPublicId}/tasks`
-}
-
-/**
- * @summary List what has someone's name on it, and pages that wait for them
- */
-export const getForYouTasks = async (boardPublicId: string,
-    params?: GetForYouTasksParams, options?: Parameters<typeof customFetch>[1]): Promise<getForYouTasksResponseSuccess> => {
-
-  return customFetch<getForYouTasksResponseSuccess>(getGetForYouTasksUrl(boardPublicId,params),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
-
-export const getGetForYouTasksQueryKey = (boardPublicId: string,
-    params?: GetForYouTasksParams,) => {
-    return [
-    `/for-you/${boardPublicId}/tasks`, ...(params ? [params] : [])
-    ] as const;
-    }
-
-
-export const getGetForYouTasksQueryOptions = <TData = Awaited<ReturnType<typeof getForYouTasks>>, TError = ApiError>(boardPublicId: string,
-    params?: GetForYouTasksParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetForYouTasksQueryKey(boardPublicId,params);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getForYouTasks>>> = ({ signal }) => getForYouTasks(boardPublicId,params, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: boardPublicId !== null && boardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetForYouTasksQueryResult = NonNullable<Awaited<ReturnType<typeof getForYouTasks>>>
-export type GetForYouTasksQueryError = ApiError
-
-
-/** @summary List what has someone's name on it, and pages that wait for them */
-export function useGetForYouTasks<TData = Awaited<ReturnType<typeof getForYouTasks>>, TError = ApiError>(
- boardPublicId: string,
-    params: undefined |  GetForYouTasksParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getForYouTasks>>,
-          TError,
-          Awaited<ReturnType<typeof getForYouTasks>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List what has someone's name on it, and pages that wait for them */
-export function useGetForYouTasks<TData = Awaited<ReturnType<typeof getForYouTasks>>, TError = ApiError>(
- boardPublicId: string,
-    params?: GetForYouTasksParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getForYouTasks>>,
-          TError,
-          Awaited<ReturnType<typeof getForYouTasks>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List what has someone's name on it, and pages that wait for them */
-export function useGetForYouTasks<TData = Awaited<ReturnType<typeof getForYouTasks>>, TError = ApiError>(
- boardPublicId: string,
-    params?: GetForYouTasksParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List what has someone's name on it, and pages that wait for them */
-export function useGetForYouTasks<TData = Awaited<ReturnType<typeof getForYouTasks>>, TError = ApiError>(
- boardPublicId: string,
-    params?: GetForYouTasksParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getGetForYouTasksQueryOptions(boardPublicId,params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

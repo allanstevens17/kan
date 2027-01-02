@@ -17,11 +17,12 @@ import type { BoardTab } from "./boardTabs";
 import { tabName } from "~/components/TabLink";
 import { useCopy } from "~/hooks/useCopy";
 import { flushPage } from "~/hooks/usePageSaver";
+import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
 import { useBoardCache } from "~/utils/boardCache";
-import { defaultTab, tabUrl } from "./boardTabs";
+import { defaultTab, MAX_TAB_NAME_LENGTH, tabUrl } from "./boardTabs";
 
-export const MAX_TAB_NAME_LENGTH = 100;
+export const MOVE_TO_PAGES = "MOVE_TO_PAGES";
 
 /** Fork addition. What can be done to a board's tabs, wherever it is offered. */
 export function useTabActions({
@@ -29,16 +30,19 @@ export function useTabActions({
   tabs,
   openTabId,
   isTemplate,
+  canMoveToPages = false,
 }: {
   boardPublicId: string;
   tabs: BoardTab[];
   openTabId: string | undefined;
   isTemplate: boolean;
+  canMoveToPages?: boolean;
 }) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const boardCache = useBoardCache();
   const { showPopup } = usePopup();
+  const { openModal } = useModal();
   const copyText = useCopy();
 
   const onError = (error: Error) => {
@@ -90,7 +94,15 @@ export function useTabActions({
     const { publicId, name, isPublic, isNarrow } = page;
     const next = [
       ...tabs.slice(0, after + 1),
-      { publicId, type, name, isPublic, isNarrow, isDefault: false },
+      {
+        publicId,
+        type,
+        name,
+        isPublic,
+        isNarrow,
+        isDefault: false,
+        parentPublicId: null,
+      },
       ...tabs.slice(after + 1),
     ];
     boardCache.patchTabs(boardPublicId, next);
@@ -184,6 +196,14 @@ export function useTabActions({
         { header: t`Link copied`, message: tabName(tab) },
       ),
 
+    moveTo: canMoveToPages
+      ? {
+          label: t`Move to Pages...`,
+          open: (tab: BoardTab) => openModal(MOVE_TO_PAGES, tab.publicId),
+        }
+      : undefined,
+
+    removeLabel: t`Remove tab`,
     remove: (tab: BoardTab) =>
       removeTab.mutate(
         { boardPublicId, tab: tab.publicId },

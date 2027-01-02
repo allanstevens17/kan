@@ -4829,7 +4829,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AddGitHubFileDto"
+                "$ref": "#/components/schemas/AddGitHubPageDto"
               }
             }
           }
@@ -6492,6 +6492,217 @@
         "tags": ["Lists"]
       }
     },
+    "/workspaces/{workspacePublicId}/for-you": {
+      "get": {
+        "operationId": "getForYou",
+        "parameters": [
+          {
+            "name": "workspacePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "member",
+            "required": false,
+            "in": "query",
+            "description": "Public ID of the workspace member whose area to open. Yours without it. Only workspace admins can open someone else's.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForYouDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Open your For you area in a workspace, or a member's as an admin",
+        "tags": ["For you"]
+      }
+    },
+    "/workspaces/{workspacePublicId}/for-you/people": {
+      "get": {
+        "operationId": "getForYouPeople",
+        "parameters": [
+          {
+            "name": "workspacePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForYouPeopleDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "List whose For you areas you can open in a workspace",
+        "tags": ["For you"]
+      }
+    },
+    "/for-you/counts": {
+      "get": {
+        "operationId": "getForYouCounts",
+        "parameters": [
+          {
+            "name": "timeZone",
+            "required": false,
+            "in": "query",
+            "description": "Where it is today, such as 'America/New_York'. Decides what was put away until today, and what is due.",
+            "schema": {
+              "maxLength": 64,
+              "default": "UTC",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForYouCountsDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Count what needs you now in each of your workspaces",
+        "tags": ["For you"]
+      }
+    },
+    "/for-you/{boardPublicId}/tasks": {
+      "get": {
+        "operationId": "getForYouTasks",
+        "parameters": [
+          {
+            "name": "boardPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timeZone",
+            "required": false,
+            "in": "query",
+            "description": "Where it is today, such as 'America/New_York'. Decides what was put away until today, and what is due.",
+            "schema": {
+              "maxLength": 64,
+              "default": "UTC",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForYouTasksDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "List what has someone's name on it, and pages that wait for them",
+        "tags": ["For you"]
+      }
+    },
     "/workspaces/{workspacePublicId}/members/invite": {
       "post": {
         "operationId": "inviteMember",
@@ -6879,6 +7090,157 @@
         "summary": "Accept an invite link",
         "tags": ["Invites"],
         "x-internal": true
+      }
+    },
+    "/workspaces/{workspacePublicId}/pages": {
+      "get": {
+        "operationId": "getPagesArea",
+        "parameters": [
+          {
+            "name": "workspacePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagesAreaDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Open a workspace's Pages area, and list its tree of pages",
+        "tags": ["Pages"]
+      }
+    },
+    "/pages/{pagePublicId}/place": {
+      "get": {
+        "operationId": "getPagePlace",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagePlaceDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Find the board or Pages area a page is in now",
+        "tags": ["Pages"]
+      }
+    },
+    "/pages/{pagePublicId}/move-to-pages": {
+      "post": {
+        "operationId": "movePageToPages",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MovePageToPagesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagePlaceDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Move a page from its board to the workspace's Pages area. It keeps its ID, history, comments and questions, and everyone in the workspace can read it there",
+        "tags": ["Pages"]
       }
     },
     "/workspaces/{workspacePublicId}/permissions/me": {
@@ -8567,217 +8929,6 @@
         "x-internal": true
       }
     },
-    "/workspaces/{workspacePublicId}/for-you": {
-      "get": {
-        "operationId": "getForYou",
-        "parameters": [
-          {
-            "name": "workspacePublicId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "member",
-            "required": false,
-            "in": "query",
-            "description": "Public ID of the workspace member whose area to open. Yours without it. Only workspace admins can open someone else's.",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ForYouDto_Output"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "summary": "Open your For you area in a workspace, or a member's as an admin",
-        "tags": ["For you"]
-      }
-    },
-    "/workspaces/{workspacePublicId}/for-you/people": {
-      "get": {
-        "operationId": "getForYouPeople",
-        "parameters": [
-          {
-            "name": "workspacePublicId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ForYouPeopleDto_Output"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "summary": "List whose For you areas you can open in a workspace",
-        "tags": ["For you"]
-      }
-    },
-    "/for-you/counts": {
-      "get": {
-        "operationId": "getForYouCounts",
-        "parameters": [
-          {
-            "name": "timeZone",
-            "required": false,
-            "in": "query",
-            "description": "Where it is today, such as 'America/New_York'. Decides what was put away until today, and what is due.",
-            "schema": {
-              "maxLength": 64,
-              "default": "UTC",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ForYouCountsDto_Output"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "summary": "Count what needs you now in each of your workspaces",
-        "tags": ["For you"]
-      }
-    },
-    "/for-you/{boardPublicId}/tasks": {
-      "get": {
-        "operationId": "getForYouTasks",
-        "parameters": [
-          {
-            "name": "boardPublicId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "timeZone",
-            "required": false,
-            "in": "query",
-            "description": "Where it is today, such as 'America/New_York'. Decides what was put away until today, and what is due.",
-            "schema": {
-              "maxLength": 64,
-              "default": "UTC",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ForYouTasksDto_Output"
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          },
-          {
-            "apiKey": []
-          }
-        ],
-        "summary": "List what has someone's name on it, and pages that wait for them",
-        "tags": ["For you"]
-      }
-    },
     "/stats": {
       "get": {
         "operationId": "getStats",
@@ -8960,9 +9111,13 @@
                         },
                         "name": {
                           "type": "string"
+                        },
+                        "isPagesArea": {
+                          "type": "boolean",
+                          "description": "Whether it is the workspace's Pages area, not a board."
                         }
                       },
-                      "required": ["publicId", "name"]
+                      "required": ["publicId", "name", "isPagesArea"]
                     }
                   },
                   "required": ["publicId", "name", "board"]
@@ -9572,9 +9727,13 @@
                   },
                   "name": {
                     "type": "string"
+                  },
+                  "isPagesArea": {
+                    "type": "boolean",
+                    "description": "Whether it is the workspace's Pages area, not a board."
                   }
                 },
-                "required": ["publicId", "name"]
+                "required": ["publicId", "name", "isPagesArea"]
               }
             },
             "required": ["publicId", "name", "board"]
@@ -10049,9 +10208,13 @@
                         },
                         "name": {
                           "type": "string"
+                        },
+                        "isPagesArea": {
+                          "type": "boolean",
+                          "description": "Whether it is the workspace's Pages area, not a board."
                         }
                       },
-                      "required": ["publicId", "name"]
+                      "required": ["publicId", "name", "isPagesArea"]
                     }
                   },
                   "required": ["publicId", "name", "board"]
@@ -10785,6 +10948,11 @@
                 "isNarrow": {
                   "type": "boolean",
                   "description": "Whether the page keeps to a readable width."
+                },
+                "parentPublicId": {
+                  "description": "The page it is under, in a workspace's Pages area. Null at the top of it, and on a board.",
+                  "type": "string",
+                  "nullable": true
                 }
               },
               "required": [
@@ -10793,10 +10961,11 @@
                 "name",
                 "isPublic",
                 "isDefault",
-                "isNarrow"
+                "isNarrow",
+                "parentPublicId"
               ]
             },
-            "description": "The board's tabs, in order."
+            "description": "The board's tabs, in order. In a Pages area, what is under a page comes right after it."
           }
         },
         "required": ["results"]
@@ -10827,6 +10996,10 @@
                   "type": "string",
                   "description": "How the page's text starts, or where its file is."
                 },
+                "subpageCount": {
+                  "type": "number",
+                  "description": "How many pages under it were removed along with it. They come back with it, or are deleted with it."
+                },
                 "removedAt": {
                   "type": "string",
                   "format": "date-time",
@@ -10842,6 +11015,7 @@
                 "type",
                 "name",
                 "excerpt",
+                "subpageCount",
                 "removedAt",
                 "removedBy"
               ]
@@ -10868,6 +11042,11 @@
           "copyOf": {
             "description": "Public ID of a page on the same board to copy. Its text is used instead of content, and the new page goes right after it.",
             "type": "string"
+          },
+          "parentPage": {
+            "description": "Public ID of the page to put it under, or null for the top. Only in a workspace's Pages area, where it goes at the end of what is there.",
+            "type": "string",
+            "nullable": true
           }
         },
         "required": ["name"]
@@ -10945,9 +11124,13 @@
               },
               "name": {
                 "type": "string"
+              },
+              "isPagesArea": {
+                "type": "boolean",
+                "description": "Whether it is the workspace's Pages area, not a board."
               }
             },
-            "required": ["publicId", "name"]
+            "required": ["publicId", "name", "isPagesArea"]
           }
         },
         "required": [
@@ -10984,8 +11167,13 @@
             "type": "boolean"
           },
           "index": {
-            "description": "Zero-based place in the row of tabs.",
+            "description": "Zero-based place in the row of tabs, or among the pages under the same one.",
             "type": "number"
+          },
+          "parentPage": {
+            "description": "Public ID of the page to put it under, or null for the top. Only in a workspace's Pages area, where it goes at the end of what is there.",
+            "type": "string",
+            "nullable": true
           },
           "afterTab": {
             "description": "Put the tab straight after this one: a page's public ID, 'board' or 'calendar'. Use instead of index.",
@@ -12679,6 +12867,10 @@
             "description": "Whose For you area this is. Null for every ordinary board. An area has pages and a 'tasks' tab, and no lists.",
             "nullable": true
           },
+          "isPagesArea": {
+            "type": "boolean",
+            "description": "Whether this is the workspace's Pages area, which has a tree of pages and no lists."
+          },
           "tabs": {
             "type": "array",
             "items": {
@@ -12709,6 +12901,11 @@
                 "isNarrow": {
                   "type": "boolean",
                   "description": "Whether the page keeps to a readable width."
+                },
+                "parentPublicId": {
+                  "description": "The page it is under, in a workspace's Pages area. Null at the top of it, and on a board.",
+                  "type": "string",
+                  "nullable": true
                 }
               },
               "required": [
@@ -12717,7 +12914,8 @@
                 "name",
                 "isPublic",
                 "isDefault",
-                "isNarrow"
+                "isNarrow",
+                "parentPublicId"
               ]
             },
             "description": "What the board can be looked at through, in order. Read a page's text by its public ID."
@@ -12739,6 +12937,7 @@
           "lists",
           "allLists",
           "forYou",
+          "isPagesArea",
           "tabs"
         ]
       },
@@ -14829,13 +15028,18 @@
         },
         "required": ["success"]
       },
-      "AddGitHubFileDto": {
+      "AddGitHubPageDto": {
         "type": "object",
         "properties": {
           "url": {
             "type": "string",
             "maxLength": 2000,
             "description": "The file's address on GitHub, as the browser shows it."
+          },
+          "parentPage": {
+            "description": "Public ID of the page to put it under, or null for the top. Only in a workspace's Pages area, where it goes at the end of what is there.",
+            "type": "string",
+            "nullable": true
           }
         },
         "required": ["url"]
@@ -14949,6 +15153,17 @@
           }
         },
         "required": ["results"]
+      },
+      "AddGitHubFileDto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "The file's address on GitHub, as the browser shows it."
+          }
+        },
+        "required": ["url"]
       },
       "GitHubAccountsDto_Output": {
         "type": "object",
@@ -15458,6 +15673,321 @@
           }
         }
       },
+      "ForYouDto_Output": {
+        "type": "object",
+        "properties": {
+          "boardPublicId": {
+            "type": "string",
+            "description": "The area's public ID. Use it where a board's is asked for: to read it with getBoard, and to list, add and change its pages."
+          },
+          "person": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "nullable": true
+              },
+              "image": {
+                "type": "string",
+                "nullable": true
+              },
+              "memberPublicId": {
+                "description": "Null once they left the workspace.",
+                "type": "string",
+                "nullable": true
+              },
+              "isYou": {
+                "type": "boolean"
+              }
+            },
+            "required": ["name", "image", "memberPublicId", "isYou"]
+          }
+        },
+        "required": ["boardPublicId", "person"]
+      },
+      "ForYouPeopleDto_Output": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "image": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "memberPublicId": {
+                  "type": "string"
+                },
+                "isYou": {
+                  "type": "boolean"
+                },
+                "boardPublicId": {
+                  "description": "Their area's public ID. Null if it was never opened: getForYou makes it.",
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "name",
+                "image",
+                "memberPublicId",
+                "isYou",
+                "boardPublicId"
+              ]
+            },
+            "description": "Whose areas you can open: everyone's as a workspace admin, otherwise only your own."
+          }
+        },
+        "required": ["results"]
+      },
+      "ForYouCountsDto_Output": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "workspacePublicId": {
+                  "type": "string"
+                },
+                "pages": {
+                  "type": "number",
+                  "description": "Pages with questions for you."
+                },
+                "late": {
+                  "type": "number",
+                  "description": "Cards and steps that are late."
+                },
+                "today": {
+                  "type": "number",
+                  "description": "Cards and steps due today."
+                }
+              },
+              "required": ["workspacePublicId", "pages", "late", "today"]
+            },
+            "description": "What needs you now, for each of your workspaces."
+          }
+        },
+        "required": ["results"]
+      },
+      "ForYouTasksDto_Output": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "nullable": true
+              },
+              "image": {
+                "type": "string",
+                "nullable": true
+              },
+              "memberPublicId": {
+                "description": "Null once they left the workspace.",
+                "type": "string",
+                "nullable": true
+              },
+              "isYou": {
+                "type": "boolean"
+              }
+            },
+            "required": ["name", "image", "memberPublicId", "isYou"]
+          },
+          "cardPrefix": {
+            "type": "string",
+            "description": "Goes before a card's number."
+          },
+          "canCheckOff": {
+            "type": "boolean",
+            "description": "Whether you may mark these cards and steps done."
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "board": {
+                  "type": "object",
+                  "properties": {
+                    "publicId": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "isForYou": {
+                      "type": "boolean",
+                      "description": "Whether it is a For you area."
+                    },
+                    "isPagesArea": {
+                      "type": "boolean",
+                      "description": "Whether it is the workspace's Pages area."
+                    }
+                  },
+                  "required": ["publicId", "name", "isForYou", "isPagesArea"]
+                },
+                "questionPublicIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The questions that wait for an answer, as they are on the page."
+                },
+                "askedBy": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "image": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "agent": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "image": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "tool": {
+                            "type": "string",
+                            "enum": ["claude-code", "codex", "grokbot", "other"]
+                          }
+                        },
+                        "required": ["name", "image", "tool"],
+                        "description": "Set when an agent asked for that person.",
+                        "nullable": true
+                      }
+                    },
+                    "required": ["name", "image", "agent"]
+                  },
+                  "description": "Everyone who asked one of them."
+                },
+                "since": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "description": "When the oldest of them was asked."
+                },
+                "dueDate": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                  "description": "The first day an answer is needed by, if any.",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "publicId",
+                "name",
+                "board",
+                "questionPublicIds",
+                "askedBy",
+                "since",
+                "dueDate"
+              ]
+            },
+            "description": "Pages with questions that wait for them, oldest first."
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["card", "step"],
+                  "description": "A card with their name on it, or a checklist item on a card."
+                },
+                "publicId": {
+                  "type": "string",
+                  "description": "Of the card, or of the checklist item."
+                },
+                "title": {
+                  "type": "string"
+                },
+                "dueDate": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "description": "A step without a date of its own is due when its card is.",
+                  "nullable": true
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "card": {
+                  "type": "object",
+                  "properties": {
+                    "publicId": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "cardNumber": {
+                      "type": "number",
+                      "nullable": true
+                    },
+                    "listName": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["publicId", "title", "cardNumber", "listName"]
+                },
+                "board": {
+                  "type": "object",
+                  "properties": {
+                    "publicId": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["publicId", "name"]
+                }
+              },
+              "required": [
+                "type",
+                "publicId",
+                "title",
+                "dueDate",
+                "createdAt",
+                "card",
+                "board"
+              ]
+            },
+            "description": "What isn't done yet, on every board both you and they can open. By due date, the ones without last."
+          }
+        },
+        "required": ["person", "cardPrefix", "canCheckOff", "pages", "tasks"]
+      },
       "InviteMemberDto": {
         "type": "object",
         "properties": {
@@ -15627,6 +16157,100 @@
           }
         },
         "required": ["workspacePublicId", "workspaceSlug"]
+      },
+      "PagesAreaDto_Output": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string",
+                  "description": "A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of. A For you area has 'tasks' instead."
+                },
+                "type": {
+                  "type": "string",
+                  "enum": ["board", "calendar", "page", "file", "tasks"],
+                  "description": "'file' is a page that shows a file on GitHub. Read it with getGitHubFile. 'tasks' is My tasks in a For you area. Read it with getForYouTasks."
+                },
+                "name": {
+                  "description": "Null for Board and Calendar, unless they were renamed, and for My tasks.",
+                  "type": "string",
+                  "nullable": true
+                },
+                "isPublic": {
+                  "type": "boolean",
+                  "description": "Whether visitors of a public board can read the page."
+                },
+                "isDefault": {
+                  "type": "boolean",
+                  "description": "Whether the board opens on this tab. When no tab says so, it opens on Board, or My tasks in a For you area."
+                },
+                "isNarrow": {
+                  "type": "boolean",
+                  "description": "Whether the page keeps to a readable width."
+                },
+                "parentPublicId": {
+                  "description": "The page it is under, in a workspace's Pages area. Null at the top of it, and on a board.",
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "publicId",
+                "type",
+                "name",
+                "isPublic",
+                "isDefault",
+                "isNarrow",
+                "parentPublicId"
+              ]
+            },
+            "description": "The board's tabs, in order. In a Pages area, what is under a page comes right after it."
+          },
+          "boardPublicId": {
+            "type": "string",
+            "description": "The area's public ID. Use it where a board's is asked for, to add, change, move and remove its pages."
+          }
+        },
+        "required": ["results", "boardPublicId"]
+      },
+      "PagePlaceDto_Output": {
+        "type": "object",
+        "properties": {
+          "publicId": {
+            "type": "string"
+          },
+          "boardPublicId": {
+            "type": "string"
+          },
+          "workspacePublicId": {
+            "type": "string"
+          },
+          "isInPages": {
+            "type": "boolean",
+            "description": "Whether it is in the workspace's Pages area, not on a board."
+          }
+        },
+        "required": [
+          "publicId",
+          "boardPublicId",
+          "workspacePublicId",
+          "isInPages"
+        ]
+      },
+      "MovePageToPagesDto": {
+        "type": "object",
+        "properties": {
+          "parentPage": {
+            "default": null,
+            "description": "Public ID of the page to put it under, or null for the top. Only in a workspace's Pages area, where it goes at the end of what is there.",
+            "type": "string",
+            "nullable": true
+          }
+        }
       },
       "GetMyPermissionsResponseDto_Output": {
         "type": "object",
@@ -16514,6 +17138,10 @@
                     "boardName": {
                       "type": "string"
                     },
+                    "isInPages": {
+                      "type": "boolean",
+                      "description": "Whether it is in the workspace's Pages area, not on a board."
+                    },
                     "updatedAt": {
                       "type": "string",
                       "format": "date-time",
@@ -16532,6 +17160,7 @@
                     "title",
                     "boardPublicId",
                     "boardName",
+                    "isInPages",
                     "updatedAt",
                     "createdAt"
                   ]
@@ -16679,317 +17308,6 @@
           }
         },
         "required": ["exists"]
-      },
-      "ForYouDto_Output": {
-        "type": "object",
-        "properties": {
-          "boardPublicId": {
-            "type": "string",
-            "description": "The area's public ID. Use it where a board's is asked for: to read it with getBoard, and to list, add and change its pages."
-          },
-          "person": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string",
-                "nullable": true
-              },
-              "image": {
-                "type": "string",
-                "nullable": true
-              },
-              "memberPublicId": {
-                "description": "Null once they left the workspace.",
-                "type": "string",
-                "nullable": true
-              },
-              "isYou": {
-                "type": "boolean"
-              }
-            },
-            "required": ["name", "image", "memberPublicId", "isYou"]
-          }
-        },
-        "required": ["boardPublicId", "person"]
-      },
-      "ForYouPeopleDto_Output": {
-        "type": "object",
-        "properties": {
-          "results": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "name": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "image": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "memberPublicId": {
-                  "type": "string"
-                },
-                "isYou": {
-                  "type": "boolean"
-                },
-                "boardPublicId": {
-                  "description": "Their area's public ID. Null if it was never opened: getForYou makes it.",
-                  "type": "string",
-                  "nullable": true
-                }
-              },
-              "required": [
-                "name",
-                "image",
-                "memberPublicId",
-                "isYou",
-                "boardPublicId"
-              ]
-            },
-            "description": "Whose areas you can open: everyone's as a workspace admin, otherwise only your own."
-          }
-        },
-        "required": ["results"]
-      },
-      "ForYouCountsDto_Output": {
-        "type": "object",
-        "properties": {
-          "results": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "workspacePublicId": {
-                  "type": "string"
-                },
-                "pages": {
-                  "type": "number",
-                  "description": "Pages with questions for you."
-                },
-                "late": {
-                  "type": "number",
-                  "description": "Cards and steps that are late."
-                },
-                "today": {
-                  "type": "number",
-                  "description": "Cards and steps due today."
-                }
-              },
-              "required": ["workspacePublicId", "pages", "late", "today"]
-            },
-            "description": "What needs you now, for each of your workspaces."
-          }
-        },
-        "required": ["results"]
-      },
-      "ForYouTasksDto_Output": {
-        "type": "object",
-        "properties": {
-          "person": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string",
-                "nullable": true
-              },
-              "image": {
-                "type": "string",
-                "nullable": true
-              },
-              "memberPublicId": {
-                "description": "Null once they left the workspace.",
-                "type": "string",
-                "nullable": true
-              },
-              "isYou": {
-                "type": "boolean"
-              }
-            },
-            "required": ["name", "image", "memberPublicId", "isYou"]
-          },
-          "cardPrefix": {
-            "type": "string",
-            "description": "Goes before a card's number."
-          },
-          "canCheckOff": {
-            "type": "boolean",
-            "description": "Whether you may mark these cards and steps done."
-          },
-          "pages": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "publicId": {
-                  "type": "string"
-                },
-                "name": {
-                  "type": "string"
-                },
-                "board": {
-                  "type": "object",
-                  "properties": {
-                    "publicId": {
-                      "type": "string"
-                    },
-                    "name": {
-                      "type": "string"
-                    },
-                    "isForYou": {
-                      "type": "boolean",
-                      "description": "Whether it is a For you area."
-                    }
-                  },
-                  "required": ["publicId", "name", "isForYou"]
-                },
-                "questionPublicIds": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "description": "The questions that wait for an answer, as they are on the page."
-                },
-                "askedBy": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "name": {
-                        "type": "string",
-                        "nullable": true
-                      },
-                      "image": {
-                        "type": "string",
-                        "nullable": true
-                      },
-                      "agent": {
-                        "type": "object",
-                        "properties": {
-                          "name": {
-                            "type": "string",
-                            "nullable": true
-                          },
-                          "image": {
-                            "type": "string",
-                            "nullable": true
-                          },
-                          "tool": {
-                            "type": "string",
-                            "enum": ["claude-code", "codex", "grokbot", "other"]
-                          }
-                        },
-                        "required": ["name", "image", "tool"],
-                        "description": "Set when an agent asked for that person.",
-                        "nullable": true
-                      }
-                    },
-                    "required": ["name", "image", "agent"]
-                  },
-                  "description": "Everyone who asked one of them."
-                },
-                "since": {
-                  "type": "string",
-                  "format": "date-time",
-                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
-                  "description": "When the oldest of them was asked."
-                },
-                "dueDate": {
-                  "type": "string",
-                  "format": "date",
-                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
-                  "description": "The first day an answer is needed by, if any.",
-                  "nullable": true
-                }
-              },
-              "required": [
-                "publicId",
-                "name",
-                "board",
-                "questionPublicIds",
-                "askedBy",
-                "since",
-                "dueDate"
-              ]
-            },
-            "description": "Pages with questions that wait for them, oldest first."
-          },
-          "tasks": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "type": "string",
-                  "enum": ["card", "step"],
-                  "description": "A card with their name on it, or a checklist item on a card."
-                },
-                "publicId": {
-                  "type": "string",
-                  "description": "Of the card, or of the checklist item."
-                },
-                "title": {
-                  "type": "string"
-                },
-                "dueDate": {
-                  "type": "string",
-                  "format": "date-time",
-                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
-                  "description": "A step without a date of its own is due when its card is.",
-                  "nullable": true
-                },
-                "createdAt": {
-                  "type": "string",
-                  "format": "date-time",
-                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
-                },
-                "card": {
-                  "type": "object",
-                  "properties": {
-                    "publicId": {
-                      "type": "string"
-                    },
-                    "title": {
-                      "type": "string"
-                    },
-                    "cardNumber": {
-                      "type": "number",
-                      "nullable": true
-                    },
-                    "listName": {
-                      "type": "string"
-                    }
-                  },
-                  "required": ["publicId", "title", "cardNumber", "listName"]
-                },
-                "board": {
-                  "type": "object",
-                  "properties": {
-                    "publicId": {
-                      "type": "string"
-                    },
-                    "name": {
-                      "type": "string"
-                    }
-                  },
-                  "required": ["publicId", "name"]
-                }
-              },
-              "required": [
-                "type",
-                "publicId",
-                "title",
-                "dueDate",
-                "createdAt",
-                "card",
-                "board"
-              ]
-            },
-            "description": "What isn't done yet, on every board both you and they can open. By due date, the ones without last."
-          }
-        },
-        "required": ["person", "cardPrefix", "canCheckOff", "pages", "tasks"]
       },
       "StatsDto_Output": {
         "type": "object",

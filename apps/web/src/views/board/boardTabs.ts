@@ -4,6 +4,20 @@ import type { BoardDetail } from "~/utils/boardCache";
 
 export type BoardTab = BoardDetail["tabs"][number];
 
+export const MAX_TAB_NAME_LENGTH = 100;
+
+/** What an open page offers to do with it, on a board and in the Pages area. */
+export interface PageActions {
+  duplicate: (tab: BoardTab) => Promise<unknown>;
+  copyLink: (tab: BoardTab) => Promise<unknown>;
+  setNarrow: (tab: BoardTab, isNarrow: boolean) => void;
+  /** Only on a board, which is what can have visitors. */
+  setPublic?: (tab: BoardTab, isPublic: boolean) => void;
+  moveTo?: { label: string; open: (tab: BoardTab) => void };
+  removeLabel: string;
+  remove: (tab: BoardTab) => void;
+}
+
 /** What a board opens on: the tab set as default, or else Board or My tasks. */
 export const defaultTab = <
   T extends Pick<BoardTab, "type"> & { isDefault?: boolean },

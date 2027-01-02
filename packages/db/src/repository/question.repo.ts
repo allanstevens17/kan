@@ -62,6 +62,7 @@ const whole = {
             name: true,
             type: true,
             workspaceId: true,
+            isPagesArea: true,
             deletedAt: true,
           },
         },

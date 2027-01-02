@@ -9,6 +9,7 @@ import {
 
 import { usePopup } from "~/providers/popup";
 import { useBoardCache } from "~/utils/boardCache";
+import { usePagesCache } from "~/views/pages/usePagesArea";
 
 interface RemovedPage {
   publicId: string;
@@ -16,9 +17,14 @@ interface RemovedPage {
 }
 
 /** Fork addition. What can be done to a page that was removed from a board. */
-export function useRemovedPages(boardPublicId: string) {
+export function useRemovedPages(
+  boardPublicId: string,
+  /** Set for the Pages area of this workspace. */
+  pagesOf?: string,
+) {
   const queryClient = useQueryClient();
   const boardCache = useBoardCache();
+  const pagesCache = usePagesCache(pagesOf ?? "");
   const { showPopup } = usePopup();
 
   const mutation = {
@@ -42,10 +48,13 @@ export function useRemovedPages(boardPublicId: string) {
         { boardPublicId, tab: publicId },
         {
           onSuccess: ({ data }) => {
-            boardCache.patchTabs(boardPublicId, data.results);
+            if (pagesOf) pagesCache.patch(data.results);
+            else boardCache.patchTabs(boardPublicId, data.results);
             showPopup({
               header: t`${name ?? ""} is back`,
-              message: t`It is the last tab on the board.`,
+              message: pagesOf
+                ? t`You can find it in the tree again.`
+                : t`It is the last tab on the board.`,
               icon: "success",
             });
           },

@@ -5,7 +5,7 @@ import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { useTheme } from "next-themes";
 import { useEffect, useMemo, useState } from "react";
-import { HiOutlineInbox } from "react-icons/hi2";
+import { HiOutlineBookOpen, HiOutlineInbox } from "react-icons/hi2";
 import {
   TbLayoutSidebarLeftCollapse,
   TbLayoutSidebarLeftExpand,
@@ -33,6 +33,7 @@ import {
 } from "~/hooks/useForYou";
 import { useWorkspace } from "~/providers/workspace";
 import { FOR_YOU_URL } from "~/utils/forYou";
+import { PAGES_URL } from "~/utils/pageUrl";
 
 interface SideNavigationProps {
   user: UserType;
@@ -160,6 +161,18 @@ export default function SideNavigation({
     [i18n.locale],
   );
 
+  const pagesShortcut = useMemo<KeyboardShortcut>(
+    () => ({
+      type: "SEQUENCE",
+      strokes: [{ key: "G" }, { key: "P" }],
+      action: () => void router.push(PAGES_URL),
+      group: "NAVIGATION",
+      description: t`Go to Pages`,
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [i18n.locale],
+  );
+
   const toggleCollapse = () => {
     setIsCollapsed(!isCollapsed);
   };
@@ -223,6 +236,22 @@ export default function SideNavigation({
                 isCollapsed={isCollapsed}
                 onCloseSideNav={onCloseSideNav}
                 keyboardShortcut={forYouShortcut}
+              />
+            </li>
+            <li>
+              <ReactiveButton
+                href={PAGES_URL}
+                current={pathname.startsWith(PAGES_URL)}
+                name={t`Pages`}
+                icon={
+                  <HiOutlineBookOpen
+                    className="h-[18px] w-[18px]"
+                    aria-hidden
+                  />
+                }
+                isCollapsed={isCollapsed}
+                onCloseSideNav={onCloseSideNav}
+                keyboardShortcut={pagesShortcut}
               />
             </li>
             {navigation.map((item) => (

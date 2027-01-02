@@ -17,6 +17,7 @@ import { usePopup } from "~/providers/popup";
 import { useWorkspace } from "~/providers/workspace";
 import { agentToolName, agentTools } from "~/utils/agents";
 import { areaName } from "~/utils/forYou";
+import { usePagesArea } from "~/views/pages/usePagesArea";
 import AgentRightsPicker from "./AgentRights";
 import WarningDialog from "./WarningDialog";
 
@@ -128,6 +129,7 @@ function BoardPicker({
     query: { select: (res) => res.data.results },
   });
   const findArea = useFindArea();
+  const { data: pagesArea } = usePagesArea(workspacePublicId);
   const { showPopup } = usePopup();
 
   const option = (
@@ -153,7 +155,7 @@ function BoardPicker({
       return isOn ? [...others, boardPublicId] : others;
     });
 
-  if (!boards?.length && !people?.length)
+  if (!boards?.length && !people?.length && !pagesArea)
     return (
       <p className={hintClass}>
         {isError
@@ -165,9 +167,16 @@ function BoardPicker({
     );
   return (
     <>
-      {!!boards?.length && (
+      {(!!boards?.length || pagesArea) && (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {boards.map(({ publicId, name }) =>
+          {pagesArea &&
+            option(
+              pagesArea.boardPublicId,
+              t`Pages`,
+              selected.includes(pagesArea.boardPublicId),
+              (isOn) => choose(pagesArea.boardPublicId, isOn),
+            )}
+          {boards?.map(({ publicId, name }) =>
             option(publicId, name, selected.includes(publicId), (isOn) =>
               choose(publicId, isOn),
             ),

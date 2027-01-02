@@ -1,5 +1,5 @@
 import { useParams } from "next/navigation";
-import { t } from "@lingui/core/macro";
+import { plural, t } from "@lingui/core/macro";
 import { formatDistanceToNow } from "date-fns";
 import { HiOutlineDocumentText } from "react-icons/hi2";
 
@@ -13,6 +13,7 @@ import { useLocalisation } from "~/hooks/useLocalisation";
 import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
 import { areaName } from "~/utils/forYou";
+import { PAGES_URL } from "~/utils/pageUrl";
 import {
   ArchiveEmpty,
   archiveHeaderClass,
@@ -29,22 +30,28 @@ const DELETE_PAGE = "DELETE_REMOVED_PAGE";
 /** Fork addition. Pages taken off a board, until someone deletes them. */
 export default function RemovedPagesView({
   isTemplate = false,
+  area,
 }: {
   isTemplate?: boolean;
+  /** Set for a workspace's Pages, which has no board to go back to. */
+  area?: { boardPublicId: string; workspacePublicId: string };
 }) {
   const params = useParams() as { boardId: string } | null;
-  const boardPublicId = params?.boardId ?? "";
+  const boardPublicId = area?.boardPublicId ?? params?.boardId ?? "";
   const enabled = boardPublicId.length >= 12;
 
   const { modalContentType, entityId, isOpen, openModal } = useModal();
   const { canEditBoard, canDeleteBoard } = usePermissions();
   const { dateLocale } = useLocalisation();
-  const { bringBack, deleteForGood } = useRemovedPages(boardPublicId);
+  const { bringBack, deleteForGood } = useRemovedPages(
+    boardPublicId,
+    area?.workspacePublicId,
+  );
 
   const { data: board } = useGetBoard(
     boardPublicId,
     { cardView: "summary", type: isTemplate ? "template" : "regular" },
-    { query: { enabled, select: (res) => res.data } },
+    { query: { enabled: enabled && !area, select: (res) => res.data } },
   );
   const {
     data: pages = [],
@@ -71,6 +78,14 @@ export default function RemovedPagesView({
           <p className="truncate text-xs text-light-900 dark:text-dark-900">
             {page.excerpt || t`Empty page`}
           </p>
+          {page.subpageCount > 0 && (
+            <p className="truncate text-xs text-light-900 dark:text-dark-900">
+              {plural(page.subpageCount, {
+                one: "With # page under it",
+                other: "With # pages under it",
+              })}
+            </p>
+          )}
           <p className="truncate text-xs text-light-900 sm:hidden dark:text-dark-900">
             {when} {who}
           </p>
@@ -108,8 +123,14 @@ export default function RemovedPagesView({
   return (
     <ArchivePage
       title={t`Removed pages`}
-      boardName={board?.forYou ? areaName(board.forYou) : board?.name}
-      boardHref={`/${isTemplate ? "templates" : "boards"}/${boardPublicId}`}
+      boardName={
+        area ? t`Pages` : board?.forYou ? areaName(board.forYou) : board?.name
+      }
+      boardHref={
+        area
+          ? PAGES_URL
+          : `/${isTemplate ? "templates" : "boards"}/${boardPublicId}`
+      }
     >
       {isError ? (
         <p className="text-sm text-light-900 dark:text-dark-900">
@@ -154,7 +175,11 @@ export default function RemovedPagesView({
         {toDelete && (
           <ConfirmDelete
             question={t`Delete ${toDelete.name ?? ""} forever?`}
-            detail={t`Its text, history and comments go with it. This can't be undone.`}
+            detail={
+              toDelete.subpageCount
+                ? t`Its text, history and comments go with it, and so do the pages that were removed with it. This can't be undone.`
+                : t`Its text, history and comments go with it. This can't be undone.`
+            }
             onDelete={() => deleteForGood(toDelete)}
           />
         )}

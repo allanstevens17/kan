@@ -32,6 +32,7 @@ import { LabelModule } from "./modules/label/label.module.js";
 import { ListModule } from "./modules/list/list.module.js";
 import { McpModule } from "./modules/mcp/mcp.module.js";
 import { MemberModule } from "./modules/member/member.module.js";
+import { PagesAreaModule } from "./modules/pages-area/pages-area.module.js";
 import { PermissionModule } from "./modules/permission/permission.module.js";
 import { QuestionModule } from "./modules/question/question.module.js";
 import { RealtimeModule } from "./modules/realtime/realtime.module.js";
@@ -65,6 +66,7 @@ import { WorkspaceModule } from "./modules/workspace/workspace.module.js";
     PermissionModule,
     QuestionModule,
     ForYouModule,
+    PagesAreaModule,
     RealtimeModule,
     SessionModule,
     StatsModule,

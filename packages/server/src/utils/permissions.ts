@@ -473,8 +473,8 @@ export async function isWorkspaceAdmin(
 
 /**
  * Check if a user can see a specific board: templates stay open to the
- * whole workspace, workspace admins see every board, everyone else must
- * hold an explicit board membership.
+ * whole workspace, as does its Pages area, workspace admins see every board,
+ * everyone else must hold an explicit board membership.
  */
 export async function hasBoardAccess(
   db: dbClient,
@@ -497,7 +497,8 @@ export async function hasBoardAccess(
     userId,
   });
 
-  return !!membership;
+  // Looked up here, so that no caller can forget to say what board it is.
+  return !!membership || boardMemberRepo.isOpenToWorkspace(db, board.id);
 }
 
 /**
@@ -518,9 +519,13 @@ export async function filterBoardAssignable<
     await boardMemberRepo.getWorkspaceMemberIds(db, board.id),
   );
 
-  return members.filter(
+  const assignable = members.filter(
     (member) => member.role === "admin" || onBoard.has(member.id),
   );
+  return assignable.length < members.length &&
+    (await boardMemberRepo.isOpenToWorkspace(db, board.id))
+    ? members
+    : assignable;
 }
 
 /**

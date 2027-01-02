@@ -341,6 +341,7 @@ export const getWaitingPages = async (
           type: true,
           workspaceId: true,
           forYouUserId: true,
+          isPagesArea: true,
         },
         with: { workspace: { columns: { publicId: true } } },
       },

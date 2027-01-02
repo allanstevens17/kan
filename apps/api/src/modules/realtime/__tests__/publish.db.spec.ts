@@ -33,10 +33,12 @@ import { CardService } from "../../card/card.service.js";
 import { ChecklistService } from "../../checklist/checklist.service.js";
 import { LabelService } from "../../label/label.service.js";
 import { ListService } from "../../list/list.service.js";
+import { PagesAreaService } from "../../pages-area/pages-area.service.js";
 import { QuestionService } from "../../question/question.service.js";
 
 const board = new BoardService();
 const tab = new BoardTabService();
+const pages = new PagesAreaService();
 const list = new ListService();
 const card = new CardService();
 const label = new LabelService();
@@ -64,6 +66,8 @@ const READS = {
     "getPageVersion",
     "getComments",
   ],
+  // The first visit makes the area, which nobody is watching yet.
+  pages: ["open", "getPlace"],
   list: ["get"],
   card: ["byId", "getActivities", "getComment"],
   label: ["byPublicId"],
@@ -81,6 +85,9 @@ const PRIVATE = [
   "list",
   "version",
   "assertQuestionsStay",
+  "assertHasTree",
+  // Of the pages area service, and "place"
+  "area",
   // Of the question service
   "find",
   "actor",
@@ -373,6 +380,12 @@ const WRITES: Record<
         });
     },
   },
+  pages: {
+    movePage: async () => {
+      const { publicId: pagePublicId } = await newPage();
+      return () => pages.movePage({ pagePublicId, parentPage: null, userId });
+    },
+  },
   list: {
     create: () => () => list.create({ name: "Next", boardPublicId, userId }),
     update: () => () => list.update({ listPublicId, name: "New", userId }),
@@ -554,6 +567,7 @@ const services = {
   checklist,
   attachment,
   question,
+  pages,
 };
 const serviceNames = Object.keys(services) as (keyof typeof services)[];
 

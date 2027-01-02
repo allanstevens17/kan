@@ -72,6 +72,10 @@ export const FOR_AGENTS: ReadonlySet<string> = new Set([
   "addPageComment",
   "updatePageComment",
   "deletePageComment",
+  // The workspace's Pages area. Changing it goes through its tabs.
+  "getPagesArea",
+  "getPagePlace",
+  "movePageToPages",
   // For you areas. Changing one goes through its pages.
   "getForYou",
   "getForYouPeople",
@@ -252,6 +256,8 @@ export const TOOLS_FOR_AGENTS: ReadonlySet<string> = new Set([
   "remove_board_tab",
   "get_page_comments",
   "add_page_comment",
+  "get_pages_area",
+  "move_page_to_pages",
   "get_for_you",
   "list_for_you_people",
   "list_page_questions",

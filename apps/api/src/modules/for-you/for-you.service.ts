@@ -228,6 +228,7 @@ export class ForYouService {
               publicId: page.board.publicId,
               name: page.board.name,
               isForYou: !!page.board.forYouUserId,
+              isPagesArea: page.board.isPagesArea,
             },
             questionPublicIds: page.questions.map(({ publicId }) => publicId),
             askedBy: await Promise.all(

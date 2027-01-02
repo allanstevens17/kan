@@ -36,11 +36,21 @@ export const boardTabSchema = z.object({
       "Whether the board opens on this tab. When no tab says so, it opens on Board, or My tasks in a For you area.",
     ),
   isNarrow: z.boolean().describe("Whether the page keeps to a readable width."),
+  parentPublicId: z
+    .string()
+    .nullable()
+    .describe(
+      "The page it is under, in a workspace's Pages area. Null at the top of it, and on a board.",
+    ),
 });
 
 export class BoardTabsDto extends createZodDto(
   z.object({
-    results: z.array(boardTabSchema).describe("The board's tabs, in order."),
+    results: z
+      .array(boardTabSchema)
+      .describe(
+        "The board's tabs, in order. In a Pages area, what is under a page comes right after it.",
+      ),
   }),
 ) {}
 
@@ -52,6 +62,11 @@ export class RemovedBoardTabsDto extends createZodDto(
           excerpt: z
             .string()
             .describe("How the page's text starts, or where its file is."),
+          subpageCount: z
+            .number()
+            .describe(
+              "How many pages under it were removed along with it. They come back with it, or are deleted with it.",
+            ),
           removedAt: z.iso.datetime(),
           removedBy: z.string().nullable(),
         }),
@@ -62,6 +77,12 @@ export class RemovedBoardTabsDto extends createZodDto(
 
 const nameSchema = z.string().trim().min(1).max(MAX_NAME_LENGTH);
 const contentSchema = z.string().max(MAX_PAGE_LENGTH);
+export const parentPageSchema = z
+  .string()
+  .nullable()
+  .describe(
+    "Public ID of the page to put it under, or null for the top. Only in a workspace's Pages area, where it goes at the end of what is there.",
+  );
 
 export const CreatePageSchema = z.object({
   name: nameSchema.describe("The page's name, shown on its tab."),
@@ -74,6 +95,7 @@ export const CreatePageSchema = z.object({
     .describe(
       "Public ID of a page on the same board to copy. Its text is used instead of content, and the new page goes right after it.",
     ),
+  parentPage: parentPageSchema.optional(),
 });
 
 export class CreatePageDto extends createZodDto(CreatePageSchema) {}
@@ -92,7 +114,13 @@ export const UpdateBoardTabSchema = z.object({
     .boolean()
     .optional()
     .describe("Keep a page to a readable width, or let it fill the screen."),
-  index: z.number().optional().describe("Zero-based place in the row of tabs."),
+  index: z
+    .number()
+    .optional()
+    .describe(
+      "Zero-based place in the row of tabs, or among the pages under the same one.",
+    ),
+  parentPage: parentPageSchema.optional(),
   afterTab: tabIdSchema
     .optional()
     .describe(
@@ -146,7 +174,13 @@ export class PageDto extends createZodDto(
       .describe(
         "The newest version. Pass its public ID as basedOn when saving. Null for a page nobody wrote on yet.",
       ),
-    board: z.object({ publicId: z.string(), name: z.string() }),
+    board: z.object({
+      publicId: z.string(),
+      name: z.string(),
+      isPagesArea: z
+        .boolean()
+        .describe("Whether it is the workspace's Pages area, not a board."),
+    }),
   }),
 ) {}
 

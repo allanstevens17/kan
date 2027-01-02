@@ -57,9 +57,12 @@ function FileRow({
 /** Fork addition. Chooses a file on GitHub, by name or with a link to it. */
 export default function GitHubFilePicker({
   workspacePublicId,
+  isForPages = false,
   onPick,
 }: {
   workspacePublicId: string;
+  /** For the workspace's Pages, which everyone in it can read. */
+  isForPages?: boolean;
   /** Adds it. What it throws is explained here. */
   onPick: (url: string) => Promise<unknown>;
 }) {
@@ -246,7 +249,9 @@ export default function GitHubFilePicker({
         </>
       )}
       <p className="border-t border-light-400 px-5 py-3 text-xs text-light-900 dark:border-dark-400 dark:text-dark-900">
-        {t`Everyone who can see this board will be able to read the file, also without a GitHub account. Visitors of a public board never see it.`}
+        {isForPages
+          ? t`Everyone in this workspace will be able to read the file, also without a GitHub account.`
+          : t`Everyone who can see this board will be able to read the file, also without a GitHub account. Visitors of a public board never see it.`}
       </p>
     </div>
   );

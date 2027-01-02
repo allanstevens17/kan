@@ -1,4 +1,5 @@
 // Fork addition: what a board can be looked at through, in a row of tabs.
+import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import { relations, sql } from "drizzle-orm";
 import {
   bigint,
@@ -45,7 +46,13 @@ export const boardTabs = pgTable(
     type: varchar("type", { length: 16 }).$type<BoardTabType>().notNull(),
     // Null for Board and Calendar until someone calls them something else.
     name: varchar("name", { length: 255 }),
+    // Among those with the same parent.
     position: positionKey("position").notNull(),
+    // The page it is under, in a Pages area. Null at the top and on a board.
+    parentId: bigint("parentId", { mode: "number" }).references(
+      (): AnyPgColumn => boardTabs.id,
+      { onDelete: "set null" },
+    ),
     // Whether visitors of a public board see the page too.
     isPublic: boolean("isPublic").notNull().default(false),
     // The tab a board opens on. Board, when none of its tabs is.
@@ -63,6 +70,7 @@ export const boardTabs = pgTable(
   },
   (table) => [
     index("board_tab_board_position_idx").on(table.boardId, table.position),
+    index("board_tab_parent_idx").on(table.parentId),
     uniqueIndex("board_tab_one_of_each_view")
       .on(table.boardId, table.type)
       .where(sql`${table.type} <> 'page'`),

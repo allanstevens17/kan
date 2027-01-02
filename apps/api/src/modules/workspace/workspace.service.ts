@@ -450,6 +450,7 @@ export class WorkspaceService {
                 title: row.title,
                 boardPublicId: row.boardPublicId ?? "",
                 boardName: row.boardName ?? "",
+                isInPages: row.isInPages,
                 ...dates,
               }
             : {

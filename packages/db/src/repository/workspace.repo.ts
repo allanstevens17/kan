@@ -31,6 +31,7 @@ import {
   getDefaultPermissions,
 } from "@kan/shared";
 
+import { ordinaryBoard } from "./board.repo";
 import { activeCard } from "./card.repo";
 import * as permissionRepo from "./permission.repo";
 
@@ -521,6 +522,7 @@ export const searchBoardsAndCards = async (
       cardNumber: sql<number | null>`null::integer`.as("cardNumber"),
       updatedAt: boards.updatedAt,
       createdAt: boards.createdAt,
+      isInPages: sql<boolean>`false`.as("isInPages"),
       tier: tier(boards.name).as("tier"),
       score: score(boards.name).as("score"),
     })
@@ -529,7 +531,7 @@ export const searchBoardsAndCards = async (
       and(
         has("board"),
         noTicket,
-        isNull(boards.forYouUserId),
+        ordinaryBoard,
         eq(boards.workspaceId, workspaceId),
         isNull(boards.deletedAt),
         boardAccess,
@@ -553,6 +555,7 @@ export const searchBoardsAndCards = async (
       cardNumber: cards.cardNumber,
       updatedAt: cards.updatedAt,
       createdAt: cards.createdAt,
+      isInPages: sql<boolean>`false`.as("isInPages"),
       tier: (ticketId
         ? sql<number>`0`
         : tier(cards.title, cards.searchVector)
@@ -599,6 +602,7 @@ export const searchBoardsAndCards = async (
       cardNumber: sql<number | null>`null::integer`.as("cardNumber"),
       updatedAt: sql<Date | null>`null::timestamp`.as("updatedAt"),
       createdAt: boardTabs.createdAt,
+      isInPages: sql<boolean>`${boards.isPagesArea}`.as("isInPages"),
       tier: tier(pageName, pageVector).as("tier"),
       score: score(pageName, pageVector).as("score"),
     })

@@ -44,11 +44,17 @@ import * as boardMemberRepo from "./boardMember.repo";
 import { addCopies } from "./boardTab.repo";
 import { activeCard } from "./card.repo";
 
+/** Not a For you area, nor a Pages area. Neither is a board to anyone. */
+export const ordinaryBoard = and(
+  isNull(boards.forYouUserId),
+  eq(boards.isPagesArea, false),
+);
+
 export const getCount = async (db: dbClient) => {
   const result = await db
     .select({ count: count() })
     .from(boards)
-    .where(and(isNull(boards.deletedAt), isNull(boards.forYouUserId)));
+    .where(and(isNull(boards.deletedAt), ordinaryBoard));
 
   return result[0]?.count ?? 0;
 };
@@ -114,7 +120,7 @@ export const getAllByWorkspaceId = async (
     where: and(
       eq(boards.workspaceId, workspaceId),
       isNull(boards.deletedAt),
-      isNull(boards.forYouUserId),
+      ordinaryBoard,
       opts?.type ? eq(boards.type, opts.type) : undefined,
       opts?.archived !== undefined
         ? eq(boards.isArchived, opts.archived)
@@ -829,6 +835,7 @@ export const getWithListIdsByPublicId = (
       createdBy: true,
       type: true,
       forYouUserId: true,
+      isPagesArea: true,
     },
     with: {
       lists: {
@@ -983,6 +990,7 @@ export const getWorkspaceAndBoardIdByBoardPublicId = async (
       type: true,
       visibility: true,
       forYouUserId: true,
+      isPagesArea: true,
       deletedAt: true,
     },
     where: eq(boards.publicId, boardPublicId),
@@ -1014,6 +1022,7 @@ export const getBoardForMove = async (db: dbClient, boardPublicId: string) => {
       workspaceId: true,
       createdBy: true,
       forYouUserId: true,
+      isPagesArea: true,
     },
     where: and(eq(boards.publicId, boardPublicId), isNull(boards.deletedAt)),
   });

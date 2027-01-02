@@ -6,13 +6,14 @@ import { FaGithub } from "react-icons/fa";
 import {
   HiBars3BottomLeft,
   HiEllipsisHorizontal,
+  HiOutlineArrowRightCircle,
   HiOutlineLink,
   HiOutlinePencilSquare,
   HiOutlineTrash,
 } from "react-icons/hi2";
 import { TbViewportNarrow, TbViewportWide } from "react-icons/tb";
 
-import type { BoardTab } from "../boardTabs";
+import type { BoardTab, PageActions } from "../boardTabs";
 import type { MenuEntry } from "~/components/MenuEntries";
 import Dropdown from "~/components/Dropdown";
 import {
@@ -25,7 +26,6 @@ import PageOutline from "~/components/PageEditor/PageOutline";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { useStoredFlag } from "~/hooks/useStoredFlag";
 import { getApiErrorStatus } from "~/utils/apiError";
-import { useTabActions } from "../useTabActions";
 import {
   BarButton,
   barButtonClass,
@@ -38,27 +38,18 @@ import {
 /** Fork addition. A tab that shows a file on GitHub. It is changed there. */
 export default function FileView({
   tab,
-  tabs,
-  boardPublicId,
+  actions,
   canEditBoard,
-  isTemplate,
 }: {
   tab: BoardTab;
-  tabs: BoardTab[];
-  boardPublicId: string;
+  actions: PageActions;
   canEditBoard: boolean;
-  isTemplate: boolean;
 }) {
   const { dateLocale } = useLocalisation();
   const { data: file, error } = useGitHubFile(tab.publicId);
   const [editor, setEditor] = useState<Editor | null>(null);
   const [hasOutline, setHasOutline] = useStoredFlag("kan_page-outline");
-  const actions = useTabActions({
-    boardPublicId,
-    tabs,
-    openTabId: tab.publicId,
-    isTemplate,
-  });
+  const { moveTo } = actions;
 
   if (!file)
     return (
@@ -105,8 +96,17 @@ export default function FileView({
       : [],
     canEditBoard
       ? [
+          ...(moveTo
+            ? [
+                {
+                  label: moveTo.label,
+                  icon: <HiOutlineArrowRightCircle />,
+                  action: () => moveTo.open(tab),
+                },
+              ]
+            : []),
           {
-            label: t`Remove tab`,
+            label: actions.removeLabel,
             icon: <HiOutlineTrash />,
             isDanger: true,
             action: () => actions.remove(tab),

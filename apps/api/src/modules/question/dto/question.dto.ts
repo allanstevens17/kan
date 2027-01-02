@@ -208,7 +208,13 @@ const questionSchema = z.object({
   page: z.object({
     publicId: z.string(),
     name: z.string(),
-    board: z.object({ publicId: z.string(), name: z.string() }),
+    board: z.object({
+      publicId: z.string(),
+      name: z.string(),
+      isPagesArea: z
+        .boolean()
+        .describe("Whether it is the workspace's Pages area, not a board."),
+    }),
   }),
   kind: z.enum(questionKinds),
   title: z.string(),

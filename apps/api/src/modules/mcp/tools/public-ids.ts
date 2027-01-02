@@ -23,7 +23,7 @@ export const cardPublicId = publicId(
 );
 export const pagePublicId = publicId(
   "page",
-  "Get it from the tabs in get_board.",
+  "Get it from the tabs in get_board, or from get_pages_area.",
 );
 export const questionPublicId = publicId(
   "question",

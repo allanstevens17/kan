@@ -50,7 +50,7 @@ export class BoardTabTools {
   @Tool({
     name: "get_page",
     description:
-      "Read a page of a board: its markdown, and the version to pass as basedOn when saving. For a tab of type 'file', use get_github_file.",
+      "Read a page: its markdown, and the version to pass as basedOn when saving. For a tab of type 'file', use get_github_file.",
     parameters: PageIdSchema,
   })
   @McpResponse(PageDto)
@@ -66,7 +66,7 @@ export class BoardTabTools {
   @Tool({
     name: "create_page",
     description:
-      "Add a page to a board's tabs, on behalf of the current user. Pages hold information, such as notes and tables of links. Work that needs doing goes on cards.",
+      "Add a page to a board's tabs, or to a workspace's Pages area with the boardPublicId from get_pages_area, on behalf of the current user. Pages hold information, such as notes and tables of links. Work that needs doing goes on cards.",
     parameters: CreatePageOnBoardSchema,
   })
   @McpResponse(PageDto)
@@ -98,7 +98,7 @@ export class BoardTabTools {
   @Tool({
     name: "update_board_tab",
     description:
-      "Rename a board's tab, move it, make it the one the board opens on, set a page's width or show a page to visitors of a public board, on behalf of the current user.",
+      "Rename a board's tab, move it, put a page in the Pages area under another one, make it the one the board opens on, set a page's width or show a page to visitors of a public board, on behalf of the current user.",
     parameters: UpdateTabSchema,
   })
   @McpResponse(BoardTabsDto)
@@ -114,7 +114,7 @@ export class BoardTabTools {
   @Tool({
     name: "remove_board_tab",
     description:
-      "Remove a page from a board, on behalf of the current user. It can be brought back in Kan.",
+      "Remove a page from a board or the Pages area, with the pages under it, on behalf of the current user. It can be brought back in Kan.",
     parameters: RemovePageSchema,
   })
   @McpResponse(BoardTabsDto)

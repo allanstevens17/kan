@@ -24,6 +24,7 @@ import { CurrentUser } from "../../common/decorators/current-user.decorator.js";
 import { NoContent } from "../../common/decorators/no-content.decorator.js";
 import {
   AddGitHubFileDto,
+  AddGitHubPageDto,
   CardGitHubFilesDto,
   ConnectGitHubDto,
   GitHubAccountsDto,
@@ -232,7 +233,7 @@ export class BoardGitHubFileController {
   async add(
     @CurrentUser() user: User,
     @Param("boardPublicId") boardPublicId: string,
-    @Body() input: AddGitHubFileDto,
+    @Body() input: AddGitHubPageDto,
   ) {
     return this.gitHubService.addToBoard({
       ...input,

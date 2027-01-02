@@ -16,6 +16,7 @@ import { useSearchWorkspace } from "@kan/api-client/hooks";
 
 import { useDebounce } from "~/hooks/useDebounce";
 import { useWorkspace } from "~/providers/workspace";
+import { pageUrl } from "~/utils/pageUrl";
 
 export default function CommandPallette({
   isOpen,
@@ -114,7 +115,7 @@ export default function CommandPallette({
                       result.type === "board"
                         ? `/boards/${result.publicId}`
                         : result.type === "page"
-                          ? `/boards/${result.boardPublicId}?view=${result.publicId}`
+                          ? pageUrl(result)
                           : `/cards/${result.publicId}`;
 
                     return (
@@ -151,7 +152,7 @@ export default function CommandPallette({
                             </div>
                             {result.type === "page" && (
                               <div className="truncate text-xs text-light-700 dark:text-dark-700">
-                                {`${t`in`} ${result.boardName}`}
+                                {`${t`in`} ${result.isInPages ? t`Pages` : result.boardName}`}
                               </div>
                             )}
                             {result.type === "card" && (

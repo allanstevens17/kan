@@ -28,6 +28,7 @@ import { useCardCache } from "~/utils/cardCache";
 import { updateCardFromInput } from "~/utils/cardMutations";
 import { dueDateClass, formatDueDate } from "~/utils/dueDate";
 import { isPlainClick } from "~/utils/isPlainClick";
+import { pageUrl } from "~/utils/pageUrl";
 import {
   filterTasks,
   groupOf,
@@ -195,7 +196,14 @@ function WaitingRow({
   return (
     <li className="flex rounded-md pl-3 hover:bg-light-200 dark:hover:bg-dark-200">
       <Link
-        href={`/boards/${page.board.publicId}?view=${page.publicId}${first ? `#question-${first}` : ""}`}
+        href={pageUrl(
+          {
+            publicId: page.publicId,
+            boardPublicId: page.board.publicId,
+            isInPages: page.board.isPagesArea,
+          },
+          first && `#question-${first}`,
+        )}
         className={rowClass}
       >
         <HiOutlineQuestionMarkCircle
@@ -217,7 +225,8 @@ function WaitingRow({
               : person.isYou
                 ? t`${questions} for you, from ${from}`
                 : t`${questions} for ${who}, from ${from}`}
-            {!page.board.isForYou && ` · ${page.board.name}`}
+            {!page.board.isForYou &&
+              ` · ${page.board.isPagesArea ? t`Pages` : page.board.name}`}
           </span>
         </span>
         {page.dueDate && (

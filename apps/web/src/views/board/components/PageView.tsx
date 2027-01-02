@@ -6,6 +6,7 @@ import {
   HiBars3BottomLeft,
   HiEllipsisHorizontal,
   HiOutlineArrowDownTray,
+  HiOutlineArrowRightCircle,
   HiOutlineChatBubbleLeft,
   HiOutlineClipboard,
   HiOutlineClock,
@@ -27,7 +28,7 @@ import {
 } from "@kan/api-client/hooks";
 import { questionIdsIn } from "@kan/shared/questions";
 
-import type { BoardTab } from "../boardTabs";
+import type { BoardTab, PageActions } from "../boardTabs";
 import type { MenuEntry } from "~/components/MenuEntries";
 import type { Page } from "~/hooks/usePageSaver";
 import Button from "~/components/Button";
@@ -54,7 +55,6 @@ import { usePopup } from "~/providers/popup";
 import { actorName } from "~/utils/agents";
 import { getApiErrorStatus } from "~/utils/apiError";
 import { fileName, pageAsMarkdown } from "../boardTabs";
-import { useTabActions } from "../useTabActions";
 import PageComments from "./PageComments";
 
 const ASK_MODAL = "PAGE_QUESTION";
@@ -264,7 +264,7 @@ export function BarButton({
 function LoadedPage({
   page,
   tab,
-  tabs,
+  actions,
   board,
   canEdit,
   canEditBoard,
@@ -274,12 +274,6 @@ function LoadedPage({
   const { showPopup } = usePopup();
   const copy = useCopy();
   const { text, status, saver } = usePageSaver(page);
-  const actions = useTabActions({
-    boardPublicId: board.publicId,
-    tabs,
-    openTabId: tab.publicId,
-    isTemplate,
-  });
   const name = tabName(tab);
   const [editor, setEditor] = useState<Editor | null>(null);
   const [hasOutline, setHasOutline] = useStoredFlag("kan_page-outline");
@@ -371,6 +365,7 @@ function LoadedPage({
   };
 
   const isPublicBoard = board.visibility === "public";
+  const { moveTo, setPublic } = actions;
   const menu: MenuEntry[][] = [
     [
       ...(canEditBoard
@@ -409,14 +404,14 @@ function LoadedPage({
             icon: tab.isNarrow ? <TbViewportWide /> : <TbViewportNarrow />,
             action: () => actions.setNarrow(tab, !tab.isNarrow),
           },
-          ...(isPublicBoard || tab.isPublic
+          ...(setPublic && (isPublicBoard || tab.isPublic)
             ? [
                 {
                   label: tab.isPublic
                     ? t`Hide from visitors`
                     : t`Show to visitors of this board`,
                   icon: tab.isPublic ? <HiOutlineEyeSlash /> : <HiOutlineEye />,
-                  action: () => actions.setPublic(tab, !tab.isPublic),
+                  action: () => setPublic(tab, !tab.isPublic),
                 },
               ]
             : []),
@@ -424,8 +419,17 @@ function LoadedPage({
       : [],
     canEditBoard
       ? [
+          ...(moveTo
+            ? [
+                {
+                  label: moveTo.label,
+                  icon: <HiOutlineArrowRightCircle />,
+                  action: () => moveTo.open(tab),
+                },
+              ]
+            : []),
           {
-            label: t`Remove tab`,
+            label: actions.removeLabel,
             icon: <HiOutlineTrash />,
             isDanger: true,
             action: () => actions.remove(tab),
@@ -676,7 +680,7 @@ export const PageSkeleton = () => (
 
 interface PageViewProps {
   tab: BoardTab;
-  tabs: BoardTab[];
+  actions: PageActions;
   board: {
     publicId: string;
     visibility: string;
@@ -689,7 +693,7 @@ interface PageViewProps {
   isTemplate: boolean;
 }
 
-/** Fork addition. One page of a board: read it, write on it, look back. */
+/** Fork addition. One page: read it, write on it, look back. */
 export default function PageView(props: PageViewProps) {
   const { openModal } = useModal();
   const { data: page, error } = useGetPage(props.tab.publicId, {

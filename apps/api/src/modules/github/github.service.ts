@@ -594,6 +594,7 @@ export class GitHubService {
   async addToBoard(input: {
     boardPublicId: string;
     url: string;
+    parentPage?: string | null;
     userId: string;
   }) {
     const board = await assertFound(
@@ -611,13 +612,20 @@ export class GitHubService {
     );
     await assertBoardAccess(db, input.userId, board);
     await this.assertCanShow(input.userId, board.workspaceId);
+    if (input.parentPage && !board.isPagesArea)
+      throw new BadRequestException(
+        "Only pages in a workspace's Pages area can be under another page",
+      );
     const { place, title } = await this.placeOf(input.url, board.workspaceId);
     const filePublicId = await boardTabRepo.createFilePage(db, {
       board,
       name: title.slice(0, MAX_TAB_NAME_LENGTH),
       file: place,
+      parent: input.parentPage,
       createdBy: input.userId,
     });
+    if (!filePublicId)
+      throw new NotFoundException("The page to put it under wasn't found");
     publishBoardChange(board.id);
     return this.getFile({ filePublicId, userId: input.userId });
   }

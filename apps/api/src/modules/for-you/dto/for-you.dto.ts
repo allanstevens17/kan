@@ -107,6 +107,9 @@ const waitingPageSchema = z.object({
     publicId: z.string(),
     name: z.string(),
     isForYou: z.boolean().describe("Whether it is a For you area."),
+    isPagesArea: z
+      .boolean()
+      .describe("Whether it is the workspace's Pages area."),
   }),
   questionPublicIds: z
     .array(z.string())

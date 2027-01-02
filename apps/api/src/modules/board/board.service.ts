@@ -256,6 +256,7 @@ export class BoardService {
         agents,
         tabs,
         forYou,
+        isPagesArea: board.isPagesArea,
         members: members.map(withoutEmails),
         workspace: {
           ...workspaceWithAvatarUrls,
@@ -269,6 +270,7 @@ export class BoardService {
       agents,
       tabs,
       forYou,
+      isPagesArea: board.isPagesArea,
       members,
       workspace: workspaceWithAvatarUrls,
     });

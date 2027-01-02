@@ -1,5 +1,14 @@
 // Fork addition: the tabs of a board, and the pages some of them hold.
-import { and, asc, count, desc, eq, isNotNull, isNull } from "drizzle-orm";
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  inArray,
+  isNotNull,
+  isNull,
+} from "drizzle-orm";
 import { generateKeyBetween } from "fractional-indexing";
 
 import type { dbClient } from "@kan/db/client";
@@ -30,10 +39,11 @@ const TASKS = "tasks";
 /** One Kan fills is known by what it is, a page by its public ID. */
 export type TabKey = string;
 
-/** A board, or a For you area when it is someone's. */
+/** A board, a For you area when it is someone's, or a workspace's Pages area. */
 export interface TabsOwner {
   id: number;
   forYouUserId: string | null;
+  isPagesArea: boolean;
 }
 
 interface Tab {
@@ -43,16 +53,20 @@ interface Tab {
   isPublic: boolean;
   isDefault: boolean;
   isNarrow: boolean;
+  /** The page it is under. Only in a Pages area. */
+  parentPublicId: string | null;
 }
 
 export const isView = (key: TabKey) =>
   key === TASKS || (VIEWS as readonly string[]).includes(key);
 
 /** How each of a board's own tabs is stored, by its key. */
-const viewsOf = (board: TabsOwner) =>
-  board.forYouUserId
-    ? new Map([[TASKS, "board"]] as const)
-    : new Map(VIEWS.map((type) => [type, type] as const));
+const viewsOf = (board: TabsOwner): ReadonlyMap<string, BoardTabType> => {
+  if (board.isPagesArea) return new Map();
+  return board.forYouUserId
+    ? new Map([[TASKS, "board"]])
+    : new Map(VIEWS.map((type) => [type, type]));
+};
 
 const keyOf = (tab: { publicId: string; type: BoardTabType }): TabKey =>
   tab.type === "page" ? tab.publicId : tab.type;
@@ -70,12 +84,37 @@ const active = (boardId: number) =>
 
 const inOrder = [asc(boardTabs.position), asc(boardTabs.id)];
 
+interface TreeRow {
+  id: number;
+  parentId: number | null;
+}
+
+/** A page and everything under it, out of these. */
+const branch = <T extends TreeRow>(rows: T[], id: number): T[] =>
+  rows
+    .filter((row) => row.id === id)
+    .concat(
+      rows
+        .filter((row) => row.parentId === id)
+        .flatMap((row) => branch(rows, row.id)),
+    );
+
+/** In the order the tree shows them: what is under a page comes right after it. */
+const asTree = <T extends TreeRow>(rows: T[]): T[] => {
+  const ids = new Set(rows.map(({ id }) => id));
+  return rows
+    .filter(({ parentId }) => parentId === null || !ids.has(parentId))
+    .flatMap(({ id }) => branch(rows, id));
+};
+
 export const getByBoard = async (
   db: dbClient,
   board: TabsOwner,
 ): Promise<Tab[]> => {
   const rows = await db.query.boardTabs.findMany({
     columns: {
+      id: true,
+      parentId: true,
       publicId: true,
       type: true,
       name: true,
@@ -88,19 +127,23 @@ export const getByBoard = async (
     orderBy: inOrder,
   });
   if (!rows.length)
-    return [...viewsOf(board).keys()].map((type) => ({
-      publicId: type,
-      type,
+    return [...viewsOf(board).keys()].map((key) => ({
+      publicId: key,
+      type: key as BoardTabKind,
       name: null,
       isPublic: false,
       isDefault: false,
       isNarrow: false,
+      parentPublicId: null,
     }));
-  return rows.map(({ file, ...row }) =>
-    board.forYouUserId && row.type === "board"
-      ? { ...row, publicId: TASKS, type: TASKS }
-      : { ...row, publicId: keyOf(row), type: kindOf({ ...row, file }) },
-  );
+  const publicIds = new Map(rows.map(({ id, publicId }) => [id, publicId]));
+  return asTree(rows).map(({ id: _id, parentId, file, ...row }) => ({
+    ...row,
+    ...(board.forYouUserId && row.type === "board"
+      ? { publicId: TASKS, type: TASKS }
+      : { publicId: keyOf(row), type: kindOf({ ...row, file }) }),
+    parentPublicId: (parentId !== null && publicIds.get(parentId)) || null,
+  }));
 };
 
 /** What the boards of a workspace open on, for those that don't open on Board. */
@@ -130,10 +173,11 @@ const open = async (tx: DbTransaction, board: TabsOwner, createdBy: string) => {
     .from(boardTabs)
     .where(eq(boardTabs.boardId, boardId))
     .limit(1);
-  if (any) return;
+  const views = [...viewsOf(board).values()];
+  if (any || !views.length) return;
   let position: string | null = null;
   await tx.insert(boardTabs).values(
-    [...viewsOf(board).values()].map((type) => ({
+    views.map((type) => ({
       publicId: generateUID(),
       boardId,
       type,
@@ -143,9 +187,11 @@ const open = async (tx: DbTransaction, board: TabsOwner, createdBy: string) => {
   );
 };
 
+/** Among the tabs with the same parent, at the end unless there is a slot. */
 const positionAt = async (
   tx: DbTransaction,
   boardId: number,
+  parentId: number | null,
   slot?: Slot,
   tabId?: number,
 ) =>
@@ -156,7 +202,12 @@ const positionAt = async (
         table: boardTabs,
         id: boardTabs.id,
         position: boardTabs.position,
-        where: active(boardId),
+        where: and(
+          active(boardId),
+          parentId === null
+            ? isNull(boardTabs.parentId)
+            : eq(boardTabs.parentId, parentId),
+        ),
         parent: { table: boards, id: boards.id, value: boardId },
       },
       slot,
@@ -165,9 +216,15 @@ const positionAt = async (
   );
 
 const find = (tx: DbTransaction, board: TabsOwner, key: TabKey) => {
-  const view = new Map<string, BoardTabType>(viewsOf(board)).get(key);
+  const view = viewsOf(board).get(key);
   return tx.query.boardTabs.findFirst({
-    columns: { id: true, type: true, isNarrow: true, deletedAt: true },
+    columns: {
+      id: true,
+      type: true,
+      isNarrow: true,
+      parentId: true,
+      deletedAt: true,
+    },
     with: withFile,
     where: and(
       eq(boardTabs.boardId, board.id),
@@ -178,7 +235,44 @@ const find = (tx: DbTransaction, board: TabsOwner, key: TabKey) => {
   });
 };
 
-/** Null when the board has no page to copy by that ID. */
+/** Null is the top. Undefined when there is no such page to put one under. */
+const findParent = async (
+  tx: DbTransaction,
+  board: TabsOwner,
+  key: TabKey | null,
+) => {
+  if (key === null) return null;
+  const parent = await find(tx, board, key);
+  return parent?.type === "page" && !parent.deletedAt ? parent.id : undefined;
+};
+
+/** A page, removed or not, and everything that is or was under it. */
+const getBranch = async (tx: DbTransaction, boardId: number, tabId: number) =>
+  branch(
+    await tx
+      .select({
+        id: boardTabs.id,
+        parentId: boardTabs.parentId,
+        deletedAt: boardTabs.deletedAt,
+      })
+      .from(boardTabs)
+      .where(eq(boardTabs.boardId, boardId)),
+    tabId,
+  );
+
+/** Those of a page's branch that were removed together with it. */
+const removedTogether = <T extends TreeRow & { deletedAt: Date | null }>(
+  rows: T[],
+  tabId: number,
+) => {
+  const at = rows.find(({ id }) => id === tabId)?.deletedAt?.getTime();
+  return branch(
+    rows.filter(({ deletedAt }) => at && deletedAt?.getTime() === at),
+    tabId,
+  );
+};
+
+/** Says what was missing when the page couldn't be made. */
 export const createPage = async (
   db: dbClient,
   input: {
@@ -187,6 +281,8 @@ export const createPage = async (
     content: string;
     /** A page to take the text from, and to put the new one next to. */
     copyOf?: TabKey;
+    /** A page to put it under. Left out for a copy, which stays by its page. */
+    parent?: TabKey | null;
     createdBy: string;
   },
 ) =>
@@ -199,7 +295,11 @@ export const createPage = async (
       input.copyOf &&
       (source?.type !== "page" || source.file || source.deletedAt)
     )
-      return null;
+      return "no-source" as const;
+    const parentId = source
+      ? source.parentId
+      : await findParent(tx, input.board, input.parent ?? null);
+    if (parentId === undefined) return "no-parent" as const;
     const content = source
       ? // A question is asked in one place.
         withoutQuestions(await currentContent(tx, source.id))
@@ -212,9 +312,11 @@ export const createPage = async (
         boardId: input.board.id,
         type: "page",
         name: input.name,
+        parentId,
         position: await positionAt(
           tx,
           input.board.id,
+          parentId,
           source && { afterId: source.id },
         ),
         isNarrow: source?.isNarrow,
@@ -229,22 +331,28 @@ export const createPage = async (
         content,
         createdBy: input.createdBy,
       });
-    return publicId;
+    return { publicId };
   });
 
-/** A page that shows a file on GitHub. Both have the same public ID. */
+/**
+ * A page that shows a file on GitHub. Both have the same public ID. Null when
+ * there is no such page to put it under.
+ */
 export const createFilePage = async (
   db: dbClient,
   input: {
     board: TabsOwner;
     name: string;
     file: GitHubFilePlace;
+    parent?: TabKey | null;
     createdBy: string;
   },
 ) =>
   db.transaction(async (tx) => {
     const { board, name, createdBy } = input;
     await open(tx, board, createdBy);
+    const parentId = await findParent(tx, board, input.parent ?? null);
+    if (parentId === undefined) return null;
     const publicId = generateUID();
     const [tab] = await tx
       .insert(boardTabs)
@@ -253,7 +361,8 @@ export const createFilePage = async (
         boardId: board.id,
         type: "page",
         name,
-        position: await positionAt(tx, board.id),
+        parentId,
+        position: await positionAt(tx, board.id, parentId),
         createdBy,
       })
       .returning({ id: boardTabs.id });
@@ -275,7 +384,7 @@ export const isFile = async (db: dbClient, boardId: number, key: TabKey) =>
     })
   )?.file;
 
-/** False when the board has no such tab, or nothing to put it next to. */
+/** Says what was wrong when the tab couldn't be changed. */
 export const update = async (
   db: dbClient,
   input: {
@@ -285,7 +394,13 @@ export const update = async (
     isPublic?: boolean;
     isDefault?: true;
     isNarrow?: boolean;
-    place?: { index?: number; after?: TabKey; before?: TabKey };
+    /** Without a parent it stays where it is, or goes where its neighbour is. */
+    place?: {
+      index?: number;
+      after?: TabKey;
+      before?: TabKey;
+      parent?: TabKey | null;
+    };
     updatedBy: string;
   },
 ) =>
@@ -295,8 +410,9 @@ export const update = async (
     if (!tab || tab.deletedAt) return "missing" as const;
 
     let position: string | undefined;
+    let parentId = tab.parentId;
     if (input.place) {
-      const { index, after, before } = input.place;
+      const { index, after, before, parent } = input.place;
       const anchorKey = after ?? before;
       let slot: Slot = { index };
       if (anchorKey) {
@@ -304,8 +420,21 @@ export const update = async (
         if (!anchor || anchor.deletedAt || anchor.id === tab.id)
           return "no-anchor" as const;
         slot = after ? { afterId: anchor.id } : { beforeId: anchor.id };
+        parentId = anchor.parentId;
+      } else if (parent !== undefined) {
+        const found = await findParent(tx, input.board, parent);
+        if (found === undefined) return "no-parent" as const;
+        parentId = found;
       }
-      position = await positionAt(tx, input.board.id, slot, tab.id);
+      if (
+        parentId !== null &&
+        parentId !== tab.parentId &&
+        (await getBranch(tx, input.board.id, tab.id)).some(
+          ({ id }) => id === parentId,
+        )
+      )
+        return "inside-itself" as const;
+      position = await positionAt(tx, input.board.id, parentId, slot, tab.id);
     }
 
     if (input.isDefault)
@@ -320,13 +449,17 @@ export const update = async (
         isPublic: input.isPublic,
         isDefault: input.isDefault,
         isNarrow: input.isNarrow,
+        parentId,
         position,
       })
       .where(eq(boardTabs.id, tab.id));
     return "done" as const;
   });
 
-/** Only pages can be removed. False when the board has no such page. */
+/**
+ * Only pages can be removed, and what is under one goes along. False when the
+ * board has no such page.
+ */
 export const remove = async (
   db: dbClient,
   input: { board: TabsOwner; key: TabKey; deletedBy: string },
@@ -335,6 +468,9 @@ export const remove = async (
     await open(tx, input.board, input.deletedBy);
     const tab = await find(tx, input.board, input.key);
     if (tab?.type !== "page" || tab.deletedAt) return false;
+    const gone = (await getBranch(tx, input.board.id, tab.id)).filter(
+      ({ deletedAt }) => !deletedAt,
+    );
     await tx
       .update(boardTabs)
       .set({
@@ -342,11 +478,19 @@ export const remove = async (
         deletedBy: input.deletedBy,
         isDefault: false,
       })
-      .where(eq(boardTabs.id, tab.id));
+      .where(
+        inArray(
+          boardTabs.id,
+          gone.map(({ id }) => id),
+        ),
+      );
     return true;
   });
 
-/** Brings a removed tab back, at the end. */
+/**
+ * Brings a removed tab back, at the end, with what was removed along with it.
+ * When the page it was under is gone, it comes back at the top.
+ */
 export const restore = async (
   db: dbClient,
   input: { board: TabsOwner; key: TabKey; restoredBy: string },
@@ -355,25 +499,53 @@ export const restore = async (
     await open(tx, input.board, input.restoredBy);
     const tab = await find(tx, input.board, input.key);
     if (!tab) return false;
-    if (tab.deletedAt)
-      await tx
-        .update(boardTabs)
-        .set({
-          deletedAt: null,
-          deletedBy: null,
-          // Whoever brings it back may not know that visitors could see it.
-          isPublic: false,
-          position: await positionAt(tx, input.board.id),
+    if (!tab.deletedAt) return true;
+    const parent = tab.parentId
+      ? await tx.query.boardTabs.findFirst({
+          columns: { id: true },
+          where: and(active(input.board.id), eq(boardTabs.id, tab.parentId)),
         })
-        .where(eq(boardTabs.id, tab.id));
+      : undefined;
+    const parentId = parent?.id ?? null;
+    const position = await positionAt(tx, input.board.id, parentId);
+    const back = removedTogether(
+      await getBranch(tx, input.board.id, tab.id),
+      tab.id,
+    );
+    await tx
+      .update(boardTabs)
+      .set({
+        deletedAt: null,
+        deletedBy: null,
+        // Whoever brings it back may not know that visitors could see it.
+        isPublic: false,
+      })
+      .where(
+        inArray(
+          boardTabs.id,
+          back.map(({ id }) => id),
+        ),
+      );
+    await tx
+      .update(boardTabs)
+      .set({ parentId, position })
+      .where(eq(boardTabs.id, tab.id));
     return true;
   });
 
 const newest = { orderBy: [desc(pageVersions.id)], limit: 1 };
 
+/** What was removed along with a page is counted, and not listed by itself. */
 export const getRemoved = async (db: dbClient, boardId: number) => {
   const rows = await db.query.boardTabs.findMany({
-    columns: { publicId: true, type: true, name: true, deletedAt: true },
+    columns: {
+      id: true,
+      parentId: true,
+      publicId: true,
+      type: true,
+      name: true,
+      deletedAt: true,
+    },
     with: {
       deletedBy: { columns: { name: true } },
       versions: { columns: { content: true }, ...newest },
@@ -382,8 +554,19 @@ export const getRemoved = async (db: dbClient, boardId: number) => {
     where: and(eq(boardTabs.boardId, boardId), isNotNull(boardTabs.deletedAt)),
     orderBy: [desc(boardTabs.deletedAt)],
   });
-  return rows.map(({ deletedAt, deletedBy, versions, file, ...row }) => ({
-    ...row,
+  const removedAt = new Map(
+    rows.map(({ id, deletedAt }) => [id, deletedAt?.getTime()]),
+  );
+  const first = rows.filter(
+    ({ parentId, deletedAt }) =>
+      parentId === null || removedAt.get(parentId) !== deletedAt?.getTime(),
+  );
+  return first.map(({ id, deletedAt, deletedBy, versions, file, ...row }) => ({
+    name: row.name,
+    subpageCount: removedTogether(
+      rows.map(({ id, parentId, deletedAt }) => ({ id, parentId, deletedAt })),
+      id,
+    ).slice(1).length,
     publicId: keyOf(row),
     type: kindOf({ ...row, file }),
     file: file && `${file.repository}/${file.path}`,
@@ -394,26 +577,111 @@ export const getRemoved = async (db: dbClient, boardId: number) => {
 };
 
 /**
- * Deletes a removed page for good, with its history and comments. False when
- * the board has no such page, or still has it among its tabs.
+ * Deletes a removed page for good, with its history and comments, and what was
+ * removed along with it. False when the board has no such page, or still has
+ * it among its tabs.
  */
 export const deleteRemoved = async (
   db: dbClient,
   input: { boardId: number; pagePublicId: string },
-) => {
-  const deleted = await db
-    .delete(boardTabs)
-    .where(
-      and(
+) =>
+  db.transaction(async (tx) => {
+    // So none of them can be brought back in between.
+    await tx
+      .select({ id: boards.id })
+      .from(boards)
+      .where(eq(boards.id, input.boardId))
+      .for("no key update");
+    const page = await tx.query.boardTabs.findFirst({
+      columns: { id: true },
+      where: and(
         eq(boardTabs.boardId, input.boardId),
         eq(boardTabs.publicId, input.pagePublicId),
         eq(boardTabs.type, "page"),
         isNotNull(boardTabs.deletedAt),
       ),
-    )
-    .returning({ id: boardTabs.id });
-  return deleted.length > 0;
+    });
+    if (!page) return false;
+    await tx.delete(boardTabs).where(
+      inArray(
+        boardTabs.id,
+        removedTogether(
+          await getBranch(tx, input.boardId, page.id),
+          page.id,
+        ).map(({ id }) => id),
+      ),
+    );
+    return true;
+  });
+
+/** Where a page is, whether it has a text of its own or shows a file. */
+export const getPlace = async (db: dbClient, pagePublicId: string) => {
+  const tab = await db.query.boardTabs.findFirst({
+    columns: { id: true },
+    with: {
+      board: {
+        columns: {
+          id: true,
+          publicId: true,
+          workspaceId: true,
+          createdBy: true,
+          type: true,
+          forYouUserId: true,
+          isPagesArea: true,
+          deletedAt: true,
+        },
+        with: { workspace: { columns: { publicId: true } } },
+      },
+      ...withFile,
+    },
+    where: and(
+      eq(boardTabs.publicId, pagePublicId),
+      eq(boardTabs.type, "page"),
+      isNull(boardTabs.deletedAt),
+    ),
+  });
+  if (!tab || tab.board.deletedAt) return null;
+  return { board: tab.board, isFile: !!tab.file };
 };
+
+/**
+ * Takes a page off its board and puts it in the Pages area, at the end of what
+ * is under `parent`. It stays the same page, so everything on it comes along.
+ */
+export const moveToArea = async (
+  db: dbClient,
+  input: {
+    from: TabsOwner;
+    to: TabsOwner;
+    key: TabKey;
+    parent: TabKey | null;
+  },
+) =>
+  db.transaction(async (tx) => {
+    const { from, to } = input;
+    // In ID order, so two moves at once can't wait for each other.
+    await tx
+      .select({ id: boards.id })
+      .from(boards)
+      .where(inArray(boards.id, [from.id, to.id]))
+      .orderBy(asc(boards.id))
+      .for("no key update");
+    const tab = await find(tx, from, input.key);
+    if (tab?.type !== "page" || tab.deletedAt) return "missing" as const;
+    const parentId = await findParent(tx, to, input.parent);
+    if (parentId === undefined) return "no-parent" as const;
+    await tx
+      .update(boardTabs)
+      .set({
+        boardId: to.id,
+        parentId,
+        position: await positionAt(tx, to.id, parentId),
+        isPublic: false,
+        isDefault: false,
+      })
+      .where(eq(boardTabs.id, tab.id));
+    return "done" as const;
+  });
 
 const versionColumns = { id: true, publicId: true, savedAt: true } as const;
 const savedBy = {
@@ -443,6 +711,7 @@ export const getPage = async (db: dbClient, pagePublicId: string) => {
           workspaceId: true,
           type: true,
           forYouUserId: true,
+          isPagesArea: true,
           deletedAt: true,
         },
       },

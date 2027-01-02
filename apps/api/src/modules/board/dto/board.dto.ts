@@ -234,6 +234,11 @@ export const BoardDetailSchema = z.object({
     .describe(
       "Whose For you area this is. Null for every ordinary board. An area has pages and a 'tasks' tab, and no lists.",
     ),
+  isPagesArea: z
+    .boolean()
+    .describe(
+      "Whether this is the workspace's Pages area, which has a tree of pages and no lists.",
+    ),
   tabs: z
     .array(boardTabSchema)
     .describe(

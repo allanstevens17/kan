@@ -37,6 +37,7 @@ import {
   useGetBoard,
   useGetBoards,
   useGetCard,
+  useGetPagePlace,
   useUpdateBoard,
   useUpdateList,
 } from "@kan/api-client/hooks";
@@ -74,6 +75,7 @@ import { useCardCache } from "~/utils/cardCache";
 import { updateCardFromInput } from "~/utils/cardMutations";
 import { areaName } from "~/utils/forYou";
 import { formatToArray, isPlaceholderPublicId } from "~/utils/helpers";
+import { PAGES_URL } from "~/utils/pageUrl";
 import { isPublicId } from "~/utils/publicId";
 import { BoardLabelsModal } from "~/views/boards/components/BoardLabels";
 import CardPanel from "~/views/card/CardPanel";
@@ -109,6 +111,7 @@ import { createBoardCollisionDetection } from "./dnd/collision";
 import { isHidingDone } from "./hideDone";
 import { selectResolvedBoard, withoutDone } from "./resolveBoard";
 import { useCardQuickActions } from "./useCardQuickActions";
+import { useTabActions } from "./useTabActions";
 
 interface UpdateBoardInput {
   boardPublicId: string;
@@ -278,11 +281,31 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
         : undefined,
     [boardData, boardId, isTemplate],
   );
-  const currentTab = tabs && openTab(tabs, router.query.view);
+  // What isn't here may have gone to the workspace's Pages since.
+  const [askedView] = formatToArray(router.query.view);
+  const is404 = getApiErrorStatus(error) === 404;
+  const isPageElsewhere =
+    isPublicId(askedView) &&
+    (is404 || (!!tabs && !tabs.some((tab) => tab.publicId === askedView)));
+  const { data: isInPages, isLoading: isLookingForPage } = useGetPagePlace(
+    askedView ?? "",
+    {
+      query: {
+        enabled: isPageElsewhere,
+        retry: false,
+        select: (res) => res.data.isInPages,
+      },
+    },
+  );
+  const isLeavingForPages =
+    !!boardData?.isPagesArea ||
+    (isPageElsewhere && (isLookingForPage || !!isInPages));
+  const currentTab =
+    tabs && !isLeavingForPages ? openTab(tabs, askedView) : undefined;
   // Null while it isn't known yet.
   const view =
     (currentTab?.type === "file" ? "page" : currentTab?.type) ??
-    (isPublicId(formatToArray(router.query.view)[0])
+    (isPublicId(askedView)
       ? "page"
       : router.query.view === "calendar" && !isTemplate
         ? "calendar"
@@ -293,13 +316,28 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     view === "calendar" && isFreeCloudPlan,
   );
 
+  const goesToPages =
+    !!boardData?.isPagesArea || (isPageElsewhere && isInPages);
   useEffect(() => {
-    if (router.isReady && boardId && !isQueryLoading) {
-      if (getApiErrorStatus(error) === 404 || !boardData) {
-        void router.replace("/404");
-      }
-    }
-  }, [router, boardId, isQueryLoading, error, boardData]);
+    if (!router.isReady || !boardId || isQueryLoading) return;
+    if (goesToPages)
+      void router.replace(
+        isPublicId(askedView)
+          ? `${PAGES_URL}/${askedView}${window.location.hash}`
+          : PAGES_URL,
+      );
+    else if ((is404 || !boardData) && !isLeavingForPages)
+      void router.replace("/404");
+  }, [
+    router,
+    boardId,
+    isQueryLoading,
+    is404,
+    boardData,
+    askedView,
+    goesToPages,
+    isLeavingForPages,
+  ]);
 
   const background =
     boardData?.publicId === boardId || !listed
@@ -312,6 +350,17 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   useEffect(() => {
     if (boardWorkspacePublicId) selectWorkspaceById(boardWorkspacePublicId);
   }, [boardWorkspacePublicId, selectWorkspaceById]);
+
+  const canMoveToPages =
+    canEditBoard && !isTemplate && (!person || person.isYou);
+  const tabActions = useTabActions({
+    boardPublicId: boardId ?? "",
+    tabs: tabs ?? [],
+    openTabId: currentTab?.publicId,
+    isTemplate: !!isTemplate,
+    canMoveToPages:
+      canMoveToPages && (currentTab?.type !== "file" || canManageWorkspace),
+  });
 
   const refetchBoard = async () => {
     if (!boardId) return;
@@ -1114,6 +1163,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
           filesFrom={
             canManageWorkspace ? boardData?.workspace.publicId : undefined
           }
+          pagesOf={canMoveToPages ? boardData?.workspace.publicId : undefined}
           isPublicBoard={boardData?.visibility === "public"}
           isTemplate={!!isTemplate}
         />
@@ -1170,15 +1220,13 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
             <FileView
               key={currentTab.publicId}
               tab={currentTab}
-              tabs={tabs}
-              boardPublicId={boardId}
+              actions={tabActions}
               canEditBoard={canEditPages}
-              isTemplate={!!isTemplate}
             />
           ) : tabs && currentTab && boardData && view === "page" ? (
             <PageView
               tab={currentTab}
-              tabs={tabs}
+              actions={tabActions}
               board={boardData}
               canEdit={canEditCard || !!person?.isYou}
               canEditBoard={canEditPages}

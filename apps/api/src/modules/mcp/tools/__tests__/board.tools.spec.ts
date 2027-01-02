@@ -135,6 +135,7 @@ describe("get_board", () => {
       allLists: [],
       tabs: [],
       forYou: null,
+      isPagesArea: false,
     });
 
     const board = await boardTools.getBoard(

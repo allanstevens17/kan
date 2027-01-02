@@ -15,7 +15,7 @@ set -u
 # So a refused request fails the command, even when jq reads its answer.
 set -o pipefail
 
-KAN_VERSION=9
+KAN_VERSION=10
 KAN_HOME="${KAN_HOME:-$HOME/.config/kan}"
 MAX_UPLOAD=52428800 # Kan's 50 MB cap per attachment
 UPDATE_EVERY=60     # minutes between looks for a newer version
@@ -330,6 +330,9 @@ Look around
   kan page PAGE_ID                    a page's text, as markdown. Its name and
                                       version go to stderr; saving needs the
                                       version
+  kan pages WORKSPACE                 the workspace's Pages: what people look
+                                      up, as a tree. A page further in is under
+                                      the one above it
   kan files CARD_ID                   files on GitHub that a card shows
   kan file FILE_ID                    the text of a file on GitHub, from a
                                       board or a card. To read only: it is
@@ -387,7 +390,16 @@ Change things
   kan add-page BOARD_ID "Name" [TEXT | @file | -]
                                       new page on a board, for things to look
                                       up; markdown with tables and links. The
-                                      id of a For you area works too
+                                      id of a For you area works too, and the
+                                      id "kan pages" gives, for the top of the
+                                      tree
+  kan add-subpage PAGE_ID "Name" [TEXT | @file | -]
+                                      new page in Pages, under another one
+  kan move-page PAGE_ID top | under PAGE_ID | after PAGE_ID
+                                      give a page another place in Pages, with
+                                      what is under it. One on a board moves
+                                      into Pages, where the whole workspace can
+                                      read it, and can't be moved back
   kan save-page PAGE_ID VERSION TEXT | @file | -
                                       replace the whole page. VERSION is the
                                       one "kan page" gave you; if the page has
@@ -515,6 +527,60 @@ cmd_add_page() {
   _text=$(text_from "${3:-}") || exit 1
   _body=$(jq -nc --arg n "$2" --arg c "$_text" '{name: $n, content: $c}')
   req POST "/boards/$1/pages" "$_body" | page_line
+}
+
+cmd_pages() {
+  [ $# -eq 1 ] || die "usage: kan pages WORKSPACE"
+  _ws=$(resolve_ws "$1") || exit 1
+  req GET "/workspaces/$_ws/pages" | jq -r '
+    "PAGES\t\(.boardPublicId)",
+    (.results
+      | (map({(.publicId): .parentPublicId}) | add // {}) as $up
+      | .[]
+      | ([.publicId | recurse($up[.] // empty)] | length - 1) as $depth
+      | "\("  " * $depth // "")\(.type | ascii_upcase)\t\(.publicId)\t\(.name)")'
+}
+
+# The board or area a page is on. Fails for one that is not in Pages.
+pages_of() {
+  _place=$(req GET "/pages/$1/place") || return 1
+  printf '%s' "$_place" | jq -e .isInPages >/dev/null ||
+    die "page $1 is on a board, not in Pages (run: kan pages WORKSPACE)"
+  printf '%s' "$_place" | jq -r .boardPublicId
+}
+
+cmd_add_subpage() {
+  [ $# -ge 2 ] || die "usage: kan add-subpage PAGE_ID \"Name\" [TEXT | @file | -]"
+  _text=$(text_from "${3:-}") || exit 1
+  _area=$(pages_of "$1") || return 1
+  _body=$(jq -nc --arg n "$2" --arg c "$_text" --arg p "$1" \
+    '{name: $n, content: $c, parentPage: $p}')
+  req POST "/boards/$_area/pages" "$_body" | page_line
+}
+
+cmd_move_page() {
+  _usage="usage: kan move-page PAGE_ID top | under PAGE_ID | after PAGE_ID"
+  case "$#:${2:-}" in
+    2:top) _change='{"parentPage": null}' ;;
+    3:under) _change=$(jq -nc --arg p "$3" '{parentPage: $p}') ;;
+    3:after) _change=$(jq -nc --arg p "$3" '{afterTab: $p}') ;;
+    *) die "$_usage" ;;
+  esac
+  # Not _body, which req uses itself. Looked at before anything moves, so half a move is never left behind.
+  if [ $# -eq 3 ]; then _area=$(pages_of "$3") || return 1; fi
+  _from=$(req GET "/pages/$1/place") || return 1
+  if printf '%s' "$_from" | jq -e '.isInPages | not' >/dev/null; then
+    _into="$_change"
+    [ "$2" != after ] || _into='{"parentPage": null}'
+    req POST "/pages/$1/move-to-pages" "$_into" >/dev/null || return 1
+    if [ "$2" = after ]; then
+      req PATCH "/boards/$_area/tabs/$1" "$_change" >/dev/null || return 1
+    fi
+  else
+    _area=$(printf '%s' "$_from" | jq -r .boardPublicId)
+    req PATCH "/boards/$_area/tabs/$1" "$_change" >/dev/null || return 1
+  fi
+  printf 'PAGE\t%s\tmoved\n' "$1"
 }
 
 cmd_save_page() {
@@ -1025,9 +1091,12 @@ main() {
     board) cmd_board "$@" ;;
     card) cmd_card "$@" ;;
     page) cmd_page "$@" ;;
+    pages) cmd_pages "$@" ;;
     files) cmd_files "$@" ;;
     file) cmd_file "$@" ;;
     add-page) cmd_add_page "$@" ;;
+    add-subpage) cmd_add_subpage "$@" ;;
+    move-page) cmd_move_page "$@" ;;
     save-page) cmd_save_page "$@" ;;
     mine) cmd_mine "$@" ;;
     people) cmd_people "$@" ;;

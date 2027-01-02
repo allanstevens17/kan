@@ -143,6 +143,7 @@ const plain = {
   isPublic: false,
   isDefault: false,
   isNarrow: false,
+  parentPublicId: null,
 };
 
 describe("a board's tabs", () => {

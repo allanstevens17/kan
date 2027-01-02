@@ -435,6 +435,13 @@
       "when": 1798850522396,
       "tag": "20270102004202_AddCardMemberIndex",
       "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1798854542170,
+      "tag": "20270102014902_AddPagesArea",
+      "breakpoints": true
     }
   ]
 }

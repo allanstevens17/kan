@@ -1,6 +1,8 @@
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 
+import { parentPageSchema } from "../../board-tab/dto/board-tab.dto.js";
+
 export const gitHubFileStatuses = [
   "ok",
   // Its header says it may not be shown.
@@ -111,6 +113,10 @@ export class AddGitHubFileDto extends createZodDto(
       .max(2000)
       .describe("The file's address on GitHub, as the browser shows it."),
   }),
+) {}
+
+export class AddGitHubPageDto extends createZodDto(
+  AddGitHubFileDto.schema.extend({ parentPage: parentPageSchema.optional() }),
 ) {}
 
 export class GitHubFileDto extends createZodDto(

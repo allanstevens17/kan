@@ -117,13 +117,16 @@ describe("sendMentionEmails", () => {
     expect(mocks.sendEmail).toHaveBeenCalledOnce();
   });
 
-  it("links to the page for a comment on one", async () => {
+  it.each([
+    [false, "/boards/board-public-id?view=page-public-id"],
+    [true, "/pages/page-public-id"],
+  ])("links to the page for a comment on one", async (isPagesArea, path) => {
     await sendPageMentionEmails({
       db,
       page: {
         publicId: "page-public-id",
         name: "How we work",
-        board: { publicId: "board-public-id", name: "A board" },
+        board: { publicId: "board-public-id", name: "A board", isPagesArea },
       },
       previousHtml: null,
       nextHtml: mention(mentionedMemberPublicId),
@@ -138,8 +141,7 @@ describe("sendMentionEmails", () => {
         commenterName: "Author",
         boardName: "A board",
         cardTitle: "How we work",
-        cardUrl:
-          "https://kan.example.com/boards/board-public-id?view=page-public-id#comments",
+        cardUrl: `https://kan.example.com${path}#comments`,
         buttonLabel: "View page",
       },
     );
