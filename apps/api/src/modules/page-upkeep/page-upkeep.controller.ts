@@ -6,7 +6,11 @@ import type { User } from "../../common/interfaces/user.interface.js";
 import { AuthenticatedController } from "../../common/decorators/authenticated-controller.decorator.js";
 import { CurrentUser } from "../../common/decorators/current-user.decorator.js";
 import { NoContent } from "../../common/decorators/no-content.decorator.js";
-import { MyUpkeepDto, SaveUpkeepDto, UpkeepDto } from "./dto/page-upkeep.dto.js";
+import {
+  MyUpkeepDto,
+  SaveUpkeepDto,
+  UpkeepDto,
+} from "./dto/page-upkeep.dto.js";
 import { PageUpkeepService } from "./page-upkeep.service.js";
 
 @AuthenticatedController("Pages", "pages/:pagePublicId/upkeep")
