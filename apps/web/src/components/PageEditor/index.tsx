@@ -5,9 +5,12 @@ import { EditorContent, useEditor } from "@tiptap/react";
 import { useEffect, useRef } from "react";
 import {
   HiOutlineClipboardDocumentCheck,
+  HiOutlineGlobeAlt,
   HiOutlineMinus,
+  HiOutlinePhoto,
   HiOutlineQuestionMarkCircle,
   HiOutlineTableCells,
+  HiOutlineViewColumns,
 } from "react-icons/hi2";
 
 import type { SlashCommandItem } from "~/components/Editor";
@@ -20,8 +23,15 @@ import { ownLinkProps } from "~/utils/ownLinks";
 import { pageExtensions, pageMarkdown } from "./pageExtensions";
 import { insertTable } from "./PageToolbar";
 import { questionView } from "./QuestionView";
+import { widgetView } from "./WidgetView";
 
-const commandItems = (onAsk?: () => void): SlashCommandItem[] => [
+/** What can be added with a form, where the cursor is. */
+export type PageAddition = "media" | "embed" | "cards";
+
+const commandItems = (
+  onAsk?: () => void,
+  onAdd?: (what: PageAddition) => void,
+): SlashCommandItem[] => [
   {
     title: t`Table`,
     icon: <HiOutlineTableCells />,
@@ -33,6 +43,25 @@ const commandItems = (onAsk?: () => void): SlashCommandItem[] => [
           title: t`Question`,
           icon: <HiOutlineQuestionMarkCircle />,
           command: onAsk,
+        },
+      ]
+    : []),
+  ...(onAdd
+    ? [
+        {
+          title: t`Picture, video or sound`,
+          icon: <HiOutlinePhoto />,
+          command: () => onAdd("media"),
+        },
+        {
+          title: t`Website or video link`,
+          icon: <HiOutlineGlobeAlt />,
+          command: () => onAdd("embed"),
+        },
+        {
+          title: t`Cards from a board`,
+          icon: <HiOutlineViewColumns />,
+          command: () => onAdd("cards"),
         },
       ]
     : []),
@@ -59,6 +88,7 @@ export default function PageEditor({
   onBlur,
   onReady,
   onAsk,
+  onAdd,
   label,
   isCompact = false,
 }: {
@@ -69,14 +99,15 @@ export default function PageEditor({
   onReady?: (editor: TiptapEditor | null) => void;
   /** Opens the form to ask a question where the cursor is. */
   onAsk?: () => void;
+  onAdd?: (what: PageAddition) => void;
   label: string;
   /** As high as its text, for what can only be read. */
   isCompact?: boolean;
 }) {
   const canEdit = !!onChange;
-  const callbacks = useRef({ onChange, onBlur, onReady, onAsk });
+  const callbacks = useRef({ onChange, onBlur, onReady, onAsk, onAdd });
   useEffect(() => {
-    callbacks.current = { onChange, onBlur, onReady, onAsk };
+    callbacks.current = { onChange, onBlur, onReady, onAsk, onAdd };
   });
   // What was last put in or reported, and what the editor makes of it. They
   // can differ, as the same text can be written in several ways.
@@ -86,7 +117,7 @@ export default function PageEditor({
   const editor = useEditor(
     {
       extensions: [
-        ...pageExtensions(questionView),
+        ...pageExtensions({ question: questionView, widget: widgetView }),
         Placeholder.configure({
           placeholder: t`Write something, or type / to add a table, heading or list`,
         }),
@@ -99,6 +130,8 @@ export default function PageEditor({
                 commandItems(
                   callbacks.current.onAsk &&
                     (() => callbacks.current.onAsk?.()),
+                  callbacks.current.onAdd &&
+                    ((what) => callbacks.current.onAdd?.(what)),
                 ),
                 query,
               ),

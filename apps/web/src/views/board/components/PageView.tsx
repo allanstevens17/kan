@@ -1,11 +1,14 @@
 import type { Editor } from "@tiptap/react";
+import type { ReactNode } from "react";
 import { plural, t } from "@lingui/core/macro";
 import { format, formatDistanceToNow } from "date-fns";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   HiBars3BottomLeft,
+  HiChevronRight,
   HiEllipsisHorizontal,
   HiOutlineArrowDownTray,
+  HiOutlineArrowPath,
   HiOutlineArrowRightCircle,
   HiOutlineChatBubbleLeft,
   HiOutlineClipboard,
@@ -28,9 +31,11 @@ import {
   useGetPageVersions,
 } from "@kan/api-client/hooks";
 import { questionIdsIn } from "@kan/shared/questions";
+import { widgetFilesIn } from "@kan/shared/widgets";
 
 import type { BoardTab, PageActions } from "../boardTabs";
 import type { MenuEntry } from "~/components/MenuEntries";
+import type { PageAddition } from "~/components/PageEditor";
 import type { Page } from "~/hooks/usePageSaver";
 import Button from "~/components/Button";
 import Dropdown from "~/components/Dropdown";
@@ -40,6 +45,7 @@ import PageEditor from "~/components/PageEditor";
 import PageOutline from "~/components/PageEditor/PageOutline";
 import PageToolbar from "~/components/PageEditor/PageToolbar";
 import { insertQuestion } from "~/components/PageEditor/questionNode";
+import { insertWidget } from "~/components/PageEditor/widgetNode";
 import QuestionForm from "~/components/Questions/QuestionForm";
 import {
   QuestionsProvider,
@@ -48,6 +54,8 @@ import {
 import QuestionsPanel from "~/components/Questions/QuestionsPanel";
 import { isWaitingForYou } from "~/components/Questions/questionText";
 import { tabName } from "~/components/TabLink";
+import WidgetForm from "~/components/Widgets/WidgetForm";
+import { WidgetsProvider } from "~/components/Widgets/WidgetsContext";
 import { useCopy } from "~/hooks/useCopy";
 import { useFileDrop } from "~/hooks/useFileDrop";
 import { useLocalisation } from "~/hooks/useLocalisation";
@@ -65,10 +73,14 @@ import DeleteAgentNote from "./DeleteAgentNote";
 import DeletePageAttachment from "./DeletePageAttachment";
 import PageAgentNotes from "./PageAgentNotes";
 import PageComments from "./PageComments";
+import PageUpkeep from "./PageUpkeep";
+import StopUpkeep from "./StopUpkeep";
 
 const ASK_MODAL = "PAGE_QUESTION";
 const DELETE_FILE_MODAL = "DELETE_PAGE_ATTACHMENT";
 const DELETE_NOTE_MODAL = "DELETE_AGENT_NOTE";
+const WIDGET_MODAL = "PAGE_WIDGET";
+const STOP_UPKEEP_MODAL = "STOP_PAGE_UPKEEP";
 const MAX_LENGTH = 100_000;
 /** What opens a page at one of its questions. */
 const QUESTION_HASH = "#question-";
@@ -272,6 +284,26 @@ export function BarButton({
   );
 }
 
+interface WidgetInForm {
+  kind?: "embed" | "cards";
+  source?: string;
+  onSave: (source: string) => void;
+}
+
+/** Which widget shows each of these files, in the order they come. */
+const byWidgetType = (files: File[]) => {
+  const typeOf = ({ type, name }: File) => {
+    if (type.startsWith("image/")) return "pictures";
+    if (type.startsWith("video/")) return "video";
+    if (type.startsWith("audio/")) return "audio";
+    return type === "text/html" || /\.html?$/i.test(name) ? "html" : null;
+  };
+  const groups = new Map<ReturnType<typeof typeOf>, File[]>();
+  for (const file of files)
+    groups.set(typeOf(file), [...(groups.get(typeOf(file)) ?? []), file]);
+  return groups;
+};
+
 function LoadedPage({
   page,
   tab,
@@ -314,11 +346,57 @@ function LoadedPage({
       ? () => openModal(ASK_MODAL)
       : undefined;
   const { attachments, reload } = usePageAttachments(page.publicId);
+  const shown = new Set([
+    ...widgetFilesIn(text),
+    ...(questions ?? []).flatMap(({ publicId, options }) =>
+      questionIdsIn(text).includes(publicId)
+        ? options.map(({ image }) => image)
+        : [],
+    ),
+  ]);
+  const shownFiles = attachments.filter(({ publicId }) => shown.has(publicId));
+  const otherFiles = attachments.filter(({ publicId }) => !shown.has(publicId));
+  const deleteFile = ({
+    publicId,
+    originalFilename,
+  }: {
+    publicId: string;
+    originalFilename: string | null;
+  }) => openModal(DELETE_FILE_MODAL, publicId, originalFilename ?? "");
   const { upload, uploading } = useUploads(
     `/pages/${encodeURIComponent(page.publicId)}/attachments`,
     reload,
   );
   const canAttach = canEdit && !isTemplate && !oldVersion;
+  const [widget, setWidget] = useState<WidgetInForm | null>(null);
+  const mediaInput = useRef<HTMLInputElement>(null);
+  const editWidget = useCallback(
+    (source: string, onSave: (changed: string) => void) => {
+      setWidget({ source, onSave });
+      openModal(WIDGET_MODAL);
+    },
+    [openModal],
+  );
+  const add = (what: PageAddition) => {
+    if (what === "media") return mediaInput.current?.click();
+    setWidget({
+      kind: what,
+      onSave: (source) => editor && insertWidget(editor, source),
+    });
+    openModal(WIDGET_MODAL);
+  };
+  const addMedia = async (files: File[]) => {
+    for (const [type, chosen] of byWidgetType(files)) {
+      const ids = await upload(chosen);
+      if (!editor || !ids.length) continue;
+      for (const source of type === "pictures"
+        ? [{ type, items: ids.map((file) => ({ file })) }]
+        : type
+          ? ids.map((file) => ({ type, file }))
+          : [])
+        insertWidget(editor, JSON.stringify(source));
+    }
+  };
   const fileInput = useRef<HTMLInputElement>(null);
   const filesBox = useRef<HTMLElement>(null);
   const attach = (files: File[]) => {
@@ -390,6 +468,14 @@ function LoadedPage({
     return t`Saved ${ago} by ${savedBy(page.version)}`;
   };
 
+  const showWith = (children: ReactNode) => (
+    <WidgetsProvider
+      pagePublicId={page.publicId}
+      onEdit={canAttach ? editWidget : undefined}
+    >
+      {children}
+    </WidgetsProvider>
+  );
   const isPublicBoard = board.visibility === "public";
   const { moveTo, setPublic } = actions;
   const menu: MenuEntry[][] = [
@@ -433,6 +519,15 @@ function LoadedPage({
         action: download,
       },
     ],
+    canEdit && page.upkeep
+      ? [
+          {
+            label: t`Stop the updates by an agent`,
+            icon: <HiOutlineArrowPath />,
+            action: () => openModal(STOP_UPKEEP_MODAL),
+          },
+        ]
+      : [],
     canEditBoard
       ? [
           {
@@ -571,6 +666,7 @@ function LoadedPage({
               </>
             )}
           </p>
+          {page.upkeep && <PageUpkeep upkeep={page.upkeep} />}
           <PageAgentNotes
             notes={page.agentNotes}
             onDelete={
@@ -617,27 +713,30 @@ function LoadedPage({
                 : t`This page can't be saved. It may have been removed, or you may no longer be allowed to change it. Copy what you wrote before you leave.`}
             </Notice>
           )}
-          {oldVersion ? (
-            <OldVersion
-              page={page}
-              versionPublicId={oldVersion}
-              onRestore={
-                canEdit && status !== "conflict"
-                  ? () => saver.restore(oldVersion)
-                  : undefined
-              }
-              onClose={() => setOldVersion(null)}
-              onReady={setEditor}
-            />
-          ) : (
-            <PageEditor
-              content={text}
-              label={name}
-              onChange={canEdit ? saver.change : undefined}
-              onBlur={() => void saver.flush()}
-              onReady={setEditor}
-              onAsk={ask}
-            />
+          {showWith(
+            oldVersion ? (
+              <OldVersion
+                page={page}
+                versionPublicId={oldVersion}
+                onRestore={
+                  canEdit && status !== "conflict"
+                    ? () => saver.restore(oldVersion)
+                    : undefined
+                }
+                onClose={() => setOldVersion(null)}
+                onReady={setEditor}
+              />
+            ) : (
+              <PageEditor
+                content={text}
+                label={name}
+                onChange={canEdit ? saver.change : undefined}
+                onBlur={() => void saver.flush()}
+                onReady={setEditor}
+                onAsk={ask}
+                onAdd={canAttach ? add : undefined}
+              />
+            ),
           )}
           {(attachments.length > 0 || uploading.length > 0) && (
             <section
@@ -648,14 +747,33 @@ function LoadedPage({
               <h2 className="mb-1 text-sm font-semibold text-neutral-900 dark:text-dark-1000">
                 {t`Attachments`}
               </h2>
-              <AttachmentThumbnails
-                attachments={attachments}
-                uploading={uploading}
-                opensPdfs
-                onDelete={({ publicId, originalFilename }) =>
-                  openModal(DELETE_FILE_MODAL, publicId, originalFilename ?? "")
-                }
-              />
+              {otherFiles.length + uploading.length > 0 && (
+                <AttachmentThumbnails
+                  attachments={otherFiles}
+                  uploading={uploading}
+                  opensPdfs
+                  onDelete={deleteFile}
+                />
+              )}
+              {shownFiles.length > 0 && (
+                <details className="group/shown mt-1 text-xs text-light-900 dark:text-dark-900">
+                  <summary className="flex w-fit cursor-pointer list-none items-center gap-1 rounded py-1 outline-hidden hover:text-neutral-900 focus-visible:ring-2 focus-visible:ring-light-700 dark:hover:text-dark-1000 dark:focus-visible:ring-dark-700 [&::-webkit-details-marker]:hidden">
+                    <HiChevronRight
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 transition-transform group-open/shown:rotate-90"
+                    />
+                    {plural(shownFiles.length, {
+                      one: "# file shown on the page above",
+                      other: "# files shown on the page above",
+                    })}
+                  </summary>
+                  <AttachmentThumbnails
+                    attachments={shownFiles}
+                    opensPdfs
+                    onDelete={deleteFile}
+                  />
+                </details>
+              )}
             </section>
           )}
         </PageText>
@@ -725,7 +843,40 @@ function LoadedPage({
           writtenBy={entityLabel}
         />
       </Modal>
+      <Modal
+        modalSize="md"
+        positionFromTop="sm"
+        closeOnClickOutside={false}
+        isVisible={isOpen && modalContentType === WIDGET_MODAL}
+      >
+        {widget && (
+          <WidgetForm
+            {...widget}
+            workspacePublicId={board.workspace.publicId}
+          />
+        )}
+      </Modal>
+      <Modal
+        modalSize="sm"
+        isVisible={isOpen && modalContentType === STOP_UPKEEP_MODAL}
+      >
+        <StopUpkeep
+          pagePublicId={page.publicId}
+          agentName={page.upkeep?.agent?.name}
+        />
+      </Modal>
       {isOver && <FileDropOverlay />}
+      <input
+        ref={mediaInput}
+        type="file"
+        multiple
+        hidden
+        accept="image/*,video/*,audio/*,.html"
+        onChange={(event) => {
+          void addMedia(Array.from(event.target.files ?? []));
+          event.target.value = "";
+        }}
+      />
       <input
         ref={fileInput}
         type="file"

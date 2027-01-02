@@ -45,6 +45,10 @@ describe("a page kept as markdown", () => {
       "a question between text",
       "# Plan\n\n```question\nabcdefghijk1\n```\n\nMore\n\n```question\nabcdefghijk2\n```",
     ],
+    [
+      "widgets, in rows, broken and with any text in them",
+      '# Week\n\n```widget\n{"row": [\n{"type":"callout","text":"*a* <b> \\\\n"},\n{"type":"callout","text":"b"}\n]}\n```\n\nMore\n\n```widget\n{oops\n```',
+    ],
     ["code that only looks like a question", "```question\nwhat?\n```"],
     ["text in angle brackets", "Write to \\<name> or a < b"],
   ])("keeps %s", (_what, markdown) => {

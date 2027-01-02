@@ -3,6 +3,8 @@ import { mergeAttributes, Node } from "@tiptap/core";
 
 import { questionBlock, questionIdsIn } from "@kan/shared/questions";
 
+import { insertBlock, keepNextTo } from "./blocks";
+
 const idFrom = (element: HTMLElement) => {
   const code = element.querySelector("code.language-question");
   return questionIdsIn(
@@ -43,8 +45,8 @@ export const QuestionNode = Node.create({
   ],
 
   addKeyboardShortcuts: () => ({
-    Backspace: keepNextTo("before"),
-    Delete: keepNextTo("after"),
+    Backspace: keepNextTo("question", "before"),
+    Delete: keepNextTo("question", "after"),
   }),
 
   addStorage: () => ({
@@ -63,47 +65,6 @@ export const QuestionNode = Node.create({
   }),
 });
 
-/**
- * For a key that deletes towards a question: takes only an empty line, and
- * leaves the question. That goes with its own menu, which also withdraws it.
- */
-const keepNextTo =
-  (side: "before" | "after") =>
-  ({ editor }: { editor: Editor }) => {
-    const { empty, $from } = editor.state.selection;
-    const isAtEdge =
-      side === "before"
-        ? $from.parentOffset === 0
-        : $from.parentOffset === $from.parent.content.size;
-    if (!empty || !isAtEdge || $from.depth !== 1) return false;
-    const place = $from.index(0);
-    const neighbor = editor.state.doc.maybeChild(
-      side === "before" ? place - 1 : place + 1,
-    );
-    if (neighbor?.type.name !== "question") return false;
-    if (!$from.parent.content.size && editor.state.doc.childCount > 1)
-      editor.commands.deleteRange({
-        from: $from.before(1),
-        to: $from.after(1),
-      });
-    return true;
-  };
-
 /** Puts it where the cursor is, or after the list or table that is in. */
-export const insertQuestion = (editor: Editor, publicId: string) => {
-  const { $from } = editor.state.selection;
-  const isOnEmptyLine = $from.depth === 1 && !$from.parent.content.size;
-  editor
-    .chain()
-    .focus()
-    .insertContentAt(
-      $from.depth
-        ? {
-            from: isOnEmptyLine ? $from.before(1) : $from.after(1),
-            to: $from.after(1),
-          }
-        : $from.pos,
-      { type: "question", attrs: { publicId } },
-    )
-    .run();
-};
+export const insertQuestion = (editor: Editor, publicId: string) =>
+  insertBlock(editor, { type: "question", attrs: { publicId } });

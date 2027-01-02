@@ -243,13 +243,13 @@ html:has(.marketing) {
   overflow-x: auto;
 }
 
-.page-content table {
+.page-content .tableWrapper table {
   margin: 0;
   border-collapse: collapse;
   font-size: inherit;
 }
 
-.page-content :is(th, td) {
+.page-content .tableWrapper :is(th, td) {
   position: relative;
   min-width: 7rem;
   border: 1px solid var(--color-light-500);
@@ -258,15 +258,15 @@ html:has(.marketing) {
   vertical-align: top;
 }
 
-.page-content th {
+.page-content .tableWrapper th {
   background-color: var(--color-light-200);
 }
 
-.dark .page-content :is(th, td) {
+.dark .page-content .tableWrapper :is(th, td) {
   border-color: var(--color-dark-500);
 }
 
-.dark .page-content th {
+.dark .page-content .tableWrapper th {
   background-color: var(--color-dark-300);
 }
 
@@ -304,6 +304,35 @@ html:has(.marketing) {
 .page-content ul[data-type="taskList"] input {
   margin-top: 0.1em;
   border-radius: 0.25rem;
+}
+
+/* Colors of what is in a chart, in this order. They were checked on the page's
+   background, next to each other, also for people who see few colors. */
+.widgets {
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  --tone-good: #0aac23;
+  --tone-warning: #fbb315;
+  --tone-bad: #dc3c3d;
+  --widget-track: var(--color-light-500);
+}
+
+.dark .widgets {
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+  --widget-track: var(--color-dark-500);
 }
 
 .page-content .ProseMirror-selectednode {

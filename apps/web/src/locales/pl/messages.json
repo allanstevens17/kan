@@ -34,10 +34,26 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        566
+        661
       ]
     ],
     "translation": "{0, plural, one {# załącznik} few {# załączniki} many {# załączników} other {# załącznika}}"
+  },
+  "prQXo0": {
+    "message": "{0, plural, one {# file shown on the page above} other {# files shown on the page above}}",
+    "placeholders": {
+      "0": [
+        "shownFiles.length"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        765
+      ]
+    ],
+    "translation": "{0, plural, one {# plik pokazany wyżej na stronie} few {# pliki pokazane wyżej na stronie} many {# plików pokazanych wyżej na stronie} other {# pliku pokazanego wyżej na stronie}}"
   },
   "i9eb5u": {
     "message": "{0, plural, one {# label} other {# labels}}",
@@ -317,6 +333,108 @@
     ],
     "translation": "Usunięto: {0}"
   },
+  "Hg-th4": {
+    "message": "{agent} updated this page until {last}",
+    "placeholders": {
+      "agent": [
+        "agent"
+      ],
+      "last": [
+        "last"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageUpkeep.tsx",
+        47
+      ]
+    ],
+    "translation": "Strona aktualizowana przez: {agent}, do {last}"
+  },
+  "ge-L7e": {
+    "message": "{agent} updates this page every {weekday}",
+    "placeholders": {
+      "agent": [
+        "agent"
+      ],
+      "weekday": [
+        "weekday"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageUpkeep.tsx",
+        34
+      ]
+    ],
+    "translation": "{agent} aktualizuje tę stronę co tydzień ({weekday})"
+  },
+  "sQJE2B": {
+    "message": "{agent} updates this page every day",
+    "placeholders": {
+      "agent": [
+        "agent"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageUpkeep.tsx",
+        30
+      ]
+    ],
+    "translation": "{agent} aktualizuje tę stronę codziennie"
+  },
+  "mvVDX5": {
+    "message": "{agent} updates this page every hour",
+    "placeholders": {
+      "agent": [
+        "agent"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageUpkeep.tsx",
+        29
+      ]
+    ],
+    "translation": "{agent} aktualizuje tę stronę co godzinę"
+  },
+  "7sqtu4": {
+    "message": "{agent} updates this page every month",
+    "placeholders": {
+      "agent": [
+        "agent"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageUpkeep.tsx",
+        32
+      ]
+    ],
+    "translation": "{agent} aktualizuje tę stronę co miesiąc"
+  },
+  "7cYLmZ": {
+    "message": "{agent} updates this page on weekdays",
+    "placeholders": {
+      "agent": [
+        "agent"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageUpkeep.tsx",
+        31
+      ]
+    ],
+    "translation": "{agent} aktualizuje tę stronę w dni robocze"
+  },
   "NSU3FA": {
     "message": "{asker} asks {people}",
     "placeholders": {
@@ -450,6 +568,22 @@
       ]
     ],
     "translation": "Po terminie: {late}"
+  },
+  "Pmmazn": {
+    "message": "{more, plural, one {And # more} other {And # more}}",
+    "placeholders": {
+      "more": [
+        "more"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/CardsWidget.tsx",
+        184
+      ]
+    ],
+    "translation": "{more, plural, one {I jeszcze #} other {I jeszcze #}}"
   },
   "-54dx9": {
     "message": "{name} (you)",
@@ -622,7 +756,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        445
+        462
       ]
     ],
     "translation": "Odpowiedź: {who}"
@@ -638,7 +772,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        441
+        458
       ]
     ],
     "translation": "Pytanie: {who}"
@@ -654,7 +788,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        443
+        460
       ]
     ],
     "translation": "Zmiana pytania: {who}"
@@ -670,7 +804,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        453
+        470
       ]
     ],
     "translation": "Komentarz: {who}"
@@ -686,7 +820,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        457
+        474
       ]
     ],
     "translation": "Decyzja: {who}"
@@ -705,7 +839,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        450
+        467
       ]
     ],
     "translation": "Przekazano przez: {who}, do: {people}"
@@ -724,7 +858,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        447
+        464
       ]
     ],
     "translation": "Odesłano przez: {who}, do: {asker}"
@@ -740,7 +874,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        455
+        472
       ]
     ],
     "translation": "Zrozumiano: {who}"
@@ -756,7 +890,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        459
+        476
       ]
     ],
     "translation": "Pytanie wycofane: {who}"
@@ -968,7 +1102,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        273
+        271
       ]
     ],
     "translation": "Data"
@@ -980,7 +1114,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        272
+        270
       ]
     ],
     "translation": "Liczba"
@@ -996,6 +1130,18 @@
       ]
     ],
     "translation": "Strony nie można przenieść z powrotem na tablicę."
+  },
+  "qecC9X": {
+    "message": "A page of Kan can't be shown inside itself.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/FrameWidgets.tsx",
+        47
+      ]
+    ],
+    "translation": "Strony Kan nie można pokazać w niej samej."
   },
   "_rn4RE": {
     "message": "A powerful, flexible kanban app that helps you organise work, track progress, and deliver results—all in one place.",
@@ -1160,6 +1306,18 @@
     ],
     "translation": "Dzienniki aktywności"
   },
+  "m16xKo": {
+    "message": "Add",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        243
+      ]
+    ],
+    "translation": "Dodaj"
+  },
   "UGCIzB": {
     "message": "Add / edit label",
     "placeholders": {},
@@ -1192,7 +1350,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        270
+        287
       ]
     ],
     "translation": "Dodaj komentarz (opcjonalnie)"
@@ -1252,6 +1410,18 @@
       ]
     ],
     "translation": "Dodaj kartę widoku"
+  },
+  "2sQRwf": {
+    "message": "Add a website or video",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        101
+      ]
+    ],
+    "translation": "Dodaj stronę internetową lub film"
   },
   "eFX17T": {
     "message": "Add agent",
@@ -1345,6 +1515,18 @@
       ]
     ],
     "translation": "Dodaj kartę do {0}"
+  },
+  "ErCeFK": {
+    "message": "Add cards from a board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        100
+      ]
+    ],
+    "translation": "Dodaj karty z tablicy"
   },
   "Gxxi5J": {
     "message": "Add checklist",
@@ -1525,7 +1707,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        234
+        232
       ]
     ],
     "translation": "Dodaj opcję"
@@ -1789,6 +1971,18 @@
     ],
     "translation": "Dodawanie..."
   },
+  "Du6bPw": {
+    "message": "Address",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        127
+      ]
+    ],
+    "translation": "Adres"
+  },
   "D7_JvJ": {
     "message": "Adjust the square crop to fit your avatar.",
     "placeholders": {},
@@ -1893,6 +2087,22 @@
     ],
     "translation": "Zaawansowane zabezpieczenia, zgodność i dedykowane wsparcie dla dużych organizacji."
   },
+  "NawEr2": {
+    "message": "After",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/MediaWidgets.tsx",
+        94
+      ],
+      [
+        "src/components/Widgets/MediaWidgets.tsx",
+        108
+      ]
+    ],
+    "translation": "Po"
+  },
   "RqbPQj": {
     "message": "After you answer",
     "placeholders": {},
@@ -1900,7 +2110,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        893
+        922
       ]
     ],
     "translation": "Po Twojej odpowiedzi"
@@ -2000,6 +2210,18 @@
       ]
     ],
     "translation": "Agenci AI przez MCP"
+  },
+  "N40H-G": {
+    "message": "All",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        177
+      ]
+    ],
+    "translation": "Wszystkie"
   },
   "ch3HHR": {
     "message": "All activity",
@@ -2117,7 +2339,7 @@
     "origin": [
       [
         "src/components/Questions/questionText.ts",
-        57
+        60
       ]
     ],
     "translation": "Już odpowiedziano"
@@ -2133,6 +2355,22 @@
       ]
     ],
     "translation": "Masz już konto? <0><1>Zaloguj się</1></0>"
+  },
+  "Ln5gSd": {
+    "message": "An agent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageUpkeep.tsx",
+        22
+      ],
+      [
+        "src/views/board/components/StopUpkeep.tsx",
+        19
+      ]
+    ],
+    "translation": "Agent"
   },
   "j1-HPc": {
     "message": "An error occurred while connecting your GitHub account.",
@@ -2213,7 +2451,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        864
+        904
       ]
     ],
     "translation": "Odpowiedz mimo to"
@@ -2225,7 +2463,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        787
+        804
       ]
     ],
     "translation": "Odpowiedz teraz"
@@ -2373,11 +2611,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        323
+        340
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
-        67
+        65
       ]
     ],
     "translation": "Zatwierdź"
@@ -2389,7 +2627,7 @@
     "origin": [
       [
         "src/components/Questions/questionText.ts",
-        71
+        74
       ]
     ],
     "translation": "Zatwierdzono"
@@ -2642,7 +2880,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        359
+        357
       ]
     ],
     "translation": "Zapytaj"
@@ -2658,7 +2896,7 @@
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
-        141
+        139
       ]
     ],
     "translation": "Zadaj pytanie"
@@ -2670,7 +2908,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        359
+        357
       ]
     ],
     "translation": "Zapytaj ponownie"
@@ -2809,11 +3047,11 @@
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        292
+        309
       ],
       [
         "src/views/board/components/PageView.tsx",
-        400
+        486
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -2862,11 +3100,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        645
+        744
       ],
       [
         "src/views/board/components/PageView.tsx",
-        649
+        748
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -2874,6 +3112,18 @@
       ]
     ],
     "translation": "Załączniki"
+  },
+  "_rTz0M": {
+    "message": "Audio",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/MediaWidgets.tsx",
+        211
+      ]
+    ],
+    "translation": "Dźwięk"
   },
   "1rWxEw": {
     "message": "Awaiting Customer",
@@ -2914,7 +3164,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        850
+        890
       ],
       [
         "src/components/Questions/QuestionsPanel.tsx",
@@ -2958,6 +3208,22 @@
       ]
     ],
     "translation": "Podstawowy Roadmap"
+  },
+  "EmSrGB": {
+    "message": "Before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/MediaWidgets.tsx",
+        100
+      ],
+      [
+        "src/components/Widgets/MediaWidgets.tsx",
+        105
+      ]
+    ],
+    "translation": "Przed"
   },
   "_XCg57": {
     "message": "Best for growing teams that need collaboration",
@@ -3154,6 +3420,14 @@
       [
         "src/components/TabLink.tsx",
         37
+      ],
+      [
+        "src/components/Widgets/CardsWidget.tsx",
+        83
+      ],
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        147
       ],
       [
         "src/views/board/components/ArchivePage.tsx",
@@ -3592,7 +3866,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        217
+        229
       ]
     ],
     "translation": "Przywróć tę wersję"
@@ -3676,7 +3950,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        811
+        833
       ]
     ],
     "translation": "do {due}"
@@ -3704,7 +3978,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        337
+        335
       ]
     ],
     "translation": "Na kiedy (opcjonalnie)"
@@ -4124,15 +4398,15 @@
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        429
+        446
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        544
+        561
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
-        356
+        354
       ],
       [
         "src/components/YouTubeEmbed/EditYouTubeModal.tsx",
@@ -4486,6 +4760,18 @@
     ],
     "translation": "Karty według osoby"
   },
+  "ZuL4b7": {
+    "message": "Cards from a board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/index.tsx",
+        62
+      ]
+    ],
+    "translation": "Karty z tablicy"
+  },
   "hf56DN": {
     "message": "Cards or steps",
     "placeholders": {},
@@ -4561,11 +4847,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        335
+        352
       ],
       [
         "src/components/Questions/questionText.ts",
-        72
+        75
       ]
     ],
     "translation": "Najpierw zmień"
@@ -4613,7 +4899,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        628
+        645
       ]
     ],
     "translation": "Zmień odpowiedź"
@@ -4629,6 +4915,18 @@
       ]
     ],
     "translation": "Zmień rozmiar czcionki aplikacji."
+  },
+  "-E0PRX": {
+    "message": "Change the words or numbers in it. An agent can also do this for you.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        216
+      ]
+    ],
+    "translation": "Zmień słowa lub liczby. Agent też może to zrobić za Ciebie."
   },
   "yD3ZSw": {
     "message": "Change your language preferences.",
@@ -4703,6 +5001,18 @@
     ],
     "translation": "zmiana ustawień"
   },
+  "nuBbBr": {
+    "message": "Chart",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/ChartWidget.tsx",
+        727
+      ]
+    ],
+    "translation": "Wykres"
+  },
   "pFGfsR": {
     "message": "Check out some of our favorite open source projects.",
     "placeholders": {},
@@ -4755,7 +5065,7 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        41
+        70
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
@@ -4815,10 +5125,34 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        66
+        64
       ]
     ],
     "translation": "Wybór"
+  },
+  "a0_Otb": {
+    "message": "Choose a board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        155
+      ]
+    ],
+    "translation": "Wybierz tablicę"
+  },
+  "UqRi_h": {
+    "message": "Choose a board first.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        90
+      ]
+    ],
+    "translation": "Najpierw wybierz tablicę."
   },
   "zMquA7": {
     "message": "Choose a plan",
@@ -4851,7 +5185,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        158
+        169
       ]
     ],
     "translation": "Wybierz opcję lub napisz własną odpowiedź."
@@ -4924,7 +5258,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        80
+        78
       ]
     ],
     "translation": "Wybierz, do kogo jest pytanie."
@@ -5024,10 +5358,14 @@
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
-        145
+        143
       ],
       [
         "src/components/WhatsNew.tsx",
+        116
+      ],
+      [
+        "src/components/Widgets/WidgetForm.tsx",
         116
       ],
       [
@@ -5040,11 +5378,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        199
+        211
       ],
       [
         "src/views/board/components/PageView.tsx",
-        673
+        791
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -5181,19 +5519,19 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        265
+        282
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        528
+        545
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        541
+        558
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        614
+        631
       ]
     ],
     "translation": "Komentarz"
@@ -5217,7 +5555,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        837
+        858
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -5225,11 +5563,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        83
+        95
       ],
       [
         "src/views/board/components/PageView.tsx",
-        519
+        614
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -5677,7 +6015,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        422
+        508
       ]
     ],
     "translation": "Kopiuj jako Markdown"
@@ -5759,7 +6097,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        417
+        503
       ],
       [
         "src/views/pages/index.tsx",
@@ -7104,7 +7442,7 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        46
+        75
       ]
     ],
     "translation": "Linia podziału"
@@ -7116,7 +7454,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        69
+        67
       ]
     ],
     "translation": "Zadanie"
@@ -7221,7 +7559,15 @@
       ],
       [
         "src/components/Questions/questionText.ts",
-        74
+        77
+      ],
+      [
+        "src/components/Widgets/CardsWidget.tsx",
+        151
+      ],
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        176
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -7293,6 +7639,18 @@
     ],
     "translation": "Ukończono: {doneOn}, {doneBy}"
   },
+  "gUjkl_": {
+    "message": "Down",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/NumbersWidget.tsx",
+        91
+      ]
+    ],
+    "translation": "Spadek"
+  },
   "mzI_c-": {
     "message": "Download",
     "placeholders": {},
@@ -7328,7 +7686,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        431
+        517
       ]
     ],
     "translation": "Pobierz jako Markdown"
@@ -7477,7 +7835,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        410
+        496
       ]
     ],
     "translation": "Duplikuj stronę"
@@ -7564,6 +7922,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/components/PageEditor/WidgetView.tsx",
+        59
+      ],
       [
         "src/components/YouTubeEmbed/YouTubeDropdown.tsx",
         42
@@ -7690,11 +8052,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        639
+        656
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
-        141
+        139
       ]
     ],
     "translation": "Edytuj pytanie"
@@ -7710,6 +8072,18 @@
       ]
     ],
     "translation": "Edytuj webhook"
+  },
+  "aF2MfG": {
+    "message": "Edit widget",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        98
+      ]
+    ],
+    "translation": "Edytuj widżet"
   },
   "klpSmb": {
     "message": "Edit workspace URL",
@@ -8718,6 +9092,22 @@
     ],
     "translation": "Przesyłanie plików"
   },
+  "g_UDqg": {
+    "message": "Fill the screen",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/FrameWidgets.tsx",
+        118
+      ],
+      [
+        "src/components/Widgets/FrameWidgets.tsx",
+        119
+      ]
+    ],
+    "translation": "Pełny ekran"
+  },
   "o7J4JM": {
     "message": "Filter",
     "placeholders": {},
@@ -9378,6 +9768,18 @@
     ],
     "translation": "Projekty GitHub"
   },
+  "rSd6zD": {
+    "message": "Give a whole address that starts with https://",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        88
+      ]
+    ],
+    "translation": "Podaj pełny adres zaczynający się od https://"
+  },
   "v5mrZ8": {
     "message": "Give at least two options to choose from.",
     "placeholders": {},
@@ -9385,7 +9787,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        76
+        74
       ]
     ],
     "translation": "Podaj co najmniej dwie opcje do wyboru."
@@ -9518,6 +9920,30 @@
       ]
     ],
     "translation": "Przejdź do strony członków w swojej przestrzeni roboczej, kliknij „Zaproś” i wpisz adres e-mail zapraszanej osoby. Otrzyma link umożliwiający dołączenie."
+  },
+  "EEZvNu": {
+    "message": "Goal",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/ChartWidget.tsx",
+        434
+      ],
+      [
+        "src/components/Widgets/ChartWidget.tsx",
+        561
+      ],
+      [
+        "src/components/Widgets/ChartWidget.tsx",
+        711
+      ],
+      [
+        "src/components/Widgets/NumbersWidget.tsx",
+        122
+      ]
+    ],
+    "translation": "Cel"
   },
   "SUvm1Y": {
     "message": "Good for individuals starting out who just need the essentials.",
@@ -9746,7 +10172,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        447
+        542
       ]
     ],
     "translation": "Ukryj przed odwiedzającymi"
@@ -9758,7 +10184,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        621
+        638
       ]
     ],
     "translation": "Ukryj historię"
@@ -9810,15 +10236,15 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        687
+        704
       ],
       [
         "src/views/board/components/PageView.tsx",
-        84
+        96
       ],
       [
         "src/views/board/components/PageView.tsx",
-        528
+        623
       ]
     ],
     "translation": "Historia"
@@ -9935,6 +10361,42 @@
     "translation": "Jak finansowany jest projekt?",
     "obsolete": true
   },
+  "GL0PAE": {
+    "message": "How many",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        191
+      ]
+    ],
+    "translation": "Ile"
+  },
+  "pzS0U4": {
+    "message": "How many in each list",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        192
+      ]
+    ],
+    "translation": "Ile na każdej liście"
+  },
+  "LQvLBU": {
+    "message": "How much of the first picture to show",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/MediaWidgets.tsx",
+        124
+      ]
+    ],
+    "translation": "Jak dużą część pierwszego obrazu pokazać"
+  },
   "6S8zjx": {
     "message": "https://www.youtube.com/watch?v=...",
     "placeholders": {},
@@ -9978,7 +10440,7 @@
     "origin": [
       [
         "src/components/Questions/questionText.ts",
-        54
+        57
       ]
     ],
     "translation": "Potrzebuję więcej informacji"
@@ -10002,11 +10464,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        358
+        375
       ],
       [
         "src/components/Questions/questionText.ts",
-        58
+        61
       ]
     ],
     "translation": "Nie mogę tego zrobić"
@@ -10235,7 +10697,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        417
+        434
       ]
     ],
     "translation": "Za dwa tygodnie"
@@ -10570,7 +11032,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        349
+        366
       ]
     ],
     "translation": "Zrobione"
@@ -10837,7 +11299,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        600
+        696
       ]
     ],
     "translation": "Zachowaj moją"
@@ -10861,7 +11323,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        159
+        157
       ]
     ],
     "translation": "Rodzaj pytania"
@@ -10976,11 +11438,34 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Widgets/WidgetForm.tsx",
+        175
+      ],
+      [
         "src/views/board/components/MyTasks.tsx",
         49
       ]
     ],
     "translation": "Po terminie"
+  },
+  "sdGP_W": {
+    "message": "Late. {agent} was due to update this page {due}",
+    "placeholders": {
+      "agent": [
+        "agent"
+      ],
+      "due": [
+        "due"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageUpkeep.tsx",
+        55
+      ]
+    ],
+    "translation": "Spóźnione. {agent}, termin aktualizacji tej strony: {due}"
   },
   "FIq1Ba": {
     "message": "Later",
@@ -10989,11 +11474,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        405
+        422
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        422
+        439
       ],
       [
         "src/views/board/components/MyTasks.tsx",
@@ -11807,7 +12292,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        297
+        295
       ]
     ],
     "translation": "Ja"
@@ -11976,6 +12461,18 @@
     ],
     "translation": "Północ"
   },
+  "vtJXDj": {
+    "message": "Mockup",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/FrameWidgets.tsx",
+        113
+      ]
+    ],
+    "translation": "Makieta"
+  },
   "hty0d5": {
     "message": "Monday",
     "placeholders": {},
@@ -12035,11 +12532,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        235
+        252
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
-        241
+        239
       ]
     ],
     "translation": "Można wybrać więcej niż jedną"
@@ -12111,6 +12608,18 @@
       ]
     ],
     "translation": "Przenieś tablicę do innego obszaru roboczego"
+  },
+  "3Ib6FN": {
+    "message": "Move down",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/WidgetView.tsx",
+        79
+      ]
+    ],
+    "translation": "Przenieś w dół"
   },
   "iSLA_r": {
     "message": "Move left",
@@ -12215,6 +12724,18 @@
       ]
     ],
     "translation": "Przenieś do..."
+  },
+  "QyioBP": {
+    "message": "Move up",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/WidgetView.tsx",
+        74
+      ]
+    ],
+    "translation": "Przenieś w górę"
   },
   "gyj4E6": {
     "message": "Moved “Duplicate notification emails” to Done and left a comment for the team.",
@@ -12670,7 +13191,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        413
+        430
       ]
     ],
     "translation": "W najbliższy poniedziałek"
@@ -12715,6 +13236,22 @@
     ],
     "translation": "Następny tydzień"
   },
+  "43a_GE": {
+    "message": "Next: {due}",
+    "placeholders": {
+      "due": [
+        "due"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageUpkeep.tsx",
+        60
+      ]
+    ],
+    "translation": "Następnym razem: {due}"
+  },
   "1UzENP": {
     "message": "No",
     "placeholders": {},
@@ -12722,7 +13259,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        343
+        360
       ]
     ],
     "translation": "Nie"
@@ -12839,6 +13376,22 @@
     ],
     "translation": "Brak tablic pasujących do tych etykiet"
   },
+  "Zot9XS": {
+    "message": "No cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/CardsWidget.tsx",
+        129
+      ],
+      [
+        "src/components/Widgets/CardsWidget.tsx",
+        182
+      ]
+    ],
+    "translation": "Brak kart"
+  },
   "WAQMrN": {
     "message": "No cards due",
     "placeholders": {},
@@ -12850,6 +13403,18 @@
       ]
     ],
     "translation": "Brak kart do wykonania"
+  },
+  "d2Jf1f": {
+    "message": "No change",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/NumbersWidget.tsx",
+        97
+      ]
+    ],
+    "translation": "Bez zmian"
   },
   "H_SQFv": {
     "message": "No color",
@@ -12912,6 +13477,18 @@
     ],
     "translation": "Nie wymaga karty kredytowej",
     "obsolete": true
+  },
+  "plhHQt": {
+    "message": "No data",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/ChartWidget.tsx",
+        80
+      ]
+    ],
+    "translation": "Brak danych"
   },
   "mLhWqs": {
     "message": "No date",
@@ -13041,7 +13618,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        708
+        725
       ]
     ],
     "translation": "Już nieaktualne"
@@ -13241,7 +13818,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        398
+        415
       ]
     ],
     "translation": "Nikt inny nie może otworzyć tej tablicy"
@@ -13269,10 +13846,22 @@
     "origin": [
       [
         "src/components/Questions/questionText.ts",
-        73
+        76
       ]
     ],
     "translation": "Nie zatwierdzono"
+  },
+  "k-OReA": {
+    "message": "Not done yet",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        174
+      ]
+    ],
+    "translation": "Jeszcze niezrobione"
   },
   "Q0MEaV": {
     "message": "Not listed? Add it on GitHub",
@@ -13293,7 +13882,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        384
+        462
       ]
     ],
     "translation": "Nie zapisano"
@@ -13305,7 +13894,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        383
+        461
       ]
     ],
     "translation": "Jeszcze nie zapisano. Ponawianie..."
@@ -13413,7 +14002,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        118
+        130
       ]
     ],
     "translation": "Nic tu jeszcze nie ma"
@@ -13437,7 +14026,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        136
+        148
       ]
     ],
     "translation": "Teraz na stronie"
@@ -13702,6 +14291,18 @@
     ],
     "translation": "Otwórz w nowej karcie"
   },
+  "1l7ak-": {
+    "message": "Open it on its own",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/MediaWidgets.tsx",
+        156
+      ]
+    ],
+    "translation": "Otwórz osobno"
+  },
   "cFQEU_": {
     "message": "Open keyboard shortcuts",
     "placeholders": {},
@@ -13713,6 +14314,22 @@
       ]
     ],
     "translation": "Otwórz skróty klawiaturowe"
+  },
+  "HowBzF": {
+    "message": "Open on {site}",
+    "placeholders": {
+      "site": [
+        "site"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/FrameWidgets.tsx",
+        85
+      ]
+    ],
+    "translation": "Otwórz na {site}"
   },
   "gIvMnF": {
     "message": "Open on GitHub",
@@ -13783,6 +14400,22 @@
     "translation": "Przyjaciele Open Source",
     "obsolete": true
   },
+  "kNBEpr": {
+    "message": "Open the picture on its own",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionOption.tsx",
+        35
+      ],
+      [
+        "src/components/Questions/QuestionOption.tsx",
+        36
+      ]
+    ],
+    "translation": "Otwórz obraz osobno"
+  },
   "xFGIwq": {
     "message": "Option {number}",
     "placeholders": {
@@ -13794,7 +14427,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        201
+        199
       ]
     ],
     "translation": "Opcja {number}"
@@ -13806,7 +14439,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        194
+        192
       ]
     ],
     "translation": "Opcje"
@@ -13947,7 +14580,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        485
+        580
       ]
     ],
     "translation": "Konspekt"
@@ -14024,7 +14657,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        426
+        512
       ]
     ],
     "translation": "Skopiowano stronę"
@@ -14064,7 +14697,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        536
+        631
       ],
       [
         "src/views/board/removed-pages/index.tsx",
@@ -14152,11 +14785,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        385
+        402
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        401
+        418
       ]
     ],
     "translation": "Przekaż"
@@ -14272,7 +14905,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        427
+        513
       ]
     ],
     "translation": "Wklej ją wszędzie tam, gdzie działa Markdown."
@@ -14294,6 +14927,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/components/Widgets/MediaWidgets.tsx",
+        222
+      ],
       [
         "src/views/settings/components/AgentList.tsx",
         283
@@ -14593,6 +15230,18 @@
     ],
     "translation": "Wybierz plan, aby rozpocząć. Wszystkie płatne plany zawierają 14-dniowy bezpłatny okres próbny."
   },
+  "2KeiGe": {
+    "message": "Picture, video or sound",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/index.tsx",
+        52
+      ]
+    ],
+    "translation": "Obraz, film lub dźwięk"
+  },
   "2FIjLb": {
     "message": "Pink",
     "placeholders": {},
@@ -14660,6 +15309,18 @@
       ]
     ],
     "translation": "Platforma"
+  },
+  "T91vKp": {
+    "message": "Play",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/MediaWidgets.tsx",
+        222
+      ]
+    ],
+    "translation": "Odtwórz"
   },
   "58AiWX": {
     "message": "Please confirm your new password",
@@ -14996,11 +15657,11 @@
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        63
+        74
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
-        96
+        94
       ],
       [
         "src/hooks/useCopy.ts",
@@ -15024,11 +15685,15 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        211
+        223
       ],
       [
         "src/views/board/components/PageView.tsx",
-        374
+        452
+      ],
+      [
+        "src/views/board/components/StopUpkeep.tsx",
+        25
       ],
       [
         "src/views/board/components/ViewAs.tsx",
@@ -15326,7 +15991,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        766
+        783
       ]
     ],
     "translation": "Odłożone do {until}"
@@ -15350,7 +16015,7 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        33
+        43
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
@@ -15358,7 +16023,7 @@
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
-        181
+        179
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -15374,7 +16039,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        669
+        686
       ]
     ],
     "translation": "Opcje pytania"
@@ -15386,11 +16051,11 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        82
+        94
       ],
       [
         "src/views/board/components/PageView.tsx",
-        509
+        604
       ]
     ],
     "translation": "Pytania"
@@ -15451,7 +16116,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionOption.tsx",
-        46
+        80
       ]
     ],
     "translation": "Zalecane"
@@ -15530,8 +16195,12 @@
     "comments": [],
     "origin": [
       [
+        "src/components/PageEditor/WidgetView.tsx",
+        86
+      ],
+      [
         "src/components/Questions/QuestionBlock.tsx",
-        948
+        976
       ],
       [
         "src/views/board/components/BoardTabs.tsx",
@@ -15751,7 +16420,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        210
+        208
       ]
     ],
     "translation": "Usuń opcję {number}"
@@ -15787,7 +16456,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        648
+        665
       ]
     ],
     "translation": "Usuń pytanie"
@@ -16316,6 +16985,10 @@
         186
       ],
       [
+        "src/components/Widgets/WidgetForm.tsx",
+        243
+      ],
+      [
         "src/components/YouTubeEmbed/EditYouTubeModal.tsx",
         177
       ],
@@ -16388,7 +17061,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        390
+        468
       ]
     ],
     "translation": "Zapisano {ago}, autor: {0}"
@@ -16400,7 +17073,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        382
+        460
       ]
     ],
     "translation": "Zapisywanie..."
@@ -16789,7 +17462,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        368
+        385
       ]
     ],
     "translation": "Wyślij odpowiedź"
@@ -16801,11 +17474,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        374
+        391
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        381
+        398
       ]
     ],
     "translation": "Odeślij"
@@ -17167,6 +17840,10 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Widgets/WidgetForm.tsx",
+        182
+      ],
+      [
         "src/views/settings/AgentSettings.tsx",
         160
       ]
@@ -17284,7 +17961,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        621
+        638
       ]
     ],
     "translation": "Pokaż historię"
@@ -17353,6 +18030,18 @@
     ],
     "translation": "Najpierw pokaż najstarszą aktywność"
   },
+  "HRzBe9": {
+    "message": "Show the chart",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetBlock.tsx",
+        59
+      ]
+    ],
+    "translation": "Pokaż wykres"
+  },
   "NSaWpN": {
     "message": "Show the file at this link",
     "placeholders": {},
@@ -17364,6 +18053,18 @@
       ]
     ],
     "translation": "Pokaż plik spod tego linku"
+  },
+  "KRPM-v": {
+    "message": "Show the numbers",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetBlock.tsx",
+        59
+      ]
+    ],
+    "translation": "Pokaż liczby"
   },
   "UEHTBH": {
     "message": "Show the pages under {name}",
@@ -17392,7 +18093,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        448
+        543
       ]
     ],
     "translation": "Pokaż odwiedzającym tę tablicę"
@@ -17748,7 +18449,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        390
+        407
       ],
       [
         "src/components/Questions/QuestionPeople.tsx",
@@ -17764,15 +18465,15 @@
       ],
       [
         "src/components/Questions/questionText.ts",
-        20
+        23
       ],
       [
         "src/components/Questions/questionText.ts",
-        20
+        23
       ],
       [
         "src/components/Questions/questionText.ts",
-        50
+        53
       ],
       [
         "src/utils/forYou.ts",
@@ -17808,11 +18509,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        91
+        103
       ],
       [
         "src/views/board/components/PageView.tsx",
-        92
+        104
       ],
       [
         "src/views/board/components/ViewAs.tsx",
@@ -17832,7 +18533,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        606
+        702
       ]
     ],
     "translation": "Ktoś inny zmienił tę stronę, w trakcie Twojego pisania."
@@ -17844,7 +18545,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        238
+        255
       ],
       [
         "src/views/settings/components/AgentForm.tsx",
@@ -17852,6 +18553,22 @@
       ]
     ],
     "translation": "Coś innego"
+  },
+  "yu6aZu": {
+    "message": "Something in this widget doesn't work: {why}",
+    "placeholders": {
+      "why": [
+        "why"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/FrameWidgets.tsx",
+        242
+      ]
+    ],
+    "translation": "Coś w tym widżecie nie działa: {why}"
   },
   "tUsxVB": {
     "message": "Something is waiting for you in another workspace",
@@ -18026,6 +18743,46 @@
     ],
     "translation": "Status"
   },
+  "ygCKqB": {
+    "message": "Stop",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/StopUpkeep.tsx",
+        37
+      ]
+    ],
+    "translation": "Zatrzymaj"
+  },
+  "ncvi2u": {
+    "message": "Stop the updates by {agent}?",
+    "placeholders": {
+      "agent": [
+        "agent"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/StopUpkeep.tsx",
+        38
+      ]
+    ],
+    "translation": "Zatrzymać aktualizacje? Agent: {agent}"
+  },
+  "J7fwQU": {
+    "message": "Stop the updates by an agent",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        525
+      ]
+    ],
+    "translation": "Zatrzymaj aktualizacje przez agenta"
+  },
   "WhOsNE": {
     "message": "Strikethrough",
     "placeholders": {},
@@ -18192,7 +18949,7 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        26
+        36
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
@@ -18484,7 +19241,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        271
+        269
       ]
     ],
     "translation": "Tekst"
@@ -18550,6 +19307,18 @@
     ],
     "translation": "Trwało to zbyt długo. Połącz GitHub ponownie."
   },
+  "B_vnSr": {
+    "message": "The agent that updated this page was removed. Nobody updates it now.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageUpkeep.tsx",
+        40
+      ]
+    ],
+    "translation": "Agent, który aktualizował tę stronę, został usunięty. Teraz nikt jej nie aktualizuje."
+  },
   "lT44e6": {
     "message": "The answer is",
     "placeholders": {},
@@ -18557,7 +19326,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        263
+        261
       ]
     ],
     "translation": "Odpowiedź to"
@@ -18666,6 +19435,18 @@
     ],
     "translation": "Karta została utworzona, ale nie udało się przesłać {failedCount} z {0} załączników."
   },
+  "MOPdTL": {
+    "message": "The cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        190
+      ]
+    ],
+    "translation": "Karty"
+  },
   "sfpJf4": {
     "message": "The code works once, within an hour. When it is done, run \"kan start\" and follow what it says.",
     "placeholders": {},
@@ -18697,7 +19478,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        304
+        302
       ]
     ],
     "translation": "Decyduje pierwsza odpowiedź."
@@ -18782,10 +19563,22 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        223
+        235
       ]
     ],
     "translation": "Strona w wersji zapisanej {when}, autor: {0}."
+  },
+  "7n_FFe": {
+    "message": "The page stays as it is now. An agent can start again when asked.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/StopUpkeep.tsx",
+        36
+      ]
+    ],
+    "translation": "Strona pozostanie taka, jaka jest teraz. Agent może zacząć ponownie na prośbę."
   },
   "0xD8Of": {
     "message": "The page you're looking for doesn't exist or has been moved.",
@@ -18855,6 +19648,18 @@
       ]
     ],
     "translation": "Nie ma takiego pliku na GitHubie. Mógł zostać przeniesiony, zmienić nazwę lub zostać usunięty."
+  },
+  "Xtn83w": {
+    "message": "These cards are on a board you can't open.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/CardsWidget.tsx",
+        45
+      ]
+    ],
+    "translation": "Te karty są na tablicy, której nie możesz otworzyć."
   },
   "ZKZpDD": {
     "message": "These files could not be attached: {names}",
@@ -18996,6 +19801,22 @@
     ],
     "translation": "Ten plik jest za duży, aby go tu pokazać."
   },
+  "h5ztxq": {
+    "message": "This file isn't on the page anymore.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/FrameWidgets.tsx",
+        269
+      ],
+      [
+        "src/components/Widgets/MediaWidgets.tsx",
+        37
+      ]
+    ],
+    "translation": "Tego pliku nie ma już na stronie."
+  },
   "mTwGOf": {
     "message": "This invitation link is invalid or has expired.",
     "placeholders": {},
@@ -19027,7 +19848,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        617
+        713
       ]
     ],
     "translation": "Nie można zapisać tej strony. Mogła zostać usunięta albo nie masz już prawa jej zmieniać. Skopiuj swój tekst, zanim wyjdziesz."
@@ -19039,7 +19860,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        616
+        712
       ]
     ],
     "translation": "Ta strona jest za długa, aby ją zapisać. Przenieś część na inną stronę."
@@ -19067,7 +19888,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        842
+        993
       ]
     ],
     "translation": "Ta strona została usunięta."
@@ -19095,7 +19916,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        557
+        574
       ]
     ],
     "translation": "To pytanie się zmieniło. Zobacz poprzednią wersję"
@@ -19107,7 +19928,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        939
+        967
       ]
     ],
     "translation": "Tego pytania nie ma na tej stronie."
@@ -19143,7 +19964,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        154
+        152
       ]
     ],
     "translation": "Na to pytanie już odpowiedziano. Jeśli je zmienisz, odpowiedź przestanie się liczyć i pytanie zostanie zadane ponownie."
@@ -19159,6 +19980,18 @@
       ]
     ],
     "translation": "W tym tygodniu"
+  },
+  "wcn2u5": {
+    "message": "This widget can't be shown",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetBlock.tsx",
+        116
+      ]
+    ],
+    "translation": "Nie można pokazać tego widżetu"
   },
   "OAYToL": {
     "message": "This will remove all custom member permissions in this workspace. Members will inherit permissions only from their roles.",
@@ -19310,12 +20143,11 @@
     "comments": [],
     "origin": [
       [
-        "src/views/board/components/CardContextDuplicateModal.tsx",
-        174
+        "src/components/Widgets/WidgetForm.tsx",
+        222
       ]
     ],
-    "translation": "Tytuł (opcjonalnie)",
-    "obsolete": true
+    "translation": "Tytuł (opcjonalnie)"
   },
   "Se_UIp": {
     "message": "To Do",
@@ -19392,7 +20224,7 @@
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        409
+        426
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -19452,6 +20284,22 @@
       ]
     ],
     "translation": "Na górze listy"
+  },
+  "72c5Qo": {
+    "message": "Total",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/ChartWidget.tsx",
+        88
+      ],
+      [
+        "src/components/Widgets/ChartWidget.tsx",
+        635
+      ]
+    ],
+    "translation": "Razem"
   },
   "eEQyz-": {
     "message": "Track all card changes with detailed activity history.",
@@ -19678,7 +20526,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        210
+        222
       ]
     ],
     "translation": "Nie można przywrócić tej wersji"
@@ -20059,6 +20907,18 @@
     ],
     "translation": "Nie można wczytać stron. Spróbuj ponownie."
   },
+  "QkTvYj": {
+    "message": "Unable to load these cards.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/CardsWidget.tsx",
+        46
+      ]
+    ],
+    "translation": "Nie udało się wczytać tych kart."
+  },
   "ctM3t0": {
     "message": "Unable to load these tasks. Please try again.",
     "placeholders": {},
@@ -20094,7 +20954,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        843
+        994
       ]
     ],
     "translation": "Nie można wczytać tej strony. Spróbuj ponownie."
@@ -20106,7 +20966,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        938
+        966
       ]
     ],
     "translation": "Nie udało się wczytać tego pytania. Spróbuj ponownie."
@@ -20235,7 +21095,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        59
+        70
       ]
     ],
     "translation": "Nie udało się zapisać"
@@ -20247,7 +21107,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        373
+        451
       ]
     ],
     "translation": "Nie można zapisać strony"
@@ -20287,6 +21147,18 @@
       ]
     ],
     "translation": "Nie można rozpocząć procesu płatności"
+  },
+  "DH5-iC": {
+    "message": "Unable to stop the updates",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/StopUpkeep.tsx",
+        24
+      ]
+    ],
+    "translation": "Nie udało się zatrzymać aktualizacji"
   },
   "KNK33q": {
     "message": "Unable to test webhook",
@@ -20663,7 +21535,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        749
+        766
       ]
     ],
     "translation": "Zrozumiano"
@@ -20866,6 +21738,18 @@
     ],
     "translation": "Anuluj subskrypcję",
     "obsolete": true
+  },
+  "n-PHuv": {
+    "message": "Up",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/NumbersWidget.tsx",
+        91
+      ]
+    ],
+    "translation": "Wzrost"
   },
   "EkH9pt": {
     "message": "Update",
@@ -21092,7 +21976,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        295
+        312
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
@@ -21204,7 +22088,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        439
+        534
       ]
     ],
     "translation": "Użyj wąskiego widoku"
@@ -21256,7 +22140,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        439
+        534
       ]
     ],
     "translation": "Użyj pełnej szerokości"
@@ -21268,7 +22152,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        593
+        689
       ]
     ],
     "translation": "Użyj tamtej"
@@ -21318,6 +22202,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/components/Widgets/MediaWidgets.tsx",
+        173
+      ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
         57
@@ -21484,6 +22372,22 @@
     ],
     "translation": "Wulkan"
   },
+  "mEScZB": {
+    "message": "vs {versus}",
+    "placeholders": {
+      "versus": [
+        "versus"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/NumbersWidget.tsx",
+        102
+      ]
+    ],
+    "translation": "vs {versus}"
+  },
   "n8dSEI": {
     "message": "Waiting for {name}",
     "placeholders": {
@@ -21519,7 +22423,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        833
+        854
       ]
     ],
     "translation": "Czeka na to"
@@ -21776,6 +22680,18 @@
     ],
     "translation": "Webhooki"
   },
+  "NA5HXt": {
+    "message": "Website or video link",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/index.tsx",
+        57
+      ]
+    ],
+    "translation": "Link do strony lub filmu"
+  },
   "xLTZVf": {
     "message": "Week start day",
     "placeholders": {},
@@ -21823,7 +22739,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        325
+        323
       ]
     ],
     "translation": "Co stanie się potem (opcjonalnie)"
@@ -21835,7 +22751,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        249
+        247
       ]
     ],
     "translation": "Co ma być zatwierdzone, słowo w słowo"
@@ -21872,7 +22788,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        181
+        179
       ]
     ],
     "translation": "Co trzeba zrobić?"
@@ -21900,6 +22816,18 @@
       ]
     ],
     "translation": "Co oznaczają tutejsze tablice i listy. Agenci czytają to, zanim cokolwiek zmienią. Każdy w tej przestrzeni roboczej może to przeczytać, więc nie umieszczaj tu prywatnych rzeczy."
+  },
+  "UcfEEe": {
+    "message": "What the widget is made of",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        201
+      ]
+    ],
+    "translation": "Z czego składa się widżet"
   },
   "1p_Gki": {
     "message": "What's holding up the launch?",
@@ -21994,6 +22922,30 @@
     ],
     "translation": "Gdzie jest ta strona"
   },
+  "6PtWuS": {
+    "message": "Where to play from",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/MediaWidgets.tsx",
+        242
+      ]
+    ],
+    "translation": "Miejsce odtwarzania"
+  },
+  "BeORWq": {
+    "message": "Which cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        166
+      ]
+    ],
+    "translation": "Które karty"
+  },
   "01zB39": {
     "message": "Who can assign it cards",
     "placeholders": {},
@@ -22013,7 +22965,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        279
+        277
       ]
     ],
     "translation": "Do kogo?"
@@ -22038,10 +22990,34 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        311
+        309
       ]
     ],
     "translation": "Dlaczego pytasz (opcjonalnie)"
+  },
+  "AHXN2z": {
+    "message": "Widget",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/FrameWidgets.tsx",
+        205
+      ]
+    ],
+    "translation": "Widżet"
+  },
+  "wFBGyW": {
+    "message": "Widget options",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/WidgetView.tsx",
+        52
+      ]
+    ],
+    "translation": "Opcje widżetu"
   },
   "T-NyjP": {
     "message": "With both Delete and Change settings on, it can also delete a whole workspace.",
@@ -22388,7 +23364,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        68
+        66
       ]
     ],
     "translation": "Tekst"
@@ -22400,7 +23376,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        529
+        546
       ]
     ],
     "translation": "Napisz komentarz"
@@ -22412,7 +23388,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        164
+        175
       ]
     ],
     "translation": "Najpierw napisz odpowiedź."
@@ -22424,7 +23400,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        78
+        76
       ]
     ],
     "translation": "Napisz dokładnie, co ma być zatwierdzone."
@@ -22436,7 +23412,7 @@
     "origin": [
       [
         "src/components/PageEditor/index.tsx",
-        91
+        122
       ]
     ],
     "translation": "Napisz coś lub wpisz /, aby dodać tabelę, nagłówek albo listę"
@@ -22448,10 +23424,22 @@
     "origin": [
       [
         "src/components/Questions/QuestionForm.tsx",
-        74
+        72
       ]
     ],
     "translation": "Najpierw napisz pytanie."
+  },
+  "tkQJjM": {
+    "message": "Write under it",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PageEditor/WidgetView.tsx",
+        69
+      ]
+    ],
+    "translation": "Napisz pod spodem"
   },
   "9W4Lyp": {
     "message": "Write what has to change.",
@@ -22460,7 +23448,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        332
+        349
       ]
     ],
     "translation": "Napisz, co trzeba zmienić."
@@ -22472,7 +23460,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        169
+        180
       ]
     ],
     "translation": "Napisz, co stoi na przeszkodzie."
@@ -22484,7 +23472,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        269
+        286
       ]
     ],
     "translation": "Napisz odpowiedź"
@@ -22496,7 +23484,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        157
+        168
       ]
     ],
     "translation": "Napisz własną odpowiedź."
@@ -22520,7 +23508,7 @@
     "origin": [
       [
         "src/components/Questions/questionText.ts",
-        55
+        58
       ]
     ],
     "translation": "Złe pytanie"
@@ -22593,7 +23581,7 @@
     "origin": [
       [
         "src/components/Questions/questionText.ts",
-        50
+        53
       ]
     ],
     "translation": "Ciebie"
@@ -22741,7 +23729,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        609
+        705
       ]
     ],
     "translation": "Tamtą wersję przeczytasz na górze Historii. Cokolwiek wybierzesz, druga tam zostanie."
@@ -22790,7 +23778,7 @@
     "origin": [
       [
         "src/components/Questions/questionText.ts",
-        56
+        59
       ]
     ],
     "translation": "Ty zdecyduj"
@@ -23025,11 +24013,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        245
+        262
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        264
+        281
       ]
     ],
     "translation": "Twoja odpowiedź"
@@ -23057,6 +24045,18 @@
       ]
     ],
     "translation": "Twoje tablice zostały zaimportowane."
+  },
+  "vqLfeg": {
+    "message": "Your browser can't play this file.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/MediaWidgets.tsx",
+        154
+      ]
+    ],
+    "translation": "Twoja przeglądarka nie może odtworzyć tego pliku."
   },
   "LqWW5F": {
     "message": "Your display name has been updated.",
@@ -23381,5 +24381,17 @@
       ]
     ],
     "translation": "Adres URL YouTube"
+  },
+  "_-sKmm": {
+    "message": "YouTube, Vimeo, Loom, Figma, Google Docs, Spotify, a map or any site that allows it.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Widgets/WidgetForm.tsx",
+        139
+      ]
+    ],
+    "translation": "YouTube, Vimeo, Loom, Figma, Google Docs, Spotify, mapa lub dowolna strona, która na to pozwala."
   }
 }

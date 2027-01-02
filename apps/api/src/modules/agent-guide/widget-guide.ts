@@ -185,6 +185,8 @@ export const WIDGET_GUIDES: Record<WidgetType, TypeGuide> = {
   signed in there. So put no key or password in it: everyone who opens the page
   can read its code.
 - It is as high as its content. Set \`height\` for something that fills its frame.
+- If its code fails, the page says so under it. A usual reason: names such as
+  \`top\`, \`name\` and \`status\` are taken, so put your code inside \`{ }\`.
 - To look like Kan, in light and dark, use these in your CSS: --text, --muted,
   --line, --surface, --background, --accent, --good, --warning, --bad,
   --series-1 to --series-8, --radius and --font. Text, links, buttons, inputs
@@ -266,9 +268,9 @@ ${widgetBlock({
 ## Files
 
 Pictures, videos, sound and HTML files go on the page first: \`kan page-upload
-PAGE_ID FILE\` gives the ID for \`file\`. A file that is shown stays listed on the
-page too. To replace one, upload the new one, save the page with its ID, and
-leave the old one, so earlier versions of the page still show it.
+PAGE_ID FILE\` gives the ID for \`file\`. Files that are shown are folded away in
+the page's list of files. To replace one, upload the new one, save the page with
+its ID, and leave the old one, so earlier versions of the page still show it.
 
 ## Change one widget
 

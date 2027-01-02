@@ -15,6 +15,7 @@ import StarterKit from "@tiptap/starter-kit";
 import { Markdown } from "tiptap-markdown";
 
 import { QuestionNode } from "./questionNode";
+import { WidgetNode } from "./widgetNode";
 
 // Fork addition. What a page can hold, and how each part is kept as markdown.
 // Everything here has to survive being saved and opened again.
@@ -156,8 +157,8 @@ const PageStarterKit = StarterKit.extend({
 const cell = { content: "paragraph+" };
 
 export const pageExtensions = (
-  /** Without it, a question is only the block that stands for it. */
-  questionView?: NodeViewRenderer,
+  /** Without them, a question or widget is only the block that stands for it. */
+  views?: { question: NodeViewRenderer; widget: NodeViewRenderer },
 ): AnyExtension[] => [
   PageStarterKit.configure({ link: false, underline: false }),
   Link.configure({
@@ -177,9 +178,10 @@ export const pageExtensions = (
   TableRow,
   TableHeader.extend(cell),
   TableCell.extend(cell),
-  questionView
-    ? QuestionNode.extend({ addNodeView: () => questionView })
+  views
+    ? QuestionNode.extend({ addNodeView: () => views.question })
     : QuestionNode,
+  views ? WidgetNode.extend({ addNodeView: () => views.widget }) : WidgetNode,
   Markdown.configure({
     html: false,
     linkify: true,

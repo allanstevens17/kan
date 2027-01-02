@@ -9,6 +9,9 @@ import { actorName } from "~/utils/agents";
 
 export type Question = PageQuestionsDtoOutputResultsItem;
 export type QuestionEvent = Question["events"][number];
+/** One somebody is writing has no picture to load yet. */
+export type QuestionOption = Omit<Question["options"][number], "imageUrl"> &
+  Partial<Pick<Question["options"][number], "imageUrl">>;
 type Actor = Question["askedBy"];
 type Answer = Pick<
   NonNullable<Question["answer"]>,

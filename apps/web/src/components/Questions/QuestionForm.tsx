@@ -7,7 +7,7 @@ import { useAskQuestion, useReviseQuestion } from "@kan/api-client/hooks";
 import { authClient } from "@kan/auth/client";
 
 import type { QuestionsBoard } from "./QuestionsContext";
-import type { Question } from "./questionText";
+import type { Question, QuestionOption } from "./questionText";
 import Button from "~/components/Button";
 import Checkbox from "~/components/Checkbox";
 import { useModal } from "~/providers/modal";
@@ -18,8 +18,6 @@ const fieldClass =
   "block w-full rounded-md border-0 bg-transparent px-3 py-1.5 text-sm text-neutral-900 ring-1 ring-light-600 ring-inset placeholder:text-light-800 focus:ring-2 focus:ring-light-700 focus:outline-hidden dark:text-dark-1000 dark:ring-dark-600 dark:placeholder:text-dark-800 dark:focus:ring-dark-700";
 const labelClass =
   "block pb-1.5 text-sm font-medium text-neutral-900 dark:text-dark-1000";
-
-type Option = Question["options"][number];
 
 /** Fork addition. Asks a question on a page, or changes one. */
 export default function QuestionForm({
@@ -48,7 +46,7 @@ export default function QuestionForm({
 
   const [kind, setKind] = useState(question?.kind ?? "choose");
   const [title, setTitle] = useState(question?.title ?? "");
-  const [options, setOptions] = useState<Option[]>(
+  const [options, setOptions] = useState<QuestionOption[]>(
     question?.options.length
       ? question.options
       : [{ label: "" }, { label: "" }],

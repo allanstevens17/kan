@@ -17,7 +17,12 @@ import { twMerge } from "tailwind-merge";
 
 import type { RespondToQuestionDtoResponse } from "@kan/api-client/hooks";
 
-import type { Question, QuestionEvent, SendBackReason } from "./questionText";
+import type {
+  Question,
+  QuestionEvent,
+  QuestionOption,
+  SendBackReason,
+} from "./questionText";
 import type { MenuEntry } from "~/components/MenuEntries";
 import Button from "~/components/Button";
 import Dropdown from "~/components/Dropdown";
@@ -28,7 +33,13 @@ import { useUploads } from "~/hooks/useUploads";
 import { usePopup } from "~/providers/popup";
 import { useBoardAssignableMembers } from "~/views/card/components/memberOptions";
 import { AnswerFiles, ChosenFiles } from "./AnswerFiles";
-import { optionBoxClass, OptionLetter, OptionText } from "./QuestionOption";
+import {
+  optionBoxClass,
+  OptionLetter,
+  OptionPicture,
+  optionsClass,
+  OptionText,
+} from "./QuestionOption";
 import QuestionPeople from "./QuestionPeople";
 import { useQuestionActions, useQuestionsOnPage } from "./QuestionsContext";
 import {
@@ -48,7 +59,7 @@ const fieldClass =
 const quietButtonClass =
   "flex h-8 w-auto items-center gap-1 rounded-md px-2 text-xs font-medium text-light-950 hover:bg-light-300 focus-visible:ring-2 focus-visible:ring-light-700 dark:text-dark-950 dark:hover:bg-dark-300 dark:focus-visible:ring-dark-700";
 const boxClass =
-  "not-prose my-4 rounded-lg border border-light-400 bg-light-100 text-left text-sm text-neutral-900 dark:border-dark-400 dark:bg-dark-200 dark:text-dark-1000";
+  "@container/question not-prose my-4 rounded-lg border border-light-400 bg-light-100 text-left text-sm text-neutral-900 dark:border-dark-400 dark:bg-dark-200 dark:text-dark-1000";
 
 const OTHER = -1;
 
@@ -198,11 +209,12 @@ function AnswerForm({
   const until = (date: Date) =>
     send({ type: "later", until: format(date, "yyyy-MM-dd") });
 
-  const option = (place: number, item: Question["options"][number]) => (
+  const option = (place: number, item: QuestionOption) => (
     <label
       key={place}
       className={twMerge(
         optionBoxClass,
+        item.imageUrl ? "flex-col" : place === OTHER && "col-span-full",
         "cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-transparent hover:bg-light-200 has-focus-visible:outline-indigo-500 dark:hover:bg-dark-300",
         chosen.includes(place) &&
           "border-indigo-500 bg-indigo-50 hover:bg-indigo-50 dark:border-indigo-500 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/15",
@@ -215,11 +227,14 @@ function AnswerForm({
         onChange={() => toggle(place)}
         className="sr-only"
       />
-      <OptionLetter
-        place={place === OTHER ? options.length : place}
-        isChosen={chosen.includes(place)}
-      />
-      <OptionText option={item} isChosen={chosen.includes(place)} />
+      <OptionPicture option={item} />
+      <span className="flex w-full min-w-0 items-start gap-3">
+        <OptionLetter
+          place={place === OTHER ? options.length : place}
+          isChosen={chosen.includes(place)}
+        />
+        <OptionText option={item} isChosen={chosen.includes(place)} />
+      </span>
     </label>
   );
 
@@ -230,9 +245,11 @@ function AnswerForm({
     >
       <legend className="sr-only">{question.title}</legend>
       {kind === "choose" && (
-        <div className="space-y-2">
+        <div className={optionsClass(options)}>
           {isMultiple && (
-            <p className={mutedClass}>{t`More than one can be chosen`}</p>
+            <p
+              className={twMerge(mutedClass, "col-span-full")}
+            >{t`More than one can be chosen`}</p>
           )}
           {options.map((item, place) => option(place, item))}
           {option(OTHER, { label: t`Something else` })}
@@ -851,11 +868,19 @@ function LoadedQuestion({
       )}
       {!canAnswer && question.options.length > 0 && (
         // Without boxes, as there is nothing to choose here.
-        <ol className="mt-4 space-y-2.5 text-[0.875rem] leading-6">
+        <ol
+          className={twMerge(
+            optionsClass(question.options),
+            "mt-4 text-[0.875rem] leading-6",
+          )}
+        >
           {question.options.map((item, place) => (
-            <li key={place} className="flex items-start gap-3">
-              <OptionLetter place={place} />
-              <OptionText option={item} />
+            <li key={place} className="min-w-0 space-y-3">
+              <OptionPicture option={item} />
+              <span className="flex items-start gap-3">
+                <OptionLetter place={place} />
+                <OptionText option={item} />
+              </span>
             </li>
           ))}
         </ol>
