@@ -23,6 +23,22 @@
     ],
     "translation": ", of bekijk onze"
   },
+  "d4zItk": {
+    "message": "{0, plural, one {# attachment} other {# attachments}}",
+    "placeholders": {
+      "0": [
+        "attachments.length"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        563
+      ]
+    ],
+    "translation": "{0, plural, one {# bijlage} other {# bijlagen}}"
+  },
   "i9eb5u": {
     "message": "{0, plural, one {# label} other {# labels}}",
     "placeholders": {
@@ -315,7 +331,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        762
+        840
       ]
     ],
     "translation": "{asker} vraagt {peopleNames}"
@@ -587,7 +603,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        390
+        453
       ]
     ],
     "translation": "{who} heeft geantwoord"
@@ -603,7 +619,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        386
+        449
       ]
     ],
     "translation": "{who} heeft dit gevraagd"
@@ -619,7 +635,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        388
+        451
       ]
     ],
     "translation": "{who} heeft de vraag gewijzigd"
@@ -635,7 +651,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        398
+        461
       ]
     ],
     "translation": "{who} heeft gereageerd"
@@ -651,7 +667,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        402
+        465
       ]
     ],
     "translation": "{who} heeft besloten"
@@ -670,7 +686,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        395
+        458
       ]
     ],
     "translation": "{who} heeft de vraag doorgegeven aan {people}"
@@ -689,7 +705,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        392
+        455
       ]
     ],
     "translation": "{who} heeft de vraag teruggestuurd naar {asker}"
@@ -705,7 +721,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        400
+        463
       ]
     ],
     "translation": "{who} heeft begrepen"
@@ -721,7 +737,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        404
+        467
       ]
     ],
     "translation": "{who} heeft de vraag ingetrokken"
@@ -1076,15 +1092,15 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        450
+        452
       ],
       [
         "src/views/card/CardDetail.tsx",
-        759
+        769
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        241
+        237
       ]
     ],
     "translation": "Activiteit"
@@ -1145,7 +1161,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        242
+        283
       ]
     ],
     "translation": "Voeg een opmerking toe (optioneel)"
@@ -1306,7 +1322,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        682
+        684
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -1335,7 +1351,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        162
+        163
       ]
     ],
     "translation": "Kolom erna toevoegen"
@@ -1347,7 +1363,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        161
+        162
       ]
     ],
     "translation": "Kolom ervoor toevoegen"
@@ -1502,7 +1518,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        156
+        157
       ]
     ],
     "translation": "Rij erboven toevoegen"
@@ -1514,7 +1530,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        160
+        161
       ]
     ],
     "translation": "Rij eronder toevoegen"
@@ -1852,7 +1868,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        792
+        870
       ]
     ],
     "translation": "Na je antwoord"
@@ -1948,7 +1964,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        456
+        458
       ]
     ],
     "translation": "Alle activiteit"
@@ -2153,7 +2169,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        818
+        901
       ]
     ],
     "translation": "Toch beantwoorden"
@@ -2165,7 +2181,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        721
+        799
       ]
     ],
     "translation": "Nu beantwoorden"
@@ -2313,7 +2329,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        262
+        331
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -2594,7 +2610,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        368
+        372
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -2744,8 +2760,20 @@
     "comments": [],
     "origin": [
       [
+        "src/components/PageEditor/PageToolbar.tsx",
+        380
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        300
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        397
+      ],
+      [
         "src/views/card/CardDetail.tsx",
-        726
+        728
       ]
     ],
     "translation": "Bestanden bijvoegen"
@@ -2781,8 +2809,24 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Questions/AnswerFiles.tsx",
+        20
+      ],
+      [
+        "src/components/Questions/AnswerFiles.tsx",
+        69
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        633
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        637
+      ],
+      [
         "src/views/card/CardDetail.tsx",
-        725
+        727
       ]
     ],
     "translation": "Bijlagen"
@@ -2826,7 +2870,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        804
+        887
       ],
       [
         "src/components/Questions/QuestionsPanel.tsx",
@@ -3025,7 +3069,7 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        354
+        358
       ]
     ],
     "translation": "Blokcitaat"
@@ -3443,7 +3487,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        292
+        296
       ]
     ],
     "translation": "Vet"
@@ -3504,7 +3548,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        206
+        214
       ]
     ],
     "translation": "Deze versie terughalen"
@@ -3556,7 +3600,7 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        333
+        337
       ]
     ],
     "translation": "Opsommingslijst"
@@ -3588,7 +3632,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        766
+        844
       ]
     ],
     "translation": "uiterlijk {due}"
@@ -4036,11 +4080,11 @@
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        374
+        437
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        480
+        552
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -4156,7 +4200,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        532
+        534
       ],
       [
         "src/views/card/CardPanel.tsx",
@@ -4256,7 +4300,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        615
+        617
       ]
     ],
     "translation": "Kaart niet gevonden"
@@ -4296,7 +4340,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        159
+        160
       ]
     ],
     "translation": "Kaarttitel"
@@ -4473,7 +4517,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        274
+        343
       ],
       [
         "src/components/Questions/questionText.ts",
@@ -4525,7 +4569,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        568
+        640
       ]
     ],
     "translation": "Antwoord wijzigen"
@@ -4671,7 +4715,7 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        347
+        351
       ]
     ],
     "translation": "Checklist"
@@ -4707,7 +4751,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        681
+        683
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -4763,7 +4807,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        117
+        158
       ]
     ],
     "translation": "Kies er een, of schrijf je eigen antwoord."
@@ -4935,11 +4979,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        188
+        196
       ],
       [
         "src/views/board/components/PageView.tsx",
-        579
+        661
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -4947,11 +4991,11 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        587
+        589
       ],
       [
         "src/views/card/CardDetail.tsx",
-        588
+        590
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -4987,7 +5031,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        313
+        317
       ]
     ],
     "translation": "Code"
@@ -5076,19 +5120,19 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        237
+        278
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        464
+        536
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        477
+        549
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        554
+        626
       ]
     ],
     "translation": "Opmerking"
@@ -5112,7 +5156,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        796
+        874
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -5120,15 +5164,15 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        72
+        80
       ],
       [
         "src/views/board/components/PageView.tsx",
-        473
+        516
       ],
       [
         "src/views/card/CardDetail.tsx",
-        455
+        457
       ],
       [
         "src/views/home/components/Features.tsx",
@@ -5572,7 +5616,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        386
+        419
       ]
     ],
     "translation": "Kopiëren als Markdown"
@@ -5600,11 +5644,11 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        543
+        545
       ],
       [
         "src/views/card/CardDetail.tsx",
-        544
+        546
       ]
     ],
     "translation": "Kopieer kaartlink"
@@ -5654,7 +5698,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        381
+        414
       ],
       [
         "src/views/pages/index.tsx",
@@ -5792,7 +5836,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        445
+        400
       ]
     ],
     "translation": "Omslag"
@@ -6407,7 +6451,7 @@
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        503
+        460
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -6447,6 +6491,22 @@
       ]
     ],
     "translation": "{0} voorgoed verwijderen?"
+  },
+  "pvqLtw": {
+    "message": "Delete {name} for good?",
+    "placeholders": {
+      "name": [
+        "name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/DeletePageAttachment.tsx",
+        34
+      ]
+    ],
+    "translation": "{name} definitief verwijderen?"
   },
   "ZDGm40": {
     "message": "Delete account",
@@ -6523,7 +6583,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        166
+        167
       ]
     ],
     "translation": "Kolom verwijderen"
@@ -6583,7 +6643,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        165
+        166
       ]
     ],
     "translation": "Rij verwijderen"
@@ -6595,7 +6655,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        167
+        168
       ]
     ],
     "translation": "Tabel verwijderen"
@@ -6723,7 +6783,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        667
+        669
       ]
     ],
     "translation": "Beschrijving"
@@ -7104,7 +7164,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        431
+        433
       ]
     ],
     "translation": "Klaar: {doneOn}"
@@ -7123,7 +7183,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        430
+        432
       ]
     ],
     "translation": "Klaar: {doneOn}, door {doneBy}"
@@ -7135,7 +7195,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        486
+        443
       ]
     ],
     "translation": "Downloaden"
@@ -7151,7 +7211,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        453
+        409
       ]
     ],
     "translation": "{name} downloaden"
@@ -7163,7 +7223,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        395
+        428
       ]
     ],
     "translation": "Downloaden als Markdown"
@@ -7175,7 +7235,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        168
+        125
       ]
     ],
     "translation": "Download mislukt"
@@ -7312,7 +7372,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        374
+        407
       ]
     ],
     "translation": "Pagina dupliceren"
@@ -7525,7 +7585,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        579
+        651
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -8523,7 +8583,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        436
+        391
       ]
     ],
     "translation": "Bestand"
@@ -8834,7 +8894,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        258
+        262
       ]
     ],
     "translation": "Opmaak"
@@ -9179,7 +9239,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        707
+        709
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
@@ -9480,7 +9540,7 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        268
+        272
       ]
     ],
     "translation": "Kop 1"
@@ -9496,7 +9556,7 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        275
+        279
       ]
     ],
     "translation": "Kop 2"
@@ -9512,7 +9572,7 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        282
+        286
       ]
     ],
     "translation": "Kop 3"
@@ -9580,7 +9640,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        411
+        444
       ]
     ],
     "translation": "Verbergen voor bezoekers"
@@ -9592,7 +9652,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        561
+        633
       ]
     ],
     "translation": "Geschiedenis verbergen"
@@ -9644,15 +9704,15 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        627
+        699
       ],
       [
         "src/views/board/components/PageView.tsx",
-        73
+        81
       ],
       [
         "src/views/board/components/PageView.tsx",
-        482
+        525
       ]
     ],
     "translation": "Geschiedenis"
@@ -9836,7 +9896,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        303
+        366
       ],
       [
         "src/components/Questions/questionText.ts",
@@ -10057,7 +10117,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        362
+        425
       ]
     ],
     "translation": "Over twee weken"
@@ -10392,7 +10452,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        294
+        357
       ]
     ],
     "translation": "Het is gedaan"
@@ -10404,7 +10464,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        299
+        303
       ]
     ],
     "translation": "Cursief"
@@ -10659,7 +10719,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        525
+        588
       ]
     ],
     "translation": "Mijn versie houden"
@@ -10811,11 +10871,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        350
+        413
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        367
+        430
       ],
       [
         "src/views/board/components/MyTasks.tsx",
@@ -11060,11 +11120,11 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        125
+        126
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        320
+        324
       ]
     ],
     "translation": "Link"
@@ -11076,7 +11136,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        108
+        109
       ]
     ],
     "translation": "Linkadres"
@@ -12488,7 +12548,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        358
+        421
       ]
     ],
     "translation": "Volgende maandag"
@@ -12540,7 +12600,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        284
+        351
       ]
     ],
     "translation": "Nee"
@@ -12762,7 +12822,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        169
+        126
       ]
     ],
     "translation": "Geen download-URL beschikbaar voor deze bijlage."
@@ -12859,7 +12919,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        643
+        720
       ]
     ],
     "translation": "Niet meer gevraagd"
@@ -13055,7 +13115,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        343
+        406
       ]
     ],
     "translation": "Niemand anders kan dit bord openen"
@@ -13095,7 +13155,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        358
+        381
       ]
     ],
     "translation": "Niet opgeslagen"
@@ -13107,7 +13167,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        357
+        380
       ]
     ],
     "translation": "Nog niet opgeslagen. Opnieuw proberen..."
@@ -13171,7 +13231,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        107
+        115
       ]
     ],
     "translation": "Nog niets geschreven"
@@ -13195,7 +13255,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        125
+        133
       ]
     ],
     "translation": "Nu op de pagina"
@@ -13419,7 +13479,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        497
+        499
       ]
     ],
     "translation": "Openen als volledige pagina"
@@ -13431,7 +13491,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        497
+        499
       ]
     ],
     "translation": "Naast het board openen"
@@ -13580,7 +13640,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        483
+        440
       ],
       [
         "src/views/pages/components/PageTree.tsx",
@@ -13628,7 +13688,7 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        340
+        344
       ]
     ],
     "translation": "Genummerde lijst"
@@ -13705,7 +13765,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        445
+        482
       ]
     ],
     "translation": "Overzicht"
@@ -13782,7 +13842,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        390
+        423
       ]
     ],
     "translation": "Pagina gekopieerd"
@@ -13822,7 +13882,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        490
+        533
       ],
       [
         "src/views/board/removed-pages/index.tsx",
@@ -13846,7 +13906,7 @@
       ],
       [
         "src/components/SideNavigation.tsx",
-        245
+        269
       ],
       [
         "src/views/board/components/MyTasks.tsx",
@@ -13910,11 +13970,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        330
+        393
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        346
+        409
       ]
     ],
     "translation": "Doorgeven"
@@ -14018,7 +14078,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        109
+        110
       ]
     ],
     "translation": "Plak een link"
@@ -14030,7 +14090,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        391
+        424
       ]
     ],
     "translation": "Plak deze overal waar Markdown wordt gelezen."
@@ -14605,10 +14665,6 @@
         570
       ],
       [
-        "src/views/card/components/AttachmentThumbnails.tsx",
-        101
-      ],
-      [
         "src/views/card/components/ChecklistItemRow.tsx",
         118
       ],
@@ -14651,6 +14707,10 @@
       [
         "src/views/card/useCardFields.ts",
         51
+      ],
+      [
+        "src/views/card/useDeleteCardAttachment.ts",
+        41
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -14754,7 +14814,7 @@
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        59
+        63
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -14769,16 +14829,20 @@
         186
       ],
       [
+        "src/views/board/components/DeletePageAttachment.tsx",
+        26
+      ],
+      [
         "src/views/board/components/MyTasks.tsx",
         316
       ],
       [
         "src/views/board/components/PageView.tsx",
-        200
+        208
       ],
       [
         "src/views/board/components/PageView.tsx",
-        348
+        371
       ],
       [
         "src/views/board/components/ViewAs.tsx",
@@ -15076,7 +15140,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        700
+        778
       ]
     ],
     "translation": "Weggelegd tot {until}"
@@ -15104,7 +15168,7 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        370
+        374
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -15124,7 +15188,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        609
+        681
       ]
     ],
     "translation": "Vraagopties"
@@ -15136,11 +15200,11 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        71
+        79
       ],
       [
         "src/views/board/components/PageView.tsx",
-        463
+        506
       ]
     ],
     "translation": "Vragen"
@@ -15269,7 +15333,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        897
+        980
       ],
       [
         "src/views/board/components/BoardTabs.tsx",
@@ -15306,6 +15370,22 @@
     ],
     "translation": "{label} verwijderen?"
   },
+  "HLazKQ": {
+    "message": "Remove {name}",
+    "placeholders": {
+      "name": [
+        "name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/AnswerFiles.tsx",
+        79
+      ]
+    ],
+    "translation": "{name} verwijderen"
+  },
   "wByNc9": {
     "message": "Remove agent",
     "placeholders": {},
@@ -15341,7 +15421,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        493
+        450
       ]
     ],
     "translation": "Omslag verwijderen"
@@ -15445,7 +15525,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        121
+        122
       ]
     ],
     "translation": "Link verwijderen"
@@ -15509,7 +15589,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        588
+        660
       ]
     ],
     "translation": "Vraag verwijderen"
@@ -16094,7 +16174,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        364
+        387
       ]
     ],
     "translation": "{ago} opgeslagen door {0}"
@@ -16106,7 +16186,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        356
+        379
       ]
     ],
     "translation": "Opslaan..."
@@ -16495,7 +16575,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        313
+        376
       ]
     ],
     "translation": "Antwoord versturen"
@@ -16507,11 +16587,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        319
+        382
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        326
+        389
       ]
     ],
     "translation": "Terugsturen"
@@ -16890,7 +16970,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        708
+        710
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -16926,7 +17006,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        242
+        197
       ]
     ],
     "translation": "Alle {0} bijlagen tonen"
@@ -16990,7 +17070,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        561
+        633
       ]
     ],
     "translation": "Geschiedenis tonen"
@@ -17098,7 +17178,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        412
+        445
       ]
     ],
     "translation": "Tonen aan bezoekers van dit bord"
@@ -17454,7 +17534,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        335
+        398
       ],
       [
         "src/components/Questions/questionText.ts",
@@ -17494,11 +17574,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        80
+        88
       ],
       [
         "src/views/board/components/PageView.tsx",
-        81
+        89
       ],
       [
         "src/views/board/components/ViewAs.tsx",
@@ -17518,7 +17598,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        531
+        594
       ]
     ],
     "translation": "Iemand anders heeft deze pagina gewijzigd terwijl je schreef."
@@ -17530,7 +17610,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        210
+        251
       ],
       [
         "src/views/settings/components/AgentForm.tsx",
@@ -17719,7 +17799,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        306
+        310
       ]
     ],
     "translation": "Doorhalen"
@@ -17787,7 +17867,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        188
+        226
       ]
     ],
     "translation": "Voorgesteld"
@@ -17894,15 +17974,15 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        180
-      ],
-      [
-        "src/components/PageEditor/PageToolbar.tsx",
-        361
+        181
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
         365
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        369
       ]
     ],
     "translation": "Tabel"
@@ -18480,7 +18560,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        212
+        220
       ]
     ],
     "translation": "De pagina zoals {0} die op {when} heeft opgeslagen."
@@ -18564,8 +18644,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/useCardUploads.ts",
-        45
+        "src/hooks/useUploads.ts",
+        38
       ]
     ],
     "translation": "Deze bestanden konden niet worden toegevoegd: {names}"
@@ -18665,7 +18745,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        598
+        600
       ]
     ],
     "translation": "Deze kaart is gearchiveerd."
@@ -18725,7 +18805,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        542
+        605
       ]
     ],
     "translation": "Deze pagina kan niet worden opgeslagen. Misschien is ze verwijderd of mag je ze niet meer wijzigen. Kopieer wat je hebt geschreven voordat je weggaat."
@@ -18737,7 +18817,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        541
+        604
       ]
     ],
     "translation": "Deze pagina is te lang om op te slaan. Verplaats een deel naar een andere pagina."
@@ -18765,7 +18845,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        717
+        820
       ]
     ],
     "translation": "Deze pagina is verwijderd."
@@ -18793,7 +18873,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        493
+        565
       ]
     ],
     "translation": "Deze vraag is gewijzigd. Bekijk hoe hij was"
@@ -18805,7 +18885,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        888
+        971
       ]
     ],
     "translation": "Deze vraag staat niet op deze pagina."
@@ -19090,7 +19170,7 @@
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        354
+        417
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -19376,7 +19456,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        199
+        207
       ]
     ],
     "translation": "Kan deze versie niet terughalen"
@@ -19599,8 +19679,12 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/AttachmentThumbnails.tsx",
-        100
+        "src/views/board/components/DeletePageAttachment.tsx",
+        25
+      ],
+      [
+        "src/views/card/useDeleteCardAttachment.ts",
+        40
       ]
     ],
     "translation": "Kan bijlage niet verwijderen"
@@ -19776,7 +19860,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        718
+        821
       ]
     ],
     "translation": "Kan deze pagina niet laden. Probeer het opnieuw."
@@ -19788,7 +19872,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        887
+        970
       ]
     ],
     "translation": "Deze vraag kan niet worden geladen. Probeer het opnieuw."
@@ -19917,7 +20001,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        55
+        59
       ]
     ],
     "translation": "Opslaan mislukt"
@@ -19929,7 +20013,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        347
+        370
       ]
     ],
     "translation": "Kan de pagina niet opslaan"
@@ -20213,7 +20297,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        606
+        608
       ]
     ],
     "translation": "Dearchiveren"
@@ -20345,7 +20429,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        683
+        761
       ]
     ],
     "translation": "Begrepen"
@@ -20749,8 +20833,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/useCardUploads.ts",
-        44
+        "src/hooks/useUploads.ts",
+        37
       ]
     ],
     "translation": "Upload mislukt"
@@ -20773,8 +20857,12 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        303
+      ],
+      [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        231
+        186
       ]
     ],
     "translation": "Uploaden..."
@@ -20882,7 +20970,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        403
+        436
       ]
     ],
     "translation": "Smalle breedte gebruiken"
@@ -20906,7 +20994,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        493
+        450
       ]
     ],
     "translation": "Als omslag gebruiken"
@@ -20934,7 +21022,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        403
+        436
       ]
     ],
     "translation": "Volledige breedte gebruiken"
@@ -20946,7 +21034,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        518
+        581
       ]
     ],
     "translation": "Andere versie gebruiken"
@@ -21014,7 +21102,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        453
+        409
       ]
     ],
     "translation": "{name} bekijken"
@@ -21197,7 +21285,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        787
+        865
       ]
     ],
     "translation": "Wacht hierop"
@@ -22078,7 +22166,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        465
+        537
       ]
     ],
     "translation": "Schrijf een opmerking"
@@ -22090,7 +22178,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        122
+        164
       ]
     ],
     "translation": "Schrijf eerst een antwoord."
@@ -22138,7 +22226,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        271
+        340
       ]
     ],
     "translation": "Schrijf wat er moet veranderen."
@@ -22150,7 +22238,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        131
+        169
       ]
     ],
     "translation": "Schrijf waar je op vastloopt."
@@ -22162,7 +22250,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        241
+        282
       ]
     ],
     "translation": "Schrijf je antwoord"
@@ -22174,7 +22262,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        116
+        157
       ]
     ],
     "translation": "Schrijf je eigen antwoord."
@@ -22407,7 +22495,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        534
+        597
       ]
     ],
     "translation": "Je kunt de andere bovenaan Geschiedenis lezen. Wat je ook kiest, de andere blijft daar staan."
@@ -22691,11 +22779,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        217
+        258
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        236
+        277
       ]
     ],
     "translation": "Je antwoord"

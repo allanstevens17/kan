@@ -15,7 +15,7 @@ set -u
 # So a refused request fails the command, even when jq reads its answer.
 set -o pipefail
 
-KAN_VERSION=10
+KAN_VERSION=11
 KAN_HOME="${KAN_HOME:-$HOME/.config/kan}"
 MAX_UPLOAD=52428800 # Kan's 50 MB cap per attachment
 UPDATE_EVERY=60     # minutes between looks for a newer version
@@ -329,7 +329,7 @@ Look around
   kan card CARD_ID                    one card as JSON, attachments included
   kan page PAGE_ID                    a page's text, as markdown. Its name and
                                       version go to stderr; saving needs the
-                                      version
+                                      version. So do the files on it
   kan pages WORKSPACE                 the workspace's Pages: what people look
                                       up, as a tree. A page further in is under
                                       the one above it
@@ -409,6 +409,12 @@ Change things
   kan download CARD_ID ATTACHMENT [DEST]
                                       ATTACHMENT is an id or exact filename;
                                       DEST is a file or folder (default: .)
+  kan page-upload PAGE_ID FILE [NAME]
+  kan page-attachments PAGE_ID
+  kan page-download PAGE_ID ATTACHMENT [DEST]
+                                      the same three for the files on a page.
+                                      What someone attached to an answer is on
+                                      the page of the question
   kan copy-template TEMPLATE_ID       copy a template to every workspace that
                                       does not have one with the same name
 
@@ -482,6 +488,9 @@ cmd_page() {
   # In the text they are only blocks with an id.
   if printf '%s' "$_page" | jq -e '.content | test("```question")' >/dev/null; then
     { echo "Questions in it:" && cmd_questions "$1"; } >&2
+  fi
+  if printf '%s' "$_page" | jq -e '(.attachmentCount // 0) > 0' >/dev/null; then
+    { echo "Files on it:" && cmd_page_attachments "$1"; } >&2
   fi
 }
 
@@ -673,7 +682,9 @@ question_lines() {
       (if .hasNews then "NEWS " else "" end) + .status,
       .kind, "\(.page.board.name) / \(.page.name)", .title,
       (if .answer then
-        [(.answer.choices | join(", ")), .answer.value, .answer.outcome, .answer.text]
+        [(.answer.choices | join(", ")), .answer.value, .answer.outcome, .answer.text,
+          ((.answer.attachments // []) | if . == [] then null
+            else "attached " + (map(.name) | join(", ")) end)]
       elif .sentBack then [.sentBack.reason, .sentBack.text]
       else [] end
       | map(select(. != null and . != "")) | join(": ") | if . == "" then "-" else . end)]
@@ -875,7 +886,17 @@ cmd_add_card() {
 
 cmd_upload() {
   [ $# -ge 2 ] || die "usage: kan upload CARD_ID FILE [NAME]"
-  _card="$1"
+  upload_to "/cards/$1/attachments" "$2" "${3:-}"
+}
+
+cmd_page_upload() {
+  [ $# -ge 2 ] || die "usage: kan page-upload PAGE_ID FILE [NAME]"
+  upload_to "/pages/$1/attachments" "$2" "${3:-}"
+}
+
+# upload_to PATH FILE NAME
+upload_to() {
+  _to="$1"
   _file="$2"
   [ -f "$_file" ] || die "not a file: $_file"
   _name="${3:-$(basename "$_file")}"
@@ -885,13 +906,13 @@ cmd_upload() {
   _type=$(file -b --mime-type "$_file" 2>/dev/null)
   [ -n "$_type" ] || _type=application/octet-stream
   _enc=$(printf '%s' "$_name" | jq -sRr @uri)
-  (check_guides "/cards/$_card/attachments") || exit 1
+  (check_guides "$_to") || exit 1
   _resp=$(curl -sS --max-time 600 -w '\n%{http_code}' -X POST \
     -H "Authorization: Bearer $KAN_API_KEY" \
     -H 'content-type: application/octet-stream' \
     -H "x-file-content-type: $_type" \
     -H "x-original-filename: $_enc" \
-    --data-binary "@$_file" "$API/cards/$_card/attachments")
+    --data-binary "@$_file" "$API$_to")
   _rc=$?
   _code="${_resp##*$NL}"
   _body="${_resp%$NL*}"
@@ -911,16 +932,34 @@ cmd_attachments() {
     | [.publicId, .size, .contentType, .originalFilename] | @tsv'
 }
 
+cmd_page_attachments() {
+  [ $# -eq 1 ] || die "usage: kan page-attachments PAGE_ID"
+  _on_page=$(req GET "/pages/$1/attachments") || return 1
+  printf 'ID\tBYTES\tTYPE\tNAME\n'
+  printf '%s' "$_on_page" | jq -r '.results[]
+    | [.publicId, .size, .contentType, .originalFilename] | @tsv'
+}
+
 cmd_download() {
   [ $# -ge 2 ] || die "usage: kan download CARD_ID ATTACHMENT [DEST]"
-  _card="$1"
-  _which="$2"
-  _dest="${3:-.}"
-  _json=$(req GET "/cards/$_card") || exit 1
+  _json=$(req GET "/cards/$1") || exit 1
+  download_from "card $1" "kan attachments $1" "$2" "${3:-.}"
+}
+
+cmd_page_download() {
+  [ $# -ge 2 ] || die "usage: kan page-download PAGE_ID ATTACHMENT [DEST]"
+  _json=$(req GET "/pages/$1/attachments") || exit 1
+  download_from "page $1" "kan page-attachments $1" "$2" "${3:-.}"
+}
+
+# download_from WHERE HOW_TO_LIST ATTACHMENT DEST, out of the answer in _json
+download_from() {
+  _which="$3"
+  _dest="$4"
   _row=$(printf '%s' "$_json" | jq -r --arg w "$_which" '
-    [(.attachments // [])[] | select(.publicId == $w or .originalFilename == $w)][0]
+    [(.results // .attachments // [])[] | select(.publicId == $w or .originalFilename == $w)][0]
     | if . == null then empty else "\(.downloadUrl)\t\(.originalFilename)" end')
-  [ -n "$_row" ] || die "no attachment \"$_which\" on card $_card (run: kan attachments $_card)"
+  [ -n "$_row" ] || die "no attachment \"$_which\" on $1 (run: $2)"
   _url="${_row%%$TAB*}"
   _name="${_row#*$TAB}"
   _name="${_name##*/}"
@@ -1119,6 +1158,9 @@ main() {
     upload) cmd_upload "$@" ;;
     attachments) cmd_attachments "$@" ;;
     download) cmd_download "$@" ;;
+    page-upload) cmd_page_upload "$@" ;;
+    page-attachments) cmd_page_attachments "$@" ;;
+    page-download) cmd_page_download "$@" ;;
     copy-template) cmd_copy_template "$@" ;;
     spec) cmd_spec "$@" ;;
     api) cmd_api "$@" ;;

@@ -9,6 +9,7 @@ import type { AgentTool } from "@kan/db/schema";
 import { currentAgent } from "@kan/db/agent-context";
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as boardTabRepo from "@kan/db/repository/boardTab.repo";
+import * as pageAttachmentRepo from "@kan/db/repository/pageAttachment.repo";
 import * as questionRepo from "@kan/db/repository/question.repo";
 import { createAvatarUrlResolver } from "@kan/server/utils/avatarUrls";
 import { assertNoNewPausedMentions } from "@kan/server/utils/mention-permissions";
@@ -26,6 +27,7 @@ import { assertFound } from "../../common/assert-found.util.js";
 import { assertOrdinaryBoard } from "../../common/ordinary-board.util.js";
 import { publishBoardChange } from "../../common/realtime.js";
 import { db } from "../../common/session.util.js";
+import { deleteStored } from "../../common/stored-files.util.js";
 
 const VERSIONS_SHOWN = 100;
 const EXCERPT_LENGTH = 160;
@@ -352,11 +354,13 @@ export class BoardTabService {
       "board:delete",
       board.createdBy ?? null,
     );
+    const s3Keys = await pageAttachmentRepo.getKeys(db, input.pagePublicId);
     const isDeleted = await boardTabRepo.deleteRemoved(db, {
       boardId: board.id,
       pagePublicId: input.pagePublicId,
     });
     if (!isDeleted) throw new NotFoundException("Removed page not found");
+    await deleteStored(s3Keys);
     publishBoardChange(board.id);
   }
 
@@ -372,6 +376,7 @@ export class BoardTabService {
       isPublic: page.isPublic,
       isNarrow: page.isNarrow,
       commentCount: await boardTabRepo.countComments(db, page.id),
+      attachmentCount: await pageAttachmentRepo.count(db, page.id),
       content: page.version?.content ?? "",
       version: page.version && toVersion(page.version),
       board: {

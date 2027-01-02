@@ -222,11 +222,7 @@ export function CardModal({
                 data.attachments.length > 0 &&
                 cardPublicId && (
                   <div className="mb-10 max-w-2xl">
-                    <AttachmentThumbnails
-                      attachments={data.attachments}
-                      cardPublicId={cardPublicId}
-                      isReadOnly
-                    />
+                    <AttachmentThumbnails attachments={data.attachments} />
                   </div>
                 )}
               {data?.checklists && data.checklists.length > 0 && (

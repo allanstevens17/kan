@@ -197,6 +197,11 @@ export const PageQuestionsDtoOutputResultsItemAnswerOutcome = {
   done: 'done',
 } as const;
 
+export type PageQuestionsDtoOutputResultsItemAnswerAttachmentsItem = {
+  publicId: string;
+  name: string;
+};
+
 export type PageQuestionsDtoOutputResultsItemAnswerByAgentTool = typeof PageQuestionsDtoOutputResultsItemAnswerByAgentTool[keyof typeof PageQuestionsDtoOutputResultsItemAnswerByAgentTool];
 
 
@@ -248,6 +253,8 @@ export type PageQuestionsDtoOutputResultsItemAnswer = {
   value: string | null;
   /** @nullable */
   outcome: PageQuestionsDtoOutputResultsItemAnswerOutcome;
+  /** Files that came with it. They are among the page's attachments, unless they were deleted since. */
+  attachments: PageQuestionsDtoOutputResultsItemAnswerAttachmentsItem[];
   /** What they wrote, or what the agent decided. */
   text: string;
   /** @nullable */
@@ -396,6 +403,11 @@ export const PageQuestionsDtoOutputResultsItemEventsItemOutcome = {
   done: 'done',
 } as const;
 
+export type PageQuestionsDtoOutputResultsItemEventsItemAttachmentsItem = {
+  publicId: string;
+  name: string;
+};
+
 /**
  * What it said before it was changed, or when answered.
  * @nullable
@@ -422,6 +434,8 @@ export type PageQuestionsDtoOutputResultsItemEventsItem = {
   value: string | null;
   /** @nullable */
   outcome: PageQuestionsDtoOutputResultsItemEventsItemOutcome;
+  /** Files that came with it. They are among the page's attachments, unless they were deleted since. */
+  attachments: PageQuestionsDtoOutputResultsItemEventsItemAttachmentsItem[];
   passedTo: string[];
   /**
      * What it said before it was changed, or when answered.
@@ -714,6 +728,11 @@ export const QuestionDtoOutputAnswerOutcome = {
   done: 'done',
 } as const;
 
+export type QuestionDtoOutputAnswerAttachmentsItem = {
+  publicId: string;
+  name: string;
+};
+
 export type QuestionDtoOutputAnswerByAgentTool = typeof QuestionDtoOutputAnswerByAgentTool[keyof typeof QuestionDtoOutputAnswerByAgentTool];
 
 
@@ -765,6 +784,8 @@ export type QuestionDtoOutputAnswer = {
   value: string | null;
   /** @nullable */
   outcome: QuestionDtoOutputAnswerOutcome;
+  /** Files that came with it. They are among the page's attachments, unless they were deleted since. */
+  attachments: QuestionDtoOutputAnswerAttachmentsItem[];
   /** What they wrote, or what the agent decided. */
   text: string;
   /** @nullable */
@@ -913,6 +934,11 @@ export const QuestionDtoOutputEventsItemOutcome = {
   done: 'done',
 } as const;
 
+export type QuestionDtoOutputEventsItemAttachmentsItem = {
+  publicId: string;
+  name: string;
+};
+
 /**
  * What it said before it was changed, or when answered.
  * @nullable
@@ -939,6 +965,8 @@ export type QuestionDtoOutputEventsItem = {
   value: string | null;
   /** @nullable */
   outcome: QuestionDtoOutputEventsItemOutcome;
+  /** Files that came with it. They are among the page's attachments, unless they were deleted since. */
+  attachments: QuestionDtoOutputEventsItemAttachmentsItem[];
   passedTo: string[];
   /**
      * What it said before it was changed, or when answered.
@@ -1120,6 +1148,11 @@ export const QuestionsDtoOutputResultsItemAnswerOutcome = {
   done: 'done',
 } as const;
 
+export type QuestionsDtoOutputResultsItemAnswerAttachmentsItem = {
+  publicId: string;
+  name: string;
+};
+
 export type QuestionsDtoOutputResultsItemAnswerByAgentTool = typeof QuestionsDtoOutputResultsItemAnswerByAgentTool[keyof typeof QuestionsDtoOutputResultsItemAnswerByAgentTool];
 
 
@@ -1171,6 +1204,8 @@ export type QuestionsDtoOutputResultsItemAnswer = {
   value: string | null;
   /** @nullable */
   outcome: QuestionsDtoOutputResultsItemAnswerOutcome;
+  /** Files that came with it. They are among the page's attachments, unless they were deleted since. */
+  attachments: QuestionsDtoOutputResultsItemAnswerAttachmentsItem[];
   /** What they wrote, or what the agent decided. */
   text: string;
   /** @nullable */
@@ -1319,6 +1354,11 @@ export const QuestionsDtoOutputResultsItemEventsItemOutcome = {
   done: 'done',
 } as const;
 
+export type QuestionsDtoOutputResultsItemEventsItemAttachmentsItem = {
+  publicId: string;
+  name: string;
+};
+
 /**
  * What it said before it was changed, or when answered.
  * @nullable
@@ -1345,6 +1385,8 @@ export type QuestionsDtoOutputResultsItemEventsItem = {
   value: string | null;
   /** @nullable */
   outcome: QuestionsDtoOutputResultsItemEventsItemOutcome;
+  /** Files that came with it. They are among the page's attachments, unless they were deleted since. */
+  attachments: QuestionsDtoOutputResultsItemEventsItemAttachmentsItem[];
   passedTo: string[];
   /**
      * What it said before it was changed, or when answered.
@@ -1527,6 +1569,11 @@ export type RespondToQuestionDtoResponse = {
      * @maxLength 10000
      */
   text?: string;
+  /**
+     * Public IDs of files they uploaded for this answer.
+     * @maxItems 10
+     */
+  attachments?: string[];
 } | {
   type: 'send_back';
   reason: 'more_info' | 'wrong_question' | 'you_decide' | 'already_answered' | 'stuck';
@@ -1742,6 +1789,8 @@ export interface PageDtoOutput {
   isPublic: boolean;
   isNarrow: boolean;
   commentCount: number;
+  /** Files on it. List them to read or download one. */
+  attachmentCount: number;
   /** The page's text as markdown. */
   content: string;
   /**
@@ -4818,6 +4867,125 @@ export interface AcceptInviteLinkDto {
 export interface AcceptInviteLinkResponseDtoOutput {
   workspacePublicId: string;
   workspaceSlug: string;
+}
+
+export type PageAttachmentsDtoOutputResultsItemAddedByAgentTool = typeof PageAttachmentsDtoOutputResultsItemAddedByAgentTool[keyof typeof PageAttachmentsDtoOutputResultsItemAddedByAgentTool];
+
+
+export const PageAttachmentsDtoOutputResultsItemAddedByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent added it for that person.
+ * @nullable
+ */
+export type PageAttachmentsDtoOutputResultsItemAddedByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: PageAttachmentsDtoOutputResultsItemAddedByAgentTool;
+} | null;
+
+/**
+ * @nullable
+ */
+export type PageAttachmentsDtoOutputResultsItemAddedBy = {
+  /** @nullable */
+  name: string | null;
+  /**
+     * Set when an agent added it for that person.
+     * @nullable
+     */
+  agent: PageAttachmentsDtoOutputResultsItemAddedByAgent;
+} | null;
+
+export type PageAttachmentsDtoOutputResultsItem = {
+  publicId: string;
+  originalFilename: string;
+  contentType: string;
+  /** In bytes. */
+  size: number;
+  /**
+     * Shows it. Works for hours, not for good.
+     * @nullable
+     */
+  url: string | null;
+  /**
+     * Downloads it. Works for a day, not for good.
+     * @nullable
+     */
+  downloadUrl: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /** @nullable */
+  addedBy: PageAttachmentsDtoOutputResultsItemAddedBy;
+  /** Whether you may delete it. */
+  canDelete: boolean;
+};
+
+export interface PageAttachmentsDtoOutput {
+  /** Oldest first. */
+  results: PageAttachmentsDtoOutputResultsItem[];
+}
+
+export type PageAttachmentDtoOutputAddedByAgentTool = typeof PageAttachmentDtoOutputAddedByAgentTool[keyof typeof PageAttachmentDtoOutputAddedByAgentTool];
+
+
+export const PageAttachmentDtoOutputAddedByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent added it for that person.
+ * @nullable
+ */
+export type PageAttachmentDtoOutputAddedByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: PageAttachmentDtoOutputAddedByAgentTool;
+} | null;
+
+/**
+ * @nullable
+ */
+export type PageAttachmentDtoOutputAddedBy = {
+  /** @nullable */
+  name: string | null;
+  /**
+     * Set when an agent added it for that person.
+     * @nullable
+     */
+  agent: PageAttachmentDtoOutputAddedByAgent;
+} | null;
+
+export interface PageAttachmentDtoOutput {
+  publicId: string;
+  originalFilename: string;
+  contentType: string;
+  /** In bytes. */
+  size: number;
+  /**
+     * Shows it. Works for hours, not for good.
+     * @nullable
+     */
+  url: string | null;
+  /**
+     * Downloads it. Works for a day, not for good.
+     * @nullable
+     */
+  downloadUrl: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /** @nullable */
+  addedBy: PageAttachmentDtoOutputAddedBy;
+  /** Whether you may delete it. */
+  canDelete: boolean;
 }
 
 /**
@@ -20600,6 +20768,425 @@ export const useAcceptInviteLink = <TError = ApiError,
         TContext
       > => {
       return useMutation(getAcceptInviteLinkMutationOptions(options), queryClient);
+    }
+
+export type getPageAttachmentsResponse200 = {
+  data: PageAttachmentsDtoOutput
+  status: 200
+}
+
+export type getPageAttachmentsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getPageAttachmentsResponseSuccess = (getPageAttachmentsResponse200) & {
+  headers: Headers;
+};
+export type getPageAttachmentsResponseError = (getPageAttachmentsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetPageAttachmentsUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/attachments`
+}
+
+/**
+ * @summary List the files on a page, with links to download them
+ */
+export const getPageAttachments = async (pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPageAttachmentsResponseSuccess> => {
+
+  return customFetch<getPageAttachmentsResponseSuccess>(getGetPageAttachmentsUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPageAttachmentsQueryKey = (pagePublicId: string,) => {
+    return [
+    `/pages/${pagePublicId}/attachments`
+    ] as const;
+    }
+
+
+export const getGetPageAttachmentsQueryOptions = <TData = Awaited<ReturnType<typeof getPageAttachments>>, TError = ApiError>(pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageAttachments>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPageAttachmentsQueryKey(pagePublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPageAttachments>>> = ({ signal }) => getPageAttachments(pagePublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPageAttachments>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPageAttachmentsQueryResult = NonNullable<Awaited<ReturnType<typeof getPageAttachments>>>
+export type GetPageAttachmentsQueryError = ApiError
+
+
+/** @summary List the files on a page, with links to download them */
+export function useGetPageAttachments<TData = Awaited<ReturnType<typeof getPageAttachments>>, TError = ApiError>(
+ pagePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageAttachments>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageAttachments>>,
+          TError,
+          Awaited<ReturnType<typeof getPageAttachments>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the files on a page, with links to download them */
+export function useGetPageAttachments<TData = Awaited<ReturnType<typeof getPageAttachments>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageAttachments>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageAttachments>>,
+          TError,
+          Awaited<ReturnType<typeof getPageAttachments>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the files on a page, with links to download them */
+export function useGetPageAttachments<TData = Awaited<ReturnType<typeof getPageAttachments>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageAttachments>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the files on a page, with links to download them */
+export function useGetPageAttachments<TData = Awaited<ReturnType<typeof getPageAttachments>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageAttachments>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPageAttachmentsQueryOptions(pagePublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type uploadPageAttachmentResponse201 = {
+  data: PageAttachmentDtoOutput
+  status: 201
+}
+
+export type uploadPageAttachmentResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type uploadPageAttachmentResponseSuccess = (uploadPageAttachmentResponse201) & {
+  headers: Headers;
+};
+export type uploadPageAttachmentResponseError = (uploadPageAttachmentResponseDefault) & {
+  headers: Headers;
+};
+
+export const getUploadPageAttachmentUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/attachments`
+}
+
+/**
+ * @summary Upload a file to a page
+ */
+export const uploadPageAttachment = async (pagePublicId: string,
+    uploadPageAttachmentBody: Blob, options?: Parameters<typeof customFetch>[1]): Promise<uploadPageAttachmentResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<uploadPageAttachmentResponseSuccess>(getUploadPageAttachmentUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/octet-stream', ...getHeaders(options?.headers) },
+    body: uploadPageAttachmentBody
+  }
+);}
+
+
+
+
+
+export const getUploadPageAttachmentMutationKey = () => ['uploadPageAttachment'] as const;
+
+export const getUploadPageAttachmentMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof uploadPageAttachment>>, TError,UploadPageAttachmentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof uploadPageAttachment>>, TError,UploadPageAttachmentMutationVariables, TContext> => {
+
+const mutationKey = getUploadPageAttachmentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof uploadPageAttachment>>, UploadPageAttachmentMutationVariables> = (props) => {
+          const {pagePublicId,data} = props ?? {};
+
+          return  uploadPageAttachment(pagePublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UploadPageAttachmentMutationResult = NonNullable<Awaited<ReturnType<typeof uploadPageAttachment>>>
+    export type UploadPageAttachmentMutationBody = Blob
+    export type UploadPageAttachmentMutationError = ApiError
+    export type UploadPageAttachmentMutationVariables = {pagePublicId: string;data: Blob}
+
+    /** @summary Upload a file to a page */
+export const useUploadPageAttachment = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof uploadPageAttachment>>, TError,UploadPageAttachmentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof uploadPageAttachment>>,
+        TError,
+        UploadPageAttachmentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUploadPageAttachmentMutationOptions(options), queryClient);
+    }
+
+export type deletePageAttachmentResponse204 = {
+  data: void
+  status: 204
+}
+
+export type deletePageAttachmentResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 204>
+}
+
+export type deletePageAttachmentResponseSuccess = (deletePageAttachmentResponse204) & {
+  headers: Headers;
+};
+export type deletePageAttachmentResponseError = (deletePageAttachmentResponseDefault) & {
+  headers: Headers;
+};
+
+export const getDeletePageAttachmentUrl = (attachmentPublicId: string,) => {
+
+
+
+
+  return `/page-attachments/${attachmentPublicId}`
+}
+
+/**
+ * @summary Delete a file from a page, for good
+ */
+export const deletePageAttachment = async (attachmentPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<deletePageAttachmentResponseSuccess> => {
+
+  return customFetch<deletePageAttachmentResponseSuccess>(getDeletePageAttachmentUrl(attachmentPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeletePageAttachmentMutationKey = () => ['deletePageAttachment'] as const;
+
+export const getDeletePageAttachmentMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deletePageAttachment>>, TError,DeletePageAttachmentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deletePageAttachment>>, TError,DeletePageAttachmentMutationVariables, TContext> => {
+
+const mutationKey = getDeletePageAttachmentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deletePageAttachment>>, DeletePageAttachmentMutationVariables> = (props) => {
+          const {attachmentPublicId} = props ?? {};
+
+          return  deletePageAttachment(attachmentPublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeletePageAttachmentMutationResult = NonNullable<Awaited<ReturnType<typeof deletePageAttachment>>>
+
+    export type DeletePageAttachmentMutationError = ApiError
+    export type DeletePageAttachmentMutationVariables = {attachmentPublicId: string}
+
+    /** @summary Delete a file from a page, for good */
+export const useDeletePageAttachment = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deletePageAttachment>>, TError,DeletePageAttachmentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deletePageAttachment>>,
+        TError,
+        DeletePageAttachmentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeletePageAttachmentMutationOptions(options), queryClient);
+    }
+
+export type uploadAnswerAttachmentResponse201 = {
+  data: PageAttachmentDtoOutput
+  status: 201
+}
+
+export type uploadAnswerAttachmentResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type uploadAnswerAttachmentResponseSuccess = (uploadAnswerAttachmentResponse201) & {
+  headers: Headers;
+};
+export type uploadAnswerAttachmentResponseError = (uploadAnswerAttachmentResponseDefault) & {
+  headers: Headers;
+};
+
+export const getUploadAnswerAttachmentUrl = (questionPublicId: string,) => {
+
+
+
+
+  return `/questions/${questionPublicId}/attachments`
+}
+
+/**
+ * @summary Upload a file for your answer to a question. It goes on the question's page. Only in person
+ */
+export const uploadAnswerAttachment = async (questionPublicId: string,
+    uploadAnswerAttachmentBody: Blob, options?: Parameters<typeof customFetch>[1]): Promise<uploadAnswerAttachmentResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<uploadAnswerAttachmentResponseSuccess>(getUploadAnswerAttachmentUrl(questionPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/octet-stream', ...getHeaders(options?.headers) },
+    body: uploadAnswerAttachmentBody
+  }
+);}
+
+
+
+
+
+export const getUploadAnswerAttachmentMutationKey = () => ['uploadAnswerAttachment'] as const;
+
+export const getUploadAnswerAttachmentMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof uploadAnswerAttachment>>, TError,UploadAnswerAttachmentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof uploadAnswerAttachment>>, TError,UploadAnswerAttachmentMutationVariables, TContext> => {
+
+const mutationKey = getUploadAnswerAttachmentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof uploadAnswerAttachment>>, UploadAnswerAttachmentMutationVariables> = (props) => {
+          const {questionPublicId,data} = props ?? {};
+
+          return  uploadAnswerAttachment(questionPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UploadAnswerAttachmentMutationResult = NonNullable<Awaited<ReturnType<typeof uploadAnswerAttachment>>>
+    export type UploadAnswerAttachmentMutationBody = Blob
+    export type UploadAnswerAttachmentMutationError = ApiError
+    export type UploadAnswerAttachmentMutationVariables = {questionPublicId: string;data: Blob}
+
+    /** @summary Upload a file for your answer to a question. It goes on the question's page. Only in person */
+export const useUploadAnswerAttachment = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof uploadAnswerAttachment>>, TError,UploadAnswerAttachmentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof uploadAnswerAttachment>>,
+        TError,
+        UploadAnswerAttachmentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUploadAnswerAttachmentMutationOptions(options), queryClient);
     }
 
 export type getPagesAreaResponse200 = {

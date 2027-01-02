@@ -72,6 +72,9 @@ export const FOR_AGENTS: ReadonlySet<string> = new Set([
   "addPageComment",
   "updatePageComment",
   "deletePageComment",
+  "getPageAttachments",
+  "uploadPageAttachment",
+  "deletePageAttachment",
   // The workspace's Pages area. Changing it goes through its tabs.
   "getPagesArea",
   "getPagePlace",
@@ -196,6 +199,7 @@ export const NOT_FOR_AGENTS: ReadonlySet<string> = new Set([
   "addGitHubFileToCard",
   // An answer is a person's own word. InPersonGuard refuses keys as well.
   "respondToQuestion",
+  "uploadAnswerAttachment",
   // Nothing brings such a page back. Agents can remove pages, not delete them.
   "deleteRemovedPage",
   // These answer for workspaces the agent may not know of.
@@ -286,6 +290,8 @@ export const TOOLS_FOR_AGENTS: ReadonlySet<string> = new Set([
   "add_card_agent",
   "remove_card_agent",
   "delete_attachment",
+  "list_page_attachments",
+  "delete_page_attachment",
   "create_checklist",
   "get_checklist",
   "update_checklist",

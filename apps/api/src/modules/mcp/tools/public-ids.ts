@@ -43,6 +43,10 @@ export const attachmentPublicId = publicId(
   "attachment",
   "Get it from get_card.",
 );
+export const pageAttachmentPublicId = publicId(
+  "page attachment",
+  "Get it from list_page_attachments.",
+);
 export const webhookPublicId = publicId(
   "webhook",
   "Get it from list_webhooks.",

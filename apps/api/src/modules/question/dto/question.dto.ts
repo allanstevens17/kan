@@ -17,6 +17,7 @@ const MAX_CONTENT_LENGTH = 20_000;
 const MAX_ANSWER_LENGTH = 10_000;
 const MAX_OPTIONS = 10;
 const MAX_PEOPLE = 10;
+const MAX_FILES = 10;
 
 const day = z.iso.date();
 const text = z.string().trim().max(MAX_TEXT_LENGTH);
@@ -139,6 +140,11 @@ const responseSchema = z.discriminatedUnion("type", [
       .describe("The number, or the date as YYYY-MM-DD."),
     outcome: z.enum(approvalOutcomes).optional().describe("For an approval."),
     text: comment.describe("What they wrote: an answer of its own or a note."),
+    attachments: z
+      .array(z.string())
+      .max(MAX_FILES)
+      .optional()
+      .describe("Public IDs of files they uploaded for this answer."),
   }),
   z.object({
     type: z.literal("send_back"),
@@ -194,10 +200,17 @@ const actorSchema = z.object({
     .describe("Set when an agent did it for that person."),
 });
 
+const attachmentsSchema = z
+  .array(z.object({ publicId: z.string(), name: z.string() }))
+  .describe(
+    "Files that came with it. They are among the page's attachments, unless they were deleted since.",
+  );
+
 const answerSchema = z.object({
   choices: z.array(z.string()).describe("As the options were worded."),
   value: z.string().nullable().describe("A number or a date."),
   outcome: z.enum([...approvalOutcomes, "done"]).nullable(),
+  attachments: attachmentsSchema,
   text: z.string().describe("What they wrote, or what the agent decided."),
   by: actorSchema.nullable(),
   at: z.iso.datetime(),
@@ -274,6 +287,7 @@ const questionSchema = z.object({
         choices: z.array(z.string()),
         value: z.string().nullable(),
         outcome: z.enum([...approvalOutcomes, "done"]).nullable(),
+        attachments: attachmentsSchema,
         passedTo: z.array(z.string()),
         asked: z
           .object({

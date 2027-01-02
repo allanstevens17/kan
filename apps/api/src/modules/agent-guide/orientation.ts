@@ -68,6 +68,10 @@ const start = (byAgent: boolean) => `## How to work here
   Kan answers that it changed, read it again and put your change in the new text.
 - Saving replaces the whole page, so send all of it back with only your change
   in it. Earlier versions stay in its history.
+- A file that belongs with a page, such as a contract or a photo, goes on that
+  page: \`kan page-upload\`. \`kan page-attachments\`, or the
+  \`list_page_attachments\` tool, shows what is there, also what someone attached
+  to an answer. Say in the page's text what the file is.
 - A question or remark about a page goes in a comment on it, not in its text.
 
 ### When you need a person

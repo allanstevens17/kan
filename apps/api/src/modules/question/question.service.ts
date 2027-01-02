@@ -14,6 +14,7 @@ import { agentBoardIds, currentAgent } from "@kan/db/agent-context";
 import * as boardMemberRepo from "@kan/db/repository/boardMember.repo";
 import * as boardTabRepo from "@kan/db/repository/boardTab.repo";
 import * as memberRepo from "@kan/db/repository/member.repo";
+import * as pageAttachmentRepo from "@kan/db/repository/pageAttachment.repo";
 import * as questionRepo from "@kan/db/repository/question.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 import { createAvatarUrlResolver } from "@kan/server/utils/avatarUrls";
@@ -168,9 +169,29 @@ const isAsker = (question: StoredQuestion, userId: string) => {
     : question.createdBy === userId;
 };
 
+type Attachments = NonNullable<QuestionAnswer["attachments"]>;
+
 function toAnswer(
   question: StoredQuestion,
   response: Answer,
+  attachments: Attachments,
+): { answer: QuestionAnswer; text: string } {
+  const { answer, text } = withoutFiles(
+    question,
+    response,
+    attachments.length > 0,
+  );
+  return {
+    answer: attachments.length ? { ...answer, attachments } : answer,
+    text,
+  };
+}
+
+function withoutFiles(
+  question: StoredQuestion,
+  response: Answer,
+  /** Which will do as an answer in someone's own words. */
+  hasFiles: boolean,
 ): { answer: QuestionAnswer; text: string } {
   const text = response.text ?? "";
   const { kind, options, isMultiple, input } = question;
@@ -184,7 +205,7 @@ function toAnswer(
       });
       if (choices.length > 1 && !isMultiple)
         throw new BadRequestException("Only one option can be chosen");
-      if (!choices.length && !text)
+      if (!choices.length && !text && !hasFiles)
         throw new BadRequestException("Choose an option or write an answer");
       return { answer: { choices }, text };
     }
@@ -198,12 +219,13 @@ function toAnswer(
     }
     case "write": {
       if (input === "text") {
-        if (!text) throw new BadRequestException("Write an answer");
+        if (!text && !hasFiles)
+          throw new BadRequestException("Write an answer");
         return { answer: {}, text };
       }
       const value = response.value ?? "";
       // Their own words will do, such as "not before spring".
-      if (!value && text) return { answer: {}, text };
+      if (!value && (text || hasFiles)) return { answer: {}, text };
       const isValid =
         input === "date"
           ? z.iso.date().safeParse(value).success
@@ -326,6 +348,7 @@ export class QuestionService {
             choices: answer.data.answer?.choices ?? [],
             value: answer.data.answer?.value ?? null,
             outcome: answer.data.answer?.outcome ?? null,
+            attachments: answer.data.answer?.attachments ?? [],
             text: answer.text,
             by: await actor(answer.author, answer.agentConnection),
             at: answer.createdAt.toISOString(),
@@ -354,6 +377,7 @@ export class QuestionService {
             choices: event.data.answer?.choices ?? [],
             value: event.data.answer?.value ?? null,
             outcome: event.data.answer?.outcome ?? null,
+            attachments: event.data.answer?.attachments ?? [],
             passedTo: event.data.passedTo ?? [],
             asked: event.data.asked ?? null,
           })),
@@ -644,6 +668,21 @@ export class QuestionService {
     });
   }
 
+  /** What goes with their answer, which is on the page already. */
+  private async attachments(page: Page, publicIds: string[]) {
+    const ids = [...new Set(publicIds)];
+    if (!ids.length) return [];
+    const found = await pageAttachmentRepo.getOnPage(db, {
+      tabId: page.id,
+      publicIds: ids,
+    });
+    if (found.length < ids.length)
+      throw new BadRequestException(
+        "One of these files isn't on the page any more. Nothing was saved. Add it again.",
+      );
+    return found;
+  }
+
   async respond(
     input: RespondToQuestionDto & { questionPublicId: string; userId: string },
   ) {
@@ -656,6 +695,10 @@ export class QuestionService {
     const passTo =
       response.type === "pass_on"
         ? await this.people(page, response.people)
+        : [];
+    const attachments =
+      response.type === "answer"
+        ? await this.attachments(page, response.attachments ?? [])
         : [];
 
     return this.change(input, page, (question) => {
@@ -681,7 +724,7 @@ export class QuestionService {
       const hasNews = !!question.agentConnectionId;
 
       if (response.type === "answer") {
-        const { answer, text } = toAnswer(question, response);
+        const { answer, text } = toAnswer(question, response, attachments);
         return {
           fields: { status: "answered", hasNews },
           clearLater: true,

@@ -12,7 +12,7 @@ export type QuestionEvent = Question["events"][number];
 type Actor = Question["askedBy"];
 type Answer = Pick<
   NonNullable<Question["answer"]>,
-  "choices" | "value" | "outcome" | "text"
+  "choices" | "value" | "outcome" | "text" | "attachments"
 >;
 export type SendBackReason = NonNullable<Question["sentBack"]>["reason"];
 
@@ -60,7 +60,7 @@ export const reasonText = (reason: SendBackReason) =>
 
 /** The answer without what was written with it. */
 export const verdict = (
-  { choices, value, outcome }: Omit<Answer, "text">,
+  { choices, value, outcome }: Omit<Answer, "text" | "attachments">,
   locale?: Locale,
 ) => {
   if (choices.length) return choices.join(", ");
@@ -76,7 +76,13 @@ export const verdict = (
 };
 
 export const answerText = (answer: Answer, locale?: Locale) =>
-  [verdict(answer, locale), answer.text].filter(Boolean).join(" · ");
+  [
+    verdict(answer, locale),
+    answer.text,
+    ...answer.attachments.map(({ name }) => name),
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
 /** What a change to the question replaced, if anything that can be shown. */
 export const whatChanged = (question: Question) => {

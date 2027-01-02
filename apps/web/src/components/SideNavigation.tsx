@@ -4,7 +4,7 @@ import { Button } from "@headlessui/react";
 import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { useTheme } from "next-themes";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { HiOutlineBookOpen, HiOutlineInbox } from "react-icons/hi2";
 import {
   TbLayoutSidebarLeftCollapse,
@@ -238,43 +238,48 @@ export default function SideNavigation({
                 keyboardShortcut={forYouShortcut}
               />
             </li>
-            <li>
-              <ReactiveButton
-                href={PAGES_URL}
-                current={pathname.startsWith(PAGES_URL)}
-                name={t`Pages`}
-                icon={
-                  <HiOutlineBookOpen
-                    className="h-[18px] w-[18px]"
-                    aria-hidden
-                  />
-                }
-                isCollapsed={isCollapsed}
-                onCloseSideNav={onCloseSideNav}
-                keyboardShortcut={pagesShortcut}
-              />
-            </li>
             {navigation.map((item) => (
-              <li key={item.name}>
-                {item.href === "/boards" ? (
-                  <BoardMenu
-                    json={item.icon}
-                    isCollapsed={isCollapsed}
-                    onCloseSideNav={onCloseSideNav}
-                    keyboardShortcut={item.keyboardShortcut}
-                  />
-                ) : (
-                  <ReactiveButton
-                    href={item.href}
-                    current={pathname.startsWith(item.href)}
-                    name={item.name}
-                    json={item.icon}
-                    isCollapsed={isCollapsed}
-                    onCloseSideNav={onCloseSideNav}
-                    keyboardShortcut={item.keyboardShortcut}
-                  />
+              <Fragment key={item.name}>
+                <li>
+                  {item.href === "/boards" ? (
+                    <BoardMenu
+                      json={item.icon}
+                      isCollapsed={isCollapsed}
+                      onCloseSideNav={onCloseSideNav}
+                      keyboardShortcut={item.keyboardShortcut}
+                    />
+                  ) : (
+                    <ReactiveButton
+                      href={item.href}
+                      current={pathname.startsWith(item.href)}
+                      name={item.name}
+                      json={item.icon}
+                      isCollapsed={isCollapsed}
+                      onCloseSideNav={onCloseSideNav}
+                      keyboardShortcut={item.keyboardShortcut}
+                    />
+                  )}
+                </li>
+                {/* Fork addition */}
+                {item.href === "/boards" && (
+                  <li>
+                    <ReactiveButton
+                      href={PAGES_URL}
+                      current={pathname.startsWith(PAGES_URL)}
+                      name={t`Pages`}
+                      icon={
+                        <HiOutlineBookOpen
+                          className="h-[18px] w-[18px]"
+                          aria-hidden
+                        />
+                      }
+                      isCollapsed={isCollapsed}
+                      onCloseSideNav={onCloseSideNav}
+                      keyboardShortcut={pagesShortcut}
+                    />
+                  </li>
                 )}
-              </li>
+              </Fragment>
             ))}
           </ul>
         </div>

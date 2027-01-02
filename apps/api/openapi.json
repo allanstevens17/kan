@@ -7092,6 +7092,243 @@
         "x-internal": true
       }
     },
+    "/pages/{pagePublicId}/attachments": {
+      "get": {
+        "operationId": "getPageAttachments",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageAttachmentsDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "List the files on a page, with links to download them",
+        "tags": ["Pages"]
+      },
+      "post": {
+        "operationId": "uploadPageAttachment",
+        "parameters": [
+          {
+            "name": "pagePublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-file-content-type",
+            "in": "header",
+            "description": "The file's MIME type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-original-filename",
+            "in": "header",
+            "description": "The URI-encoded original filename",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageAttachmentDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Upload a file to a page",
+        "tags": ["Pages"]
+      }
+    },
+    "/page-attachments/{attachmentPublicId}": {
+      "delete": {
+        "operationId": "deletePageAttachment",
+        "parameters": [
+          {
+            "name": "attachmentPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Delete a file from a page, for good",
+        "tags": ["Pages"]
+      }
+    },
+    "/questions/{questionPublicId}/attachments": {
+      "post": {
+        "operationId": "uploadAnswerAttachment",
+        "parameters": [
+          {
+            "name": "questionPublicId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-file-content-type",
+            "in": "header",
+            "description": "The file's MIME type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-original-filename",
+            "in": "header",
+            "description": "The URI-encoded original filename",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageAttachmentDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Upload a file for your answer to a question. It goes on the question's page. Only in person",
+        "tags": ["Questions"]
+      }
+    },
     "/workspaces/{workspacePublicId}/pages": {
       "get": {
         "operationId": "getPagesArea",
@@ -9283,6 +9520,22 @@
                       "enum": ["approved", "changes", "declined", "done", null],
                       "nullable": true
                     },
+                    "attachments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "publicId": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["publicId", "name"]
+                      },
+                      "description": "Files that came with it. They are among the page's attachments, unless they were deleted since."
+                    },
                     "text": {
                       "type": "string",
                       "description": "What they wrote, or what the agent decided."
@@ -9337,6 +9590,7 @@
                     "choices",
                     "value",
                     "outcome",
+                    "attachments",
                     "text",
                     "by",
                     "at"
@@ -9520,6 +9774,22 @@
                         ],
                         "nullable": true
                       },
+                      "attachments": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "publicId": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["publicId", "name"]
+                        },
+                        "description": "Files that came with it. They are among the page's attachments, unless they were deleted since."
+                      },
                       "passedTo": {
                         "type": "array",
                         "items": {
@@ -9558,6 +9828,7 @@
                       "choices",
                       "value",
                       "outcome",
+                      "attachments",
                       "passedTo",
                       "asked"
                     ]
@@ -9899,6 +10170,22 @@
                 "enum": ["approved", "changes", "declined", "done", null],
                 "nullable": true
               },
+              "attachments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "publicId": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["publicId", "name"]
+                },
+                "description": "Files that came with it. They are among the page's attachments, unless they were deleted since."
+              },
               "text": {
                 "type": "string",
                 "description": "What they wrote, or what the agent decided."
@@ -9944,7 +10231,15 @@
                 "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
               }
             },
-            "required": ["choices", "value", "outcome", "text", "by", "at"],
+            "required": [
+              "choices",
+              "value",
+              "outcome",
+              "attachments",
+              "text",
+              "by",
+              "at"
+            ],
             "description": "The answer that counts now. Null unless it is answered.",
             "nullable": true
           },
@@ -10108,6 +10403,22 @@
                   "enum": ["approved", "changes", "declined", "done", null],
                   "nullable": true
                 },
+                "attachments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "publicId": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": ["publicId", "name"]
+                  },
+                  "description": "Files that came with it. They are among the page's attachments, unless they were deleted since."
+                },
                 "passedTo": {
                   "type": "array",
                   "items": {
@@ -10146,6 +10457,7 @@
                 "choices",
                 "value",
                 "outcome",
+                "attachments",
                 "passedTo",
                 "asked"
               ]
@@ -10380,6 +10692,22 @@
                       "enum": ["approved", "changes", "declined", "done", null],
                       "nullable": true
                     },
+                    "attachments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "publicId": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["publicId", "name"]
+                      },
+                      "description": "Files that came with it. They are among the page's attachments, unless they were deleted since."
+                    },
                     "text": {
                       "type": "string",
                       "description": "What they wrote, or what the agent decided."
@@ -10434,6 +10762,7 @@
                     "choices",
                     "value",
                     "outcome",
+                    "attachments",
                     "text",
                     "by",
                     "at"
@@ -10617,6 +10946,22 @@
                         ],
                         "nullable": true
                       },
+                      "attachments": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "publicId": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["publicId", "name"]
+                        },
+                        "description": "Files that came with it. They are among the page's attachments, unless they were deleted since."
+                      },
                       "passedTo": {
                         "type": "array",
                         "items": {
@@ -10655,6 +11000,7 @@
                       "choices",
                       "value",
                       "outcome",
+                      "attachments",
                       "passedTo",
                       "asked"
                     ]
@@ -10827,6 +11173,14 @@
                     "description": "What they wrote: an answer of its own or a note.",
                     "type": "string",
                     "maxLength": 10000
+                  },
+                  "attachments": {
+                    "description": "Public IDs of files they uploaded for this answer.",
+                    "maxItems": 10,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
                   }
                 },
                 "required": ["type"]
@@ -11069,6 +11423,10 @@
           "commentCount": {
             "type": "number"
           },
+          "attachmentCount": {
+            "type": "number",
+            "description": "Files on it. List them to read or download one."
+          },
           "content": {
             "type": "string",
             "description": "The page's text as markdown."
@@ -11139,6 +11497,7 @@
           "isPublic",
           "isNarrow",
           "commentCount",
+          "attachmentCount",
           "content",
           "version",
           "board"
@@ -16157,6 +16516,166 @@
           }
         },
         "required": ["workspacePublicId", "workspaceSlug"]
+      },
+      "PageAttachmentsDto_Output": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "publicId": {
+                  "type": "string"
+                },
+                "originalFilename": {
+                  "type": "string"
+                },
+                "contentType": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": "number",
+                  "description": "In bytes."
+                },
+                "url": {
+                  "description": "Shows it. Works for hours, not for good.",
+                  "type": "string",
+                  "nullable": true
+                },
+                "downloadUrl": {
+                  "description": "Downloads it. Works for a day, not for good.",
+                  "type": "string",
+                  "nullable": true
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "addedBy": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "agent": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "tool": {
+                          "type": "string",
+                          "enum": ["claude-code", "codex", "grokbot", "other"]
+                        }
+                      },
+                      "required": ["name", "tool"],
+                      "description": "Set when an agent added it for that person.",
+                      "nullable": true
+                    }
+                  },
+                  "required": ["name", "agent"],
+                  "nullable": true
+                },
+                "canDelete": {
+                  "type": "boolean",
+                  "description": "Whether you may delete it."
+                }
+              },
+              "required": [
+                "publicId",
+                "originalFilename",
+                "contentType",
+                "size",
+                "url",
+                "downloadUrl",
+                "createdAt",
+                "addedBy",
+                "canDelete"
+              ]
+            },
+            "description": "Oldest first."
+          }
+        },
+        "required": ["results"]
+      },
+      "PageAttachmentDto_Output": {
+        "type": "object",
+        "properties": {
+          "publicId": {
+            "type": "string"
+          },
+          "originalFilename": {
+            "type": "string"
+          },
+          "contentType": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number",
+            "description": "In bytes."
+          },
+          "url": {
+            "description": "Shows it. Works for hours, not for good.",
+            "type": "string",
+            "nullable": true
+          },
+          "downloadUrl": {
+            "description": "Downloads it. Works for a day, not for good.",
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "addedBy": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "nullable": true
+              },
+              "agent": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "tool": {
+                    "type": "string",
+                    "enum": ["claude-code", "codex", "grokbot", "other"]
+                  }
+                },
+                "required": ["name", "tool"],
+                "description": "Set when an agent added it for that person.",
+                "nullable": true
+              }
+            },
+            "required": ["name", "agent"],
+            "nullable": true
+          },
+          "canDelete": {
+            "type": "boolean",
+            "description": "Whether you may delete it."
+          }
+        },
+        "required": [
+          "publicId",
+          "originalFilename",
+          "contentType",
+          "size",
+          "url",
+          "downloadUrl",
+          "createdAt",
+          "addedBy",
+          "canDelete"
+        ]
       },
       "PagesAreaDto_Output": {
         "type": "object",

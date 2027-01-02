@@ -217,7 +217,7 @@ export const getDecisions = async (
     );
   }
 
-  const said = sql`coalesce((select string_agg(e."text" || ' ' || coalesce(e."data"->'answer'->>'choices', '') || ' ' || coalesce(e."data"->'answer'->>'value', ''), ' ') from "page_question_event" e where e."questionId" = ${pageQuestions.id} and e."type" in ('answered', 'decided')), '')`;
+  const said = sql`coalesce((select string_agg(e."text" || ' ' || coalesce(e."data"->'answer'->>'choices', '') || ' ' || coalesce(e."data"->'answer'->>'value', '') || ' ' || coalesce(jsonb_path_query_array(e."data", '$.answer.attachments[*].name')::text, ''), ' ') from "page_question_event" e where e."questionId" = ${pageQuestions.id} and e."type" in ('answered', 'decided')), '')`;
   const words = sql`${pageQuestions.title} || ' ' || ${pageQuestions.reason} || ' ' || ${said}`;
   const wanted = sql`tsvector_to_array(to_tsvector('english', ${text}))`;
   const share = sql<number>`(

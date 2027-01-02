@@ -17,6 +17,7 @@ import {
   HiOutlineLink,
   HiOutlineListBullet,
   HiOutlineNumberedList,
+  HiOutlinePaperClip,
   HiOutlineQuestionMarkCircle,
   HiOutlineStrikethrough,
   HiOutlineTableCells,
@@ -218,10 +219,13 @@ export const insertTable = (editor: Editor) =>
 export default function PageToolbar({
   editor,
   onAsk,
+  onAttach,
 }: {
   editor: Editor;
   /** Opens the form to ask a question where the cursor is. */
   onAsk?: () => void;
+  /** Opens the file picker. */
+  onAttach?: () => void;
 }) {
   const [isLinking, setIsLinking] = useState(false);
   const active = useEditorState({
@@ -371,6 +375,11 @@ export default function PageToolbar({
                 </ToolbarButton>
               )}
             </>
+          )}
+          {onAttach && (
+            <ToolbarButton label={t`Attach files`} onClick={onAttach}>
+              <HiOutlinePaperClip className={icon} />
+            </ToolbarButton>
           )}
         </>
       )}

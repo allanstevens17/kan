@@ -63,6 +63,7 @@ import NewCommentForm from "./components/NewCommentForm";
 import { cardTextClass } from "./components/styles";
 import { useCardFields } from "./useCardFields";
 import { useCardUploads } from "./useCardUploads";
+import { useDeleteCardAttachment } from "./useDeleteCardAttachment";
 
 /** From this wide, the comments get a column of their own. */
 const WIDE_PX = 900;
@@ -281,6 +282,7 @@ export default function CardDetail({
   } = useModal();
   const fields = useCardFields(cardPublicId);
   const { upload, uploading } = useCardUploads(cardPublicId);
+  const deleteAttachment = useDeleteCardAttachment(cardPublicId);
 
   const { data: card, isLoading } = useGetCard(cardPublicId, {
     query: {
@@ -732,12 +734,20 @@ export default function CardDetail({
                   >
                     <AttachmentThumbnails
                       attachments={card.attachments}
-                      cardPublicId={cardPublicId}
-                      isReadOnly={!canEdit}
-                      canDelete={canDeleteCard}
+                      onDelete={
+                        canDeleteCard
+                          ? ({ publicId }) =>
+                              deleteAttachment.mutate({
+                                attachmentPublicId: publicId,
+                              })
+                          : undefined
+                      }
                       coverPublicId={card.cover?.attachmentPublicId}
-                      onSetCover={(coverAttachmentPublicId) =>
-                        fields.update.mutate({ coverAttachmentPublicId })
+                      onSetCover={
+                        canEdit
+                          ? (coverAttachmentPublicId) =>
+                              fields.update.mutate({ coverAttachmentPublicId })
+                          : undefined
                       }
                       uploading={uploading}
                     />

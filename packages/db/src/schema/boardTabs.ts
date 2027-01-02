@@ -127,6 +127,35 @@ export const pageComments = pgTable(
   (table) => [index("page_comment_tab_idx").on(table.tabId, table.id)],
 ).enableRLS();
 
+/** A file someone added to a page. What is in it is in the file store. */
+export const pageAttachments = pgTable(
+  "page_attachment",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    publicId: varchar("publicId", { length: 12 }).notNull().unique(),
+    tabId: bigint("tabId", { mode: "number" })
+      .notNull()
+      .references(() => boardTabs.id, { onDelete: "cascade" }),
+    originalFilename: varchar("originalFilename", { length: 255 }).notNull(),
+    contentType: varchar("contentType", { length: 100 }).notNull(),
+    size: bigint("size", { mode: "number" }).notNull(),
+    s3Key: varchar("s3Key", { length: 500 }).notNull(),
+    createdBy: uuid("createdBy").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    // Set when an agent added it, for the person in createdBy.
+    agentConnectionId: bigint("agentConnectionId", { mode: "number" })
+      .references(() => agentConnections.id, { onDelete: "set null" })
+      .$defaultFn(() => currentAgent()?.connectionId ?? sql`null`),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    deletedAt: timestamp("deletedAt"),
+    deletedBy: uuid("deletedBy").references(() => users.id, {
+      onDelete: "set null",
+    }),
+  },
+  (table) => [index("page_attachment_tab_idx").on(table.tabId, table.id)],
+).enableRLS();
+
 export const boardTabsRelations = relations(boardTabs, ({ one, many }) => ({
   board: one(boards, {
     fields: [boardTabs.boardId],
@@ -140,6 +169,7 @@ export const boardTabsRelations = relations(boardTabs, ({ one, many }) => ({
   }),
   versions: many(pageVersions),
   comments: many(pageComments),
+  attachments: many(pageAttachments),
   questions: many(pageQuestions),
   file: one(githubFiles),
 }));
@@ -159,6 +189,25 @@ export const pageCommentsRelations = relations(pageComments, ({ one }) => ({
     references: [agentConnections.id],
   }),
 }));
+
+export const pageAttachmentsRelations = relations(
+  pageAttachments,
+  ({ one }) => ({
+    tab: one(boardTabs, {
+      fields: [pageAttachments.tabId],
+      references: [boardTabs.id],
+    }),
+    author: one(users, {
+      fields: [pageAttachments.createdBy],
+      references: [users.id],
+      relationName: "pageAttachmentAuthor",
+    }),
+    agentConnection: one(agentConnections, {
+      fields: [pageAttachments.agentConnectionId],
+      references: [agentConnections.id],
+    }),
+  }),
+);
 
 export const pageVersionsRelations = relations(pageVersions, ({ one }) => ({
   tab: one(boardTabs, {

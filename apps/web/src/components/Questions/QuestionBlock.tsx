@@ -8,6 +8,7 @@ import {
   HiEllipsisHorizontal,
   HiOutlineChatBubbleLeft,
   HiOutlineClock,
+  HiOutlinePaperClip,
   HiOutlinePencil,
   HiOutlineTrash,
   HiQuestionMarkCircle,
@@ -22,9 +23,12 @@ import type { MenuEntry } from "~/components/MenuEntries";
 import Button from "~/components/Button";
 import Dropdown from "~/components/Dropdown";
 import { useLocalisation } from "~/hooks/useLocalisation";
+import { usePageAttachments } from "~/hooks/usePageAttachments";
 import { usePermissions } from "~/hooks/usePermissions";
+import { useUploads } from "~/hooks/useUploads";
 import { usePopup } from "~/providers/popup";
 import { useBoardAssignableMembers } from "~/views/card/components/memberOptions";
+import { AnswerFiles, ChosenFiles } from "./AnswerFiles";
 import { useQuestionActions, useQuestionsOnPage } from "./QuestionsContext";
 import {
   askerOf,
@@ -87,6 +91,16 @@ function AnswerForm({
     );
     return places.length || question.kind !== "choose" ? places : [OTHER];
   });
+  // Chosen now, or on the page already, from before or from a try that failed.
+  const [files, setFiles] = useState<
+    (File | { publicId: string; name: string })[]
+  >(() => given?.attachments ?? []);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const { reload } = usePageAttachments(pagePublicId);
+  const { upload, uploading } = useUploads(
+    `/questions/${encodeURIComponent(question.publicId)}/attachments`,
+    reload,
+  );
   const [hint, setHint] = useState<string | null>(null);
   const focusText = () => document.getElementById(`${id}-text`)?.focus();
   const { kind, options, isMultiple, input } = question;
@@ -109,22 +123,46 @@ function AnswerForm({
   };
   const note = text.trim();
 
+  /** Puts the files on the page first. One that fails holds the answer back. */
+  const answer = async (
+    response: Omit<
+      Extract<RespondToQuestionDtoResponse, { type: "answer" }>,
+      "type" | "text" | "attachments"
+    >,
+  ) => {
+    setHint(null);
+    const ready: { publicId: string; name: string }[] = [];
+    for (const [place, file] of files.entries()) {
+      if (!(file instanceof File)) {
+        ready.push(file);
+        continue;
+      }
+      const [publicId] = await upload([file]);
+      if (!publicId) return setFiles([...ready, ...files.slice(place)]);
+      ready.push({ publicId, name: file.name });
+    }
+    setFiles(ready);
+    send({
+      type: "answer",
+      ...response,
+      text: note,
+      attachments: ready.map(({ publicId }) => publicId),
+    });
+  };
+
   const answerChoice = () => {
     const choices = chosen.filter((place) => place !== OTHER);
-    if (!choices.length && !note)
+    if (!choices.length && !note && !files.length)
       return isOther
         ? needText(t`Write your own answer.`)
         : setHint(t`Choose one, or write your own answer.`);
-    send({ type: "answer", choices, text: note });
+    void answer({ choices });
   };
   const answerWritten = () => {
     const wanted = input !== "text" && value.trim();
-    if (!wanted && !note) return setHint(t`Write an answer first.`);
-    send({
-      type: "answer",
-      value: wanted ? value.trim() : undefined,
-      text: note,
-    });
+    if (!wanted && !note && !files.length)
+      return setHint(t`Write an answer first.`);
+    void answer({ value: wanted ? value.trim() : undefined });
   };
   const sendBack = (reason: SendBackReason) =>
     reason === "stuck" && !note
@@ -202,7 +240,10 @@ function AnswerForm({
   );
 
   return (
-    <fieldset disabled={respond.isPending} className="mt-3 min-w-0">
+    <fieldset
+      disabled={respond.isPending || uploading.length > 0}
+      className="mt-3 min-w-0"
+    >
       <legend className="sr-only">{question.title}</legend>
       {kind === "choose" && (
         <div className="-mx-2.5 space-y-0.5">
@@ -243,6 +284,36 @@ function AnswerForm({
         }
         className={twMerge(fieldClass, "mt-2 field-sizing-content resize-y")}
       />
+      <ChosenFiles
+        names={files.map(({ name }) => name)}
+        onRemove={(place) =>
+          setFiles(files.filter((_, other) => other !== place))
+        }
+      />
+      <div className="mt-1.5 flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => fileInput.current?.click()}
+          className={twMerge(quietButtonClass, "-ml-2")}
+        >
+          <HiOutlinePaperClip className="h-4 w-4" aria-hidden="true" />
+          {t`Attach files`}
+        </button>
+        {uploading.length > 0 && (
+          <span className={mutedClass}>{t`Uploading...`}</span>
+        )}
+        <input
+          ref={fileInput}
+          type="file"
+          multiple
+          hidden
+          onChange={(event) => {
+            setHint(null);
+            setFiles([...files, ...Array.from(event.target.files ?? [])]);
+            event.target.value = "";
+          }}
+        />
+      </div>
       <p
         role="alert"
         className="min-h-5 pt-1 text-xs text-red-600 dark:text-red-400"
@@ -255,9 +326,7 @@ function AnswerForm({
             <Button
               size="sm"
               type="button"
-              onClick={() =>
-                send({ type: "answer", outcome: "approved", text: note })
-              }
+              onClick={() => void answer({ outcome: "approved" })}
             >
               {t`Approve`}
             </Button>
@@ -267,7 +336,7 @@ function AnswerForm({
               variant="secondary"
               onClick={() =>
                 note
-                  ? send({ type: "answer", outcome: "changes", text: note })
+                  ? void answer({ outcome: "changes" })
                   : needText(t`Write what has to change.`)
               }
             >
@@ -277,20 +346,14 @@ function AnswerForm({
               size="sm"
               type="button"
               variant="secondary"
-              onClick={() =>
-                send({ type: "answer", outcome: "declined", text: note })
-              }
+              onClick={() => void answer({ outcome: "declined" })}
             >
               {t`No`}
             </Button>
           </>
         ) : kind === "do" ? (
           <>
-            <Button
-              size="sm"
-              type="button"
-              onClick={() => send({ type: "answer", text: note })}
-            >
+            <Button size="sm" type="button" onClick={() => void answer({})}>
               {t`It's done`}
             </Button>
             {isOpen && (
@@ -405,7 +468,15 @@ const eventText = (event: QuestionEvent, asker: string) => {
   }
 };
 
-function EventLine({ event, asker }: { event: QuestionEvent; asker: string }) {
+function EventLine({
+  event,
+  asker,
+  pagePublicId,
+}: {
+  event: QuestionEvent;
+  asker: string;
+  pagePublicId: string;
+}) {
   const { dateLocale } = useLocalisation();
   const said = [
     event.reason && reasonText(event.reason),
@@ -427,6 +498,7 @@ function EventLine({ event, asker }: { event: QuestionEvent; asker: string }) {
       {said && (
         <span className="block break-words whitespace-pre-wrap">{said}</span>
       )}
+      <AnswerFiles files={event.attachments} pagePublicId={pagePublicId} />
     </li>
   );
 }
@@ -628,7 +700,12 @@ function LoadedQuestion({
           className="mt-3 space-y-2 border-t border-light-400 pt-3 dark:border-dark-400"
         >
           {question.events.map((event) => (
-            <EventLine key={event.publicId} event={event} asker={asker} />
+            <EventLine
+              key={event.publicId}
+              event={event}
+              asker={asker}
+              pagePublicId={pagePublicId}
+            />
           ))}
         </ol>
       )}
@@ -677,6 +754,7 @@ function LoadedQuestion({
           {given && answer.text && (
             <p className="break-words whitespace-pre-wrap">{answer.text}</p>
           )}
+          <AnswerFiles files={answer.attachments} pagePublicId={pagePublicId} />
           <p className={mutedClass}>{`${who}, ${when}`}</p>
           {understood && (
             <p className="mt-1 text-[13px] break-words">
@@ -795,7 +873,12 @@ function LoadedQuestion({
         {comments.length > 0 && !hasDetails && (
           <ul aria-label={t`Comments`} className="mt-3 space-y-2">
             {comments.map((event) => (
-              <EventLine key={event.publicId} event={event} asker={asker} />
+              <EventLine
+                key={event.publicId}
+                event={event}
+                asker={asker}
+                pagePublicId={pagePublicId}
+              />
             ))}
           </ul>
         )}

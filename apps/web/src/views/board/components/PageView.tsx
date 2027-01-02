@@ -1,5 +1,5 @@
 import type { Editor } from "@tiptap/react";
-import { t } from "@lingui/core/macro";
+import { plural, t } from "@lingui/core/macro";
 import { format, formatDistanceToNow } from "date-fns";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -14,6 +14,7 @@ import {
   HiOutlineEye,
   HiOutlineEyeSlash,
   HiOutlineLink,
+  HiOutlinePaperClip,
   HiOutlineQuestionMarkCircle,
   HiOutlineTrash,
   HiXMark,
@@ -33,6 +34,7 @@ import type { MenuEntry } from "~/components/MenuEntries";
 import type { Page } from "~/hooks/usePageSaver";
 import Button from "~/components/Button";
 import Dropdown from "~/components/Dropdown";
+import FileDropOverlay from "~/components/FileDropOverlay";
 import Modal from "~/components/modal";
 import PageEditor from "~/components/PageEditor";
 import PageOutline from "~/components/PageEditor/PageOutline";
@@ -47,17 +49,23 @@ import QuestionsPanel from "~/components/Questions/QuestionsPanel";
 import { isWaitingForYou } from "~/components/Questions/questionText";
 import { tabName } from "~/components/TabLink";
 import { useCopy } from "~/hooks/useCopy";
+import { useFileDrop } from "~/hooks/useFileDrop";
 import { useLocalisation } from "~/hooks/useLocalisation";
+import { usePageAttachments } from "~/hooks/usePageAttachments";
 import { usePageSaver } from "~/hooks/usePageSaver";
 import { useStoredFlag } from "~/hooks/useStoredFlag";
+import { useUploads } from "~/hooks/useUploads";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
 import { actorName } from "~/utils/agents";
 import { getApiErrorStatus } from "~/utils/apiError";
+import { AttachmentThumbnails } from "~/views/card/components/AttachmentThumbnails";
 import { fileName, pageAsMarkdown } from "../boardTabs";
+import DeletePageAttachment from "./DeletePageAttachment";
 import PageComments from "./PageComments";
 
 const ASK_MODAL = "PAGE_QUESTION";
+const DELETE_FILE_MODAL = "DELETE_PAGE_ATTACHMENT";
 const MAX_LENGTH = 100_000;
 /** What opens a page at one of its questions. */
 const QUESTION_HASH = "#question-";
@@ -277,7 +285,8 @@ function LoadedPage({
   const name = tabName(tab);
   const [editor, setEditor] = useState<Editor | null>(null);
   const [hasOutline, setHasOutline] = useStoredFlag("kan_page-outline");
-  const { isOpen, modalContentType, entityId, openModal } = useModal();
+  const { isOpen, modalContentType, entityId, entityLabel, openModal } =
+    useModal();
   const questions = useQuestionsOnPage()?.questions;
   const [panel, setPanel] = useState<Panel | null>(() =>
     // From the email to whoever was mentioned in one.
@@ -301,6 +310,20 @@ function LoadedPage({
     canEdit && !isTemplate && !oldVersion
       ? () => openModal(ASK_MODAL)
       : undefined;
+  const { attachments, reload } = usePageAttachments(page.publicId);
+  const { upload, uploading } = useUploads(
+    `/pages/${encodeURIComponent(page.publicId)}/attachments`,
+    reload,
+  );
+  const canAttach = canEdit && !isTemplate && !oldVersion;
+  const fileInput = useRef<HTMLInputElement>(null);
+  const filesBox = useRef<HTMLElement>(null);
+  const attach = (files: File[]) => {
+    void upload(files);
+    // They go under the text, which can be far from here.
+    setTimeout(() => filesBox.current?.scrollIntoView({ block: "nearest" }));
+  };
+  const { isOver, dropProps } = useFileDrop(attach, canAttach);
   const idsInText = questionIdsIn(text);
   const waiting = questions?.filter(
     (question) =>
@@ -367,6 +390,16 @@ function LoadedPage({
   const isPublicBoard = board.visibility === "public";
   const { moveTo, setPublic } = actions;
   const menu: MenuEntry[][] = [
+    // The toolbar has it too, but out of sight when there is little room.
+    canAttach
+      ? [
+          {
+            label: t`Attach files`,
+            icon: <HiOutlinePaperClip />,
+            action: () => fileInput.current?.click(),
+          },
+        ]
+      : [],
     [
       ...(canEditBoard
         ? [
@@ -439,7 +472,11 @@ function LoadedPage({
   ];
 
   return (
-    <div ref={sheet} className="flex min-h-0 flex-1 flex-col">
+    <div
+      ref={sheet}
+      className="relative flex min-h-0 flex-1 flex-col"
+      {...dropProps}
+    >
       <div className="flex h-11 shrink-0 items-center gap-1 border-b border-light-300 px-2 dark:border-dark-300">
         <BarButton
           label={t`Outline`}
@@ -453,7 +490,13 @@ function LoadedPage({
               aria-hidden="true"
               className="mx-1 h-5 w-px shrink-0 bg-light-500 dark:bg-dark-500"
             />
-            <PageToolbar editor={editor} onAsk={ask} />
+            <PageToolbar
+              editor={editor}
+              onAsk={ask}
+              onAttach={
+                canAttach ? () => fileInput.current?.click() : undefined
+              }
+            />
           </>
         ) : (
           <span className="flex-1" />
@@ -504,6 +547,26 @@ function LoadedPage({
           <PageTitle>{name}</PageTitle>
           <p role="status" className={twMerge(mutedClass, "mt-1 mb-5 min-h-4")}>
             {statusText()}
+            {attachments.length > 0 && (
+              <>
+                {statusText() && " · "}
+                <button
+                  type="button"
+                  onClick={() =>
+                    filesBox.current?.scrollIntoView({
+                      block: "center",
+                      behavior: "smooth",
+                    })
+                  }
+                  className="underline-offset-2 hover:underline"
+                >
+                  {plural(attachments.length, {
+                    one: "# attachment",
+                    other: "# attachments",
+                  })}
+                </button>
+              </>
+            )}
           </p>
           {status === "conflict" && (
             <Notice
@@ -564,6 +627,25 @@ function LoadedPage({
               onAsk={ask}
             />
           )}
+          {(attachments.length > 0 || uploading.length > 0) && (
+            <section
+              ref={filesBox}
+              aria-label={t`Attachments`}
+              className="mt-8 border-t border-light-300 pt-4 dark:border-dark-300"
+            >
+              <h2 className="mb-1 text-sm font-semibold text-neutral-900 dark:text-dark-1000">
+                {t`Attachments`}
+              </h2>
+              <AttachmentThumbnails
+                attachments={attachments}
+                uploading={uploading}
+                opensPdfs
+                onDelete={({ publicId, originalFilename }) =>
+                  openModal(DELETE_FILE_MODAL, publicId, originalFilename ?? "")
+                }
+              />
+            </section>
+          )}
         </PageText>
         {panel && (
           <aside
@@ -611,6 +693,27 @@ function LoadedPage({
           onAsked={(publicId) => editor && insertQuestion(editor, publicId)}
         />
       </Modal>
+      <Modal
+        modalSize="sm"
+        isVisible={isOpen && modalContentType === DELETE_FILE_MODAL}
+      >
+        <DeletePageAttachment
+          pagePublicId={page.publicId}
+          attachmentPublicId={entityId}
+          name={entityLabel}
+        />
+      </Modal>
+      {isOver && <FileDropOverlay />}
+      <input
+        ref={fileInput}
+        type="file"
+        multiple
+        hidden
+        onChange={(event) => {
+          attach(Array.from(event.target.files ?? []));
+          event.target.value = "";
+        }}
+      />
     </div>
   );
 }

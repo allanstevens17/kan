@@ -25,13 +25,9 @@ import {
 import { assertFound } from "../../common/assert-found.util.js";
 import { publishBoardChange } from "../../common/realtime.js";
 import { db } from "../../common/session.util.js";
+import { getBucket, sanitizeFilename } from "../../common/stored-files.util.js";
 
 const log = createLogger("attachment");
-
-const getBucket = () => process.env.NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME;
-
-const sanitizeFilename = (filename: string) =>
-  filename.replace(/[^a-zA-Z0-9._-]/g, "_").substring(0, 200);
 
 @Injectable()
 export class AttachmentService {

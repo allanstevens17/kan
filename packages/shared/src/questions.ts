@@ -58,6 +58,8 @@ export interface QuestionAnswer {
   /** A number or a date. */
   value?: string;
   outcome?: ApprovalOutcome | "done";
+  /** Files on the page that came with it, by name as it was then. */
+  attachments?: { publicId: string; name: string }[];
 }
 
 /** Sent back this often, it can only come back as an open question. */

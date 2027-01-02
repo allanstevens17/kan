@@ -168,6 +168,9 @@ export class PageDto extends createZodDto(
     isPublic: z.boolean(),
     isNarrow: z.boolean(),
     commentCount: z.number(),
+    attachmentCount: z
+      .number()
+      .describe("Files on it. List them to read or download one."),
     content: z.string().describe("The page's text as markdown."),
     version: pageVersionSchema
       .nullable()

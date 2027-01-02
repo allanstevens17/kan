@@ -34,6 +34,22 @@
     ],
     "translation": ", ya da şuna göz atın:"
   },
+  "d4zItk": {
+    "message": "{0, plural, one {# attachment} other {# attachments}}",
+    "placeholders": {
+      "0": [
+        "attachments.length"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageView.tsx",
+        563
+      ]
+    ],
+    "translation": "{0, plural, one {# ek} other {# ek}}"
+  },
   "i9eb5u": {
     "message": "{0, plural, one {# label} other {# labels}}",
     "placeholders": {
@@ -326,7 +342,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        762
+        840
       ]
     ],
     "translation": "{asker} soruyor: {peopleNames}"
@@ -632,7 +648,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        390
+        453
       ]
     ],
     "translation": "{who} yanıtladı"
@@ -648,7 +664,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        386
+        449
       ]
     ],
     "translation": "{who} bunu sordu"
@@ -664,7 +680,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        388
+        451
       ]
     ],
     "translation": "{who} soruyu değiştirdi"
@@ -680,7 +696,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        398
+        461
       ]
     ],
     "translation": "{who} yorum yaptı"
@@ -696,7 +712,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        402
+        465
       ]
     ],
     "translation": "{who} karar verdi"
@@ -715,7 +731,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        395
+        458
       ]
     ],
     "translation": "{who} soruyu şuna iletti: {people}"
@@ -734,7 +750,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        392
+        455
       ]
     ],
     "translation": "{who} soruyu şuna geri gönderdi: {asker}"
@@ -750,7 +766,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        400
+        463
       ]
     ],
     "translation": "{who} anladı"
@@ -766,7 +782,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        404
+        467
       ]
     ],
     "translation": "{who} soruyu geri çekti"
@@ -1203,15 +1219,15 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        450
+        452
       ],
       [
         "src/views/card/CardDetail.tsx",
-        759
+        769
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        241
+        237
       ]
     ],
     "translation": "Etkinlik"
@@ -1272,7 +1288,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        242
+        283
       ]
     ],
     "translation": "Yorum ekleyin (isteğe bağlı)"
@@ -1433,7 +1449,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        682
+        684
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -1462,7 +1478,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        162
+        163
       ]
     ],
     "translation": "Sonrasına sütun ekle"
@@ -1474,7 +1490,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        161
+        162
       ]
     ],
     "translation": "Öncesine sütun ekle"
@@ -1629,7 +1645,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        156
+        157
       ]
     ],
     "translation": "Üste satır ekle"
@@ -1641,7 +1657,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        160
+        161
       ]
     ],
     "translation": "Alta satır ekle"
@@ -1979,7 +1995,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        792
+        870
       ]
     ],
     "translation": "Yanıtınızdan sonra"
@@ -2075,7 +2091,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        456
+        458
       ]
     ],
     "translation": "Tüm etkinlik"
@@ -2267,7 +2283,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        818
+        901
       ]
     ],
     "translation": "Yine de yanıtla"
@@ -2279,7 +2295,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        721
+        799
       ]
     ],
     "translation": "Şimdi yanıtla"
@@ -2427,7 +2443,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        262
+        331
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -2708,7 +2724,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        368
+        372
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -2858,8 +2874,20 @@
     "comments": [],
     "origin": [
       [
+        "src/components/PageEditor/PageToolbar.tsx",
+        380
+      ],
+      [
+        "src/components/Questions/QuestionBlock.tsx",
+        300
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        397
+      ],
+      [
         "src/views/card/CardDetail.tsx",
-        726
+        728
       ]
     ],
     "translation": "Dosya ekle"
@@ -2895,8 +2923,24 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Questions/AnswerFiles.tsx",
+        20
+      ],
+      [
+        "src/components/Questions/AnswerFiles.tsx",
+        69
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        633
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        637
+      ],
+      [
         "src/views/card/CardDetail.tsx",
-        725
+        727
       ]
     ],
     "translation": "Ekler"
@@ -2940,7 +2984,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        804
+        887
       ],
       [
         "src/components/Questions/QuestionsPanel.tsx",
@@ -3113,7 +3157,7 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        354
+        358
       ]
     ],
     "translation": "Alıntı bloğu"
@@ -3505,7 +3549,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        292
+        296
       ]
     ],
     "translation": "Kalın"
@@ -3566,7 +3610,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        206
+        214
       ]
     ],
     "translation": "Bu sürümü geri getir"
@@ -3631,7 +3675,7 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        333
+        337
       ]
     ],
     "translation": "Madde İşaretli Liste"
@@ -3689,7 +3733,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        766
+        844
       ]
     ],
     "translation": "son tarih: {due}"
@@ -4163,11 +4207,11 @@
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        374
+        437
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        480
+        552
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -4283,7 +4327,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        532
+        534
       ],
       [
         "src/views/card/CardPanel.tsx",
@@ -4383,7 +4427,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        615
+        617
       ]
     ],
     "translation": "Kart bulunamadı"
@@ -4423,7 +4467,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        159
+        160
       ]
     ],
     "translation": "Kart başlığı"
@@ -4600,7 +4644,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        274
+        343
       ],
       [
         "src/components/Questions/questionText.ts",
@@ -4652,7 +4696,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        568
+        640
       ]
     ],
     "translation": "Yanıtı değiştir"
@@ -4798,7 +4842,7 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        347
+        351
       ]
     ],
     "translation": "Kontrol listesi"
@@ -4834,7 +4878,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        681
+        683
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -4890,7 +4934,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        117
+        158
       ]
     ],
     "translation": "Birini seçin veya kendi yanıtınızı yazın."
@@ -5062,11 +5106,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        188
+        196
       ],
       [
         "src/views/board/components/PageView.tsx",
-        579
+        661
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -5074,11 +5118,11 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        587
+        589
       ],
       [
         "src/views/card/CardDetail.tsx",
-        588
+        590
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -5114,7 +5158,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        313
+        317
       ]
     ],
     "translation": "Kod"
@@ -5203,19 +5247,19 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        237
+        278
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        464
+        536
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        477
+        549
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        554
+        626
       ]
     ],
     "translation": "Yorum"
@@ -5239,7 +5283,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        796
+        874
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -5247,15 +5291,15 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        72
+        80
       ],
       [
         "src/views/board/components/PageView.tsx",
-        473
+        516
       ],
       [
         "src/views/card/CardDetail.tsx",
-        455
+        457
       ],
       [
         "src/views/home/components/Features.tsx",
@@ -5660,7 +5704,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        386
+        419
       ]
     ],
     "translation": "Markdown olarak kopyala"
@@ -5688,11 +5732,11 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        543
+        545
       ],
       [
         "src/views/card/CardDetail.tsx",
-        544
+        546
       ]
     ],
     "translation": "Kart bağlantısını kopyala"
@@ -5742,7 +5786,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        381
+        414
       ],
       [
         "src/views/pages/index.tsx",
@@ -5880,7 +5924,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        445
+        400
       ]
     ],
     "translation": "Kapak"
@@ -6439,7 +6483,7 @@
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        503
+        460
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -6479,6 +6523,22 @@
       ]
     ],
     "translation": "{0} kalıcı olarak silinsin mi?"
+  },
+  "pvqLtw": {
+    "message": "Delete {name} for good?",
+    "placeholders": {
+      "name": [
+        "name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/DeletePageAttachment.tsx",
+        34
+      ]
+    ],
+    "translation": "{name} kalıcı olarak silinsin mi?"
   },
   "ZDGm40": {
     "message": "Delete account",
@@ -6555,7 +6615,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        166
+        167
       ]
     ],
     "translation": "Sütunu sil"
@@ -6615,7 +6675,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        165
+        166
       ]
     ],
     "translation": "Satırı sil"
@@ -6627,7 +6687,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        167
+        168
       ]
     ],
     "translation": "Tabloyu sil"
@@ -6755,7 +6815,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        667
+        669
       ]
     ],
     "translation": "Açıklama"
@@ -7136,7 +7196,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        431
+        433
       ]
     ],
     "translation": "Tamamlandı: {doneOn}"
@@ -7155,7 +7215,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        430
+        432
       ]
     ],
     "translation": "Tamamlandı: {doneOn}, {doneBy}"
@@ -7167,7 +7227,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        486
+        443
       ]
     ],
     "translation": "İndir"
@@ -7183,7 +7243,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        453
+        409
       ]
     ],
     "translation": "İndir: {name}"
@@ -7195,7 +7255,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        395
+        428
       ]
     ],
     "translation": "Markdown olarak indir"
@@ -7207,7 +7267,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        168
+        125
       ]
     ],
     "translation": "İndirme başarısız oldu"
@@ -7344,7 +7404,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        374
+        407
       ]
     ],
     "translation": "Sayfayı çoğalt"
@@ -7570,7 +7630,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        579
+        651
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -8529,7 +8589,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        436
+        391
       ]
     ],
     "translation": "Dosya"
@@ -8840,7 +8900,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        258
+        262
       ]
     ],
     "translation": "Biçimlendirme"
@@ -9142,7 +9202,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        707
+        709
       ],
       [
         "src/views/settings/components/GitHubAccounts.tsx",
@@ -9443,7 +9503,7 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        268
+        272
       ]
     ],
     "translation": "Başlık 1"
@@ -9459,7 +9519,7 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        275
+        279
       ]
     ],
     "translation": "Başlık 2"
@@ -9475,7 +9535,7 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        282
+        286
       ]
     ],
     "translation": "Başlık 3"
@@ -9560,7 +9620,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        411
+        444
       ]
     ],
     "translation": "Ziyaretçilerden gizle"
@@ -9572,7 +9632,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        561
+        633
       ]
     ],
     "translation": "Geçmişi gizle"
@@ -9624,15 +9684,15 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        627
+        699
       ],
       [
         "src/views/board/components/PageView.tsx",
-        73
+        81
       ],
       [
         "src/views/board/components/PageView.tsx",
-        482
+        525
       ]
     ],
     "translation": "Geçmiş"
@@ -9803,7 +9863,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        303
+        366
       ],
       [
         "src/components/Questions/questionText.ts",
@@ -10037,7 +10097,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        362
+        425
       ]
     ],
     "translation": "İki hafta sonra"
@@ -10359,7 +10419,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        294
+        357
       ]
     ],
     "translation": "Yapıldı"
@@ -10371,7 +10431,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        299
+        303
       ]
     ],
     "translation": "İtalik"
@@ -10639,7 +10699,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        525
+        588
       ]
     ],
     "translation": "Benimkini koru"
@@ -10869,11 +10929,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        350
+        413
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        367
+        430
       ],
       [
         "src/views/board/components/MyTasks.tsx",
@@ -11053,11 +11113,11 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        125
+        126
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        320
+        324
       ]
     ],
     "translation": "Bağlantı"
@@ -11069,7 +11129,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        108
+        109
       ]
     ],
     "translation": "Bağlantı adresi"
@@ -12572,7 +12632,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        358
+        421
       ]
     ],
     "translation": "Gelecek pazartesi"
@@ -12624,7 +12684,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        284
+        351
       ]
     ],
     "translation": "Hayır"
@@ -12846,7 +12906,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        169
+        126
       ]
     ],
     "translation": "Bu ek için indirme URL'si mevcut değil."
@@ -12930,7 +12990,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        643
+        720
       ]
     ],
     "translation": "Artık sorulmuyor"
@@ -13126,7 +13186,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        343
+        406
       ]
     ],
     "translation": "Bu panoyu başka kimse açamaz"
@@ -13166,7 +13226,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        358
+        381
       ]
     ],
     "translation": "Kaydedilmedi"
@@ -13178,7 +13238,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        357
+        380
       ]
     ],
     "translation": "Henüz kaydedilmedi. Yeniden deneniyor..."
@@ -13242,7 +13302,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        107
+        115
       ]
     ],
     "translation": "Henüz bir şey yazılmadı"
@@ -13266,7 +13326,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        125
+        133
       ]
     ],
     "translation": "Şu an sayfada"
@@ -13490,7 +13550,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        497
+        499
       ]
     ],
     "translation": "Tam sayfa olarak aç"
@@ -13502,7 +13562,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        497
+        499
       ]
     ],
     "translation": "Panonun yanında aç"
@@ -13651,7 +13711,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        483
+        440
       ],
       [
         "src/views/pages/components/PageTree.tsx",
@@ -13699,7 +13759,7 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        340
+        344
       ]
     ],
     "translation": "Sıralı Liste"
@@ -13776,7 +13836,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        445
+        482
       ]
     ],
     "translation": "Ana hatlar"
@@ -13896,7 +13956,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        390
+        423
       ]
     ],
     "translation": "Sayfa kopyalandı"
@@ -13936,7 +13996,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        490
+        533
       ],
       [
         "src/views/board/removed-pages/index.tsx",
@@ -13960,7 +14020,7 @@
       ],
       [
         "src/components/SideNavigation.tsx",
-        245
+        269
       ],
       [
         "src/views/board/components/MyTasks.tsx",
@@ -14050,11 +14110,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        330
+        393
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        346
+        409
       ]
     ],
     "translation": "İlet"
@@ -14158,7 +14218,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        109
+        110
       ]
     ],
     "translation": "Bağlantı yapıştırın"
@@ -14170,7 +14230,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        391
+        424
       ]
     ],
     "translation": "Markdown okuyabilen her yere yapıştırın."
@@ -14745,10 +14805,6 @@
         570
       ],
       [
-        "src/views/card/components/AttachmentThumbnails.tsx",
-        101
-      ],
-      [
         "src/views/card/components/ChecklistItemRow.tsx",
         118
       ],
@@ -14791,6 +14847,10 @@
       [
         "src/views/card/useCardFields.ts",
         51
+      ],
+      [
+        "src/views/card/useDeleteCardAttachment.ts",
+        41
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -14894,7 +14954,7 @@
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        59
+        63
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -14909,16 +14969,20 @@
         186
       ],
       [
+        "src/views/board/components/DeletePageAttachment.tsx",
+        26
+      ],
+      [
         "src/views/board/components/MyTasks.tsx",
         316
       ],
       [
         "src/views/board/components/PageView.tsx",
-        200
+        208
       ],
       [
         "src/views/board/components/PageView.tsx",
-        348
+        371
       ],
       [
         "src/views/board/components/ViewAs.tsx",
@@ -15281,7 +15345,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        700
+        778
       ]
     ],
     "translation": "Şu tarihe kadar ertelendi: {until}"
@@ -15309,7 +15373,7 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        370
+        374
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -15329,7 +15393,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        609
+        681
       ]
     ],
     "translation": "Soru seçenekleri"
@@ -15341,11 +15405,11 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        71
+        79
       ],
       [
         "src/views/board/components/PageView.tsx",
-        463
+        506
       ]
     ],
     "translation": "Sorular"
@@ -15474,7 +15538,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        897
+        980
       ],
       [
         "src/views/board/components/BoardTabs.tsx",
@@ -15511,6 +15575,22 @@
     ],
     "translation": "{label} kaldırılsın mı?"
   },
+  "HLazKQ": {
+    "message": "Remove {name}",
+    "placeholders": {
+      "name": [
+        "name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/AnswerFiles.tsx",
+        79
+      ]
+    ],
+    "translation": "{name} kaldır"
+  },
   "wByNc9": {
     "message": "Remove agent",
     "placeholders": {},
@@ -15546,7 +15626,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        493
+        450
       ]
     ],
     "translation": "Kapağı kaldır"
@@ -15650,7 +15730,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        121
+        122
       ]
     ],
     "translation": "Bağlantıyı kaldır"
@@ -15714,7 +15794,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        588
+        660
       ]
     ],
     "translation": "Soruyu kaldır"
@@ -16286,7 +16366,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        364
+        387
       ]
     ],
     "translation": "{ago} kaydedildi: {0}"
@@ -16298,7 +16378,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        356
+        379
       ]
     ],
     "translation": "Kaydediliyor..."
@@ -16674,7 +16754,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        313
+        376
       ]
     ],
     "translation": "Yanıtı gönder"
@@ -16686,11 +16766,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        319
+        382
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        326
+        389
       ]
     ],
     "translation": "Geri gönder"
@@ -17069,7 +17149,7 @@
       ],
       [
         "src/views/card/CardDetail.tsx",
-        708
+        710
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -17105,7 +17185,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        242
+        197
       ]
     ],
     "translation": "{0} ekin tümünü göster"
@@ -17169,7 +17249,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        561
+        633
       ]
     ],
     "translation": "Geçmişi göster"
@@ -17277,7 +17357,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        412
+        445
       ]
     ],
     "translation": "Bu panonun ziyaretçilerine göster"
@@ -17655,7 +17735,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        335
+        398
       ],
       [
         "src/components/Questions/questionText.ts",
@@ -17695,11 +17775,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        80
+        88
       ],
       [
         "src/views/board/components/PageView.tsx",
-        81
+        89
       ],
       [
         "src/views/board/components/ViewAs.tsx",
@@ -17719,7 +17799,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        531
+        594
       ]
     ],
     "translation": "Siz yazarken başka biri bu sayfayı değiştirdi."
@@ -17731,7 +17811,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        210
+        251
       ],
       [
         "src/views/settings/components/AgentForm.tsx",
@@ -17894,7 +17974,7 @@
     "origin": [
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        306
+        310
       ]
     ],
     "translation": "Üstü çizili"
@@ -17962,7 +18042,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        188
+        226
       ]
     ],
     "translation": "Önerilen"
@@ -18043,15 +18123,15 @@
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
-        180
-      ],
-      [
-        "src/components/PageEditor/PageToolbar.tsx",
-        361
+        181
       ],
       [
         "src/components/PageEditor/PageToolbar.tsx",
         365
+      ],
+      [
+        "src/components/PageEditor/PageToolbar.tsx",
+        369
       ]
     ],
     "translation": "Tablo"
@@ -18642,7 +18722,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        212
+        220
       ]
     ],
     "translation": "Sayfanın {when} tarihli hâli, kaydeden: {0}."
@@ -18726,8 +18806,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/useCardUploads.ts",
-        45
+        "src/hooks/useUploads.ts",
+        38
       ]
     ],
     "translation": "Bu dosyalar eklenemedi: {names}"
@@ -18827,7 +18907,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        598
+        600
       ]
     ],
     "translation": "Bu kart arşivlendi."
@@ -18887,7 +18967,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        542
+        605
       ]
     ],
     "translation": "Bu sayfa kaydedilemiyor. Kaldırılmış olabilir veya artık değiştirme izniniz olmayabilir. Ayrılmadan önce yazdıklarınızı kopyalayın."
@@ -18899,7 +18979,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        541
+        604
       ]
     ],
     "translation": "Bu sayfa kaydedilemeyecek kadar uzun. Bir bölümünü başka bir sayfaya taşıyın."
@@ -18927,7 +19007,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        717
+        820
       ]
     ],
     "translation": "Bu sayfa kaldırıldı."
@@ -18955,7 +19035,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        493
+        565
       ]
     ],
     "translation": "Bu soru değişti. Önceki halini görün"
@@ -18967,7 +19047,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        888
+        971
       ]
     ],
     "translation": "Bu soru bu sayfada değil."
@@ -19252,7 +19332,7 @@
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        354
+        417
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -19564,7 +19644,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        199
+        207
       ]
     ],
     "translation": "Bu sürüm geri getirilemedi"
@@ -19787,8 +19867,12 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/components/AttachmentThumbnails.tsx",
-        100
+        "src/views/board/components/DeletePageAttachment.tsx",
+        25
+      ],
+      [
+        "src/views/card/useDeleteCardAttachment.ts",
+        40
       ]
     ],
     "translation": "Ek silinemiyor"
@@ -19964,7 +20048,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        718
+        821
       ]
     ],
     "translation": "Bu sayfa yüklenemedi. Lütfen tekrar deneyin."
@@ -19976,7 +20060,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        887
+        970
       ]
     ],
     "translation": "Bu soru yüklenemedi. Lütfen tekrar deneyin."
@@ -20105,7 +20189,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        55
+        59
       ]
     ],
     "translation": "Kaydedilemedi"
@@ -20117,7 +20201,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        347
+        370
       ]
     ],
     "translation": "Sayfa kaydedilemedi"
@@ -20401,7 +20485,7 @@
     "origin": [
       [
         "src/views/card/CardDetail.tsx",
-        606
+        608
       ]
     ],
     "translation": "Arşivden çıkar"
@@ -20533,7 +20617,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        683
+        761
       ]
     ],
     "translation": "Anlaşıldı"
@@ -20829,8 +20913,8 @@
     "comments": [],
     "origin": [
       [
-        "src/views/card/useCardUploads.ts",
-        44
+        "src/hooks/useUploads.ts",
+        37
       ]
     ],
     "translation": "Yükleme başarısız oldu"
@@ -20853,8 +20937,12 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        303
+      ],
+      [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        231
+        186
       ]
     ],
     "translation": "Yükleniyor..."
@@ -20962,7 +21050,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        403
+        436
       ]
     ],
     "translation": "Dar genişlik kullan"
@@ -20986,7 +21074,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        493
+        450
       ]
     ],
     "translation": "Kapak olarak kullan"
@@ -21014,7 +21102,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        403
+        436
       ]
     ],
     "translation": "Tam genişlik kullan"
@@ -21026,7 +21114,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        518
+        581
       ]
     ],
     "translation": "Diğerini kullan"
@@ -21133,7 +21221,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        453
+        409
       ]
     ],
     "translation": "Görüntüle: {name}"
@@ -21303,7 +21391,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        787
+        865
       ]
     ],
     "translation": "Bunu bekleyen"
@@ -22141,7 +22229,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        465
+        537
       ]
     ],
     "translation": "Yorum yazın"
@@ -22153,7 +22241,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        122
+        164
       ]
     ],
     "translation": "Önce bir yanıt yazın."
@@ -22201,7 +22289,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        271
+        340
       ]
     ],
     "translation": "Neyin değişmesi gerektiğini yazın."
@@ -22213,7 +22301,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        131
+        169
       ]
     ],
     "translation": "Neye takıldığınızı yazın."
@@ -22225,7 +22313,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        241
+        282
       ]
     ],
     "translation": "Yanıtınızı yazın"
@@ -22237,7 +22325,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        116
+        157
       ]
     ],
     "translation": "Kendi yanıtınızı yazın."
@@ -22470,7 +22558,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        534
+        597
       ]
     ],
     "translation": "Diğerini Geçmiş'in en üstünde okuyabilirsiniz. Hangisini seçerseniz seçin, öteki orada kalır."
@@ -22728,11 +22816,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        217
+        258
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        236
+        277
       ]
     ],
     "translation": "Yanıtınız"

@@ -14,16 +14,12 @@ import {
   HiXMark,
 } from "react-icons/hi2";
 
-import { useDeleteAttachment } from "@kan/api-client/hooks";
-
 import Dropdown from "~/components/Dropdown";
 import LoadingSpinner from "~/components/LoadingSpinner";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { usePopup } from "~/providers/popup";
-import { useCardCache } from "~/utils/cardCache";
-import { invalidateCard } from "~/utils/cardInvalidation";
 
-interface Attachment {
+export interface Attachment {
   publicId: string;
   contentType: string;
   url: string | null;
@@ -31,6 +27,8 @@ interface Attachment {
   originalFilename: string | null;
   size?: number | null;
   createdAt?: string;
+  /** Where it isn't the same for all of them. */
+  canDelete?: boolean;
 }
 
 // More than this and the rest wait behind a button.
@@ -38,17 +36,17 @@ const SHOWN_AT_FIRST = 6;
 
 export function AttachmentThumbnails({
   attachments,
-  cardPublicId,
-  isReadOnly = false,
-  canDelete = !isReadOnly,
+  onDelete,
+  opensPdfs = false,
   coverPublicId,
   onSetCover,
   uploading = [],
 }: {
   attachments?: Attachment[];
-  cardPublicId: string;
-  isReadOnly?: boolean;
-  canDelete?: boolean;
+  /** Not there without the right to. */
+  onDelete?: (attachment: Attachment) => void;
+  /** In a tab of their own, instead of downloading them. */
+  opensPdfs?: boolean;
   /** The attachment shown across the top of the card. */
   coverPublicId?: string | null;
   onSetCover?: (attachmentPublicId: string | null) => void;
@@ -56,7 +54,6 @@ export function AttachmentThumbnails({
   uploading?: string[];
 }) {
   const { showPopup } = usePopup();
-  const cardCache = useCardCache();
   const [showsAll, setShowsAll] = useState(false);
   const imageAttachments =
     attachments?.filter(
@@ -67,51 +64,6 @@ export function AttachmentThumbnails({
   const files = attachments?.filter(({ url }) => url) ?? [];
 
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-
-  const deleteAttachment = useDeleteAttachment({
-    mutation: {
-      onMutate: async (args) => {
-        if (isReadOnly) return;
-
-        await cardCache.byId.cancel({ cardPublicId });
-        const currentState = cardCache.byId.getData({ cardPublicId });
-
-        cardCache.byId.setData({ cardPublicId }, (oldCard) => {
-          if (!oldCard) return oldCard;
-          const updatedAttachments = oldCard.attachments.filter(
-            (attachment) => attachment.publicId !== args.attachmentPublicId,
-          );
-          return {
-            ...oldCard,
-            attachments: updatedAttachments,
-            cover:
-              oldCard.cover?.attachmentPublicId === args.attachmentPublicId
-                ? null
-                : oldCard.cover,
-          };
-        });
-
-        return { previousState: currentState };
-      },
-      onError: (_error, _args, context) => {
-        if (isReadOnly) return;
-        cardCache.byId.setData({ cardPublicId }, context?.previousState);
-        showPopup({
-          header: t`Unable to delete attachment`,
-          message: t`Please try again later, or contact customer support.`,
-          icon: "error",
-        });
-      },
-      onSuccess: () => {
-        if (isReadOnly) return;
-        setSelectedIndex(null);
-      },
-      onSettled: async () => {
-        if (isReadOnly) return;
-        await invalidateCard(cardCache, cardPublicId);
-      },
-    },
-  });
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -139,6 +91,11 @@ export function AttachmentThumbnails({
   if (files.length === 0 && uploading.length === 0) {
     return null;
   }
+
+  const mayDelete = ({ canDelete = true }: Attachment) =>
+    !!onDelete && canDelete;
+  const isPdf = ({ contentType }: Attachment) =>
+    opensPdfs && contentType === "application/pdf";
 
   const openViewer = (index: number) => {
     setSelectedIndex(index);
@@ -198,20 +155,18 @@ export function AttachmentThumbnails({
               attachment={attachment}
               isImage={imageIndex >= 0}
               isCover={attachment.publicId === coverPublicId}
+              opensInTab={isPdf(attachment)}
               onOpen={() =>
                 imageIndex >= 0
                   ? openViewer(imageIndex)
-                  : handleDownload(attachment)
+                  : isPdf(attachment)
+                    ? window.open(attachment.url ?? "", "_blank", "noopener")
+                    : handleDownload(attachment)
               }
               onDownload={() => handleDownload(attachment)}
-              onSetCover={isReadOnly ? undefined : onSetCover}
+              onSetCover={onSetCover}
               onDelete={
-                !canDelete
-                  ? undefined
-                  : () =>
-                      deleteAttachment.mutate({
-                        attachmentPublicId: attachment.publicId,
-                      })
+                mayDelete(attachment) ? () => onDelete?.(attachment) : undefined
               }
             />
           );
@@ -278,7 +233,7 @@ export function AttachmentThumbnails({
                 onMouseDown={(e) => e.stopPropagation()}
                 onClick={(e) => e.stopPropagation()}
               >
-                {canDelete && (
+                {mayDelete(selectedAttachment) && (
                   <button
                     onMouseDown={(e) => {
                       e.preventDefault();
@@ -287,13 +242,11 @@ export function AttachmentThumbnails({
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
-                      deleteAttachment.mutate({
-                        attachmentPublicId: selectedAttachment.publicId,
-                      });
+                      closeViewer();
+                      onDelete?.(selectedAttachment);
                     }}
                     className="rounded-full bg-light-50 p-1.5 text-light-1000 transition-colors hover:bg-light-100 focus:outline-hidden dark:bg-dark-50 dark:text-dark-1000 dark:hover:bg-dark-100"
                     aria-label="Delete image"
-                    disabled={deleteAttachment.isPending}
                   >
                     <HiOutlineTrash className="h-4 w-4" />
                   </button>
@@ -419,6 +372,7 @@ function AttachmentRow({
   attachment,
   isImage,
   isCover,
+  opensInTab,
   onOpen,
   onDownload,
   onSetCover,
@@ -427,6 +381,7 @@ function AttachmentRow({
   attachment: Attachment;
   isImage: boolean;
   isCover: boolean;
+  opensInTab: boolean;
   onOpen: () => void;
   onDownload: () => void;
   onSetCover?: (attachmentPublicId: string | null) => void;
@@ -450,7 +405,9 @@ function AttachmentRow({
       <button
         type="button"
         onClick={onOpen}
-        aria-label={isImage ? t`View ${name}` : t`Download ${name}`}
+        aria-label={
+          isImage || opensInTab ? t`View ${name}` : t`Download ${name}`
+        }
         className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 px-2 py-1.5 text-left"
       >
         <span className={thumbnailClass}>

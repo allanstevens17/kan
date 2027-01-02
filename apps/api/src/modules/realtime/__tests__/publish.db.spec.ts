@@ -33,6 +33,7 @@ import { CardService } from "../../card/card.service.js";
 import { ChecklistService } from "../../checklist/checklist.service.js";
 import { LabelService } from "../../label/label.service.js";
 import { ListService } from "../../list/list.service.js";
+import { PageAttachmentService } from "../../page-attachment/page-attachment.service.js";
 import { PagesAreaService } from "../../pages-area/pages-area.service.js";
 import { QuestionService } from "../../question/question.service.js";
 
@@ -45,6 +46,7 @@ const label = new LabelService();
 const checklist = new ChecklistService();
 const attachment = new AttachmentService();
 const question = new QuestionService(tab);
+const pageAttachment = new PageAttachmentService(tab);
 
 // Every public method of the services that change boards. A new one has to be
 // added to one of these, so it isn't forgotten.
@@ -73,6 +75,7 @@ const READS = {
   label: ["byPublicId"],
   checklist: ["get"],
   attachment: ["generateUploadUrl"],
+  pageAttachment: ["getForPage"],
   question: ["get", "getForPage", "getAsked", "getDecisions"],
 };
 const PRIVATE = [
@@ -115,6 +118,12 @@ const PRIVATE = [
   "keyPrefix",
   "bucket",
   "saveAttachment",
+  // Of the question service
+  "attachments",
+  // Of the page attachment service, and "present"
+  "rights",
+  "onPage",
+  "save",
 ];
 
 const newAgent = () =>
@@ -281,6 +290,14 @@ const newAttachment = () =>
     ...file,
     s3Key: `${workspacePublicId}/${cardPublicId}/a.txt`,
     ...byCard(),
+  });
+
+const addToPage = (pagePublicId: string) =>
+  pageAttachment.upload({
+    ...file,
+    body: null as never,
+    pagePublicId,
+    userId,
   });
 
 const askOn = async (pagePublicId: string) => {
@@ -525,6 +542,27 @@ const WRITES: Record<
       return () => attachment.delete({ attachmentPublicId: publicId, userId });
     },
   },
+  pageAttachment: {
+    upload: async () => {
+      const { publicId } = await newPage();
+      return () => addToPage(publicId);
+    },
+    uploadForAnswer: async () => {
+      const { publicId } = await newQuestion();
+      return () =>
+        pageAttachment.uploadForAnswer({
+          ...file,
+          body: null as never,
+          questionPublicId: publicId,
+          userId,
+        });
+    },
+    delete: async () => {
+      const { publicId } = await addToPage((await newPage()).publicId);
+      return () =>
+        pageAttachment.delete({ attachmentPublicId: publicId, userId });
+    },
+  },
   question: {
     ask: async () => {
       const page = await newPage();
@@ -566,6 +604,7 @@ const services = {
   label,
   checklist,
   attachment,
+  pageAttachment,
   question,
   pages,
 };

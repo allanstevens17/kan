@@ -19,7 +19,7 @@ import {
   UploadUrlResponseDto,
 } from "./dto/attachment.dto.js";
 
-const MAX_ATTACHMENT_BYTES = 50 * 1024 * 1024;
+export const MAX_ATTACHMENT_BYTES = 50 * 1024 * 1024;
 
 @AuthenticatedController("Attachments", "cards/:cardPublicId/attachments")
 export class CardAttachmentController {
