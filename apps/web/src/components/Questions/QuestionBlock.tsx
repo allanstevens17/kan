@@ -11,7 +11,6 @@ import {
   HiOutlinePaperClip,
   HiOutlinePencil,
   HiOutlineTrash,
-  HiQuestionMarkCircle,
   HiXMark,
 } from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
@@ -29,12 +28,13 @@ import { useUploads } from "~/hooks/useUploads";
 import { usePopup } from "~/providers/popup";
 import { useBoardAssignableMembers } from "~/views/card/components/memberOptions";
 import { AnswerFiles, ChosenFiles } from "./AnswerFiles";
+import { optionBoxClass, OptionLetter, OptionText } from "./QuestionOption";
+import QuestionPeople from "./QuestionPeople";
 import { useQuestionActions, useQuestionsOnPage } from "./QuestionsContext";
 import {
   askerOf,
   isForYou,
   nameOf,
-  peopleText,
   reasonText,
   showDay,
   today,
@@ -198,15 +198,14 @@ function AnswerForm({
   const until = (date: Date) =>
     send({ type: "later", until: format(date, "yyyy-MM-dd") });
 
-  const option = (
-    place: number,
-    { label, note, image, isSuggested }: Question["options"][number],
-  ) => (
+  const option = (place: number, item: Question["options"][number]) => (
     <label
       key={place}
       className={twMerge(
-        "flex cursor-pointer items-start gap-2.5 rounded-md px-2.5 py-2 hover:bg-light-200 dark:hover:bg-dark-300",
-        chosen.includes(place) && "bg-light-200 dark:bg-dark-300",
+        optionBoxClass,
+        "cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-transparent hover:bg-light-200 has-focus-visible:outline-indigo-500 dark:hover:bg-dark-300",
+        chosen.includes(place) &&
+          "border-indigo-500 bg-indigo-50 hover:bg-indigo-50 dark:border-indigo-500 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/15",
       )}
     >
       <input
@@ -214,39 +213,27 @@ function AnswerForm({
         name={id}
         checked={chosen.includes(place)}
         onChange={() => toggle(place)}
-        className={twMerge(
-          "mt-0.5 h-4 w-4 shrink-0 cursor-pointer border-light-700 bg-transparent text-indigo-600 focus:ring-2 focus:ring-light-700 focus:ring-offset-0 dark:border-dark-700",
-          isMultiple && "rounded",
-        )}
+        className="sr-only"
       />
-      <span className="min-w-0 flex-1">
-        {label}
-        {isSuggested && (
-          <span className="ml-2 rounded bg-light-300 px-1.5 py-0.5 text-[11px] font-medium text-light-1000 dark:bg-dark-400 dark:text-dark-1000">
-            {t`Suggested`}
-          </span>
-        )}
-        {note && <span className={twMerge(mutedClass, "block")}>{note}</span>}
-        {image && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={image}
-            alt={label}
-            className="mt-2 max-h-72 max-w-full rounded-md"
-          />
-        )}
-      </span>
+      <OptionLetter
+        place={place === OTHER ? options.length : place}
+        isChosen={chosen.includes(place)}
+      />
+      <OptionText option={item} isChosen={chosen.includes(place)} />
     </label>
   );
 
   return (
     <fieldset
       disabled={respond.isPending || uploading.length > 0}
-      className="mt-3 min-w-0"
+      className="mt-5 min-w-0"
     >
       <legend className="sr-only">{question.title}</legend>
       {kind === "choose" && (
-        <div className="-mx-2.5 space-y-0.5">
+        <div className="space-y-2">
+          {isMultiple && (
+            <p className={mutedClass}>{t`More than one can be chosen`}</p>
+          )}
           {options.map((item, place) => option(place, item))}
           {option(OTHER, { label: t`Something else` })}
         </div>
@@ -282,7 +269,12 @@ function AnswerForm({
             ? t`Write your answer`
             : t`Add a comment (optional)`
         }
-        className={twMerge(fieldClass, "mt-2 field-sizing-content resize-y")}
+        className={twMerge(
+          fieldClass,
+          "field-sizing-content resize-y",
+          kind === "choose" && "mt-3",
+          kind === "write" && input !== "text" && "mt-2",
+        )}
       />
       <ChosenFiles
         names={files.map(({ name }) => name)}
@@ -610,10 +602,6 @@ function LoadedQuestion({
   const comments = question.events.filter(
     ({ type, text }) => type === "comment" || (type === "passed_on" && !!text),
   );
-  const people = peopleText(question);
-  const peopleNames = new Intl.ListFormat(undefined, {
-    type: "disjunction",
-  }).format(people);
   // The server has the last word on whether an answer may be changed.
   const mayChange =
     status === "answered" && isYours && (isDecidedByAgent || !!answer);
@@ -811,122 +799,105 @@ function LoadedQuestion({
     <div
       className={twMerge(
         boxClass,
-        "px-4 pt-3.5 pb-4",
+        "px-4 pt-4 pb-5 sm:px-6 sm:pt-5 sm:pb-6",
         isOpen && isYours && "border-indigo-400 dark:border-indigo-500",
       )}
     >
-      <div className="flex gap-2.5">
-        {status === "back" ? (
-          <HiArrowUturnLeft
-            className="mt-1 h-4 w-5 shrink-0 text-light-900 dark:text-dark-900"
-            aria-hidden="true"
-          />
-        ) : (
-          <HiQuestionMarkCircle
+      <QuestionPeople question={question}>
+        {due && (
+          <span
             className={twMerge(
-              "mt-0.5 h-5 w-5 shrink-0",
-              isYours
-                ? "text-indigo-600 dark:text-indigo-400"
-                : "text-light-800 dark:text-dark-800",
+              mutedClass,
+              // On a phone it gets its own line, so the names still fit.
+              "shrink-0 max-sm:order-last max-sm:w-full",
+              isLate && "text-red-600 dark:text-red-400",
             )}
-            aria-hidden="true"
-          />
+          >
+            {t`by ${due}`}
+          </span>
         )}
-        <div className="min-w-0 flex-1">
-          <p className="text-[15px] leading-6 font-semibold break-words">
-            {question.title}
+        <span className="ml-auto">{menuButton}</span>
+      </QuestionPeople>
+      <p className="mt-3 text-[1.3125rem] leading-[1.3] font-semibold tracking-[-0.012em] text-balance break-words">
+        {question.title}
+      </p>
+      <Changed question={question} />
+      {question.reason && (
+        <p className="mt-2 max-w-[68ch] text-[0.875rem] leading-relaxed break-words whitespace-pre-wrap text-light-950 dark:text-dark-950">
+          {question.reason}
+        </p>
+      )}
+      {question.content && (
+        <blockquote className="mt-4 max-h-96 overflow-y-auto rounded-md border border-light-400 bg-light-50 px-3.5 py-3 text-[0.875rem] leading-relaxed break-words whitespace-pre-wrap dark:border-dark-400 dark:bg-dark-100">
+          {question.content}
+        </blockquote>
+      )}
+      {question.waiting && (
+        <p className={twMerge(mutedClass, "mt-2")}>
+          {t`Waiting for this`}: {question.waiting}
+        </p>
+      )}
+      {comments.length > 0 && !hasDetails && (
+        <ul aria-label={t`Comments`} className="mt-3 space-y-2">
+          {comments.map((event) => (
+            <EventLine
+              key={event.publicId}
+              event={event}
+              asker={asker}
+              pagePublicId={pagePublicId}
+            />
+          ))}
+        </ul>
+      )}
+      {!canAnswer && question.options.length > 0 && (
+        // Without boxes, as there is nothing to choose here.
+        <ol className="mt-4 space-y-2.5 text-[0.875rem] leading-6">
+          {question.options.map((item, place) => (
+            <li key={place} className="flex items-start gap-3">
+              <OptionLetter place={place} />
+              <OptionText option={item} />
+            </li>
+          ))}
+        </ol>
+      )}
+      {sentBack && (
+        <div className="mt-4">
+          <p className="font-medium">{t`Back with ${asker}`}</p>
+          <p className="break-words whitespace-pre-wrap">
+            {[reasonText(sentBack.reason), sentBack.text]
+              .filter(Boolean)
+              .join(" · ")}
           </p>
-          <p className={mutedClass}>
-            {t`${asker} asks ${peopleNames}`}
-            {due && (
-              <span className={isLate ? "text-red-600 dark:text-red-400" : ""}>
-                {" · "}
-                {t`by ${due}`}
-              </span>
-            )}
-          </p>
+          {isYours && mode !== "answer" && (
+            <div className="mt-2">
+              <Button
+                size="sm"
+                type="button"
+                variant="secondary"
+                onClick={() => setMode("answer")}
+              >
+                {t`Answer it after all`}
+              </Button>
+            </div>
+          )}
         </div>
-        {menuButton}
-      </div>
-      <div className="pl-[30px]">
-        <Changed question={question} />
-        {question.reason && (
-          <p className="mt-2 break-words whitespace-pre-wrap">
-            {question.reason}
-          </p>
-        )}
-        {question.content && (
-          <blockquote className="mt-3 max-h-96 overflow-y-auto rounded-md border border-light-400 bg-light-50 px-3 py-2.5 break-words whitespace-pre-wrap dark:border-dark-400 dark:bg-dark-100">
-            {question.content}
-          </blockquote>
-        )}
-        {question.waiting && (
-          <p className={twMerge(mutedClass, "mt-2")}>
-            {t`Waiting for this`}: {question.waiting}
-          </p>
-        )}
-        {question.next && (
-          <p className={twMerge(mutedClass, "mt-1")}>
-            {t`After you answer`}: {question.next}
-          </p>
-        )}
-        {comments.length > 0 && !hasDetails && (
-          <ul aria-label={t`Comments`} className="mt-3 space-y-2">
-            {comments.map((event) => (
-              <EventLine
-                key={event.publicId}
-                event={event}
-                asker={asker}
-                pagePublicId={pagePublicId}
-              />
-            ))}
-          </ul>
-        )}
-        {sentBack && (
-          <div className="mt-3">
-            <p className="font-medium">{t`Back with ${asker}`}</p>
-            <p className="break-words whitespace-pre-wrap">
-              {[reasonText(sentBack.reason), sentBack.text]
-                .filter(Boolean)
-                .join(" · ")}
-            </p>
-            {isYours && mode !== "answer" && (
-              <div className="mt-2">
-                <Button
-                  size="sm"
-                  type="button"
-                  variant="secondary"
-                  onClick={() => setMode("answer")}
-                >
-                  {t`Answer it after all`}
-                </Button>
-              </div>
-            )}
-          </div>
-        )}
-        {canAnswer
-          ? page && (
-              <AnswerForm
-                // Starts over when it is another question than it was.
-                key={`${question.revision}-${status}`}
-                question={question}
-                pagePublicId={pagePublicId}
-                board={page.board}
-                onDone={() => setMode(null)}
-              />
-            )
-          : question.options.length > 0 && (
-              <ul className="mt-3 list-disc space-y-1 pl-5">
-                {question.options.map(({ label, note }) => (
-                  <li key={label}>
-                    {label}
-                    {note && <span className={mutedClass}> {note}</span>}
-                  </li>
-                ))}
-              </ul>
-            )}
-        {extras}
-      </div>
+      )}
+      {canAnswer && page && (
+        <AnswerForm
+          // Starts over when it is another question than it was.
+          key={`${question.revision}-${status}`}
+          question={question}
+          pagePublicId={pagePublicId}
+          board={page.board}
+          onDone={() => setMode(null)}
+        />
+      )}
+      {question.next && (
+        <p className={twMerge(mutedClass, "mt-4")}>
+          {t`After you answer`}: {question.next}
+        </p>
+      )}
+      {extras}
     </div>
   );
 }

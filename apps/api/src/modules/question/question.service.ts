@@ -338,10 +338,13 @@ export class QuestionService {
       askedBy: await actor(question.author, question.agentConnection),
       askedAt: question.createdAt.toISOString(),
       isMine: isAsker(question, userId),
-      people: question.people.map((person) => ({
-        name: person.user.name,
-        isYou: person.userId === userId,
-      })),
+      people: await Promise.all(
+        question.people.map(async (person) => ({
+          name: person.user.name,
+          image: (await actor(person.user, null))?.image ?? null,
+          isYou: person.userId === userId,
+        })),
+      ),
       laterUntil: you?.laterUntil ?? null,
       answer: answer
         ? {

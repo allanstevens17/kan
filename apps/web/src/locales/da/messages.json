@@ -349,8 +349,8 @@
     "comments": [],
     "origin": [
       [
-        "src/components/Questions/QuestionBlock.tsx",
-        840
+        "src/components/Questions/QuestionPeople.tsx",
+        77
       ]
     ],
     "translation": "{asker} spørger {peopleNames}"
@@ -622,7 +622,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        453
+        445
       ]
     ],
     "translation": "{who} svarede"
@@ -638,7 +638,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        449
+        441
       ]
     ],
     "translation": "{who} spurgte om dette"
@@ -654,7 +654,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        451
+        443
       ]
     ],
     "translation": "{who} ændrede spørgsmålet"
@@ -670,7 +670,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        461
+        453
       ]
     ],
     "translation": "{who} kommenterede"
@@ -686,7 +686,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        465
+        457
       ]
     ],
     "translation": "{who} besluttede"
@@ -705,7 +705,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        458
+        450
       ]
     ],
     "translation": "{who} gav det videre til {people}"
@@ -724,7 +724,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        455
+        447
       ]
     ],
     "translation": "{who} sendte det tilbage til {asker}"
@@ -740,7 +740,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        463
+        455
       ]
     ],
     "translation": "{who} forstod"
@@ -756,7 +756,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        467
+        459
       ]
     ],
     "translation": "{who} trak spørgsmålet tilbage"
@@ -789,6 +789,18 @@
       ]
     ],
     "translation": ""
+  },
+  "60Yhwg": {
+    "message": "<0/> asks <1/>",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionPeople.tsx",
+        82
+      ]
+    ],
+    "translation": "<0/> spørger <1/>"
   },
   "be30i9": {
     "message": "$0",
@@ -1180,7 +1192,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        283
+        270
       ]
     ],
     "translation": "Tilføj en kommentar (valgfrit)"
@@ -1888,7 +1900,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        870
+        893
       ]
     ],
     "translation": "Når du har svaret"
@@ -2201,7 +2213,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        901
+        864
       ]
     ],
     "translation": "Svar alligevel"
@@ -2213,7 +2225,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        799
+        787
       ]
     ],
     "translation": "Svar nu"
@@ -2361,7 +2373,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        331
+        323
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -2797,7 +2809,7 @@
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        300
+        292
       ],
       [
         "src/views/board/components/PageView.tsx",
@@ -2902,7 +2914,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        887
+        850
       ],
       [
         "src/components/Questions/QuestionsPanel.tsx",
@@ -3664,7 +3676,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        844
+        811
       ]
     ],
     "translation": "senest {due}"
@@ -4112,11 +4124,11 @@
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        437
+        429
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        552
+        544
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -4549,7 +4561,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        343
+        335
       ],
       [
         "src/components/Questions/questionText.ts",
@@ -4601,7 +4613,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        640
+        628
       ]
     ],
     "translation": "Ret svaret"
@@ -5169,19 +5181,19 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        278
+        265
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        536
+        528
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        549
+        541
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        626
+        614
       ]
     ],
     "translation": "Kommentar"
@@ -5205,7 +5217,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        874
+        837
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -7639,7 +7651,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        651
+        639
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -9694,7 +9706,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        633
+        621
       ]
     ],
     "translation": "Skjul historik"
@@ -9746,7 +9758,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        699
+        687
       ],
       [
         "src/views/board/components/PageView.tsx",
@@ -9938,7 +9950,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        366
+        358
       ],
       [
         "src/components/Questions/questionText.ts",
@@ -10171,7 +10183,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        425
+        417
       ]
     ],
     "translation": "Om to uger"
@@ -10493,7 +10505,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        357
+        349
       ]
     ],
     "translation": "Det er gjort"
@@ -10912,11 +10924,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        413
+        405
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        430
+        422
       ],
       [
         "src/views/board/components/MyTasks.tsx",
@@ -11944,6 +11956,10 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        235
+      ],
+      [
         "src/components/Questions/QuestionForm.tsx",
         241
       ]
@@ -12576,7 +12592,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        421
+        413
       ]
     ],
     "translation": "Næste mandag"
@@ -12628,7 +12644,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        351
+        343
       ]
     ],
     "translation": "Nej"
@@ -12947,7 +12963,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        720
+        708
       ]
     ],
     "translation": "Ikke længere aktuelt"
@@ -13147,7 +13163,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        406
+        398
       ]
     ],
     "translation": "Ingen andre kan åbne denne tavle"
@@ -14058,11 +14074,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        393
+        385
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        409
+        401
       ]
     ],
     "translation": "Giv videre"
@@ -15232,7 +15248,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        778
+        766
       ]
     ],
     "translation": "Lagt væk til {until}"
@@ -15280,7 +15296,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        681
+        669
       ]
     ],
     "translation": "Indstillinger for spørgsmål"
@@ -15349,6 +15365,18 @@
       ]
     ],
     "translation": ""
+  },
+  "WEYdDv": {
+    "message": "Recommended",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionOption.tsx",
+        46
+      ]
+    ],
+    "translation": "Anbefalet"
   },
   "6EWT6T": {
     "message": "Recruitment",
@@ -15425,7 +15453,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        980
+        948
       ],
       [
         "src/views/board/components/BoardTabs.tsx",
@@ -15681,7 +15709,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        660
+        648
       ]
     ],
     "translation": "Fjern spørgsmål"
@@ -16683,7 +16711,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        376
+        368
       ]
     ],
     "translation": "Send svar"
@@ -16695,11 +16723,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        382
+        374
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        389
+        381
       ]
     ],
     "translation": "Send tilbage"
@@ -17178,7 +17206,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        633
+        621
       ]
     ],
     "translation": "Vis historik"
@@ -17642,7 +17670,19 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        398
+        390
+      ],
+      [
+        "src/components/Questions/QuestionPeople.tsx",
+        57
+      ],
+      [
+        "src/components/Questions/QuestionPeople.tsx",
+        61
+      ],
+      [
+        "src/components/Questions/QuestionPeople.tsx",
+        68
       ],
       [
         "src/components/Questions/questionText.ts",
@@ -17726,7 +17766,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        251
+        238
       ],
       [
         "src/views/settings/components/AgentForm.tsx",
@@ -17975,18 +18015,6 @@
       ]
     ],
     "translation": "Fuldført"
-  },
-  "nyQWMb": {
-    "message": "Suggested",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/Questions/QuestionBlock.tsx",
-        226
-      ]
-    ],
-    "translation": "Foreslået"
   },
   "DBC3t5": {
     "message": "Sunday",
@@ -18989,7 +19017,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        565
+        557
       ]
     ],
     "translation": "Spørgsmålet er ændret. Se, hvad det var"
@@ -19001,7 +19029,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        971
+        939
       ]
     ],
     "translation": "Dette spørgsmål er ikke på denne side."
@@ -19286,7 +19314,7 @@
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        417
+        409
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -20000,7 +20028,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        970
+        938
       ]
     ],
     "translation": "Spørgsmålet kunne ikke indlæses. Prøv igen."
@@ -20557,7 +20585,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        761
+        749
       ]
     ],
     "translation": "Forstået"
@@ -20969,7 +20997,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        303
+        295
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
@@ -21396,7 +21424,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        865
+        833
       ]
     ],
     "translation": "Venter på dette"
@@ -22251,7 +22279,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        537
+        529
       ]
     ],
     "translation": "Skriv en kommentar"
@@ -22311,7 +22339,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        340
+        332
       ]
     ],
     "translation": "Skriv, hvad der skal ændres."
@@ -22335,7 +22363,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        282
+        269
       ]
     ],
     "translation": "Skriv dit svar"
@@ -22448,6 +22476,18 @@
       ]
     ],
     "translation": "dig"
+  },
+  "kWJmRL": {
+    "message": "You",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionPeople.tsx",
+        57
+      ]
+    ],
+    "translation": "Dig"
   },
   "os37xy": {
     "message": "You always can, on any board it works on. An assigned card is a request to do what it says.",
@@ -22838,11 +22878,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        258
+        245
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        277
+        264
       ]
     ],
     "translation": "Dit svar"

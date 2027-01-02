@@ -254,7 +254,13 @@ const questionSchema = z.object({
     .boolean()
     .describe("Whether you asked it, and so may change or withdraw it."),
   people: z
-    .array(z.object({ name: z.string().nullable(), isYou: z.boolean() }))
+    .array(
+      z.object({
+        name: z.string().nullable(),
+        image: z.string().nullable(),
+        isYou: z.boolean(),
+      }),
+    )
     .describe("Who may answer."),
   laterUntil: day.nullable().describe("Until when you put it away."),
   answer: answerSchema

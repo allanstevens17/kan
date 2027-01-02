@@ -181,6 +181,8 @@ export type PageQuestionsDtoOutputResultsItemAskedBy = {
 export type PageQuestionsDtoOutputResultsItemPeopleItem = {
   /** @nullable */
   name: string | null;
+  /** @nullable */
+  image: string | null;
   isYou: boolean;
 };
 
@@ -712,6 +714,8 @@ export type QuestionDtoOutputAskedBy = {
 export type QuestionDtoOutputPeopleItem = {
   /** @nullable */
   name: string | null;
+  /** @nullable */
+  image: string | null;
   isYou: boolean;
 };
 
@@ -1132,6 +1136,8 @@ export type QuestionsDtoOutputResultsItemAskedBy = {
 export type QuestionsDtoOutputResultsItemPeopleItem = {
   /** @nullable */
   name: string | null;
+  /** @nullable */
+  image: string | null;
   isYou: boolean;
 };
 

@@ -360,8 +360,8 @@
     "comments": [],
     "origin": [
       [
-        "src/components/Questions/QuestionBlock.tsx",
-        840
+        "src/components/Questions/QuestionPeople.tsx",
+        77
       ]
     ],
     "translation": "{asker} soruyor: {peopleNames}"
@@ -667,7 +667,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        453
+        445
       ]
     ],
     "translation": "{who} yanıtladı"
@@ -683,7 +683,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        449
+        441
       ]
     ],
     "translation": "{who} bunu sordu"
@@ -699,7 +699,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        451
+        443
       ]
     ],
     "translation": "{who} soruyu değiştirdi"
@@ -715,7 +715,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        461
+        453
       ]
     ],
     "translation": "{who} yorum yaptı"
@@ -731,7 +731,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        465
+        457
       ]
     ],
     "translation": "{who} karar verdi"
@@ -750,7 +750,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        458
+        450
       ]
     ],
     "translation": "{who} soruyu şuna iletti: {people}"
@@ -769,7 +769,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        455
+        447
       ]
     ],
     "translation": "{who} soruyu şuna geri gönderdi: {asker}"
@@ -785,7 +785,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        463
+        455
       ]
     ],
     "translation": "{who} anladı"
@@ -801,7 +801,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        467
+        459
       ]
     ],
     "translation": "{who} soruyu geri çekti"
@@ -834,6 +834,18 @@
       ]
     ],
     "translation": "+ {overflowCount} tane daha"
+  },
+  "60Yhwg": {
+    "message": "<0/> asks <1/>",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionPeople.tsx",
+        82
+      ]
+    ],
+    "translation": "<0/> soruyor: <1/>"
   },
   "aelko-": {
     "message": "<1>Çalışma alanı ayarlarınıza</1> gidip Pro çalışma alanı aboneliği satın alarak <0>kan.bn/kan</0> gibi özel bir çalışma alanı URL'si edinebilirsiniz. Tüm abonelikler projenin geliştirilmesine destek olur!",
@@ -1307,7 +1319,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        283
+        270
       ]
     ],
     "translation": "Yorum ekleyin (isteğe bağlı)"
@@ -2015,7 +2027,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        870
+        893
       ]
     ],
     "translation": "Yanıtınızdan sonra"
@@ -2315,7 +2327,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        901
+        864
       ]
     ],
     "translation": "Yine de yanıtla"
@@ -2327,7 +2339,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        799
+        787
       ]
     ],
     "translation": "Şimdi yanıtla"
@@ -2475,7 +2487,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        331
+        323
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -2911,7 +2923,7 @@
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        300
+        292
       ],
       [
         "src/views/board/components/PageView.tsx",
@@ -3016,7 +3028,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        887
+        850
       ],
       [
         "src/components/Questions/QuestionsPanel.tsx",
@@ -3765,7 +3777,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        844
+        811
       ]
     ],
     "translation": "son tarih: {due}"
@@ -4239,11 +4251,11 @@
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        437
+        429
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        552
+        544
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -4676,7 +4688,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        343
+        335
       ],
       [
         "src/components/Questions/questionText.ts",
@@ -4728,7 +4740,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        640
+        628
       ]
     ],
     "translation": "Yanıtı değiştir"
@@ -5296,19 +5308,19 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        278
+        265
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        536
+        528
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        549
+        541
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        626
+        614
       ]
     ],
     "translation": "Yorum"
@@ -5332,7 +5344,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        874
+        837
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -7723,7 +7735,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        651
+        639
       ],
       [
         "src/components/Questions/QuestionForm.tsx",
@@ -9726,7 +9738,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        633
+        621
       ]
     ],
     "translation": "Geçmişi gizle"
@@ -9778,7 +9790,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        699
+        687
       ],
       [
         "src/views/board/components/PageView.tsx",
@@ -9957,7 +9969,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        366
+        358
       ],
       [
         "src/components/Questions/questionText.ts",
@@ -10203,7 +10215,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        425
+        417
       ]
     ],
     "translation": "İki hafta sonra"
@@ -10525,7 +10537,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        357
+        349
       ]
     ],
     "translation": "Yapıldı"
@@ -11035,11 +11047,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        413
+        405
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        430
+        422
       ],
       [
         "src/views/board/components/MyTasks.tsx",
@@ -12106,6 +12118,10 @@
     "comments": [],
     "origin": [
       [
+        "src/components/Questions/QuestionBlock.tsx",
+        235
+      ],
+      [
         "src/components/Questions/QuestionForm.tsx",
         241
       ]
@@ -12738,7 +12754,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        421
+        413
       ]
     ],
     "translation": "Gelecek pazartesi"
@@ -12790,7 +12806,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        351
+        343
       ]
     ],
     "translation": "Hayır"
@@ -13096,7 +13112,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        720
+        708
       ]
     ],
     "translation": "Artık sorulmuyor"
@@ -13296,7 +13312,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        406
+        398
       ]
     ],
     "translation": "Bu panoyu başka kimse açamaz"
@@ -14276,11 +14292,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        393
+        385
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        409
+        401
       ]
     ],
     "translation": "İlet"
@@ -15515,7 +15531,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        778
+        766
       ]
     ],
     "translation": "Şu tarihe kadar ertelendi: {until}"
@@ -15563,7 +15579,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        681
+        669
       ]
     ],
     "translation": "Soru seçenekleri"
@@ -15632,6 +15648,18 @@
       ]
     ],
     "translation": "Dokümanları okuyun →"
+  },
+  "WEYdDv": {
+    "message": "Recommended",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionOption.tsx",
+        46
+      ]
+    ],
+    "translation": "Önerilen"
   },
   "6EWT6T": {
     "message": "Recruitment",
@@ -15708,7 +15736,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        980
+        948
       ],
       [
         "src/views/board/components/BoardTabs.tsx",
@@ -15964,7 +15992,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        660
+        648
       ]
     ],
     "translation": "Soruyu kaldır"
@@ -16940,7 +16968,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        376
+        368
       ]
     ],
     "translation": "Yanıtı gönder"
@@ -16952,11 +16980,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        382
+        374
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        389
+        381
       ]
     ],
     "translation": "Geri gönder"
@@ -17435,7 +17463,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        633
+        621
       ]
     ],
     "translation": "Geçmişi göster"
@@ -17921,7 +17949,19 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        398
+        390
+      ],
+      [
+        "src/components/Questions/QuestionPeople.tsx",
+        57
+      ],
+      [
+        "src/components/Questions/QuestionPeople.tsx",
+        61
+      ],
+      [
+        "src/components/Questions/QuestionPeople.tsx",
+        68
       ],
       [
         "src/components/Questions/questionText.ts",
@@ -18005,7 +18045,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        251
+        238
       ],
       [
         "src/views/settings/components/AgentForm.tsx",
@@ -18228,18 +18268,6 @@
       ]
     ],
     "translation": "Başarılı"
-  },
-  "nyQWMb": {
-    "message": "Suggested",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/components/Questions/QuestionBlock.tsx",
-        226
-      ]
-    ],
-    "translation": "Önerilen"
   },
   "DBC3t5": {
     "message": "Sunday",
@@ -19229,7 +19257,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        565
+        557
       ]
     ],
     "translation": "Bu soru değişti. Önceki halini görün"
@@ -19241,7 +19269,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        971
+        939
       ]
     ],
     "translation": "Bu soru bu sayfada değil."
@@ -19526,7 +19554,7 @@
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        417
+        409
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -20266,7 +20294,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        970
+        938
       ]
     ],
     "translation": "Bu soru yüklenemedi. Lütfen tekrar deneyin."
@@ -20823,7 +20851,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        761
+        749
       ]
     ],
     "translation": "Anlaşıldı"
@@ -21144,7 +21172,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        303
+        295
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
@@ -21597,7 +21625,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        865
+        833
       ]
     ],
     "translation": "Bunu bekleyen"
@@ -22435,7 +22463,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        537
+        529
       ]
     ],
     "translation": "Yorum yazın"
@@ -22495,7 +22523,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        340
+        332
       ]
     ],
     "translation": "Neyin değişmesi gerektiğini yazın."
@@ -22519,7 +22547,7 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        282
+        269
       ]
     ],
     "translation": "Yanıtınızı yazın"
@@ -22645,6 +22673,18 @@
       ]
     ],
     "translation": "siz"
+  },
+  "kWJmRL": {
+    "message": "You",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/Questions/QuestionPeople.tsx",
+        57
+      ]
+    ],
+    "translation": "Siz"
   },
   "os37xy": {
     "message": "You always can, on any board it works on. An assigned card is a request to do what it says.",
@@ -23022,11 +23062,11 @@
     "origin": [
       [
         "src/components/Questions/QuestionBlock.tsx",
-        258
+        245
       ],
       [
         "src/components/Questions/QuestionBlock.tsx",
-        277
+        264
       ]
     ],
     "translation": "Yanıtınız"

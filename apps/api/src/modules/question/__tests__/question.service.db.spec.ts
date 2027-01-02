@@ -58,6 +58,7 @@ async function addPerson(name: string, role: "admin" | "member") {
     id,
     name,
     email: `${id}@example.com`,
+    image: name === "Max" ? "https://example.com/max.png" : null,
     emailVerified: true,
     createdAt: new Date(),
     updatedAt: new Date(),
@@ -259,7 +260,7 @@ describe("asking", () => {
       status: "open",
       revision: 1,
       isMine: true,
-      people: [{ name: "Ada", isYou: true }],
+      people: [{ name: "Ada", image: null, isYou: true }],
       askedBy: { name: "Ada", agent: { name: "Bo" } },
     });
   });
@@ -508,7 +509,9 @@ describe("handing on and putting away", () => {
       type: "pass_on",
       people: [max.member],
     });
-    expect(passed.people).toEqual([{ name: "Max", isYou: false }]);
+    expect(passed.people).toEqual([
+      { name: "Max", image: "https://example.com/max.png", isYou: false },
+    ]);
     expect(passed.events.at(-1)?.passedTo).toEqual(["Max"]);
     await respond(question, { type: "answer", choices: [0] }, max.id);
   });

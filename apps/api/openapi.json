@@ -9590,11 +9590,15 @@
                         "type": "string",
                         "nullable": true
                       },
+                      "image": {
+                        "type": "string",
+                        "nullable": true
+                      },
                       "isYou": {
                         "type": "boolean"
                       }
                     },
-                    "required": ["name", "isYou"]
+                    "required": ["name", "image", "isYou"]
                   },
                   "description": "Who may answer."
                 },
@@ -10240,11 +10244,15 @@
                   "type": "string",
                   "nullable": true
                 },
+                "image": {
+                  "type": "string",
+                  "nullable": true
+                },
                 "isYou": {
                   "type": "boolean"
                 }
               },
-              "required": ["name", "isYou"]
+              "required": ["name", "image", "isYou"]
             },
             "description": "Who may answer."
           },
@@ -10762,11 +10770,15 @@
                         "type": "string",
                         "nullable": true
                       },
+                      "image": {
+                        "type": "string",
+                        "nullable": true
+                      },
                       "isYou": {
                         "type": "boolean"
                       }
                     },
-                    "required": ["name", "isYou"]
+                    "required": ["name", "image", "isYou"]
                   },
                   "description": "Who may answer."
                 },
