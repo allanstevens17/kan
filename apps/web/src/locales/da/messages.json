@@ -34,7 +34,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        563
+        566
       ]
     ],
     "translation": "{0, plural, one {# vedhæftet fil} other {# vedhæftede filer}}"
@@ -1917,6 +1917,18 @@
     ],
     "translation": "Agenter"
   },
+  "k2kZVu": {
+    "message": "Agents leave these for each other. They aren't part of the page's text.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageAgentNotes.tsx",
+        61
+      ]
+    ],
+    "translation": "Agenter efterlader dem til hinanden. De er ikke en del af sidens tekst."
+  },
   "WQmxFq": {
     "message": "Agents make mistakes, and these can do damage you can't undo. Leave them off unless this agent needs them.",
     "placeholders": {},
@@ -2769,7 +2781,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        397
+        400
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -2818,11 +2830,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        633
+        645
       ],
       [
         "src/views/board/components/PageView.tsx",
-        637
+        649
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -3548,7 +3560,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        214
+        217
       ]
     ],
     "translation": "Hent denne version tilbage"
@@ -4979,11 +4991,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        196
+        199
       ],
       [
         "src/views/board/components/PageView.tsx",
-        661
+        673
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -5164,11 +5176,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        80
+        83
       ],
       [
         "src/views/board/components/PageView.tsx",
-        516
+        519
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -5603,7 +5615,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        419
+        422
       ]
     ],
     "translation": "Kopiér som Markdown"
@@ -5685,7 +5697,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        414
+        417
       ],
       [
         "src/views/pages/index.tsx",
@@ -6610,6 +6622,18 @@
     ],
     "translation": "Slet liste"
   },
+  "0nTPQw": {
+    "message": "Delete note",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageAgentNotes.tsx",
+        83
+      ]
+    ],
+    "translation": "Slet note"
+  },
   "0cspe_": {
     "message": "Delete row",
     "placeholders": {},
@@ -6645,6 +6669,38 @@
       ]
     ],
     "translation": "Slet skabelon"
+  },
+  "ID2x8P": {
+    "message": "Delete the note from {name}",
+    "placeholders": {
+      "name": [
+        "name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageAgentNotes.tsx",
+        82
+      ]
+    ],
+    "translation": "Slet noten fra {name}"
+  },
+  "hFaS5-": {
+    "message": "Delete the note from {writtenBy}?",
+    "placeholders": {
+      "writtenBy": [
+        "writtenBy"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/DeleteAgentNote.tsx",
+        37
+      ]
+    ],
+    "translation": "Slet noten fra {writtenBy}?"
   },
   "snMaH4": {
     "message": "Delete webhook",
@@ -7184,7 +7240,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        428
+        431
       ]
     ],
     "translation": "Download som Markdown"
@@ -7333,7 +7389,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        407
+        410
       ]
     ],
     "translation": "Duplikér side"
@@ -9588,7 +9644,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        444
+        447
       ]
     ],
     "translation": "Skjul for besøgende"
@@ -9656,11 +9712,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        81
+        84
       ],
       [
         "src/views/board/components/PageView.tsx",
-        525
+        528
       ]
     ],
     "translation": "Historik"
@@ -10654,7 +10710,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        588
+        600
       ]
     ],
     "translation": "Behold min"
@@ -13077,7 +13133,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        381
+        384
       ]
     ],
     "translation": "Ikke gemt"
@@ -13089,10 +13145,54 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        380
+        383
       ]
     ],
     "translation": "Ikke gemt endnu. Prøver igen..."
+  },
+  "RAugGZ": {
+    "message": "Note from {name}",
+    "placeholders": {
+      "name": [
+        "name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageAgentNotes.tsx",
+        98
+      ]
+    ],
+    "translation": "Note fra {name}"
+  },
+  "XL52aq": {
+    "message": "Notes for agents",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageAgentNotes.tsx",
+        36
+      ]
+    ],
+    "translation": "Noter til agenter"
+  },
+  "uttrr8": {
+    "message": "Notes for agents, {count}",
+    "placeholders": {
+      "count": [
+        "count"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageAgentNotes.tsx",
+        51
+      ]
+    ],
+    "translation": "Noter til agenter, {count}"
   },
   "2YFHMq": {
     "message": "Nothing is waiting for {name}",
@@ -13153,7 +13253,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        115
+        118
       ]
     ],
     "translation": "Intet skrevet endnu"
@@ -13177,7 +13277,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        133
+        136
       ]
     ],
     "translation": "Nu på siden"
@@ -13687,7 +13787,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        482
+        485
       ]
     ],
     "translation": "Disposition"
@@ -13764,7 +13864,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        423
+        426
       ]
     ],
     "translation": "Siden er kopieret"
@@ -13804,7 +13904,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        533
+        536
       ],
       [
         "src/views/board/removed-pages/index.tsx",
@@ -14012,7 +14112,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        424
+        427
       ]
     ],
     "translation": "Indsæt den overalt, hvor Markdown kan læses."
@@ -14751,6 +14851,10 @@
         186
       ],
       [
+        "src/views/board/components/DeleteAgentNote.tsx",
+        26
+      ],
+      [
         "src/views/board/components/DeletePageAttachment.tsx",
         26
       ],
@@ -14760,11 +14864,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        208
+        211
       ],
       [
         "src/views/board/components/PageView.tsx",
-        371
+        374
       ],
       [
         "src/views/board/components/ViewAs.tsx",
@@ -15122,11 +15226,11 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        79
+        82
       ],
       [
         "src/views/board/components/PageView.tsx",
-        506
+        509
       ]
     ],
     "translation": "Spørgsmål"
@@ -16096,7 +16200,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        387
+        390
       ]
     ],
     "translation": "Gemt {ago} af {0}"
@@ -16108,7 +16212,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        379
+        382
       ]
     ],
     "translation": "Gemmer..."
@@ -17100,7 +17204,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        445
+        448
       ]
     ],
     "translation": "Vis for besøgende på denne tavle"
@@ -17491,16 +17595,24 @@
         391
       ],
       [
+        "src/views/board/components/PageAgentNotes.tsx",
+        15
+      ],
+      [
+        "src/views/board/components/PageAgentNotes.tsx",
+        15
+      ],
+      [
         "src/views/board/components/PageComments.tsx",
         99
       ],
       [
         "src/views/board/components/PageView.tsx",
-        88
+        91
       ],
       [
         "src/views/board/components/PageView.tsx",
-        89
+        92
       ],
       [
         "src/views/board/components/ViewAs.tsx",
@@ -17520,7 +17632,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        594
+        606
       ]
     ],
     "translation": "En anden ændrede siden, mens du skrev."
@@ -18482,7 +18594,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        220
+        223
       ]
     ],
     "translation": "Siden, som {0} gemte den {when}."
@@ -18727,7 +18839,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        605
+        617
       ]
     ],
     "translation": "Siden kan ikke gemmes. Den kan være fjernet, eller du må måske ikke længere ændre den. Kopiér det, du har skrevet, før du går."
@@ -18739,7 +18851,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        604
+        616
       ]
     ],
     "translation": "Siden er for lang til at blive gemt. Flyt en del af den til en anden side."
@@ -18767,7 +18879,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        820
+        842
       ]
     ],
     "translation": "Siden er fjernet."
@@ -19378,7 +19490,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        207
+        210
       ]
     ],
     "translation": "Kunne ikke hente denne version tilbage"
@@ -19663,6 +19775,18 @@
     ],
     "translation": "Kunne ikke slette kommentar"
   },
+  "iUUwTY": {
+    "message": "Unable to delete note",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/DeleteAgentNote.tsx",
+        25
+      ]
+    ],
+    "translation": "Kunne ikke slette noten"
+  },
   "23nvb2": {
     "message": "Unable to delete webhook",
     "placeholders": {},
@@ -19782,7 +19906,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        821
+        843
       ]
     ],
     "translation": "Kunne ikke indlæse siden. Prøv igen."
@@ -19935,7 +20059,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        370
+        373
       ]
     ],
     "translation": "Kunne ikke gemme siden"
@@ -20875,7 +20999,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        436
+        439
       ]
     ],
     "translation": "Brug smal bredde"
@@ -20927,7 +21051,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        436
+        439
       ]
     ],
     "translation": "Brug fuld bredde"
@@ -20939,7 +21063,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        581
+        593
       ]
     ],
     "translation": "Brug den andens"
@@ -22374,7 +22498,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        597
+        609
       ]
     ],
     "translation": "Du kan læse den andens øverst i Historik. Uanset hvad du vælger, bliver den anden liggende der."

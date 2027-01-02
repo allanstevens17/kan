@@ -34,7 +34,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        563
+        566
       ]
     ],
     "translation": "{0, plural, one {# allegato} other {# allegati}}"
@@ -1917,6 +1917,18 @@
     ],
     "translation": "Agenti"
   },
+  "k2kZVu": {
+    "message": "Agents leave these for each other. They aren't part of the page's text.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageAgentNotes.tsx",
+        61
+      ]
+    ],
+    "translation": "Gli agenti le lasciano gli uni per gli altri. Non fanno parte del testo della pagina."
+  },
   "WQmxFq": {
     "message": "Agents make mistakes, and these can do damage you can't undo. Leave them off unless this agent needs them.",
     "placeholders": {},
@@ -2769,7 +2781,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        397
+        400
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -2818,11 +2830,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        633
+        645
       ],
       [
         "src/views/board/components/PageView.tsx",
-        637
+        649
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -3548,7 +3560,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        214
+        217
       ]
     ],
     "translation": "Ripristina questa versione"
@@ -4979,11 +4991,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        196
+        199
       ],
       [
         "src/views/board/components/PageView.tsx",
-        661
+        673
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -5164,11 +5176,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        80
+        83
       ],
       [
         "src/views/board/components/PageView.tsx",
-        516
+        519
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -5616,7 +5628,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        419
+        422
       ]
     ],
     "translation": "Copia come Markdown"
@@ -5698,7 +5710,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        414
+        417
       ],
       [
         "src/views/pages/index.tsx",
@@ -6636,6 +6648,18 @@
     ],
     "translation": "Elimina lista"
   },
+  "0nTPQw": {
+    "message": "Delete note",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageAgentNotes.tsx",
+        83
+      ]
+    ],
+    "translation": "Elimina nota"
+  },
   "0cspe_": {
     "message": "Delete row",
     "placeholders": {},
@@ -6671,6 +6695,38 @@
       ]
     ],
     "translation": "Elimina template"
+  },
+  "ID2x8P": {
+    "message": "Delete the note from {name}",
+    "placeholders": {
+      "name": [
+        "name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageAgentNotes.tsx",
+        82
+      ]
+    ],
+    "translation": "Elimina la nota di {name}"
+  },
+  "hFaS5-": {
+    "message": "Delete the note from {writtenBy}?",
+    "placeholders": {
+      "writtenBy": [
+        "writtenBy"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/DeleteAgentNote.tsx",
+        37
+      ]
+    ],
+    "translation": "Eliminare la nota di {writtenBy}?"
   },
   "snMaH4": {
     "message": "Delete webhook",
@@ -7223,7 +7279,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        428
+        431
       ]
     ],
     "translation": "Scarica come Markdown"
@@ -7372,7 +7428,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        407
+        410
       ]
     ],
     "translation": "Duplica pagina"
@@ -9640,7 +9696,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        444
+        447
       ]
     ],
     "translation": "Nascondi ai visitatori"
@@ -9708,11 +9764,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        81
+        84
       ],
       [
         "src/views/board/components/PageView.tsx",
-        525
+        528
       ]
     ],
     "translation": "Cronologia"
@@ -10719,7 +10775,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        588
+        600
       ]
     ],
     "translation": "Mantieni la mia"
@@ -13155,7 +13211,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        381
+        384
       ]
     ],
     "translation": "Non salvato"
@@ -13167,10 +13223,54 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        380
+        383
       ]
     ],
     "translation": "Non ancora salvato. Nuovo tentativo..."
+  },
+  "RAugGZ": {
+    "message": "Note from {name}",
+    "placeholders": {
+      "name": [
+        "name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageAgentNotes.tsx",
+        98
+      ]
+    ],
+    "translation": "Nota di {name}"
+  },
+  "XL52aq": {
+    "message": "Notes for agents",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageAgentNotes.tsx",
+        36
+      ]
+    ],
+    "translation": "Note per gli agenti"
+  },
+  "uttrr8": {
+    "message": "Notes for agents, {count}",
+    "placeholders": {
+      "count": [
+        "count"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/PageAgentNotes.tsx",
+        51
+      ]
+    ],
+    "translation": "Note per gli agenti, {count}"
   },
   "2YFHMq": {
     "message": "Nothing is waiting for {name}",
@@ -13231,7 +13331,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        115
+        118
       ]
     ],
     "translation": "Ancora niente di scritto"
@@ -13255,7 +13355,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        133
+        136
       ]
     ],
     "translation": "Ora nella pagina"
@@ -13765,7 +13865,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        482
+        485
       ]
     ],
     "translation": "Struttura"
@@ -13842,7 +13942,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        423
+        426
       ]
     ],
     "translation": "Pagina copiata"
@@ -13882,7 +13982,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        533
+        536
       ],
       [
         "src/views/board/removed-pages/index.tsx",
@@ -14090,7 +14190,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        424
+        427
       ]
     ],
     "translation": "Incollala ovunque si possa leggere il Markdown."
@@ -14829,6 +14929,10 @@
         186
       ],
       [
+        "src/views/board/components/DeleteAgentNote.tsx",
+        26
+      ],
+      [
         "src/views/board/components/DeletePageAttachment.tsx",
         26
       ],
@@ -14838,11 +14942,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        208
+        211
       ],
       [
         "src/views/board/components/PageView.tsx",
-        371
+        374
       ],
       [
         "src/views/board/components/ViewAs.tsx",
@@ -15200,11 +15304,11 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        79
+        82
       ],
       [
         "src/views/board/components/PageView.tsx",
-        506
+        509
       ]
     ],
     "translation": "Domande"
@@ -16174,7 +16278,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        387
+        390
       ]
     ],
     "translation": "Salvato {ago} da {0}"
@@ -16186,7 +16290,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        379
+        382
       ]
     ],
     "translation": "Salvataggio..."
@@ -17178,7 +17282,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        445
+        448
       ]
     ],
     "translation": "Mostra ai visitatori di questa board"
@@ -17569,16 +17673,24 @@
         391
       ],
       [
+        "src/views/board/components/PageAgentNotes.tsx",
+        15
+      ],
+      [
+        "src/views/board/components/PageAgentNotes.tsx",
+        15
+      ],
+      [
         "src/views/board/components/PageComments.tsx",
         99
       ],
       [
         "src/views/board/components/PageView.tsx",
-        88
+        91
       ],
       [
         "src/views/board/components/PageView.tsx",
-        89
+        92
       ],
       [
         "src/views/board/components/ViewAs.tsx",
@@ -17598,7 +17710,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        594
+        606
       ]
     ],
     "translation": "Qualcun altro ha modificato questa pagina mentre scrivevi."
@@ -18560,7 +18672,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        220
+        223
       ]
     ],
     "translation": "La pagina come l'ha salvata {0} il {when}."
@@ -18805,7 +18917,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        605
+        617
       ]
     ],
     "translation": "Questa pagina non può essere salvata. Potrebbe essere stata rimossa, o forse non puoi più modificarla. Copia quello che hai scritto prima di uscire."
@@ -18817,7 +18929,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        604
+        616
       ]
     ],
     "translation": "Questa pagina è troppo lunga per essere salvata. Spostane una parte in un'altra pagina."
@@ -18845,7 +18957,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        820
+        842
       ]
     ],
     "translation": "Questa pagina è stata rimossa."
@@ -19456,7 +19568,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        207
+        210
       ]
     ],
     "translation": "Impossibile ripristinare questa versione"
@@ -19741,6 +19853,18 @@
     ],
     "translation": "Impossibile eliminare il commento"
   },
+  "iUUwTY": {
+    "message": "Unable to delete note",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/DeleteAgentNote.tsx",
+        25
+      ]
+    ],
+    "translation": "Impossibile eliminare la nota"
+  },
   "23nvb2": {
     "message": "Unable to delete webhook",
     "placeholders": {},
@@ -19860,7 +19984,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        821
+        843
       ]
     ],
     "translation": "Impossibile caricare questa pagina. Riprova."
@@ -20013,7 +20137,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        370
+        373
       ]
     ],
     "translation": "Impossibile salvare la pagina"
@@ -20970,7 +21094,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        436
+        439
       ]
     ],
     "translation": "Usa larghezza ridotta"
@@ -21022,7 +21146,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        436
+        439
       ]
     ],
     "translation": "Usa larghezza intera"
@@ -21034,7 +21158,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        581
+        593
       ]
     ],
     "translation": "Usa l'altra"
@@ -22495,7 +22619,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        597
+        609
       ]
     ],
     "translation": "Puoi leggere l'altra in cima alla Cronologia. Qualunque tu scelga, l'altra resta lì."

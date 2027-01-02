@@ -4,6 +4,7 @@ import { z } from "zod";
 import { agentTools, boardTabKinds } from "@kan/db/schema";
 
 import { CommentSchema } from "../../card/dto/card.dto.js";
+import { agentNoteSchema } from "../../page-agent-note/dto/page-agent-note.dto.js";
 
 export const MAX_PAGE_LENGTH = 100_000;
 const MAX_NAME_LENGTH = 100;
@@ -172,6 +173,11 @@ export class PageDto extends createZodDto(
       .number()
       .describe("Files on it. List them to read or download one."),
     content: z.string().describe("The page's text as markdown."),
+    agentNotes: z
+      .array(agentNoteSchema)
+      .describe(
+        "What agents noted on the page for other agents, newest first. Not part of its text, so leave it out when saving.",
+      ),
     version: pageVersionSchema
       .nullable()
       .describe(

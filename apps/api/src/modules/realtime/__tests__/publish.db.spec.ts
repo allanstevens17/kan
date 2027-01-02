@@ -10,9 +10,11 @@ import {
   vi,
 } from "vitest";
 
+import { setAgentReader } from "@kan/db/agent-context";
 import * as agentRepo from "@kan/db/repository/agent.repo";
 import * as cardAttachmentRepo from "@kan/db/repository/cardAttachment.repo";
 import {
+  agentConnections,
   boards,
   cards,
   lists,
@@ -33,6 +35,7 @@ import { CardService } from "../../card/card.service.js";
 import { ChecklistService } from "../../checklist/checklist.service.js";
 import { LabelService } from "../../label/label.service.js";
 import { ListService } from "../../list/list.service.js";
+import { PageAgentNoteService } from "../../page-agent-note/page-agent-note.service.js";
 import { PageAttachmentService } from "../../page-attachment/page-attachment.service.js";
 import { PagesAreaService } from "../../pages-area/pages-area.service.js";
 import { QuestionService } from "../../question/question.service.js";
@@ -47,6 +50,7 @@ const checklist = new ChecklistService();
 const attachment = new AttachmentService();
 const question = new QuestionService(tab);
 const pageAttachment = new PageAttachmentService(tab);
+const agentNote = new PageAgentNoteService(tab);
 
 // Every public method of the services that change boards. A new one has to be
 // added to one of these, so it isn't forgotten.
@@ -76,6 +80,8 @@ const READS = {
   checklist: ["get"],
   attachment: ["generateUploadUrl"],
   pageAttachment: ["getForPage"],
+  // Notes are read with their page.
+  agentNote: [],
   question: ["get", "getForPage", "getAsked", "getDecisions"],
 };
 const PRIVATE = [
@@ -299,6 +305,38 @@ const addToPage = (pagePublicId: string) =>
     pagePublicId,
     userId,
   });
+
+/** Only an agent can leave one. */
+const newNote = async (pagePublicId: string) => {
+  const { id: agentId } = await newAgent();
+  const [connection] = await db
+    .insert(agentConnections)
+    .values({ publicId: uid(), agentId, tool: "other", profile: "helper" })
+    .returning({ id: agentConnections.id });
+  setAgentReader(() => ({
+    userId,
+    agentId,
+    connectionId: must(connection).id,
+    name: null,
+    tool: "other",
+    otherWorkspaces: "all",
+    workspaces: new Map(),
+    boardIds: new Set(),
+    canDelete: false,
+    canManagePeople: false,
+    canManageSettings: false,
+  }));
+  try {
+    return await agentNote.saveNote({
+      pagePublicId,
+      content: "From the price list",
+      basedOn: null,
+      userId,
+    });
+  } finally {
+    setAgentReader(() => undefined);
+  }
+};
 
 const askOn = async (pagePublicId: string) => {
   const { members } = must(
@@ -563,6 +601,18 @@ const WRITES: Record<
         pageAttachment.delete({ attachmentPublicId: publicId, userId });
     },
   },
+  agentNote: {
+    saveNote: async () => {
+      const { publicId } = await newPage();
+      return () => newNote(publicId);
+    },
+    delete: async () => {
+      const pagePublicId = (await newPage()).publicId;
+      const { publicId } = await newNote(pagePublicId);
+      return () =>
+        agentNote.delete({ pagePublicId, notePublicId: publicId, userId });
+    },
+  },
   question: {
     ask: async () => {
       const page = await newPage();
@@ -605,6 +655,7 @@ const services = {
   checklist,
   attachment,
   pageAttachment,
+  agentNote,
   question,
   pages,
 };

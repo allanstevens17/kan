@@ -15,7 +15,7 @@ import {
 } from "drizzle-orm/pg-core";
 
 import { currentAgent } from "../agent-context";
-import { agentConnections } from "./agents";
+import { agentConnections, agents } from "./agents";
 import { boards } from "./boards";
 import { githubFiles } from "./github";
 import { positionKey } from "./position";
@@ -156,6 +156,45 @@ export const pageAttachments = pgTable(
   (table) => [index("page_attachment_tab_idx").on(table.tabId, table.id)],
 ).enableRLS();
 
+/**
+ * What an agent wrote on a page for other agents, apart from the page's text.
+ * Each has one note there at most. Saving it again adds a row and sets deletedAt
+ * on the one before.
+ */
+export const pageAgentNotes = pgTable(
+  "page_agent_note",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    publicId: varchar("publicId", { length: 12 }).notNull().unique(),
+    tabId: bigint("tabId", { mode: "number" })
+      .notNull()
+      .references(() => boardTabs.id, { onDelete: "cascade" }),
+    // Whose note it is, whichever of its tools wrote it.
+    agentId: bigint("agentId", { mode: "number" }).references(() => agents.id, {
+      onDelete: "set null",
+    }),
+    agentConnectionId: bigint("agentConnectionId", {
+      mode: "number",
+    }).references(() => agentConnections.id, { onDelete: "set null" }),
+    content: text("content").notNull(),
+    // The person it works for.
+    createdBy: uuid("createdBy").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    deletedAt: timestamp("deletedAt"),
+    deletedBy: uuid("deletedBy").references(() => users.id, {
+      onDelete: "set null",
+    }),
+  },
+  (table) => [
+    index("page_agent_note_tab_idx").on(table.tabId, table.id),
+    uniqueIndex("page_agent_note_one_for_each_agent")
+      .on(table.tabId, table.agentId)
+      .where(sql`${table.deletedAt} is null`),
+  ],
+).enableRLS();
+
 export const boardTabsRelations = relations(boardTabs, ({ one, many }) => ({
   board: one(boards, {
     fields: [boardTabs.boardId],
@@ -170,6 +209,7 @@ export const boardTabsRelations = relations(boardTabs, ({ one, many }) => ({
   versions: many(pageVersions),
   comments: many(pageComments),
   attachments: many(pageAttachments),
+  agentNotes: many(pageAgentNotes),
   questions: many(pageQuestions),
   file: one(githubFiles),
 }));
@@ -208,6 +248,22 @@ export const pageAttachmentsRelations = relations(
     }),
   }),
 );
+
+export const pageAgentNotesRelations = relations(pageAgentNotes, ({ one }) => ({
+  tab: one(boardTabs, {
+    fields: [pageAgentNotes.tabId],
+    references: [boardTabs.id],
+  }),
+  author: one(users, {
+    fields: [pageAgentNotes.createdBy],
+    references: [users.id],
+    relationName: "pageAgentNoteAuthor",
+  }),
+  agentConnection: one(agentConnections, {
+    fields: [pageAgentNotes.agentConnectionId],
+    references: [agentConnections.id],
+  }),
+}));
 
 export const pageVersionsRelations = relations(pageVersions, ({ one }) => ({
   tab: one(boardTabs, {

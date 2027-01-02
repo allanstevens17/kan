@@ -9,6 +9,7 @@ import type { AgentTool } from "@kan/db/schema";
 import { currentAgent } from "@kan/db/agent-context";
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as boardTabRepo from "@kan/db/repository/boardTab.repo";
+import * as agentNoteRepo from "@kan/db/repository/pageAgentNote.repo";
 import * as pageAttachmentRepo from "@kan/db/repository/pageAttachment.repo";
 import * as questionRepo from "@kan/db/repository/question.repo";
 import { createAvatarUrlResolver } from "@kan/server/utils/avatarUrls";
@@ -29,6 +30,7 @@ import { assertOrdinaryBoard } from "../../common/ordinary-board.util.js";
 import { publishBoardChange } from "../../common/realtime.js";
 import { db } from "../../common/session.util.js";
 import { deleteStored } from "../../common/stored-files.util.js";
+import { toAgentNote } from "../page-agent-note/agent-note.util.js";
 
 const VERSIONS_SHOWN = 100;
 const EXCERPT_LENGTH = 160;
@@ -376,6 +378,7 @@ export class BoardTabService {
       input.userId,
       "board:view",
     );
+    const agentNotes = await agentNoteRepo.getByTabId(db, page.id);
     return {
       publicId: page.publicId,
       name: page.name ?? "",
@@ -384,6 +387,7 @@ export class BoardTabService {
       commentCount: await boardTabRepo.countComments(db, page.id),
       attachmentCount: await pageAttachmentRepo.count(db, page.id),
       content: page.version?.content ?? "",
+      agentNotes: agentNotes.map((note) => toAgentNote(note, input.userId)),
       version: page.version && toVersion(page.version),
       board: {
         publicId: page.board.publicId,

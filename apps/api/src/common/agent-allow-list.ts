@@ -75,6 +75,9 @@ export const FOR_AGENTS: ReadonlySet<string> = new Set([
   "getPageAttachments",
   "uploadPageAttachment",
   "deletePageAttachment",
+  // Their own notes only. They read them all with the page.
+  "saveAgentNote",
+  "deleteAgentNote",
   // The workspace's Pages area. Changing it goes through its tabs.
   "getPagesArea",
   "getPagePlace",
@@ -292,6 +295,8 @@ export const TOOLS_FOR_AGENTS: ReadonlySet<string> = new Set([
   "delete_attachment",
   "list_page_attachments",
   "delete_page_attachment",
+  "save_agent_note",
+  "delete_agent_note",
   "create_checklist",
   "get_checklist",
   "update_checklist",

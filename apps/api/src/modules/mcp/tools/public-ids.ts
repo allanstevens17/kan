@@ -47,6 +47,10 @@ export const pageAttachmentPublicId = publicId(
   "page attachment",
   "Get it from list_page_attachments.",
 );
+export const agentNotePublicId = publicId(
+  "note",
+  "Get it from agentNotes in get_page.",
+);
 export const webhookPublicId = publicId(
   "webhook",
   "Get it from list_webhooks.",

@@ -61,11 +61,14 @@ import { actorName } from "~/utils/agents";
 import { getApiErrorStatus } from "~/utils/apiError";
 import { AttachmentThumbnails } from "~/views/card/components/AttachmentThumbnails";
 import { fileName, pageAsMarkdown } from "../boardTabs";
+import DeleteAgentNote from "./DeleteAgentNote";
 import DeletePageAttachment from "./DeletePageAttachment";
+import PageAgentNotes from "./PageAgentNotes";
 import PageComments from "./PageComments";
 
 const ASK_MODAL = "PAGE_QUESTION";
 const DELETE_FILE_MODAL = "DELETE_PAGE_ATTACHMENT";
+const DELETE_NOTE_MODAL = "DELETE_AGENT_NOTE";
 const MAX_LENGTH = 100_000;
 /** What opens a page at one of its questions. */
 const QUESTION_HASH = "#question-";
@@ -568,6 +571,15 @@ function LoadedPage({
               </>
             )}
           </p>
+          <PageAgentNotes
+            notes={page.agentNotes}
+            onDelete={
+              canEdit
+                ? ({ publicId, writtenBy }) =>
+                    openModal(DELETE_NOTE_MODAL, publicId, writtenBy)
+                : undefined
+            }
+          />
           {status === "conflict" && (
             <Notice
               actions={
@@ -701,6 +713,16 @@ function LoadedPage({
           pagePublicId={page.publicId}
           attachmentPublicId={entityId}
           name={entityLabel}
+        />
+      </Modal>
+      <Modal
+        modalSize="sm"
+        isVisible={isOpen && modalContentType === DELETE_NOTE_MODAL}
+      >
+        <DeleteAgentNote
+          pagePublicId={page.publicId}
+          notePublicId={entityId}
+          writtenBy={entityLabel}
         />
       </Modal>
       {isOver && <FileDropOverlay />}

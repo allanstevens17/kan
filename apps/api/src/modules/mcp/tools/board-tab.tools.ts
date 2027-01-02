@@ -50,7 +50,7 @@ export class BoardTabTools {
   @Tool({
     name: "get_page",
     description:
-      "Read a page: its markdown, and the version to pass as basedOn when saving. For a tab of type 'file', use get_github_file.",
+      "Read a page: its markdown, the version to pass as basedOn when saving, and what other agents noted about it, in agentNotes. For a tab of type 'file', use get_github_file.",
     parameters: PageIdSchema,
   })
   @McpResponse(PageDto)
