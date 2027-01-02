@@ -26,6 +26,7 @@ import { generateUID } from "@kan/shared/utils";
 
 import type { GitHubFilePlace } from "./github.repo";
 import type { DbTransaction, Slot } from "./position";
+import * as pageAttachmentRepo from "./pageAttachment.repo";
 import { neighbours } from "./position";
 
 /** Saving again within this time goes on with the same version. */
@@ -247,7 +248,11 @@ const findParent = async (
 };
 
 /** A page, removed or not, and everything that is or was under it. */
-const getBranch = async (tx: DbTransaction, boardId: number, tabId: number) =>
+const getBranch = async (
+  tx: DbTransaction | dbClient,
+  boardId: number,
+  tabId: number,
+) =>
   branch(
     await tx
       .select({
@@ -576,10 +581,39 @@ export const getRemoved = async (db: dbClient, boardId: number) => {
   }));
 };
 
+/** A removed page and what was removed along with it. None if it isn't there. */
+const removedBranch = async (
+  db: dbClient | DbTransaction,
+  input: { boardId: number; pagePublicId: string },
+) => {
+  const page = await db.query.boardTabs.findFirst({
+    columns: { id: true },
+    where: and(
+      eq(boardTabs.boardId, input.boardId),
+      eq(boardTabs.publicId, input.pagePublicId),
+      eq(boardTabs.type, "page"),
+      isNotNull(boardTabs.deletedAt),
+    ),
+  });
+  if (!page) return [];
+  return removedTogether(
+    await getBranch(db, input.boardId, page.id),
+    page.id,
+  ).map(({ id }) => id);
+};
+
+/** Whether files would go with it if this removed page is deleted for good. */
+export const hasRemovedFiles = async (
+  db: dbClient,
+  input: { boardId: number; pagePublicId: string },
+) =>
+  (await pageAttachmentRepo.getKeys(db, await removedBranch(db, input)))
+    .length > 0;
+
 /**
  * Deletes a removed page for good, with its history and comments, and what was
- * removed along with it. False when the board has no such page, or still has
- * it among its tabs.
+ * removed along with it. Returns where the files on all of those are kept, or
+ * null when the board has no such page, or still has it among its tabs.
  */
 export const deleteRemoved = async (
   db: dbClient,
@@ -592,26 +626,11 @@ export const deleteRemoved = async (
       .from(boards)
       .where(eq(boards.id, input.boardId))
       .for("no key update");
-    const page = await tx.query.boardTabs.findFirst({
-      columns: { id: true },
-      where: and(
-        eq(boardTabs.boardId, input.boardId),
-        eq(boardTabs.publicId, input.pagePublicId),
-        eq(boardTabs.type, "page"),
-        isNotNull(boardTabs.deletedAt),
-      ),
-    });
-    if (!page) return false;
-    await tx.delete(boardTabs).where(
-      inArray(
-        boardTabs.id,
-        removedTogether(
-          await getBranch(tx, input.boardId, page.id),
-          page.id,
-        ).map(({ id }) => id),
-      ),
-    );
-    return true;
+    const ids = await removedBranch(tx, input);
+    if (!ids.length) return null;
+    const s3Keys = await pageAttachmentRepo.getKeys(tx, ids);
+    await tx.delete(boardTabs).where(inArray(boardTabs.id, ids));
+    return s3Keys;
   });
 
 /** Where a page is, whether it has a text of its own or shows a file. */

@@ -18,6 +18,7 @@ import {
   assertBoardAccess,
   assertCanDelete,
   assertCanEdit,
+  assertContainedDeletesNotRevoked,
   assertNotRevoked,
   assertPermission,
 } from "@kan/server/utils/permissions";
@@ -354,12 +355,17 @@ export class BoardTabService {
       "board:delete",
       board.createdBy ?? null,
     );
-    const s3Keys = await pageAttachmentRepo.getKeys(db, input.pagePublicId);
-    const isDeleted = await boardTabRepo.deleteRemoved(db, {
-      boardId: board.id,
-      pagePublicId: input.pagePublicId,
-    });
-    if (!isDeleted) throw new NotFoundException("Removed page not found");
+    const page = { boardId: board.id, pagePublicId: input.pagePublicId };
+    // Whoever may not delete files can't do it by way of their page either.
+    if (await boardTabRepo.hasRemovedFiles(db, page))
+      await assertContainedDeletesNotRevoked(
+        db,
+        input.userId,
+        board.workspaceId,
+        ["card:delete"],
+      );
+    const s3Keys = await boardTabRepo.deleteRemoved(db, page);
+    if (!s3Keys) throw new NotFoundException("Removed page not found");
     await deleteStored(s3Keys);
     publishBoardChange(board.id);
   }

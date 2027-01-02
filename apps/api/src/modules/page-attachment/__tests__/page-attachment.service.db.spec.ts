@@ -1,4 +1,5 @@
 import { Readable } from "node:stream";
+import { eq } from "drizzle-orm";
 import {
   afterEach,
   beforeAll,
@@ -24,6 +25,7 @@ import * as sharedUtils from "@kan/shared/utils";
 import { db } from "../../../common/session.util.js";
 import { BoardTabService } from "../../board-tab/board-tab.service.js";
 import { BoardService } from "../../board/board.service.js";
+import { PagesAreaService } from "../../pages-area/pages-area.service.js";
 import { QuestionService } from "../../question/question.service.js";
 import { PageAttachmentService } from "../page-attachment.service.js";
 
@@ -34,11 +36,13 @@ const tabs = new BoardTabService();
 const files = new PageAttachmentService(tabs);
 const questions = new QuestionService(tabs);
 const boardService = new BoardService();
+const pagesArea = new PagesAreaService();
 const uid = sharedUtils.generateUID;
 
 interface Person {
   id: string;
   member: string;
+  memberId: number;
 }
 let ada: Person; // admin
 let max: Person; // may write
@@ -103,7 +107,7 @@ beforeAll(async () => {
         permission: no,
         granted: false,
       });
-    return { id, member: member.publicId };
+    return { id, member: member.publicId, memberId: member.id };
   };
   ada = await join("Ada", "admin");
   max = await join("Max", "member");
@@ -273,6 +277,46 @@ describe("files on a page", () => {
     expect(deleted).toEqual([]);
     await tabs.deleteRemovedPage({ ...on, pagePublicId: page });
     expect(deleted).toHaveLength(1);
+  });
+});
+
+describe("files on pages deleted together", () => {
+  it("all go from the file store, unless that right was taken away", async () => {
+    const { boardPublicId: area } = await pagesArea.open({
+      workspacePublicId,
+      userId: ada.id,
+    });
+    const on = { boardPublicId: area, userId: ada.id };
+    const top = (await tabs.createPage({ ...on, name: "Top" })).publicId;
+    const under = (
+      await tabs.createPage({ ...on, name: "Under", parentPage: top })
+    ).publicId;
+    await add(ada.id, "Top.pdf", top);
+    await add(ada.id, "Under.pdf", under);
+    await tabs.removeTab({ ...on, tab: top });
+    const deleteTop = () =>
+      tabs.deleteRemovedPage({ ...on, pagePublicId: top });
+
+    const revoked = first(
+      await db
+        .insert(workspaceMemberPermissions)
+        .values({
+          workspaceMemberId: ada.memberId,
+          permission: "card:delete",
+          granted: false,
+        })
+        .returning({ id: workspaceMemberPermissions.id }),
+    );
+    await expect(deleteTop()).rejects.toMatchObject({ status: 403 });
+    expect(deleted).toEqual([]);
+
+    await db
+      .delete(workspaceMemberPermissions)
+      .where(eq(workspaceMemberPermissions.id, revoked.id));
+    await deleteTop();
+    expect(deleted).toHaveLength(2);
+    expect(deleted.join()).toMatch(/Top\.pdf/);
+    expect(deleted.join()).toMatch(/Under\.pdf/);
   });
 });
 

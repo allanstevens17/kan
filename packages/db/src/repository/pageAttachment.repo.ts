@@ -2,8 +2,10 @@
 import { and, asc, eq, inArray, isNull } from "drizzle-orm";
 
 import type { dbClient } from "@kan/db/client";
-import { boardTabs, pageAttachments } from "@kan/db/schema";
+import { pageAttachments } from "@kan/db/schema";
 import { generateUID } from "@kan/shared/utils";
+
+import type { DbTransaction } from "./position";
 
 const onPage = (tabId: number) =>
   and(eq(pageAttachments.tabId, tabId), isNull(pageAttachments.deletedAt));
@@ -65,16 +67,15 @@ export const getOnPage = (
     )
     .orderBy(asc(pageAttachments.id));
 
-/** Where the files of a page are kept, for when it is deleted for good. */
-export const getKeys = async (db: dbClient, pagePublicId: string) =>
+/** Where the files of these pages are kept, for when they are deleted for good. */
+export const getKeys = async (db: dbClient | DbTransaction, tabIds: number[]) =>
   (
     await db
       .select({ s3Key: pageAttachments.s3Key })
       .from(pageAttachments)
-      .innerJoin(boardTabs, eq(boardTabs.id, pageAttachments.tabId))
       .where(
         and(
-          eq(boardTabs.publicId, pagePublicId),
+          inArray(pageAttachments.tabId, tabIds),
           isNull(pageAttachments.deletedAt),
         ),
       )
