@@ -36,6 +36,7 @@ import { twMerge } from "tailwind-merge";
 import {
   useGetBoard,
   useGetBoards,
+  useGetCard,
   useUpdateBoard,
   useUpdateList,
 } from "@kan/api-client/hooks";
@@ -71,6 +72,7 @@ import {
 import { useBoardCache } from "~/utils/boardCache";
 import { useCardCache } from "~/utils/cardCache";
 import { updateCardFromInput } from "~/utils/cardMutations";
+import { areaName } from "~/utils/forYou";
 import { formatToArray, isPlaceholderPublicId } from "~/utils/helpers";
 import { isPublicId } from "~/utils/publicId";
 import { BoardLabelsModal } from "~/views/boards/components/BoardLabels";
@@ -94,11 +96,14 @@ import FileView from "./components/FileView";
 import Filters from "./components/Filters";
 import List from "./components/List";
 import { MoveBoardForm } from "./components/MoveBoardForm";
+import MyTasks from "./components/MyTasks";
 import { NewCardForm } from "./components/NewCardForm";
 import { NewListForm } from "./components/NewListForm";
 import { NewTemplateForm } from "./components/NewTemplateForm";
 import PageView, { PageSheet, PageSkeleton } from "./components/PageView";
+import TaskFilters from "./components/TaskFilters";
 import { UpdateBoardSlugForm } from "./components/UpdateBoardSlugForm";
+import ViewAs from "./components/ViewAs";
 import VisibilityButton from "./components/VisibilityButton";
 import { createBoardCollisionDetection } from "./dnd/collision";
 import { isHidingDone } from "./hideDone";
@@ -160,9 +165,6 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     : null;
   // The open card is in ?card=, everything else is the board's own.
   const boardUrl = boardUrlWithoutCard(router.asPath);
-  const cardReturnQuery = boardUrl.includes("?")
-    ? `?returnUrl=${encodeURIComponent(boardUrl)}`
-    : "";
   const [cardInUrl] = formatToArray(router.query.card);
   const openCardId = isPublicId(cardInUrl) ? cardInUrl : null;
 
@@ -253,6 +255,18 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
       },
     },
   );
+
+  // Someone's own area is a board too, without lists. Its tasks are on others.
+  const person = boardData?.forYou ?? null;
+  const canEditPages = canEditBoard || !!person?.isYou;
+  const { data: openCardBoardId } = useGetCard(openCardId ?? "", {
+    query: {
+      enabled: !!openCardId && !!person,
+      select: (res) => res.data.list.board.publicId,
+    },
+  });
+  /** Where the labels of the open card are, and who can be on it. */
+  const cardBoardId = (person ? openCardBoardId : boardId) ?? "";
 
   // While a board loads, the last one's tabs are still here.
   const tabs = useMemo(
@@ -430,6 +444,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
 
   const quickActions = useCardQuickActions(queryParams);
   useBoardEvents(boardId ?? undefined);
+  useBoardEvents(person && openCardId ? openCardBoardId : undefined);
 
   // A label created from a card's menu is added to that card.
   const newLabelCardId = useRef<string | null>(null);
@@ -505,6 +520,12 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     quickActions.setDueDate.mutate({ cardPublicId, dueDate }, { onSettled });
   };
 
+  // A card on a page of its own knows its board, but not its filters, nor that
+  // it was opened from someone's area.
+  const cardReturnQuery =
+    person || boardUrl.includes("?")
+      ? `?returnUrl=${encodeURIComponent(boardUrl)}`
+      : "";
   const getCardHref = (cardPublicId: string) =>
     isTemplate
       ? `/templates/${boardId}/cards/${cardPublicId}${cardReturnQuery}`
@@ -851,7 +872,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
           modalSize="sm"
           isVisible={isOpen && modalContentType === "NEW_LABEL"}
         >
-          <LabelForm boardPublicId={boardId ?? ""} refetch={refetchBoard} />
+          <LabelForm boardPublicId={cardBoardId} refetch={refetchBoard} />
         </Modal>
 
         <Modal
@@ -859,7 +880,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
           isVisible={isOpen && modalContentType === "EDIT_LABEL"}
         >
           <LabelForm
-            boardPublicId={boardId ?? ""}
+            boardPublicId={cardBoardId}
             refetch={refetchBoard}
             isEdit
           />
@@ -942,7 +963,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
         >
           <DeleteCardConfirmation
             cardPublicId={entityId}
-            boardPublicId={boardId ?? ""}
+            boardPublicId={cardBoardId}
             returnUrl={entityId === openCardId ? boardUrl : router.asPath}
           />
         </Modal>
@@ -958,7 +979,12 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
             <div className="h-4 w-32 animate-pulse rounded bg-light-300 dark:bg-dark-300" />
           </div>
         )}
-        {boardData && (
+        {person && (
+          <h1 className="truncate" title={areaName(person)}>
+            {areaName(person)}
+          </h1>
+        )}
+        {boardData && !person && (
           <form
             onSubmit={handleSubmit(onSubmit)}
             className="min-w-0 flex-1 focus-visible:outline-hidden"
@@ -991,7 +1017,8 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
             {t`Template`}
           </div>
         )}
-        {!isTemplate && boardData && (
+        {person && <ViewAs person={person} />}
+        {!isTemplate && boardData && !person && (
           <>
             <VisibilityButton
               visibility={boardData.visibility}
@@ -1008,7 +1035,10 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
     ),
     tools: (
       <>
-        {!isTemplate && boardData && (
+        {person && boardId && view === "tasks" && (
+          <TaskFilters boardPublicId={boardId} />
+        )}
+        {!isTemplate && boardData && !person && (
           <>
             {view !== "page" && (
               <Filters
@@ -1027,7 +1057,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
             )}
           </>
         )}
-        {view && view !== "page" && (
+        {view && view !== "page" && !person && (
           <Tooltip
             content={
               !canCreateCard
@@ -1055,6 +1085,8 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
       <>
         <BoardDropdown
           isTemplate={!!isTemplate}
+          isForYou={!!person}
+          canEditPages={canEditPages}
           isLoading={!boardData}
           boardPublicId={boardId ?? ""}
           isArchived={boardData?.isArchived ?? false}
@@ -1073,12 +1105,12 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
       </>
     ),
     tabs:
-      tabs && boardId && (canEditBoard || tabs.length > 1) ? (
+      tabs && boardId && (canEditPages || tabs.length > 1) ? (
         <BoardTabs
           boardPublicId={boardId}
           tabs={tabs}
           openTabId={currentTab?.publicId}
-          canEdit={canEditBoard}
+          canEdit={canEditPages}
           filesFrom={
             canManageWorkspace ? boardData?.workspace.publicId : undefined
           }
@@ -1091,7 +1123,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
   return (
     <>
       <PageHead
-        title={`${boardData?.name ?? (isTemplate ? t`Template` : t`Board`)} | ${workspace.name}`}
+        title={`${person ? areaName(person) : (boardData?.name ?? (isTemplate ? t`Template` : t`Board`))} | ${workspace.name}`}
       />
       <div
         data-card-panel-area
@@ -1140,7 +1172,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
               tab={currentTab}
               tabs={tabs}
               boardPublicId={boardId}
-              canEditBoard={canEditBoard}
+              canEditBoard={canEditPages}
               isTemplate={!!isTemplate}
             />
           ) : tabs && currentTab && boardData && view === "page" ? (
@@ -1148,9 +1180,19 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
               tab={currentTab}
               tabs={tabs}
               board={boardData}
-              canEdit={canEditCard}
-              canEditBoard={canEditBoard}
+              canEdit={canEditCard || !!person?.isYou}
+              canEditBoard={canEditPages}
               isTemplate={!!isTemplate}
+            />
+          ) : view === "tasks" && person && boardId ? (
+            <MyTasks
+              // What was checked off stays with whose it was.
+              key={boardId}
+              boardPublicId={boardId}
+              weekStartsOn={workspace.weekStartDay}
+              openCardId={openCardId}
+              getCardHref={getCardHref}
+              onOpenCard={openCard}
             />
           ) : view === "calendar" ? (
             boardData && (

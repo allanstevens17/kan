@@ -1,0 +1,3 @@
+ALTER TABLE "board" ADD COLUMN "forYouUserId" uuid;--> statement-breakpoint
+ALTER TABLE "board" ADD CONSTRAINT "board_forYouUserId_user_id_fk" FOREIGN KEY ("forYouUserId") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+CREATE UNIQUE INDEX "board_for_you_idx" ON "board" USING btree ("forYouUserId","workspaceId") WHERE "board"."forYouUserId" IS NOT NULL;

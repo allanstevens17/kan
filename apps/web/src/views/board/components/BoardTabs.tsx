@@ -217,11 +217,15 @@ export default function BoardTabs({
 
   const menu = (tab: BoardTab): MenuEntry[][] => [
     [
-      {
-        label: t`Rename`,
-        icon: <HiOutlinePencil />,
-        action: () => setRenaming(tab.publicId),
-      },
+      ...(tab.type !== "tasks"
+        ? [
+            {
+              label: t`Rename`,
+              icon: <HiOutlinePencil />,
+              action: () => setRenaming(tab.publicId),
+            },
+          ]
+        : []),
       {
         label: t`Set as default`,
         icon: <HiOutlineWindow />,

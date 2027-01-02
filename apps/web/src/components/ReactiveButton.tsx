@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { useState } from "react";
 import { twMerge } from "tailwind-merge";
@@ -11,7 +12,11 @@ const Button: React.FC<{
   href: string;
   current: boolean;
   name: string;
-  json: object;
+  /** One that moves, or else `icon`. */
+  json?: object;
+  icon?: ReactNode;
+  /** Stays at the end of the row, in place of the shortcut. */
+  badge?: ReactNode;
   isCollapsed?: boolean;
   onCloseSideNav?: () => void;
   keyboardShortcut: KeyboardShortcut;
@@ -20,6 +25,8 @@ const Button: React.FC<{
   current,
   name,
   json,
+  icon,
+  badge,
   isCollapsed = false,
   keyboardShortcut,
   onCloseSideNav,
@@ -46,7 +53,7 @@ const Button: React.FC<{
       onMouseEnter={handleMouseEnter}
       onClick={handleClick}
       className={twMerge(
-        "group flex h-[34px] items-center rounded-md p-1.5 text-sm leading-6 font-normal hover:bg-light-200 hover:text-light-1000 dark:hover:bg-dark-200 dark:hover:text-dark-1000",
+        "group relative flex h-[34px] items-center rounded-md p-1.5 text-sm leading-6 font-normal hover:bg-light-200 hover:text-light-1000 dark:hover:bg-dark-200 dark:hover:text-dark-1000",
         isCollapsed ? "md:justify-center" : "justify-between",
         current
           ? "bg-light-200 text-light-1000 dark:bg-dark-200 dark:text-dark-1000"
@@ -62,11 +69,29 @@ const Button: React.FC<{
             : "gap-x-3",
         )}
       >
-        <LottieIcon index={index} json={json} isPlaying={isHovered} />
+        {json ? (
+          <LottieIcon index={index} json={json} isPlaying={isHovered} />
+        ) : (
+          icon
+        )}
         <span className={twMerge(isCollapsed && "md:hidden")}>{name}</span>
       </div>
       {!isCollapsed && (
-        <div className="hidden md:group-hover:inline-flex">{shortcutKeys}</div>
+        <div className="ml-auto hidden md:group-hover:inline-flex">
+          {shortcutKeys}
+        </div>
+      )}
+      {badge && (
+        <span
+          className={twMerge(
+            "flex",
+            isCollapsed
+              ? "ml-auto md:absolute md:-top-1 md:-right-1"
+              : "md:group-hover:hidden",
+          )}
+        >
+          {badge}
+        </span>
       )}
     </Link>
   );

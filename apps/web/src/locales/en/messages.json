@@ -108,7 +108,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        77
+        86
       ]
     ],
     "translation": "{0} | {1}"
@@ -175,7 +175,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        89
+        94
       ]
     ],
     "translation": "{0} has been added to your favorites."
@@ -191,7 +191,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        90
+        95
       ]
     ],
     "translation": "{0} has been removed from your favorites."
@@ -240,7 +240,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        981
+        1007
       ]
     ],
     "translation": "{0} not found"
@@ -347,6 +347,38 @@
     ],
     "translation": "{boardCount, plural, one {Import board (1)} other {Import boards ({boardCount})}}"
   },
+  "-miQjY": {
+    "message": "{count, plural, one {# question} other {# questions}}",
+    "placeholders": {
+      "count": [
+        "count"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        192
+      ]
+    ],
+    "translation": "{count, plural, one {# question} other {# questions}}"
+  },
+  "V5FEgX": {
+    "message": "{late} late",
+    "placeholders": {
+      "late": [
+        "late"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/hooks/useForYou.ts",
+        75
+      ]
+    ],
+    "translation": "{late} late"
+  },
   "-54dx9": {
     "message": "{name} (you)",
     "placeholders": {
@@ -359,6 +391,10 @@
       [
         "src/views/board/components/BoardFaces.tsx",
         96
+      ],
+      [
+        "src/views/board/components/ViewAs.tsx",
+        94
       ]
     ],
     "translation": "{name} (you)"
@@ -382,6 +418,22 @@
     ],
     "translation": "{name}, for {person}"
   },
+  "gkJwaN": {
+    "message": "{pages, plural, one {# page with questions} other {# pages with questions}}",
+    "placeholders": {
+      "pages": [
+        "pages"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/hooks/useForYou.ts",
+        78
+      ]
+    ],
+    "translation": "{pages, plural, one {# page with questions} other {# pages with questions}}"
+  },
   "yndBF-": {
     "message": "{projectCount, plural, one {Import project (1)} other {Import projects ({projectCount})}}",
     "placeholders": {
@@ -397,6 +449,63 @@
       ]
     ],
     "translation": "{projectCount, plural, one {Import project (1)} other {Import projects ({projectCount})}}"
+  },
+  "qbAst9": {
+    "message": "{questions} for {who}, from {from}",
+    "placeholders": {
+      "questions": [
+        "questions"
+      ],
+      "who": [
+        "who"
+      ],
+      "from": [
+        "from"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        219
+      ]
+    ],
+    "translation": "{questions} for {who}, from {from}"
+  },
+  "XuBkdB": {
+    "message": "{questions} for you, from {from}",
+    "placeholders": {
+      "questions": [
+        "questions"
+      ],
+      "from": [
+        "from"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        218
+      ]
+    ],
+    "translation": "{questions} for you, from {from}"
+  },
+  "lxY3VW": {
+    "message": "{today} due today",
+    "placeholders": {
+      "today": [
+        "today"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/hooks/useForYou.ts",
+        76
+      ]
+    ],
+    "translation": "{today} due today"
   },
   "oR9xEY": {
     "message": "{who} answered",
@@ -967,7 +1076,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1037
+        1067
       ]
     ],
     "translation": "Add a list first"
@@ -979,11 +1088,11 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        276
+        280
       ],
       [
         "src/views/board/components/BoardTabs.tsx",
-        277
+        281
       ]
     ],
     "translation": "Add a tab"
@@ -1056,11 +1165,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        489
+        504
       ],
       [
         "src/views/board/index.tsx",
-        1047
+        1077
       ]
     ],
     "translation": "Add card"
@@ -1308,7 +1417,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        141
+        186
       ]
     ],
     "translation": "Add to favorites"
@@ -1487,7 +1596,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        86
+        91
       ]
     ],
     "translation": "Added to favorites"
@@ -1579,6 +1688,18 @@
     ],
     "translation": "Admin roles"
   },
+  "vzl4xK": {
+    "message": "Admins can see this",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ViewAs.tsx",
+        57
+      ]
+    ],
+    "translation": "Admins can see this"
+  },
   "Kec-_t": {
     "message": "Advanced admin controls",
     "placeholders": {},
@@ -1666,7 +1787,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        198
+        209
       ]
     ],
     "translation": "Agents"
@@ -1730,7 +1851,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        83
+        86
       ]
     ],
     "translation": "All boards"
@@ -1947,7 +2068,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        363
+        421
       ]
     ],
     "translation": "Anyone on those boards could ask it for something, and it works with the access you gave it. It might copy a thing they can't open themselves onto a card they can."
@@ -2111,7 +2232,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        266
+        280
       ]
     ],
     "translation": "Archive board"
@@ -2159,7 +2280,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        223
+        248
       ]
     ],
     "translation": "Archived cards"
@@ -2823,15 +2944,19 @@
     "origin": [
       [
         "src/components/TabLink.tsx",
-        26
+        37
       ],
       [
         "src/views/board/components/ArchivePage.tsx",
         28
       ],
       [
+        "src/views/board/components/TaskFilters.tsx",
+        24
+      ],
+      [
         "src/views/board/index.tsx",
-        1094
+        1126
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2839,7 +2964,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        77
+        86
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2868,7 +2993,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        75
+        80
       ]
     ],
     "translation": "Board archived"
@@ -2904,7 +3029,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        176
+        209
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2948,7 +3073,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        969
+        995
       ]
     ],
     "translation": "Board name"
@@ -2996,7 +3121,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        289
+        303
       ]
     ],
     "translation": "Board options"
@@ -3020,7 +3145,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        76
+        81
       ]
     ],
     "translation": "Board unarchived"
@@ -3056,7 +3181,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        156
+        143
       ],
       [
         "src/views/public/board/index.tsx",
@@ -3113,7 +3238,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        95
+        100
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -3129,23 +3254,27 @@
     "origin": [
       [
         "src/components/BoardMenu.tsx",
-        112
+        115
       ],
       [
         "src/components/BoardMenu.tsx",
-        208
+        211
       ],
       [
         "src/components/BoardMenu.tsx",
-        209
+        212
       ],
       [
         "src/components/SideNavigation.tsx",
-        85
+        94
       ],
       [
         "src/utils/permission-category-label.ts",
         12
+      ],
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        82
       ],
       [
         "src/views/boards/index.tsx",
@@ -3229,7 +3358,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        89
+        90
       ]
     ],
     "translation": "Bring back"
@@ -3254,7 +3383,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        204
+        206
       ]
     ],
     "translation": "Bring this version back"
@@ -3354,7 +3483,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        63
+        64
       ]
     ],
     "translation": "by {removedBy}"
@@ -3378,7 +3507,7 @@
     "origin": [
       [
         "src/components/TabLink.tsx",
-        26
+        34
       ]
     ],
     "translation": "Calendar"
@@ -3910,7 +4039,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        77
+        86
       ]
     ],
     "translation": "Card"
@@ -3990,7 +4119,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1124
+        1156
       ]
     ],
     "translation": "Card moved"
@@ -4087,9 +4216,37 @@
       [
         "src/utils/permission-category-label.ts",
         16
+      ],
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        94
       ]
     ],
     "translation": "Cards"
+  },
+  "5QGQ5d": {
+    "message": "Cards and checklist steps show up here by themselves once their name is on them, and so do pages with a question for them.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        455
+      ]
+    ],
+    "translation": "Cards and checklist steps show up here by themselves once their name is on them, and so do pages with a question for them."
+  },
+  "_6Lgqz": {
+    "message": "Cards and checklist steps show up here by themselves once your name is on them, and so do pages with a question for you.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        454
+      ]
+    ],
+    "translation": "Cards and checklist steps show up here by themselves once your name is on them, and so do pages with a question for you."
   },
   "8EraqS": {
     "message": "Cards by due date",
@@ -4115,6 +4272,18 @@
       ]
     ],
     "translation": "Cards by person"
+  },
+  "hf56DN": {
+    "message": "Cards or steps",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        89
+      ]
+    ],
+    "translation": "Cards or steps"
   },
   "Oolif7": {
     "message": "Cards you archive will appear here.",
@@ -4155,7 +4324,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        205
+        150
       ]
     ],
     "translation": "Change background"
@@ -4353,11 +4522,11 @@
     "origin": [
       [
         "src/views/auth/forgot-password/index.tsx",
-        60
+        61
       ],
       [
         "src/views/auth/login/index.tsx",
-        36
+        37
       ],
       [
         "src/views/auth/signup/index.tsx",
@@ -4393,6 +4562,18 @@
       ]
     ],
     "translation": "Checklist name"
+  },
+  "t1Xfcj": {
+    "message": "Checklist steps",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        99
+      ]
+    ],
+    "translation": "Checklist steps"
   },
   "EH8IL3": {
     "message": "Checklists",
@@ -4445,7 +4626,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        384
+        442
       ]
     ],
     "translation": "Choose at least one board."
@@ -4568,6 +4749,10 @@
         225
       ],
       [
+        "src/views/board/components/MyTasks.tsx",
+        441
+      ],
+      [
         "src/views/boards/components/BoardsList.tsx",
         115
       ]
@@ -4585,7 +4770,7 @@
     "origin": [
       [
         "src/views/auth/login/index.tsx",
-        52
+        53
       ],
       [
         "src/views/auth/signup/index.tsx",
@@ -4625,11 +4810,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        186
+        188
       ],
       [
         "src/views/board/components/PageView.tsx",
-        561
+        575
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -4653,7 +4838,7 @@
       ],
       [
         "src/views/settings/components/AgentForm.tsx",
-        32
+        35
       ],
       [
         "src/views/settings/components/NewApiKeyModal.tsx",
@@ -4802,11 +4987,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        70
+        72
       ],
       [
         "src/views/board/components/PageView.tsx",
-        455
+        469
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -4969,7 +5154,7 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        109
+        110
       ]
     ],
     "translation": "Confirm your password"
@@ -5254,7 +5439,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        377
+        391
       ]
     ],
     "translation": "Copy as Markdown"
@@ -5266,7 +5451,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        148
+        135
       ]
     ],
     "translation": "Copy board link"
@@ -5323,8 +5508,12 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BoardDropdown.tsx",
+        135
+      ],
+      [
         "src/views/board/components/BoardTabs.tsx",
-        241
+        245
       ],
       [
         "src/views/board/components/FileView.tsx",
@@ -5332,7 +5521,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        372
+        386
       ]
     ],
     "translation": "Copy link"
@@ -5382,7 +5571,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        163
+        196
       ]
     ],
     "translation": "Copy public link"
@@ -5422,7 +5611,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        127
+        160
       ]
     ],
     "translation": "Could not load the boards. Please try again."
@@ -5494,7 +5683,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        392
+        450
       ]
     ],
     "translation": "Create agent"
@@ -5678,7 +5867,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1228
+        1270
       ]
     ],
     "translation": "Create new list"
@@ -5714,11 +5903,11 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        234
+        238
       ],
       [
         "src/components/WorkspaceMenu.tsx",
-        184
+        204
       ]
     ],
     "translation": "Create workspace"
@@ -6117,7 +6306,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        155
+        156
       ]
     ],
     "translation": "Delete {0} forever?"
@@ -6149,7 +6338,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        275
+        289
       ]
     ],
     "translation": "Delete board"
@@ -6221,7 +6410,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        98
+        99
       ]
     ],
     "translation": "Delete forever"
@@ -6281,7 +6470,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        275
+        289
       ]
     ],
     "translation": "Delete template"
@@ -6714,7 +6903,7 @@
     "origin": [
       [
         "src/views/auth/login/index.tsx",
-        39
+        40
       ]
     ],
     "translation": "Don't have an account? <0><1>Sign up</1></0>"
@@ -6837,7 +7026,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        386
+        400
       ]
     ],
     "translation": "Download as Markdown"
@@ -6877,11 +7066,15 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        225
+        236
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
         466
+      ],
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        22
       ],
       [
         "src/views/card/components/CardProperties.tsx",
@@ -6905,7 +7098,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        161
+        172
       ]
     ],
     "translation": "Due next month"
@@ -6917,7 +7110,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        156
+        167
       ]
     ],
     "translation": "Due next week"
@@ -6929,7 +7122,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        146
+        157
       ]
     ],
     "translation": "Due today"
@@ -6941,7 +7134,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        151
+        162
       ]
     ],
     "translation": "Due tomorrow"
@@ -6982,7 +7175,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        365
+        379
       ]
     ],
     "translation": "Duplicate page"
@@ -7019,7 +7212,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        263
+        318
       ]
     ],
     "translation": "Each tool gets a key of its own. You can connect more to the same agent later."
@@ -7107,7 +7300,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        243
+        298
       ]
     ],
     "translation": "Edit agent"
@@ -7119,7 +7312,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        194
+        227
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
@@ -7339,7 +7532,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        71
+        72
       ]
     ],
     "translation": "Empty page"
@@ -7408,7 +7601,7 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        97
+        98
       ]
     ],
     "translation": "Enter a new password"
@@ -7460,7 +7653,7 @@
       ],
       [
         "src/views/auth/forgot-password/index.tsx",
-        79
+        80
       ]
     ],
     "translation": "Enter your email address"
@@ -7884,7 +8077,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        278
+        333
       ]
     ],
     "translation": "Everywhere"
@@ -8205,7 +8398,11 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        283
+        294
+      ],
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        114
       ]
     ],
     "translation": "Filter"
@@ -8319,6 +8516,22 @@
     ],
     "translation": "Font size"
   },
+  "Mh1BTW": {
+    "message": "For {0}",
+    "placeholders": {
+      "0": [
+        "person.name ?? t`Someone`"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/forYou.ts",
+        9
+      ]
+    ],
+    "translation": "For {0}"
+  },
   "zcWaVx": {
     "message": "For example: ask me before you move a card to Done.",
     "placeholders": {},
@@ -8356,6 +8569,38 @@
     "translation": "For long-term sustainability, we recognise all good open source projects need a source of revenue. Ours comes from the paid cloud offering for workspaces with multiple users and for custom workspace slugs. There's no obligation to use it, and you can self-host the software on your own infrastructure free of charge.",
     "obsolete": true
   },
+  "GcibpE": {
+    "message": "For you",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SideNavigation.tsx",
+        218
+      ],
+      [
+        "src/utils/forYou.ts",
+        9
+      ],
+      [
+        "src/views/for-you/index.tsx",
+        47
+      ]
+    ],
+    "translation": "For you"
+  },
+  "4AbIhW": {
+    "message": "For you areas, to add and change pages in",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        180
+      ]
+    ],
+    "translation": "For you areas, to add and change pages in"
+  },
   "0fFxhm": {
     "message": "Forgot password | kan",
     "placeholders": {},
@@ -8363,7 +8608,7 @@
     "origin": [
       [
         "src/views/auth/forgot-password/index.tsx",
-        58
+        59
       ]
     ],
     "translation": "Forgot password | kan"
@@ -8400,7 +8645,7 @@
     "origin": [
       [
         "src/views/auth/forgot-password/index.tsx",
-        60
+        61
       ]
     ],
     "translation": "Forgot your password?"
@@ -8610,7 +8855,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1210
+        1252
       ]
     ],
     "translation": "Get started by creating a new list"
@@ -8745,7 +8990,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        314
+        318
       ]
     ],
     "translation": "GitHub file"
@@ -8837,7 +9082,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        93
+        102
       ],
       [
         "src/pages/404.tsx",
@@ -8845,6 +9090,18 @@
       ]
     ],
     "translation": "Go to boards"
+  },
+  "Jij2_6": {
+    "message": "Go to For you",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SideNavigation.tsx",
+        157
+      ]
+    ],
+    "translation": "Go to For you"
   },
   "XEoGkQ": {
     "message": "Go to homepage",
@@ -8866,7 +9123,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        117
+        126
       ]
     ],
     "translation": "Go to members"
@@ -8878,7 +9135,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        129
+        138
       ]
     ],
     "translation": "Go to settings"
@@ -8890,7 +9147,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        105
+        114
       ]
     ],
     "translation": "Go to templates"
@@ -9114,7 +9371,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        272
+        283
       ],
       [
         "src/views/card/components/Checklists.tsx",
@@ -9130,11 +9387,11 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        249
+        253
       ],
       [
         "src/views/board/components/PageView.tsx",
-        402
+        416
       ]
     ],
     "translation": "Hide from visitors"
@@ -9186,11 +9443,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        71
+        73
       ],
       [
         "src/views/board/components/PageView.tsx",
-        464
+        478
       ]
     ],
     "translation": "History"
@@ -9846,7 +10103,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        318
+        376
       ]
     ],
     "translation": "It can't add boards or manage people and settings here, whatever you allow below."
@@ -9910,6 +10167,18 @@
       ]
     ],
     "translation": "It is the last tab on the board."
+  },
+  "sObhD8": {
+    "message": "It only opens for who can see this area.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        142
+      ]
+    ],
+    "translation": "It only opens for who can see this area."
   },
   "cYYAZT": {
     "message": "It's done",
@@ -9978,7 +10247,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        156
+        157
       ]
     ],
     "translation": "Its text, history and comments go with it. This can't be undone."
@@ -10173,7 +10442,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        507
+        521
       ]
     ],
     "translation": "Keep mine"
@@ -10209,7 +10478,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        214
+        239
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -10217,7 +10486,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        207
+        218
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -10306,6 +10575,18 @@
     ],
     "translation": "Last active {ago}"
   },
+  "psyqrk": {
+    "message": "Late",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        48
+      ]
+    ],
+    "translation": "Late"
+  },
   "FIq1Ba": {
     "message": "Later",
     "placeholders": {},
@@ -10318,6 +10599,10 @@
       [
         "src/components/Questions/QuestionBlock.tsx",
         367
+      ],
+      [
+        "src/views/board/components/MyTasks.tsx",
+        51
       ]
     ],
     "translation": "Later"
@@ -10416,7 +10701,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        362
+        420
       ]
     ],
     "translation": "Let others assign cards to this agent?"
@@ -10428,11 +10713,11 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        347
+        405
       ],
       [
         "src/views/settings/components/AgentForm.tsx",
-        350
+        408
       ]
     ],
     "translation": "Let others on those boards assign it cards too"
@@ -10586,7 +10871,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        123
+        128
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -10703,7 +10988,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        216
+        227
       ]
     ],
     "translation": "Lists"
@@ -10784,7 +11069,7 @@
     "origin": [
       [
         "src/views/auth/login/index.tsx",
-        34
+        35
       ]
     ],
     "translation": "Login | kan"
@@ -10870,7 +11155,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        234
+        238
       ]
     ],
     "translation": "Make a copy"
@@ -10882,7 +11167,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        185
+        218
       ]
     ],
     "translation": "Make private"
@@ -10894,7 +11179,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        185
+        218
       ]
     ],
     "translation": "Make public"
@@ -10906,7 +11191,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        246
+        260
       ]
     ],
     "translation": "Make template"
@@ -10999,7 +11284,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        316
+        320
       ]
     ],
     "translation": "Markdown or text, read-only"
@@ -11211,7 +11496,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        109
+        118
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -11223,7 +11508,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        187
+        198
       ],
       [
         "src/views/members/index.tsx",
@@ -11435,7 +11720,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        255
+        269
       ]
     ],
     "translation": "Move to workspace"
@@ -11482,6 +11767,18 @@
       ]
     ],
     "translation": "moved the card to another list"
+  },
+  "R_v9tv": {
+    "message": "My tasks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/TabLink.tsx",
+        36
+      ]
+    ],
+    "translation": "My tasks"
   },
   "uEGGDs": {
     "message": "My webhook",
@@ -11530,7 +11827,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        245
+        300
       ]
     ],
     "translation": "Name (optional)"
@@ -11578,7 +11875,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        290
+        345
       ]
     ],
     "translation": "Never more than you can open yourself. It isn't told about the rest."
@@ -11622,7 +11919,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        243
+        298
       ],
       [
         "src/views/settings/components/AgentList.tsx",
@@ -11650,11 +11947,11 @@
     "origin": [
       [
         "src/components/BoardMenu.tsx",
-        197
+        200
       ],
       [
         "src/components/BoardMenu.tsx",
-        288
+        291
       ]
     ],
     "translation": "New board"
@@ -11726,7 +12023,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        134
+        179
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -11734,7 +12031,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1292
+        1334
       ]
     ],
     "translation": "New list"
@@ -11830,7 +12127,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        152
+        156
       ]
     ],
     "translation": "New workspace"
@@ -11846,6 +12143,18 @@
       ]
     ],
     "translation": "Newer"
+  },
+  "cTUByn": {
+    "message": "Newest first",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        23
+      ]
+    ],
+    "translation": "Newest first"
   },
   "5ACX4z": {
     "message": "Newsletter",
@@ -11946,7 +12255,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        85
+        88
       ]
     ],
     "translation": "No access"
@@ -12109,6 +12418,18 @@
     "translation": "No credit card required",
     "obsolete": true
   },
+  "mLhWqs": {
+    "message": "No date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        52
+      ]
+    ],
+    "translation": "No date"
+  },
   "MK16u2": {
     "message": "No dates",
     "placeholders": {},
@@ -12116,7 +12437,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        166
+        177
       ]
     ],
     "translation": "No dates"
@@ -12201,7 +12522,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1206
+        1248
       ]
     ],
     "translation": "No lists"
@@ -12213,7 +12534,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1211
+        1253
       ]
     ],
     "translation": "No lists have been created yet"
@@ -12309,7 +12630,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        120
+        121
       ]
     ],
     "translation": "No removed pages"
@@ -12437,7 +12758,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        350
+        364
       ]
     ],
     "translation": "Not saved"
@@ -12449,10 +12770,38 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        349
+        363
       ]
     ],
     "translation": "Not saved yet. Trying again..."
+  },
+  "2YFHMq": {
+    "message": "Nothing is waiting for {name}",
+    "placeholders": {
+      "name": [
+        "name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        450
+      ]
+    ],
+    "translation": "Nothing is waiting for {name}"
+  },
+  "Lrj_NP": {
+    "message": "Nothing is waiting for you",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        449
+      ]
+    ],
+    "translation": "Nothing is waiting for you"
   },
   "v38wAf": {
     "message": "Nothing like that was decided yet.",
@@ -12466,6 +12815,18 @@
     ],
     "translation": "Nothing like that was decided yet."
   },
+  "Kmz6zM": {
+    "message": "Nothing matches the filter",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        434
+      ]
+    ],
+    "translation": "Nothing matches the filter"
+  },
   "lScj4z": {
     "message": "Nothing written yet",
     "placeholders": {},
@@ -12473,7 +12834,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        105
+        107
       ]
     ],
     "translation": "Nothing written yet"
@@ -12497,7 +12858,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        123
+        125
       ]
     ],
     "translation": "Now on the page"
@@ -12509,7 +12870,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        285
+        340
       ]
     ],
     "translation": "Nowhere"
@@ -12557,7 +12918,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        376
+        434
       ]
     ],
     "translation": "On those boards it can always create, edit, move, comment and archive. Anything it archives can be brought back."
@@ -12669,7 +13030,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        84
+        87
       ]
     ],
     "translation": "Only some boards"
@@ -12733,7 +13094,7 @@
     "origin": [
       [
         "src/components/WorkspaceMenu.tsx",
-        45
+        54
       ]
     ],
     "translation": "Open command menu"
@@ -12991,7 +13352,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        427
+        441
       ]
     ],
     "translation": "Outline"
@@ -13003,7 +13364,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        141
+        152
       ]
     ],
     "translation": "Overdue"
@@ -13052,11 +13413,11 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        301
+        305
       ],
       [
         "src/views/board/removed-pages/index.tsx",
-        128
+        129
       ]
     ],
     "translation": "Page"
@@ -13068,7 +13429,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        381
+        395
       ]
     ],
     "translation": "Page copied"
@@ -13096,11 +13457,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        472
+        486
       ],
       [
         "src/views/board/removed-pages/index.tsx",
-        134
+        135
       ]
     ],
     "translation": "Page options"
@@ -13112,7 +13473,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        121
+        122
       ]
     ],
     "translation": "Pages you remove stay here until you bring them back or delete them."
@@ -13200,7 +13561,7 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        27
+        28
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -13228,7 +13589,7 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        31
+        32
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -13256,7 +13617,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        382
+        396
       ]
     ],
     "translation": "Paste it anywhere that reads Markdown."
@@ -13304,7 +13665,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        100
+        111
       ],
       [
         "src/views/card/components/memberOptions.tsx",
@@ -13668,7 +14029,7 @@
       ],
       [
         "src/views/auth/forgot-password/index.tsx",
-        83
+        84
       ]
     ],
     "translation": "Please enter a valid email address"
@@ -13696,7 +14057,7 @@
       ],
       [
         "src/views/auth/reset-password/index.tsx",
-        101
+        102
       ]
     ],
     "translation": "Please enter a valid password"
@@ -13760,7 +14121,7 @@
       ],
       [
         "src/components/NewWorkspaceForm.tsx",
-        117
+        121
       ],
       [
         "src/hooks/useCardArchive.ts",
@@ -13768,7 +14129,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        104
+        109
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -13796,11 +14157,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        357
+        371
       ],
       [
         "src/views/board/index.tsx",
-        422
+        436
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -13995,12 +14356,20 @@
         186
       ],
       [
-        "src/views/board/components/PageView.tsx",
-        198
+        "src/views/board/components/MyTasks.tsx",
+        307
       ],
       [
         "src/views/board/components/PageView.tsx",
-        340
+        200
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        354
+      ],
+      [
+        "src/views/board/components/ViewAs.tsx",
+        46
       ],
       [
         "src/views/board/removed-pages/useRemovedPages.ts",
@@ -14033,6 +14402,10 @@
       [
         "src/views/public/board/index.tsx",
         133
+      ],
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        198
       ],
       [
         "src/views/settings/components/AgentList.tsx",
@@ -14238,7 +14611,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        167
+        200
       ]
     ],
     "translation": "Public board URL copied to clipboard"
@@ -14330,11 +14703,11 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        69
+        71
       ],
       [
         "src/views/board/components/PageView.tsx",
-        445
+        459
       ]
     ],
     "translation": "Questions"
@@ -14435,11 +14808,11 @@
     "origin": [
       [
         "src/views/auth/forgot-password/index.tsx",
-        62
+        63
       ],
       [
         "src/views/auth/reset-password/index.tsx",
-        83
+        84
       ]
     ],
     "translation": "Remembered your password? <0><1>Sign in</1></0>"
@@ -14467,7 +14840,7 @@
       ],
       [
         "src/views/board/components/BoardTabs.tsx",
-        260
+        264
       ],
       [
         "src/views/board/members/components/RemoveBoardMemberConfirmation.tsx",
@@ -14607,7 +14980,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        141
+        186
       ]
     ],
     "translation": "Remove from favorites"
@@ -14703,7 +15076,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        414
+        428
       ]
     ],
     "translation": "Remove tab"
@@ -14715,7 +15088,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        132
+        133
       ]
     ],
     "translation": "Removed"
@@ -14810,7 +15183,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        87
+        92
       ]
     ],
     "translation": "Removed from favorites"
@@ -14838,11 +15211,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        232
+        159
       ],
       [
         "src/views/board/removed-pages/index.tsx",
-        109
+        110
       ]
     ],
     "translation": "Removed pages"
@@ -14898,7 +15271,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        221
+        223
       ]
     ],
     "translation": "Rename"
@@ -14994,7 +15367,7 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        124
+        125
       ]
     ],
     "translation": "Reset password"
@@ -15006,7 +15379,7 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        79
+        80
       ]
     ],
     "translation": "Reset password | kan"
@@ -15233,7 +15606,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        392
+        450
       ],
       [
         "src/views/settings/components/NewWebhookModal.tsx",
@@ -15268,7 +15641,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        356
+        370
       ]
     ],
     "translation": "Saved {ago} by {0}"
@@ -15280,7 +15653,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        348
+        362
       ]
     ],
     "translation": "Saving..."
@@ -15304,7 +15677,7 @@
     "origin": [
       [
         "src/components/WorkspaceMenu.tsx",
-        116
+        133
       ]
     ],
     "translation": "Search"
@@ -15709,7 +16082,7 @@
     "origin": [
       [
         "src/views/auth/forgot-password/index.tsx",
-        94
+        95
       ]
     ],
     "translation": "Send reset link"
@@ -15773,7 +16146,7 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        81
+        82
       ]
     ],
     "translation": "Set a new password"
@@ -15797,7 +16170,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        226
+        230
       ]
     ],
     "translation": "Set as default"
@@ -15928,7 +16301,7 @@
       ],
       [
         "src/components/SideNavigation.tsx",
-        121
+        130
       ]
     ],
     "translation": "Settings"
@@ -16252,11 +16625,11 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        250
+        254
       ],
       [
         "src/views/board/components/PageView.tsx",
-        403
+        417
       ]
     ],
     "translation": "Show to visitors of this board"
@@ -16268,7 +16641,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        248
+        303
       ]
     ],
     "translation": "Shown on its work, with your name. Without one, the tool's name is shown."
@@ -16627,16 +17000,44 @@
         50
       ],
       [
+        "src/utils/forYou.ts",
+        9
+      ],
+      [
+        "src/views/board/components/MyTasks.tsx",
+        190
+      ],
+      [
+        "src/views/board/components/MyTasks.tsx",
+        191
+      ],
+      [
+        "src/views/board/components/MyTasks.tsx",
+        207
+      ],
+      [
+        "src/views/board/components/MyTasks.tsx",
+        382
+      ],
+      [
         "src/views/board/components/PageComments.tsx",
         99
       ],
       [
         "src/views/board/components/PageView.tsx",
-        78
+        80
       ],
       [
         "src/views/board/components/PageView.tsx",
-        79
+        81
+      ],
+      [
+        "src/views/board/components/ViewAs.tsx",
+        92
+      ],
+      [
+        "src/views/board/components/ViewAs.tsx",
+        110
       ]
     ],
     "translation": "Someone"
@@ -16648,7 +17049,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        513
+        527
       ]
     ],
     "translation": "Someone else changed this page while you were writing."
@@ -16664,10 +17065,26 @@
       ],
       [
         "src/views/settings/components/AgentForm.tsx",
-        64
+        67
       ]
     ],
     "translation": "Something else"
+  },
+  "tUsxVB": {
+    "message": "Something is waiting for you in another workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/WorkspaceMenu.tsx",
+        106
+      ],
+      [
+        "src/components/WorkspaceMenu.tsx",
+        107
+      ]
+    ],
+    "translation": "Something is waiting for you in another workspace"
   },
   "J9-zIR": {
     "message": "Something went wrong during activation. Please try again.",
@@ -16702,10 +17119,22 @@
     "origin": [
       [
         "src/views/auth/forgot-password/index.tsx",
-        49
+        50
       ]
     ],
     "translation": "Something went wrong."
+  },
+  "_HgF9q": {
+    "message": "Sort by",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        60
+      ]
+    ],
+    "translation": "Sort by"
   },
   "vnS6Rf": {
     "message": "SSO",
@@ -16877,7 +17306,7 @@
       ],
       [
         "src/views/auth/reset-password/index.tsx",
-        70
+        71
       ]
     ],
     "translation": "Success"
@@ -17100,11 +17529,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        991
+        1017
       ],
       [
         "src/views/board/index.tsx",
-        1094
+        1126
       ]
     ],
     "translation": "Template"
@@ -17164,7 +17593,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        155
+        140
       ]
     ],
     "translation": "Template URL copied to clipboard"
@@ -17176,7 +17605,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        97
+        106
       ],
       [
         "src/views/boards/index.tsx",
@@ -17296,7 +17725,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        303
+        307
       ]
     ],
     "translation": "Text, tables and links"
@@ -17369,7 +17798,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        78
+        83
       ]
     ],
     "translation": "The board has been archived."
@@ -17397,7 +17826,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        79
+        84
       ]
     ],
     "translation": "The board has been unarchived."
@@ -17442,7 +17871,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1125
+        1157
       ]
     ],
     "translation": "The card is now in {listName}."
@@ -17582,7 +18011,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        210
+        212
       ]
     ],
     "translation": "The page as {0} saved it on {when}."
@@ -17611,7 +18040,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        96
+        101
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -17827,7 +18256,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        524
+        538
       ]
     ],
     "translation": "This page can't be saved. It may have been removed, or you may no longer be allowed to change it. Copy what you wrote before you leave."
@@ -17839,7 +18268,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        523
+        537
       ]
     ],
     "translation": "This page is too long to save. Move a part of it to another page."
@@ -17855,7 +18284,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        686
+        713
       ]
     ],
     "translation": "This page was removed."
@@ -17867,11 +18296,11 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        65
+        66
       ],
       [
         "src/views/auth/reset-password/index.tsx",
-        130
+        131
       ]
     ],
     "translation": "This password reset link is invalid or has expired."
@@ -17936,6 +18365,18 @@
     ],
     "translation": "This was answered already. If you change it, that answer no longer counts and it is asked again."
   },
+  "yByRxz": {
+    "message": "This week",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        50
+      ]
+    ],
+    "translation": "This week"
+  },
   "OAYToL": {
     "message": "This will remove all custom member permissions in this workspace. Members will inherit permissions only from their roles.",
     "placeholders": {},
@@ -17991,7 +18432,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        129
+        162
       ]
     ],
     "translation": "This workspace has no boards yet."
@@ -18015,7 +18456,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        196
+        200
       ]
     ],
     "translation": "This workspace URL has already been taken"
@@ -18027,7 +18468,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        198
+        202
       ]
     ],
     "translation": "This workspace URL is reserved"
@@ -18072,6 +18513,10 @@
       [
         "src/views/board/components/NewCardForm.tsx",
         229
+      ],
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        25
       ]
     ],
     "translation": "Title"
@@ -18121,6 +18566,10 @@
       [
         "src/views/board/components/CardContextMenu.tsx",
         194
+      ],
+      [
+        "src/views/board/components/MyTasks.tsx",
+        49
       ]
     ],
     "translation": "Today"
@@ -18192,7 +18641,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        261
+        316
       ]
     ],
     "translation": "Tool"
@@ -18446,7 +18895,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        197
+        199
       ]
     ],
     "translation": "Unable to bring this version back"
@@ -18486,6 +18935,18 @@
       ]
     ],
     "translation": "Unable to change the tabs"
+  },
+  "rCuA0t": {
+    "message": "Unable to check this off",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        306
+      ]
+    ],
+    "translation": "Unable to check this off"
   },
   "LeM5RY": {
     "message": "Unable to clear overrides",
@@ -18630,7 +19091,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        116
+        120
       ],
       [
         "src/views/onboarding/workspace-details/index.tsx",
@@ -18758,7 +19219,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        115
+        116
       ]
     ],
     "translation": "Unable to load removed pages."
@@ -18774,6 +19235,18 @@
       ]
     ],
     "translation": "Unable to load the comments. Please try again."
+  },
+  "ctM3t0": {
+    "message": "Unable to load these tasks. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        373
+      ]
+    ],
+    "translation": "Unable to load these tasks. Please try again."
   },
   "hHbPcP": {
     "message": "Unable to load this file. Please try again.",
@@ -18798,7 +19271,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        687
+        714
       ]
     ],
     "translation": "Unable to load this page. Please try again."
@@ -18839,6 +19312,22 @@
     ],
     "translation": "Unable to move card",
     "obsolete": true
+  },
+  "M-jkLL": {
+    "message": "Unable to open this area",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ViewAs.tsx",
+        45
+      ],
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        197
+      ]
+    ],
+    "translation": "Unable to open this area"
   },
   "o9YO4G": {
     "message": "Unable to remove image",
@@ -18923,7 +19412,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        339
+        353
       ]
     ],
     "translation": "Unable to save the page"
@@ -19000,7 +19489,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        103
+        108
       ]
     ],
     "translation": "Unable to update board"
@@ -19040,7 +19529,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        421
+        435
       ],
       [
         "src/views/board/useCardQuickActions.ts",
@@ -19126,7 +19615,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        356
+        370
       ]
     ],
     "translation": "Unable to update list"
@@ -19219,7 +19708,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        266
+        280
       ]
     ],
     "translation": "Unarchive board"
@@ -19876,7 +20365,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        394
+        408
       ]
     ],
     "translation": "Use a narrow width"
@@ -19928,7 +20417,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        394
+        408
       ]
     ],
     "translation": "Use the full width"
@@ -19940,7 +20429,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        500
+        514
       ]
     ],
     "translation": "Use theirs"
@@ -20020,11 +20509,11 @@
     "origin": [
       [
         "src/components/BoardMenu.tsx",
-        185
+        188
       ],
       [
         "src/components/BoardMenu.tsx",
-        274
+        277
       ]
     ],
     "translation": "View all boards"
@@ -20052,6 +20541,22 @@
       ]
     ],
     "translation": "View and manage your billing and subscription."
+  },
+  "UFE2HY": {
+    "message": "View as",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ViewAs.tsx",
+        78
+      ],
+      [
+        "src/views/board/components/ViewAs.tsx",
+        110
+      ]
+    ],
+    "translation": "View as"
   },
   "aiHZVP": {
     "message": "View docs",
@@ -20128,6 +20633,22 @@
     ],
     "translation": "Volcano"
   },
+  "n8dSEI": {
+    "message": "Waiting for {name}",
+    "placeholders": {
+      "name": [
+        "name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        398
+      ]
+    ],
+    "translation": "Waiting for {name}"
+  },
   "WvLkEt": {
     "message": "Waiting for others",
     "placeholders": {},
@@ -20160,6 +20681,10 @@
       [
         "src/components/Questions/QuestionsPanel.tsx",
         78
+      ],
+      [
+        "src/views/board/components/MyTasks.tsx",
+        398
       ]
     ],
     "translation": "Waiting for you"
@@ -20243,7 +20768,7 @@
     "origin": [
       [
         "src/views/auth/forgot-password/index.tsx",
-        72
+        73
       ]
     ],
     "translation": "We've sent a password reset link to {emailSentTo}."
@@ -20423,7 +20948,7 @@
     "origin": [
       [
         "src/views/auth/login/index.tsx",
-        36
+        37
       ]
     ],
     "translation": "Welcome back"
@@ -20471,7 +20996,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        374
+        432
       ]
     ],
     "translation": "What it may do"
@@ -20589,7 +21114,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        271
+        326
       ]
     ],
     "translation": "Where it works"
@@ -20601,7 +21126,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        341
+        399
       ]
     ],
     "translation": "Who can assign it cards"
@@ -20690,6 +21215,18 @@
       ]
     ],
     "translation": "Workspace"
+  },
+  "IOQ1rc": {
+    "message": "Workspace admins can open your area and write on its pages, always under their own name. They can't answer a question for you.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ViewAs.tsx",
+        58
+      ]
+    ],
+    "translation": "Workspace admins can open your area and write on its pages, always under their own name. They can't answer a question for you."
   },
   "LTGE7Y": {
     "message": "Workspace created successfully. You can upgrade later in settings.",
@@ -20807,7 +21344,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        171
+        175
       ],
       [
         "src/views/onboarding/workspace-details/index.tsx",
@@ -20948,7 +21485,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        185
+        189
       ]
     ],
     "translation": "workspace-url"
@@ -20960,11 +21497,11 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        326
+        384
       ],
       [
         "src/views/settings/components/AgentForm.tsx",
-        329
+        387
       ]
     ],
     "translation": "Workspaces you join later"
@@ -21193,7 +21730,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        343
+        401
       ]
     ],
     "translation": "You always can, on any board it works on. An assigned card is a request to do what it says."
@@ -21293,7 +21830,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        516
+        530
       ]
     ],
     "translation": "You can read theirs at the top of History. Whichever you choose, the other one stays there."
@@ -21362,11 +21899,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        1034
+        1064
       ],
       [
         "src/views/board/index.tsx",
-        1217
+        1259
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -21720,7 +22257,7 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        71
+        72
       ]
     ],
     "translation": "Your password has been reset successfully."

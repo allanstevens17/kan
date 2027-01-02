@@ -76,3082 +76,6 @@ export interface AgentWorkspacesOfResponseDtoOutput {
   results: AgentWorkspacesOfResponseDtoOutputResultsItem[];
 }
 
-export type AgentResponseDtoOutputOtherWorkspaces = typeof AgentResponseDtoOutputOtherWorkspaces[keyof typeof AgentResponseDtoOutputOtherWorkspaces];
-
-
-export const AgentResponseDtoOutputOtherWorkspaces = {
-  all: 'all',
-  none: 'none',
-} as const;
-
-export type AgentResponseDtoOutputWorkspacesItemAccess = typeof AgentResponseDtoOutputWorkspacesItemAccess[keyof typeof AgentResponseDtoOutputWorkspacesItemAccess];
-
-
-export const AgentResponseDtoOutputWorkspacesItemAccess = {
-  all: 'all',
-  boards: 'boards',
-  none: 'none',
-} as const;
-
-export type AgentResponseDtoOutputWorkspacesItem = {
-  publicId: string;
-  access: AgentResponseDtoOutputWorkspacesItemAccess;
-  boardPublicIds: string[];
-};
-
-export type AgentResponseDtoOutputConnectionsItemTool = typeof AgentResponseDtoOutputConnectionsItemTool[keyof typeof AgentResponseDtoOutputConnectionsItemTool];
-
-
-export const AgentResponseDtoOutputConnectionsItemTool = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-export type AgentResponseDtoOutputConnectionsItem = {
-  publicId: string;
-  tool: AgentResponseDtoOutputConnectionsItemTool;
-  /** False until it has been set up. */
-  connected: boolean;
-  /** @nullable */
-  lastActive: string | null;
-};
-
-export interface AgentResponseDtoOutput {
-  publicId: string;
-  /** @nullable */
-  name: string | null;
-  otherWorkspaces: AgentResponseDtoOutputOtherWorkspaces;
-  workspaces: AgentResponseDtoOutputWorkspacesItem[];
-  canDelete: boolean;
-  canManagePeople: boolean;
-  canManageSettings: boolean;
-  othersCanAssign: boolean;
-  /** @nullable */
-  image: string | null;
-  paused: boolean;
-  connections: AgentResponseDtoOutputConnectionsItem[];
-}
-
-/**
- * Access to every workspace not listed, new ones included.
- */
-export type CreateAgentDtoOtherWorkspaces = typeof CreateAgentDtoOtherWorkspaces[keyof typeof CreateAgentDtoOtherWorkspaces];
-
-
-export const CreateAgentDtoOtherWorkspaces = {
-  all: 'all',
-  none: 'none',
-} as const;
-
-export type CreateAgentDtoWorkspacesItemAccess = typeof CreateAgentDtoWorkspacesItemAccess[keyof typeof CreateAgentDtoWorkspacesItemAccess];
-
-
-export const CreateAgentDtoWorkspacesItemAccess = {
-  all: 'all',
-  boards: 'boards',
-  none: 'none',
-} as const;
-
-export type CreateAgentDtoWorkspacesItem = {
-  publicId: string;
-  access: CreateAgentDtoWorkspacesItemAccess;
-  /**
-     * The boards it may open, when access is "boards".
-     * @maxItems 500
-     */
-  boardPublicIds: string[];
-};
-
-export type CreateAgentDtoTool = typeof CreateAgentDtoTool[keyof typeof CreateAgentDtoTool];
-
-
-export const CreateAgentDtoTool = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-export interface CreateAgentDto {
-  /**
-     * Optional. Without one, its work shows the tool's name.
-     * @maxLength 40
-     * @nullable
-     */
-  name: string | null;
-  /** Access to every workspace not listed, new ones included. */
-  otherWorkspaces: CreateAgentDtoOtherWorkspaces;
-  /** @maxItems 200 */
-  workspaces: CreateAgentDtoWorkspacesItem[];
-  canDelete: boolean;
-  canManagePeople: boolean;
-  canManageSettings: boolean;
-  /** Let other people on a board assign its cards to this agent. */
-  othersCanAssign: boolean;
-  tool: CreateAgentDtoTool;
-}
-
-export type AgentSetupResponseDtoOutputTool = typeof AgentSetupResponseDtoOutputTool[keyof typeof AgentSetupResponseDtoOutputTool];
-
-
-export const AgentSetupResponseDtoOutputTool = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-export interface AgentSetupResponseDtoOutput {
-  /** Works once, for one hour. */
-  code: string;
-  /** What the kan command calls this agent on a computer. */
-  profile: string;
-  tool: AgentSetupResponseDtoOutputTool;
-}
-
-export type AssignedCardsResponseDtoOutputResultsItemStepsItem = {
-  publicId: string;
-  title: string;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  dueDate: string | null;
-};
-
-export type AssignedCardsResponseDtoOutputResultsItemList = {
-  publicId: string;
-  name: string;
-};
-
-export type AssignedCardsResponseDtoOutputResultsItemBoard = {
-  publicId: string;
-  name: string;
-};
-
-export type AssignedCardsResponseDtoOutputResultsItemWorkspace = {
-  publicId: string;
-  name: string;
-  cardPrefix: string;
-};
-
-export type AssignedCardsResponseDtoOutputResultsItem = {
-  publicId: string;
-  title: string;
-  /** @nullable */
-  cardNumber: number | null;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  dueDate: string | null;
-  /** @nullable */
-  assignedBy: string | null;
-  /**
-     * Null when only steps on the card are yours.
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  assignedAt: string | null;
-  /** The checklist items on it that are yours and not done. */
-  steps: AssignedCardsResponseDtoOutputResultsItemStepsItem[];
-  list: AssignedCardsResponseDtoOutputResultsItemList;
-  board: AssignedCardsResponseDtoOutputResultsItemBoard;
-  workspace: AssignedCardsResponseDtoOutputResultsItemWorkspace;
-};
-
-export interface AssignedCardsResponseDtoOutput {
-  results: AssignedCardsResponseDtoOutputResultsItem[];
-}
-
-/**
- * Access to every workspace not listed, new ones included.
- */
-export type UpdateAgentDtoOtherWorkspaces = typeof UpdateAgentDtoOtherWorkspaces[keyof typeof UpdateAgentDtoOtherWorkspaces];
-
-
-export const UpdateAgentDtoOtherWorkspaces = {
-  all: 'all',
-  none: 'none',
-} as const;
-
-export type UpdateAgentDtoWorkspacesItemAccess = typeof UpdateAgentDtoWorkspacesItemAccess[keyof typeof UpdateAgentDtoWorkspacesItemAccess];
-
-
-export const UpdateAgentDtoWorkspacesItemAccess = {
-  all: 'all',
-  boards: 'boards',
-  none: 'none',
-} as const;
-
-export type UpdateAgentDtoWorkspacesItem = {
-  publicId: string;
-  access: UpdateAgentDtoWorkspacesItemAccess;
-  /**
-     * The boards it may open, when access is "boards".
-     * @maxItems 500
-     */
-  boardPublicIds: string[];
-};
-
-export interface UpdateAgentDto {
-  /**
-     * Optional. Without one, its work shows the tool's name.
-     * @maxLength 40
-     * @nullable
-     */
-  name: string | null;
-  /** Access to every workspace not listed, new ones included. */
-  otherWorkspaces: UpdateAgentDtoOtherWorkspaces;
-  /** @maxItems 200 */
-  workspaces: UpdateAgentDtoWorkspacesItem[];
-  canDelete: boolean;
-  canManagePeople: boolean;
-  canManageSettings: boolean;
-  /** Let other people on a board assign its cards to this agent. */
-  othersCanAssign: boolean;
-}
-
-export interface SuccessResponseDtoOutput {
-  success: boolean;
-}
-
-export interface PauseAgentDto {
-  paused: boolean;
-}
-
-export type ConnectAgentToolDtoTool = typeof ConnectAgentToolDtoTool[keyof typeof ConnectAgentToolDtoTool];
-
-
-export const ConnectAgentToolDtoTool = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-export interface ConnectAgentToolDto {
-  tool: ConnectAgentToolDtoTool;
-}
-
-export interface FinishAgentSetupDto {
-  /** @maxLength 100 */
-  code: string;
-}
-
-export type FinishAgentSetupResponseDtoOutputTool = typeof FinishAgentSetupResponseDtoOutputTool[keyof typeof FinishAgentSetupResponseDtoOutputTool];
-
-
-export const FinishAgentSetupResponseDtoOutputTool = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-export interface FinishAgentSetupResponseDtoOutput {
-  key: string;
-  profile: string;
-  tool: FinishAgentSetupResponseDtoOutputTool;
-}
-
-export type BoardAgentsResponseDtoOutputResultsItemToolsItem = typeof BoardAgentsResponseDtoOutputResultsItemToolsItem[keyof typeof BoardAgentsResponseDtoOutputResultsItemToolsItem];
-
-
-export const BoardAgentsResponseDtoOutputResultsItemToolsItem = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-/**
- * "gone" was removed, or can no longer open this board.
- */
-export type BoardAgentsResponseDtoOutputResultsItemStatus = typeof BoardAgentsResponseDtoOutputResultsItemStatus[keyof typeof BoardAgentsResponseDtoOutputResultsItemStatus];
-
-
-export const BoardAgentsResponseDtoOutputResultsItemStatus = {
-  active: 'active',
-  paused: 'paused',
-  gone: 'gone',
-} as const;
-
-export type BoardAgentsResponseDtoOutputResultsItem = {
-  publicId: string;
-  /** @nullable */
-  name: string | null;
-  /** What it goes by when it has no name. */
-  tools: BoardAgentsResponseDtoOutputResultsItemToolsItem[];
-  /** @nullable */
-  image: string | null;
-  /**
-     * Whose agent it is.
-     * @nullable
-     */
-  ownerName: string | null;
-  /** Whether it is yours. */
-  isOwn: boolean;
-  /** "gone" was removed, or can no longer open this board. */
-  status: BoardAgentsResponseDtoOutputResultsItemStatus;
-  /** Whether you may assign cards to it. */
-  canAssign: boolean;
-  /** Whether it has a card on this board. */
-  isAssigned: boolean;
-};
-
-export interface BoardAgentsResponseDtoOutput {
-  results: BoardAgentsResponseDtoOutputResultsItem[];
-}
-
-export interface AttachmentResponseDtoOutput {
-  publicId: string;
-  filename: string;
-  originalFilename: string;
-  contentType: string;
-  size: number;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  createdAt: string;
-}
-
-export interface GenerateUploadUrlDto {
-  /**
-     * @minLength 1
-     * @maxLength 255
-     */
-  filename: string;
-  contentType: string;
-  /**
-     * @maximum 52428800
-     * @exclusiveMinimum 0
-     */
-  size: number;
-}
-
-export interface UploadUrlResponseDtoOutput {
-  url: string;
-  key: string;
-}
-
-export interface ConfirmAttachmentDto {
-  /** The key returned by the upload URL endpoint. */
-  key: string;
-  filename: string;
-  originalFilename: string;
-  contentType: string;
-  /** @exclusiveMinimum 0 */
-  size: number;
-}
-
-export type BoardListResponseDtoOutputResultsItemListsItem = {
-  publicId: string;
-  name: string;
-  index: number;
-};
-
-export type BoardListResponseDtoOutputResultsItemLabelsItem = {
-  publicId: string;
-  name: string;
-  /** @nullable */
-  colourCode: string | null;
-};
-
-export type BoardListResponseDtoOutputResultsItemBoardLabelsItem = {
-  publicId: string;
-  name: string;
-  /** @nullable */
-  colourCode: string | null;
-};
-
-/**
- * What the board is drawn on. Null is the plain page.
- */
-export type BoardListResponseDtoOutputResultsItemBackground = {
-  type: 'gradient';
-  key: 'bubble' | 'snow' | 'ocean' | 'crystal' | 'rainbow' | 'peach' | 'flower' | 'earth' | 'alien' | 'volcano';
-} | {
-  type: 'colour';
-  key: 'blue' | 'orange' | 'green' | 'red' | 'purple' | 'pink' | 'lime' | 'sky' | 'gray';
-} | {
-  /** The photo's ID on Unsplash. */
-  photoId: string;
-  /** Image URL; add w and q parameters to resize it. */
-  url: string;
-  authorName: string;
-  authorUsername: string;
-  type: 'photo';
-} | {
-  imagePublicId: string;
-  /**
-     * Signed image URL. Null when file storage isn't set up.
-     * @nullable
-     */
-  url: string | null;
-  type: 'upload';
-} | null;
-
-/**
- * The kind of tab the board opens on.
- */
-export type BoardListResponseDtoOutputResultsItemOpensOn = typeof BoardListResponseDtoOutputResultsItemOpensOn[keyof typeof BoardListResponseDtoOutputResultsItemOpensOn];
-
-
-export const BoardListResponseDtoOutputResultsItemOpensOn = {
-  board: 'board',
-  calendar: 'calendar',
-  page: 'page',
-} as const;
-
-export type BoardListResponseDtoOutputResultsItem = {
-  publicId: string;
-  name: string;
-  favorite: boolean;
-  lists: BoardListResponseDtoOutputResultsItemListsItem[];
-  labels: BoardListResponseDtoOutputResultsItemLabelsItem[];
-  boardLabels: BoardListResponseDtoOutputResultsItemBoardLabelsItem[];
-  /** What the board is drawn on. Null is the plain page. */
-  background: BoardListResponseDtoOutputResultsItemBackground;
-  /** The kind of tab the board opens on. */
-  opensOn: BoardListResponseDtoOutputResultsItemOpensOn;
-};
-
-export interface BoardListResponseDtoOutput {
-  /** The workspace's boards. */
-  results: BoardListResponseDtoOutputResultsItem[];
-}
-
-/**
- * 'regular' for a board (default), 'template' for a board template.
- */
-export type CreateBoardDtoType = typeof CreateBoardDtoType[keyof typeof CreateBoardDtoType];
-
-
-export const CreateBoardDtoType = {
-  regular: 'regular',
-  template: 'template',
-} as const;
-
-export interface CreateBoardDto {
-  /**
-     * Board name.
-     * @minLength 1
-     * @maxLength 100
-     */
-  name: string;
-  /**
-     * Names of the lists to create, in order, e.g. ['To do', 'Done'].
-     * @items.minLength 1
-     */
-  lists: string[];
-  /**
-     * Names of the labels to create, e.g. ['Bug', 'Feature'].
-     * @items.minLength 1
-     */
-  labels: string[];
-  /** 'regular' for a board (default), 'template' for a board template. */
-  type?: CreateBoardDtoType;
-  /**
-     * Public ID of a board or template to copy lists and labels from.
-     * @minLength 12
-     */
-  sourceBoardPublicId?: string;
-}
-
-export type BoardSummaryDtoOutputVisibility = typeof BoardSummaryDtoOutputVisibility[keyof typeof BoardSummaryDtoOutputVisibility];
-
-
-export const BoardSummaryDtoOutputVisibility = {
-  private: 'private',
-  public: 'public',
-} as const;
-
-export interface BoardSummaryDtoOutput {
-  publicId: string;
-  name: string;
-  slug: string;
-  visibility: BoardSummaryDtoOutputVisibility;
-  isArchived: boolean;
-}
-
-export type BoardDetailDtoOutputVisibility = typeof BoardDetailDtoOutputVisibility[keyof typeof BoardDetailDtoOutputVisibility];
-
-
-export const BoardDetailDtoOutputVisibility = {
-  private: 'private',
-  public: 'public',
-} as const;
-
-/**
- * What the board is drawn on. Null is the plain page.
- */
-export type BoardDetailDtoOutputBackground = {
-  type: 'gradient';
-  key: 'bubble' | 'snow' | 'ocean' | 'crystal' | 'rainbow' | 'peach' | 'flower' | 'earth' | 'alien' | 'volcano';
-} | {
-  type: 'colour';
-  key: 'blue' | 'orange' | 'green' | 'red' | 'purple' | 'pink' | 'lime' | 'sky' | 'gray';
-} | {
-  /** The photo's ID on Unsplash. */
-  photoId: string;
-  /** Image URL; add w and q parameters to resize it. */
-  url: string;
-  authorName: string;
-  authorUsername: string;
-  type: 'photo';
-} | {
-  imagePublicId: string;
-  /**
-     * Signed image URL. Null when file storage isn't set up.
-     * @nullable
-     */
-  url: string | null;
-  type: 'upload';
-} | null;
-
-export type BoardDetailDtoOutputWorkspaceMembersItemStatus = typeof BoardDetailDtoOutputWorkspaceMembersItemStatus[keyof typeof BoardDetailDtoOutputWorkspaceMembersItemStatus];
-
-
-export const BoardDetailDtoOutputWorkspaceMembersItemStatus = {
-  invited: 'invited',
-  active: 'active',
-  removed: 'removed',
-  paused: 'paused',
-} as const;
-
-/**
- * @nullable
- */
-export type BoardDetailDtoOutputWorkspaceMembersItemUser = {
-  /** @nullable */
-  id: string | null;
-  /** @nullable */
-  name: string | null;
-  /** Only returned to workspace admins, or to members when the workspace shows emails. */
-  email?: string;
-  /** @nullable */
-  image: string | null;
-} | null;
-
-export type BoardDetailDtoOutputWorkspaceMembersItem = {
-  publicId: string;
-  /** Only returned to workspace admins, or to members when the workspace shows emails. */
-  email?: string;
-  status: BoardDetailDtoOutputWorkspaceMembersItemStatus;
-  /** @nullable */
-  user: BoardDetailDtoOutputWorkspaceMembersItemUser;
-};
-
-export type BoardDetailDtoOutputWorkspace = {
-  publicId: string;
-  cardPrefix: string;
-  members: BoardDetailDtoOutputWorkspaceMembersItem[];
-};
-
-export type BoardDetailDtoOutputLabelsItem = {
-  publicId: string;
-  name: string;
-  /** @nullable */
-  colourCode: string | null;
-};
-
-export type BoardDetailDtoOutputMembersItemStatus = typeof BoardDetailDtoOutputMembersItemStatus[keyof typeof BoardDetailDtoOutputMembersItemStatus];
-
-
-export const BoardDetailDtoOutputMembersItemStatus = {
-  invited: 'invited',
-  active: 'active',
-  removed: 'removed',
-  paused: 'paused',
-} as const;
-
-/**
- * @nullable
- */
-export type BoardDetailDtoOutputMembersItemUser = {
-  /** @nullable */
-  name: string | null;
-  /** Only returned to workspace admins, or to members when the workspace shows emails. */
-  email?: string;
-  /** @nullable */
-  image: string | null;
-} | null;
-
-export type BoardDetailDtoOutputMembersItem = {
-  publicId: string;
-  /** Only returned to workspace admins, or to members when the workspace shows emails. */
-  email?: string;
-  status: BoardDetailDtoOutputMembersItemStatus;
-  /** @nullable */
-  user: BoardDetailDtoOutputMembersItemUser;
-};
-
-export type BoardDetailDtoOutputAgentsItemToolsItem = typeof BoardDetailDtoOutputAgentsItemToolsItem[keyof typeof BoardDetailDtoOutputAgentsItemToolsItem];
-
-
-export const BoardDetailDtoOutputAgentsItemToolsItem = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-/**
- * "gone" was removed, or can no longer open this board.
- */
-export type BoardDetailDtoOutputAgentsItemStatus = typeof BoardDetailDtoOutputAgentsItemStatus[keyof typeof BoardDetailDtoOutputAgentsItemStatus];
-
-
-export const BoardDetailDtoOutputAgentsItemStatus = {
-  active: 'active',
-  paused: 'paused',
-  gone: 'gone',
-} as const;
-
-export type BoardDetailDtoOutputAgentsItem = {
-  publicId: string;
-  /** @nullable */
-  name: string | null;
-  /** What it goes by when it has no name. */
-  tools: BoardDetailDtoOutputAgentsItemToolsItem[];
-  /** @nullable */
-  image: string | null;
-  /**
-     * Whose agent it is.
-     * @nullable
-     */
-  ownerName: string | null;
-  /** Whether it is yours. */
-  isOwn: boolean;
-  /** "gone" was removed, or can no longer open this board. */
-  status: BoardDetailDtoOutputAgentsItemStatus;
-  /** Whether you may assign cards to it. */
-  canAssign: boolean;
-  /** Whether it has a card on this board. */
-  isAssigned: boolean;
-};
-
-/**
- * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
- * @nullable
- */
-export type BoardDetailDtoOutputListsItemColour = typeof BoardDetailDtoOutputListsItemColour[keyof typeof BoardDetailDtoOutputListsItemColour] | null;
-
-
-export const BoardDetailDtoOutputListsItemColour = {
-  yellow: 'yellow',
-  orange: 'orange',
-  red: 'red',
-  pink: 'pink',
-  purple: 'purple',
-  blue: 'blue',
-  teal: 'teal',
-  green: 'green',
-  brown: 'brown',
-} as const;
-
-export type BoardDetailDtoOutputListsItemCardsItemAttachmentsItem = {
-  publicId: string;
-};
-
-export type BoardDetailDtoOutputListsItemCardsItemChecklistsItemItemsItem = {
-  publicId: string;
-  title: string;
-  completed: boolean;
-  index: number;
-};
-
-export type BoardDetailDtoOutputListsItemCardsItemChecklistsItem = {
-  publicId: string;
-  name: string;
-  index: number;
-  items: BoardDetailDtoOutputListsItemCardsItemChecklistsItemItemsItem[];
-};
-
-export type BoardDetailDtoOutputListsItemCardsItemCommentsItem = {
-  publicId: string;
-};
-
-export type BoardDetailDtoOutputListsItemCardsItemSummary = {
-  hasDescription: boolean;
-  /**
-     * @minimum 0
-     * @maximum 9007199254740991
-     */
-  attachmentCount: number;
-  hasComments: boolean;
-  /**
-     * @minimum 0
-     * @maximum 9007199254740991
-     */
-  checklistItemCount: number;
-  /**
-     * @minimum 0
-     * @maximum 9007199254740991
-     */
-  completedChecklistItemCount: number;
-};
-
-export type BoardDetailDtoOutputListsItemCardsItem = {
-  publicId: string;
-  title: string;
-  /** @nullable */
-  description: string | null;
-  index: number;
-  /** @nullable */
-  cardNumber: number | null;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  dueDate: string | null;
-  /**
-     * When the card was marked done. Null if it isn't.
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  completedAt: string | null;
-  /**
-     * The image shown across the top of the card.
-     * @nullable
-     */
-  coverUrl: string | null;
-  /** The card's labels, found in the board's labels. */
-  labelPublicIds: string[];
-  /** The card's members, found in the board's members. */
-  memberPublicIds: string[];
-  /** The agents it is assigned to, found in the board's agents. */
-  agentPublicIds: string[];
-  attachments: BoardDetailDtoOutputListsItemCardsItemAttachmentsItem[];
-  checklists: BoardDetailDtoOutputListsItemCardsItemChecklistsItem[];
-  comments: BoardDetailDtoOutputListsItemCardsItemCommentsItem[];
-  summary?: BoardDetailDtoOutputListsItemCardsItemSummary;
-};
-
-export type BoardDetailDtoOutputListsItem = {
-  publicId: string;
-  name: string;
-  index: number;
-  /**
-     * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
-     * @nullable
-     */
-  colour: BoardDetailDtoOutputListsItemColour;
-  /** Whether cards in this list show their ID, such as FQ-60. */
-  showCardId: boolean;
-  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
-  showDone: boolean;
-  cards: BoardDetailDtoOutputListsItemCardsItem[];
-};
-
-export type BoardDetailDtoOutputAllListsItem = {
-  publicId: string;
-  name: string;
-};
-
-/**
- * 'file' is a page that shows a file on GitHub. Read it with getGitHubFile.
- */
-export type BoardDetailDtoOutputTabsItemType = typeof BoardDetailDtoOutputTabsItemType[keyof typeof BoardDetailDtoOutputTabsItemType];
-
-
-export const BoardDetailDtoOutputTabsItemType = {
-  board: 'board',
-  calendar: 'calendar',
-  page: 'page',
-  file: 'file',
-} as const;
-
-export type BoardDetailDtoOutputTabsItem = {
-  /** A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of. */
-  publicId: string;
-  /** 'file' is a page that shows a file on GitHub. Read it with getGitHubFile. */
-  type: BoardDetailDtoOutputTabsItemType;
-  /**
-     * Null for Board and Calendar, unless they were renamed.
-     * @nullable
-     */
-  name: string | null;
-  /** Whether visitors of a public board can read the page. */
-  isPublic: boolean;
-  /** Whether the board opens on this tab. When no tab says so, it opens on Board. */
-  isDefault: boolean;
-  /** Whether the page keeps to a readable width. */
-  isNarrow: boolean;
-};
-
-export interface BoardDetailDtoOutput {
-  publicId: string;
-  name: string;
-  slug: string;
-  visibility: BoardDetailDtoOutputVisibility;
-  isArchived: boolean;
-  favorite: boolean;
-  /** What the board is drawn on. Null is the plain page. */
-  background: BoardDetailDtoOutputBackground;
-  /** Members assigned to at least one card on the board. */
-  assignedMemberPublicIds: string[];
-  workspace: BoardDetailDtoOutputWorkspace;
-  labels: BoardDetailDtoOutputLabelsItem[];
-  /** Everyone assigned to a card in this response. */
-  members: BoardDetailDtoOutputMembersItem[];
-  /** The agents you can see on this board: your own, those others let you assign, and any assigned to its cards. */
-  agents: BoardDetailDtoOutputAgentsItem[];
-  lists: BoardDetailDtoOutputListsItem[];
-  allLists: BoardDetailDtoOutputAllListsItem[];
-  /** What the board can be looked at through, in order. Read a page's text by its public ID. */
-  tabs: BoardDetailDtoOutputTabsItem[];
-}
-
-/**
- * @nullable
- */
-export type ArchivedCardsDtoOutputResultsItemArchivedBy = {
-  /** @nullable */
-  name: string | null;
-} | null;
-
-export type ArchivedCardsDtoOutputResultsItemLabelsItem = {
-  publicId: string;
-  name: string;
-  /** @nullable */
-  colourCode: string | null;
-};
-
-export type ArchivedCardsDtoOutputResultsItemList = {
-  publicId: string;
-  name: string;
-};
-
-export type ArchivedCardsDtoOutputResultsItem = {
-  publicId: string;
-  title: string;
-  /** @nullable */
-  cardNumber: number | null;
-  /** @nullable */
-  createdBy: string | null;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  archivedAt: string;
-  /** @nullable */
-  archivedBy: ArchivedCardsDtoOutputResultsItemArchivedBy;
-  labels: ArchivedCardsDtoOutputResultsItemLabelsItem[];
-  list: ArchivedCardsDtoOutputResultsItemList;
-};
-
-export interface ArchivedCardsDtoOutput {
-  results: ArchivedCardsDtoOutputResultsItem[];
-  /**
-     * Pass as cursor to get the next page. Null on the last page.
-     * @minLength 12
-     * @maxLength 12
-     * @nullable
-     */
-  nextCursor: string | null;
-}
-
-/**
- * 'public' boards can be viewed by anyone with the link, 'private' only by members.
- */
-export type UpdateBoardDtoVisibility = typeof UpdateBoardDtoVisibility[keyof typeof UpdateBoardDtoVisibility];
-
-
-export const UpdateBoardDtoVisibility = {
-  public: 'public',
-  private: 'private',
-} as const;
-
-/**
- * What to draw the board on. Null goes back to the plain page.
- */
-export type UpdateBoardDtoBackground = {
-  type: 'gradient';
-  key: 'bubble' | 'snow' | 'ocean' | 'crystal' | 'rainbow' | 'peach' | 'flower' | 'earth' | 'alien' | 'volcano';
-} | {
-  type: 'colour';
-  key: 'blue' | 'orange' | 'green' | 'red' | 'purple' | 'pink' | 'lime' | 'sky' | 'gray';
-} | {
-  type: 'photo';
-  /**
-     * An Unsplash photo ID.
-     * @pattern ^[A-Za-z0-9_-]{1,32}$
-     */
-  photoId: string;
-} | {
-  type: 'upload';
-  /**
-     * One of the workspace's uploaded background images.
-     * @minLength 12
-     * @maxLength 12
-     */
-  imagePublicId: string;
-} | null;
-
-export interface UpdateBoardDto {
-  /**
-     * New board name.
-     * @minLength 1
-     */
-  name?: string;
-  /**
-     * New URL slug of letters, numbers and hyphens.
-     * @minLength 1
-     * @maxLength 60
-     * @pattern ^(?![-]+$)[a-zA-Z0-9-]+$
-     */
-  slug?: string;
-  /** 'public' boards can be viewed by anyone with the link, 'private' only by members. */
-  visibility?: UpdateBoardDtoVisibility;
-  /** Whether the board is in the current user's favourites. */
-  favorite?: boolean;
-  /** Archive (true) or restore (false) the board. */
-  isArchived?: boolean;
-  /** What to draw the board on. Null goes back to the plain page. */
-  background?: UpdateBoardDtoBackground;
-  /**
-     * Public IDs of the workspace board labels to set on the board, replacing the current ones.
-     * @maxItems 50
-     * @items.minLength 12
-     */
-  labelPublicIds?: string[];
-}
-
-export interface MoveBoardDto {
-  /**
-     * Public ID of the workspace to move the board to.
-     * @minLength 12
-     */
-  targetWorkspacePublicId: string;
-}
-
-export interface BoardSlugAvailabilityDtoOutput {
-  isAvailable: boolean;
-}
-
-export type BoardBySlugDtoOutputVisibility = typeof BoardBySlugDtoOutputVisibility[keyof typeof BoardBySlugDtoOutputVisibility];
-
-
-export const BoardBySlugDtoOutputVisibility = {
-  private: 'private',
-  public: 'public',
-} as const;
-
-/**
- * What the board is drawn on. Null is the plain page.
- */
-export type BoardBySlugDtoOutputBackground = {
-  type: 'gradient';
-  key: 'bubble' | 'snow' | 'ocean' | 'crystal' | 'rainbow' | 'peach' | 'flower' | 'earth' | 'alien' | 'volcano';
-} | {
-  type: 'colour';
-  key: 'blue' | 'orange' | 'green' | 'red' | 'purple' | 'pink' | 'lime' | 'sky' | 'gray';
-} | {
-  /** The photo's ID on Unsplash. */
-  photoId: string;
-  /** Image URL; add w and q parameters to resize it. */
-  url: string;
-  authorName: string;
-  authorUsername: string;
-  type: 'photo';
-} | {
-  imagePublicId: string;
-  /**
-     * Signed image URL. Null when file storage isn't set up.
-     * @nullable
-     */
-  url: string | null;
-  type: 'upload';
-} | null;
-
-export type BoardBySlugDtoOutputWorkspace = {
-  publicId: string;
-  name: string;
-  slug: string;
-};
-
-export type BoardBySlugDtoOutputLabelsItem = {
-  publicId: string;
-  name: string;
-  /** @nullable */
-  colourCode: string | null;
-};
-
-/**
- * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
- * @nullable
- */
-export type BoardBySlugDtoOutputListsItemColour = typeof BoardBySlugDtoOutputListsItemColour[keyof typeof BoardBySlugDtoOutputListsItemColour] | null;
-
-
-export const BoardBySlugDtoOutputListsItemColour = {
-  yellow: 'yellow',
-  orange: 'orange',
-  red: 'red',
-  pink: 'pink',
-  purple: 'purple',
-  blue: 'blue',
-  teal: 'teal',
-  green: 'green',
-  brown: 'brown',
-} as const;
-
-export type BoardBySlugDtoOutputListsItemCardsItemAttachmentsItem = {
-  publicId: string;
-};
-
-export type BoardBySlugDtoOutputListsItemCardsItemChecklistsItemItemsItem = {
-  publicId: string;
-  title: string;
-  completed: boolean;
-  index: number;
-};
-
-export type BoardBySlugDtoOutputListsItemCardsItemChecklistsItem = {
-  publicId: string;
-  name: string;
-  index: number;
-  items: BoardBySlugDtoOutputListsItemCardsItemChecklistsItemItemsItem[];
-};
-
-export type BoardBySlugDtoOutputListsItemCardsItemCommentsItem = {
-  publicId: string;
-};
-
-export type BoardBySlugDtoOutputListsItemCardsItem = {
-  publicId: string;
-  title: string;
-  /** @nullable */
-  description: string | null;
-  index: number;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  dueDate: string | null;
-  /**
-     * When the card was marked done. Null if it isn't.
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  completedAt: string | null;
-  /**
-     * The image shown across the top of the card.
-     * @nullable
-     */
-  coverUrl: string | null;
-  /** The card's labels, found in the board's labels. */
-  labelPublicIds: string[];
-  attachments: BoardBySlugDtoOutputListsItemCardsItemAttachmentsItem[];
-  checklists: BoardBySlugDtoOutputListsItemCardsItemChecklistsItem[];
-  comments: BoardBySlugDtoOutputListsItemCardsItemCommentsItem[];
-};
-
-export type BoardBySlugDtoOutputListsItem = {
-  publicId: string;
-  name: string;
-  index: number;
-  /**
-     * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
-     * @nullable
-     */
-  colour: BoardBySlugDtoOutputListsItemColour;
-  /** Whether cards in this list show their ID, such as FQ-60. */
-  showCardId: boolean;
-  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
-  showDone: boolean;
-  cards: BoardBySlugDtoOutputListsItemCardsItem[];
-};
-
-export type BoardBySlugDtoOutputAllListsItem = {
-  publicId: string;
-  name: string;
-};
-
-export type BoardBySlugDtoOutputPagesItem = {
-  publicId: string;
-  name: string;
-  isNarrow: boolean;
-  /** The page's text as markdown. */
-  content: string;
-};
-
-export interface BoardBySlugDtoOutput {
-  publicId: string;
-  name: string;
-  slug: string;
-  visibility: BoardBySlugDtoOutputVisibility;
-  /** What the board is drawn on. Null is the plain page. */
-  background: BoardBySlugDtoOutputBackground;
-  workspace: BoardBySlugDtoOutputWorkspace;
-  labels: BoardBySlugDtoOutputLabelsItem[];
-  lists: BoardBySlugDtoOutputListsItem[];
-  allLists: BoardBySlugDtoOutputAllListsItem[];
-  /** The pages visitors may read. */
-  pages: BoardBySlugDtoOutputPagesItem[];
-}
-
-export type BackgroundImagesDtoOutputResultsItem = {
-  imagePublicId: string;
-  /**
-     * Signed image URL. Null when file storage isn't set up.
-     * @nullable
-     */
-  url: string | null;
-};
-
-export interface BackgroundImagesDtoOutput {
-  /** Images uploaded to the board's workspace, newest first. */
-  results: BackgroundImagesDtoOutputResultsItem[];
-}
-
-export interface BackgroundImageDtoOutput {
-  imagePublicId: string;
-  /**
-     * Signed image URL. Null when file storage isn't set up.
-     * @nullable
-     */
-  url: string | null;
-}
-
-export type BackgroundPhotosDtoOutputResultsItem = {
-  /** The photo's ID on Unsplash. */
-  photoId: string;
-  /** Image URL; add w and q parameters to resize it. */
-  url: string;
-  authorName: string;
-  authorUsername: string;
-};
-
-export interface BackgroundPhotosDtoOutput {
-  results: BackgroundPhotosDtoOutputResultsItem[];
-  hasMore: boolean;
-  /** Whether this server has an Unsplash key to search with. */
-  searchEnabled: boolean;
-}
-
-export type BoardMemberListResponseDtoOutputResultsItemRole = typeof BoardMemberListResponseDtoOutputResultsItemRole[keyof typeof BoardMemberListResponseDtoOutputResultsItemRole];
-
-
-export const BoardMemberListResponseDtoOutputResultsItemRole = {
-  admin: 'admin',
-  member: 'member',
-} as const;
-
-/**
- * @nullable
- */
-export type BoardMemberListResponseDtoOutputResultsItemUser = {
-  /** @nullable */
-  id: string | null;
-  /** @nullable */
-  name: string | null;
-  /** Only returned to workspace admins, or to members when the workspace shows emails. */
-  email?: string;
-  /** @nullable */
-  image: string | null;
-} | null;
-
-export type BoardMemberListResponseDtoOutputResultsItem = {
-  publicId: string;
-  /** Only returned to workspace admins, or to members when the workspace shows emails. */
-  email?: string;
-  status: string;
-  role: BoardMemberListResponseDtoOutputResultsItemRole;
-  workspaceRole: string;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  createdAt: string;
-  /** @nullable */
-  user: BoardMemberListResponseDtoOutputResultsItemUser;
-};
-
-export interface BoardMemberListResponseDtoOutput {
-  /** The board's members. */
-  results: BoardMemberListResponseDtoOutputResultsItem[];
-}
-
-/**
- * Board role: 'admin' or 'member' (default).
- */
-export type AddBoardMemberDtoRole = typeof AddBoardMemberDtoRole[keyof typeof AddBoardMemberDtoRole];
-
-
-export const AddBoardMemberDtoRole = {
-  admin: 'admin',
-  member: 'member',
-} as const;
-
-export interface AddBoardMemberDto {
-  /**
-     * Public ID of the workspace member (not the user ID) to add.
-     * @minLength 12
-     */
-  workspaceMemberPublicId: string;
-  /** Board role: 'admin' or 'member' (default). */
-  role?: AddBoardMemberDtoRole;
-}
-
-export type BoardMemberDtoOutputRole = typeof BoardMemberDtoOutputRole[keyof typeof BoardMemberDtoOutputRole];
-
-
-export const BoardMemberDtoOutputRole = {
-  admin: 'admin',
-  member: 'member',
-} as const;
-
-/**
- * @nullable
- */
-export type BoardMemberDtoOutputUser = {
-  /** @nullable */
-  id: string | null;
-  /** @nullable */
-  name: string | null;
-  /** Only returned to workspace admins, or to members when the workspace shows emails. */
-  email?: string;
-  /** @nullable */
-  image: string | null;
-} | null;
-
-export interface BoardMemberDtoOutput {
-  publicId: string;
-  /** Only returned to workspace admins, or to members when the workspace shows emails. */
-  email?: string;
-  status: string;
-  role: BoardMemberDtoOutputRole;
-  workspaceRole: string;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  createdAt: string;
-  /** @nullable */
-  user: BoardMemberDtoOutputUser;
-}
-
-/**
- * New board role: 'admin' or 'member'.
- */
-export type UpdateBoardMemberRoleDtoRole = typeof UpdateBoardMemberRoleDtoRole[keyof typeof UpdateBoardMemberRoleDtoRole];
-
-
-export const UpdateBoardMemberRoleDtoRole = {
-  admin: 'admin',
-  member: 'member',
-} as const;
-
-export interface UpdateBoardMemberRoleDto {
-  /** New board role: 'admin' or 'member'. */
-  role: UpdateBoardMemberRoleDtoRole;
-}
-
-/**
- * 'file' is a page that shows a file on GitHub. Read it with getGitHubFile.
- */
-export type BoardTabsDtoOutputResultsItemType = typeof BoardTabsDtoOutputResultsItemType[keyof typeof BoardTabsDtoOutputResultsItemType];
-
-
-export const BoardTabsDtoOutputResultsItemType = {
-  board: 'board',
-  calendar: 'calendar',
-  page: 'page',
-  file: 'file',
-} as const;
-
-export type BoardTabsDtoOutputResultsItem = {
-  /** A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of. */
-  publicId: string;
-  /** 'file' is a page that shows a file on GitHub. Read it with getGitHubFile. */
-  type: BoardTabsDtoOutputResultsItemType;
-  /**
-     * Null for Board and Calendar, unless they were renamed.
-     * @nullable
-     */
-  name: string | null;
-  /** Whether visitors of a public board can read the page. */
-  isPublic: boolean;
-  /** Whether the board opens on this tab. When no tab says so, it opens on Board. */
-  isDefault: boolean;
-  /** Whether the page keeps to a readable width. */
-  isNarrow: boolean;
-};
-
-export interface BoardTabsDtoOutput {
-  /** The board's tabs, in order. */
-  results: BoardTabsDtoOutputResultsItem[];
-}
-
-/**
- * 'file' is a page that shows a file on GitHub. Read it with getGitHubFile.
- */
-export type RemovedBoardTabsDtoOutputResultsItemType = typeof RemovedBoardTabsDtoOutputResultsItemType[keyof typeof RemovedBoardTabsDtoOutputResultsItemType];
-
-
-export const RemovedBoardTabsDtoOutputResultsItemType = {
-  board: 'board',
-  calendar: 'calendar',
-  page: 'page',
-  file: 'file',
-} as const;
-
-export type RemovedBoardTabsDtoOutputResultsItem = {
-  /** A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of. */
-  publicId: string;
-  /** 'file' is a page that shows a file on GitHub. Read it with getGitHubFile. */
-  type: RemovedBoardTabsDtoOutputResultsItemType;
-  /**
-     * Null for Board and Calendar, unless they were renamed.
-     * @nullable
-     */
-  name: string | null;
-  /** How the page's text starts, or where its file is. */
-  excerpt: string;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  removedAt: string;
-  /** @nullable */
-  removedBy: string | null;
-};
-
-export interface RemovedBoardTabsDtoOutput {
-  /** Pages that were removed, newest first. */
-  results: RemovedBoardTabsDtoOutputResultsItem[];
-}
-
-export interface CreatePageDto {
-  /**
-     * The page's name, shown on its tab.
-     * @minLength 1
-     * @maxLength 100
-     */
-  name: string;
-  /**
-     * The page's text as markdown. Tables and links work.
-     * @maxLength 100000
-     */
-  content?: string;
-  /** Public ID of a page on the same board to copy. Its text is used instead of content, and the new page goes right after it. */
-  copyOf?: string;
-}
-
-export type PageDtoOutputVersionSavedByAgentTool = typeof PageDtoOutputVersionSavedByAgentTool[keyof typeof PageDtoOutputVersionSavedByAgentTool];
-
-
-export const PageDtoOutputVersionSavedByAgentTool = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-/**
- * Set when an agent saved it for that person.
- * @nullable
- */
-export type PageDtoOutputVersionSavedByAgent = {
-  /** @nullable */
-  name: string | null;
-  tool: PageDtoOutputVersionSavedByAgentTool;
-} | null;
-
-/**
- * @nullable
- */
-export type PageDtoOutputVersionSavedBy = {
-  /** @nullable */
-  name: string | null;
-  /**
-     * Set when an agent saved it for that person.
-     * @nullable
-     */
-  agent: PageDtoOutputVersionSavedByAgent;
-} | null;
-
-/**
- * The newest version. Pass its public ID as basedOn when saving. Null for a page nobody wrote on yet.
- * @nullable
- */
-export type PageDtoOutputVersion = {
-  publicId: string;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  savedAt: string;
-  /** @nullable */
-  savedBy: PageDtoOutputVersionSavedBy;
-} | null;
-
-export type PageDtoOutputBoard = {
-  publicId: string;
-  name: string;
-};
-
-export interface PageDtoOutput {
-  publicId: string;
-  name: string;
-  isPublic: boolean;
-  isNarrow: boolean;
-  commentCount: number;
-  /** The page's text as markdown. */
-  content: string;
-  /**
-     * The newest version. Pass its public ID as basedOn when saving. Null for a page nobody wrote on yet.
-     * @nullable
-     */
-  version: PageDtoOutputVersion;
-  board: PageDtoOutputBoard;
-}
-
-export interface UpdateBoardTabDto {
-  /**
-     * New name for the tab.
-     * @minLength 1
-     * @maxLength 100
-     */
-  name?: string;
-  /** Show a page to visitors of a public board, or stop doing so. */
-  isPublic?: boolean;
-  /** Open the board on this tab from now on. */
-  isDefault?: true;
-  /** Keep a page to a readable width, or let it fill the screen. */
-  isNarrow?: boolean;
-  /** Zero-based place in the row of tabs. */
-  index?: number;
-  /** Put the tab straight after this one: a page's public ID, 'board' or 'calendar'. Use instead of index. */
-  afterTab?: string;
-  /** Put the tab straight before this one: a page's public ID, 'board' or 'calendar'. Use instead of index. */
-  beforeTab?: string;
-}
-
-export interface SavePageDto {
-  /**
-     * The whole page as markdown. Replaces what is there.
-     * @maxLength 100000
-     */
-  content: string;
-  /**
-     * Public ID of the version this was written from, as read with the page, or null if it had none. Refused with 409 if the page was changed since.
-     * @nullable
-     */
-  basedOn: string | null;
-  /** Keep the version before this one in the history, even if it was just saved. */
-  keepPrevious?: boolean;
-}
-
-export type PageVersionsDtoOutputResultsItemSavedByAgentTool = typeof PageVersionsDtoOutputResultsItemSavedByAgentTool[keyof typeof PageVersionsDtoOutputResultsItemSavedByAgentTool];
-
-
-export const PageVersionsDtoOutputResultsItemSavedByAgentTool = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-/**
- * Set when an agent saved it for that person.
- * @nullable
- */
-export type PageVersionsDtoOutputResultsItemSavedByAgent = {
-  /** @nullable */
-  name: string | null;
-  tool: PageVersionsDtoOutputResultsItemSavedByAgentTool;
-} | null;
-
-/**
- * @nullable
- */
-export type PageVersionsDtoOutputResultsItemSavedBy = {
-  /** @nullable */
-  name: string | null;
-  /**
-     * Set when an agent saved it for that person.
-     * @nullable
-     */
-  agent: PageVersionsDtoOutputResultsItemSavedByAgent;
-} | null;
-
-export type PageVersionsDtoOutputResultsItem = {
-  publicId: string;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  savedAt: string;
-  /** @nullable */
-  savedBy: PageVersionsDtoOutputResultsItemSavedBy;
-};
-
-export interface PageVersionsDtoOutput {
-  /** Saved versions, newest first. The first one is the page. */
-  results: PageVersionsDtoOutputResultsItem[];
-}
-
-export type PageVersionDtoOutputSavedByAgentTool = typeof PageVersionDtoOutputSavedByAgentTool[keyof typeof PageVersionDtoOutputSavedByAgentTool];
-
-
-export const PageVersionDtoOutputSavedByAgentTool = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-/**
- * Set when an agent saved it for that person.
- * @nullable
- */
-export type PageVersionDtoOutputSavedByAgent = {
-  /** @nullable */
-  name: string | null;
-  tool: PageVersionDtoOutputSavedByAgentTool;
-} | null;
-
-/**
- * @nullable
- */
-export type PageVersionDtoOutputSavedBy = {
-  /** @nullable */
-  name: string | null;
-  /**
-     * Set when an agent saved it for that person.
-     * @nullable
-     */
-  agent: PageVersionDtoOutputSavedByAgent;
-} | null;
-
-export interface PageVersionDtoOutput {
-  publicId: string;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  savedAt: string;
-  /** @nullable */
-  savedBy: PageVersionDtoOutputSavedBy;
-  content: string;
-}
-
-/**
- * Null if the user was deleted.
- * @nullable
- */
-export type PageCommentsDtoOutputResultsItemCreatedBy = {
-  id: string;
-  /** @nullable */
-  name: string | null;
-  /** @nullable */
-  image: string | null;
-} | null;
-
-export type PageCommentsDtoOutputResultsItemAgentTool = typeof PageCommentsDtoOutputResultsItemAgentTool[keyof typeof PageCommentsDtoOutputResultsItemAgentTool];
-
-
-export const PageCommentsDtoOutputResultsItemAgentTool = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-/**
- * Set when an agent wrote it for that person.
- * @nullable
- */
-export type PageCommentsDtoOutputResultsItemAgent = {
-  /** @nullable */
-  name: string | null;
-  tool: PageCommentsDtoOutputResultsItemAgentTool;
-  /** @nullable */
-  image: string | null;
-} | null;
-
-export type PageCommentsDtoOutputResultsItem = {
-  publicId: string;
-  comment: string;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  createdAt: string;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  updatedAt: string | null;
-  /**
-     * Null if the user was deleted.
-     * @nullable
-     */
-  createdBy: PageCommentsDtoOutputResultsItemCreatedBy;
-  /**
-     * Set when an agent wrote it for that person.
-     * @nullable
-     */
-  agent: PageCommentsDtoOutputResultsItemAgent;
-};
-
-export interface PageCommentsDtoOutput {
-  /** Oldest first. */
-  results: PageCommentsDtoOutputResultsItem[];
-}
-
-export interface PageCommentDto {
-  /**
-     * Comment text. Plain text, or markdown or HTML for formatting.
-     * @minLength 1
-     */
-  comment: string;
-}
-
-/**
- * Null if the user was deleted.
- * @nullable
- */
-export type PageCommentDetailDtoOutputCreatedBy = {
-  id: string;
-  /** @nullable */
-  name: string | null;
-  /** @nullable */
-  image: string | null;
-} | null;
-
-export type PageCommentDetailDtoOutputAgentTool = typeof PageCommentDetailDtoOutputAgentTool[keyof typeof PageCommentDetailDtoOutputAgentTool];
-
-
-export const PageCommentDetailDtoOutputAgentTool = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-/**
- * Set when an agent wrote it for that person.
- * @nullable
- */
-export type PageCommentDetailDtoOutputAgent = {
-  /** @nullable */
-  name: string | null;
-  tool: PageCommentDetailDtoOutputAgentTool;
-  /** @nullable */
-  image: string | null;
-} | null;
-
-export interface PageCommentDetailDtoOutput {
-  publicId: string;
-  comment: string;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  createdAt: string;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  updatedAt: string | null;
-  /**
-     * Null if the user was deleted.
-     * @nullable
-     */
-  createdBy: PageCommentDetailDtoOutputCreatedBy;
-  /**
-     * Set when an agent wrote it for that person.
-     * @nullable
-     */
-  agent: PageCommentDetailDtoOutputAgent;
-}
-
-/**
- * Add the card at the start or end of the list.
- */
-export type CreateCardDtoPosition = typeof CreateCardDtoPosition[keyof typeof CreateCardDtoPosition];
-
-
-export const CreateCardDtoPosition = {
-  start: 'start',
-  end: 'end',
-} as const;
-
-export interface CreateCardDto {
-  /**
-     * Card title.
-     * @minLength 1
-     * @maxLength 2000
-     */
-  title: string;
-  /**
-     * Card description. Plain text, or markdown or HTML for formatting.
-     * @maxLength 10000
-     */
-  description: string;
-  /**
-     * Public ID of the list to add the card to.
-     * @minLength 12
-     */
-  listPublicId: string;
-  /**
-     * Public IDs of board labels to attach.
-     * @items.minLength 12
-     */
-  labelPublicIds: string[];
-  /**
-     * Public IDs of workspace members (not user IDs) to assign.
-     * @items.minLength 12
-     */
-  memberPublicIds: string[];
-  /**
-     * Public IDs of agents to assign, from the board's agents.
-     * @items.minLength 12
-     */
-  agentPublicIds?: string[];
-  /** Add the card at the start or end of the list. */
-  position: CreateCardDtoPosition;
-  /**
-     * Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z.
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  dueDate?: string | null;
-}
-
-export type CardDetailDtoOutputCompletedByAgentTool = typeof CardDetailDtoOutputCompletedByAgentTool[keyof typeof CardDetailDtoOutputCompletedByAgentTool];
-
-
-export const CardDetailDtoOutputCompletedByAgentTool = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-/**
- * The agent that did this for the user, if one did.
- * @nullable
- */
-export type CardDetailDtoOutputCompletedByAgent = {
-  /** @nullable */
-  name: string | null;
-  tool: CardDetailDtoOutputCompletedByAgentTool;
-} | null;
-
-/**
- * @nullable
- */
-export type CardDetailDtoOutputCompletedBy = {
-  /** @nullable */
-  name: string | null;
-  /**
-     * The agent that did this for the user, if one did.
-     * @nullable
-     */
-  agent: CardDetailDtoOutputCompletedByAgent;
-} | null;
-
-/**
- * The image attachment shown across the top of the card.
- * @nullable
- */
-export type CardDetailDtoOutputCover = {
-  attachmentPublicId: string;
-  /** @nullable */
-  url: string | null;
-} | null;
-
-export type CardDetailDtoOutputLabelsItem = {
-  publicId: string;
-  name: string;
-  /** @nullable */
-  colourCode: string | null;
-};
-
-export type CardDetailDtoOutputAttachmentsItem = {
-  publicId: string;
-  contentType: string;
-  /** @nullable */
-  originalFilename: string | null;
-  /** @nullable */
-  size: number | null;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  createdAt: string;
-  /** @nullable */
-  url: string | null;
-  /** @nullable */
-  downloadUrl: string | null;
-};
-
-/**
- * @nullable
- */
-export type CardDetailDtoOutputChecklistsItemItemsItemMemberUser = {
-  /** @nullable */
-  name: string | null;
-  /** @nullable */
-  image: string | null;
-} | null;
-
-/**
- * The person whose item it is, if it is a person's.
- * @nullable
- */
-export type CardDetailDtoOutputChecklistsItemItemsItemMember = {
-  publicId: string;
-  /** Only returned to members of the card's workspace. */
-  email?: string;
-  /** @nullable */
-  user: CardDetailDtoOutputChecklistsItemItemsItemMemberUser;
-} | null;
-
-export type CardDetailDtoOutputChecklistsItemItemsItemAgentToolsItem = typeof CardDetailDtoOutputChecklistsItemItemsItemAgentToolsItem[keyof typeof CardDetailDtoOutputChecklistsItemItemsItemAgentToolsItem];
-
-
-export const CardDetailDtoOutputChecklistsItemItemsItemAgentToolsItem = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-/**
- * "gone" was removed, or can no longer open this board.
- */
-export type CardDetailDtoOutputChecklistsItemItemsItemAgentStatus = typeof CardDetailDtoOutputChecklistsItemItemsItemAgentStatus[keyof typeof CardDetailDtoOutputChecklistsItemItemsItemAgentStatus];
-
-
-export const CardDetailDtoOutputChecklistsItemItemsItemAgentStatus = {
-  active: 'active',
-  paused: 'paused',
-  gone: 'gone',
-} as const;
-
-/**
- * The agent whose item it is, if it is an agent's.
- * @nullable
- */
-export type CardDetailDtoOutputChecklistsItemItemsItemAgent = {
-  publicId: string;
-  /** @nullable */
-  name: string | null;
-  /** What it goes by when it has no name. */
-  tools: CardDetailDtoOutputChecklistsItemItemsItemAgentToolsItem[];
-  /** @nullable */
-  image: string | null;
-  /**
-     * Whose agent it is.
-     * @nullable
-     */
-  ownerName: string | null;
-  /** Whether it is yours. */
-  isOwn: boolean;
-  /** "gone" was removed, or can no longer open this board. */
-  status: CardDetailDtoOutputChecklistsItemItemsItemAgentStatus;
-  /** Whether you may assign cards to it. */
-  canAssign: boolean;
-  /** Whether it has a card on this board. */
-  isAssigned: boolean;
-} | null;
-
-export type CardDetailDtoOutputChecklistsItemItemsItem = {
-  publicId: string;
-  title: string;
-  completed: boolean;
-  index: number;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  dueDate: string | null;
-  /**
-     * The person whose item it is, if it is a person's.
-     * @nullable
-     */
-  member: CardDetailDtoOutputChecklistsItemItemsItemMember;
-  /**
-     * The agent whose item it is, if it is an agent's.
-     * @nullable
-     */
-  agent: CardDetailDtoOutputChecklistsItemItemsItemAgent;
-};
-
-export type CardDetailDtoOutputChecklistsItem = {
-  publicId: string;
-  name: string;
-  index: number;
-  items: CardDetailDtoOutputChecklistsItemItemsItem[];
-};
-
-export type CardDetailDtoOutputListBoardLabelsItem = {
-  publicId: string;
-  name: string;
-  /** @nullable */
-  colourCode: string | null;
-};
-
-export type CardDetailDtoOutputListBoardListsItem = {
-  publicId: string;
-  name: string;
-  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
-  showDone: boolean;
-};
-
-export type CardDetailDtoOutputListBoardWorkspace = {
-  publicId: string;
-  cardPrefix: string;
-};
-
-export type CardDetailDtoOutputListBoard = {
-  publicId: string;
-  name: string;
-  labels: CardDetailDtoOutputListBoardLabelsItem[];
-  lists: CardDetailDtoOutputListBoardListsItem[];
-  workspace: CardDetailDtoOutputListBoardWorkspace;
-};
-
-export type CardDetailDtoOutputList = {
-  publicId: string;
-  name: string;
-  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
-  showDone: boolean;
-  board: CardDetailDtoOutputListBoard;
-};
-
-export type CardDetailDtoOutputMembersItemStatus = typeof CardDetailDtoOutputMembersItemStatus[keyof typeof CardDetailDtoOutputMembersItemStatus];
-
-
-export const CardDetailDtoOutputMembersItemStatus = {
-  invited: 'invited',
-  active: 'active',
-  removed: 'removed',
-  paused: 'paused',
-} as const;
-
-/**
- * @nullable
- */
-export type CardDetailDtoOutputMembersItemUser = {
-  /** @nullable */
-  id: string | null;
-  /** @nullable */
-  name: string | null;
-} | null;
-
-export type CardDetailDtoOutputMembersItem = {
-  publicId: string;
-  /** Only returned to members of the card's workspace. */
-  email?: string;
-  status: CardDetailDtoOutputMembersItemStatus;
-  /** @nullable */
-  user: CardDetailDtoOutputMembersItemUser;
-};
-
-export type CardDetailDtoOutputAgentsItemToolsItem = typeof CardDetailDtoOutputAgentsItemToolsItem[keyof typeof CardDetailDtoOutputAgentsItemToolsItem];
-
-
-export const CardDetailDtoOutputAgentsItemToolsItem = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-/**
- * "gone" was removed, or can no longer open this board.
- */
-export type CardDetailDtoOutputAgentsItemStatus = typeof CardDetailDtoOutputAgentsItemStatus[keyof typeof CardDetailDtoOutputAgentsItemStatus];
-
-
-export const CardDetailDtoOutputAgentsItemStatus = {
-  active: 'active',
-  paused: 'paused',
-  gone: 'gone',
-} as const;
-
-export type CardDetailDtoOutputAgentsItem = {
-  publicId: string;
-  /** @nullable */
-  name: string | null;
-  /** What it goes by when it has no name. */
-  tools: CardDetailDtoOutputAgentsItemToolsItem[];
-  /** @nullable */
-  image: string | null;
-  /**
-     * Whose agent it is.
-     * @nullable
-     */
-  ownerName: string | null;
-  /** Whether it is yours. */
-  isOwn: boolean;
-  /** "gone" was removed, or can no longer open this board. */
-  status: CardDetailDtoOutputAgentsItemStatus;
-  /** Whether you may assign cards to it. */
-  canAssign: boolean;
-  /** Whether it has a card on this board. */
-  isAssigned: boolean;
-  /** @nullable */
-  assignedBy: string | null;
-};
-
-export interface CardDetailDtoOutput {
-  publicId: string;
-  title: string;
-  /** @nullable */
-  description: string | null;
-  /** @nullable */
-  cardNumber: number | null;
-  index: number;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  dueDate: string | null;
-  /**
-     * When the card was marked done. Null if it isn't.
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  completedAt: string | null;
-  /** @nullable */
-  completedBy: CardDetailDtoOutputCompletedBy;
-  /**
-     * The image attachment shown across the top of the card.
-     * @nullable
-     */
-  cover: CardDetailDtoOutputCover;
-  /** @nullable */
-  createdBy: string | null;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  archivedAt: string | null;
-  labels: CardDetailDtoOutputLabelsItem[];
-  attachments: CardDetailDtoOutputAttachmentsItem[];
-  checklists: CardDetailDtoOutputChecklistsItem[];
-  list: CardDetailDtoOutputList;
-  members: CardDetailDtoOutputMembersItem[];
-  /** The agents this card is assigned to, next to its members. */
-  agents: CardDetailDtoOutputAgentsItem[];
-}
-
-export interface UpdateCardDto {
-  /**
-     * New card title.
-     * @minLength 1
-     * @maxLength 2000
-     */
-  title?: string;
-  /** New card description. Plain text, or markdown or HTML for formatting. */
-  description?: string;
-  /** Zero-based position in the card's list, or in listPublicId when moving; 0 is the top. */
-  index?: number;
-  /**
-     * Put the card straight after this card. Use instead of index.
-     * @minLength 12
-     */
-  afterCardPublicId?: string;
-  /**
-     * Put the card straight before this card. Use instead of index.
-     * @minLength 12
-     */
-  beforeCardPublicId?: string;
-  /**
-     * Public ID of a list to move the card to.
-     * @minLength 12
-     */
-  listPublicId?: string;
-  /**
-     * Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null to clear it.
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  dueDate?: string | null;
-  /** Mark the card done, or not done. It stays in its list. */
-  completed?: boolean;
-  /**
-     * Public ID of one of the card's image attachments to show as its cover, or null for none.
-     * @minLength 12
-     * @nullable
-     */
-  coverAttachmentPublicId?: string | null;
-}
-
-export interface DuplicateCardDto {
-  /**
-     * Public ID of the list to put the copy in.
-     * @minLength 12
-     */
-  listPublicId: string;
-  /**
-     * Zero-based position in that list. Defaults to the end.
-     * @minimum 0
-     * @maximum 9007199254740991
-     */
-  index?: number;
-  /**
-     * Put the copy straight after this card. Use instead of index.
-     * @minLength 12
-     */
-  afterCardPublicId?: string;
-  /**
-     * Put the copy straight before this card. Use instead of index.
-     * @minLength 12
-     */
-  beforeCardPublicId?: string;
-  /**
-     * Title for the copy. Defaults to the original title.
-     * @minLength 1
-     * @maxLength 2000
-     */
-  title?: string;
-  /** Copy the card's labels. */
-  copyLabels: boolean;
-  /** Copy the card's assigned members. */
-  copyMembers: boolean;
-  /** Copy the card's checklists. */
-  copyChecklists: boolean;
-}
-
-export interface CommentDto {
-  /**
-     * Comment text. Plain text, or markdown or HTML for formatting.
-     * @minLength 1
-     */
-  comment: string;
-}
-
-export interface CommentDetailResponseDtoOutput {
-  publicId: string;
-  comment: string;
-  /**
-     * User ID of the author, as in card activity. Null if the user was deleted.
-     * @nullable
-     */
-  createdBy: string | null;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  createdAt: string;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  updatedAt: string | null;
-}
-
-/**
- * @nullable
- */
-export type ActivitiesResponseDtoOutputResultsItemFromList = {
-  publicId: string;
-  name: string;
-  index: number;
-} | null;
-
-/**
- * @nullable
- */
-export type ActivitiesResponseDtoOutputResultsItemToList = {
-  publicId: string;
-  name: string;
-  index: number;
-} | null;
-
-/**
- * @nullable
- */
-export type ActivitiesResponseDtoOutputResultsItemLabel = {
-  publicId: string;
-  name: string;
-} | null;
-
-/**
- * @nullable
- */
-export type ActivitiesResponseDtoOutputResultsItemComment = {
-  publicId: string;
-  comment: string;
-  /** @nullable */
-  createdBy: string | null;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  updatedAt: string | null;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  deletedAt: string | null;
-} | null;
-
-/**
- * @nullable
- */
-export type ActivitiesResponseDtoOutputResultsItemMemberUser = {
-  /** @nullable */
-  id: string | null;
-  /** @nullable */
-  name: string | null;
-  /** Only returned to members of the card's workspace. */
-  email?: string;
-  /** @nullable */
-  image: string | null;
-} | null;
-
-/**
- * @nullable
- */
-export type ActivitiesResponseDtoOutputResultsItemMember = {
-  publicId: string;
-  /** @nullable */
-  user: ActivitiesResponseDtoOutputResultsItemMemberUser;
-} | null;
-
-/**
- * @nullable
- */
-export type ActivitiesResponseDtoOutputResultsItemUser = {
-  /** @nullable */
-  id: string | null;
-  /** @nullable */
-  name: string | null;
-  /** Only returned to members of the card's workspace. */
-  email?: string;
-  /** @nullable */
-  image: string | null;
-} | null;
-
-export type ActivitiesResponseDtoOutputResultsItemAgentTool = typeof ActivitiesResponseDtoOutputResultsItemAgentTool[keyof typeof ActivitiesResponseDtoOutputResultsItemAgentTool];
-
-
-export const ActivitiesResponseDtoOutputResultsItemAgentTool = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-/**
- * The agent that did this for the user, if one did.
- * @nullable
- */
-export type ActivitiesResponseDtoOutputResultsItemAgent = {
-  /** @nullable */
-  name: string | null;
-  tool: ActivitiesResponseDtoOutputResultsItemAgentTool;
-  /** @nullable */
-  image: string | null;
-} | null;
-
-export type ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem = typeof ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem[keyof typeof ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem];
-
-
-export const ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem = {
-  'claude-code': 'claude-code',
-  codex: 'codex',
-  grokbot: 'grokbot',
-  other: 'other',
-} as const;
-
-/**
- * Set when the member added to or removed from the card, or from one of its checklist items, was an agent.
- * @nullable
- */
-export type ActivitiesResponseDtoOutputResultsItemAssignedAgent = {
-  publicId: string;
-  /** @nullable */
-  name: string | null;
-  tools: ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem[];
-  /** @nullable */
-  ownerName: string | null;
-  isOwn: boolean;
-} | null;
-
-/**
- * @nullable
- */
-export type ActivitiesResponseDtoOutputResultsItemAttachment = {
-  publicId: string;
-  filename: string;
-  /** @nullable */
-  originalFilename: string | null;
-} | null;
-
-export type ActivitiesResponseDtoOutputResultsItem = {
-  publicId: string;
-  type: string;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  createdAt: string;
-  /** @nullable */
-  fromIndex: number | null;
-  /** @nullable */
-  toIndex: number | null;
-  /** @nullable */
-  fromTitle: string | null;
-  /** @nullable */
-  toTitle: string | null;
-  /** @nullable */
-  fromDescription: string | null;
-  /** @nullable */
-  toDescription: string | null;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  fromDueDate: string | null;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  toDueDate: string | null;
-  /** @nullable */
-  fromList: ActivitiesResponseDtoOutputResultsItemFromList;
-  /** @nullable */
-  toList: ActivitiesResponseDtoOutputResultsItemToList;
-  /** @nullable */
-  label: ActivitiesResponseDtoOutputResultsItemLabel;
-  /** @nullable */
-  comment: ActivitiesResponseDtoOutputResultsItemComment;
-  /** @nullable */
-  member: ActivitiesResponseDtoOutputResultsItemMember;
-  /** @nullable */
-  user: ActivitiesResponseDtoOutputResultsItemUser;
-  /**
-     * The agent that did this for the user, if one did.
-     * @nullable
-     */
-  agent: ActivitiesResponseDtoOutputResultsItemAgent;
-  /**
-     * Set when the member added to or removed from the card, or from one of its checklist items, was an agent.
-     * @nullable
-     */
-  assignedAgent: ActivitiesResponseDtoOutputResultsItemAssignedAgent;
-  /** @nullable */
-  attachment: ActivitiesResponseDtoOutputResultsItemAttachment;
-  mergedLabels?: string[];
-};
-
-export interface ActivitiesResponseDtoOutput {
-  results: ActivitiesResponseDtoOutputResultsItem[];
-  /**
-     * Pass as cursor to get the next page. Null on the last page.
-     * @minLength 12
-     * @maxLength 12
-     * @nullable
-     */
-  nextCursor: string | null;
-}
-
-export type ChecklistDetailResponseDtoOutputItemsItem = {
-  publicId: string;
-  title: string;
-  completed: boolean;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  dueDate: string | null;
-  /**
-     * The workspace member whose item it is, if it is a person's.
-     * @nullable
-     */
-  memberPublicId: string | null;
-  /**
-     * The agent whose item it is, if it is an agent's.
-     * @nullable
-     */
-  agentPublicId: string | null;
-  /** Zero-based position in the checklist. */
-  index: number;
-};
-
-export interface ChecklistDetailResponseDtoOutput {
-  publicId: string;
-  name: string;
-  cardPublicId: string;
-  items: ChecklistDetailResponseDtoOutputItemsItem[];
-}
-
-export interface UpdateChecklistDto {
-  /**
-     * New checklist name.
-     * @minLength 1
-     * @maxLength 255
-     */
-  name: string;
-}
-
-export interface CreateChecklistItemDto {
-  /**
-     * Checklist item text.
-     * @minLength 1
-     * @maxLength 500
-     */
-  title: string;
-  /**
-     * Public ID of the workspace member (not user ID) whose item it is, or null for nobody's. Replaces an agent.
-     * @minLength 12
-     * @nullable
-     */
-  memberPublicId?: string | null;
-  /**
-     * Public ID of the agent whose item it is, from the board's agents, or null for nobody's. Replaces a member.
-     * @minLength 12
-     * @nullable
-     */
-  agentPublicId?: string | null;
-  /**
-     * Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null for none.
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  dueDate?: string | null;
-}
-
-export interface ChecklistItemResponseDtoOutput {
-  publicId: string;
-  title: string;
-  completed: boolean;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  dueDate: string | null;
-  /**
-     * The workspace member whose item it is, if it is a person's.
-     * @nullable
-     */
-  memberPublicId: string | null;
-  /**
-     * The agent whose item it is, if it is an agent's.
-     * @nullable
-     */
-  agentPublicId: string | null;
-}
-
-export interface UpdateChecklistItemDto {
-  /**
-     * New checklist item text.
-     * @minLength 1
-     * @maxLength 500
-     */
-  title?: string;
-  /** Whether the item is done. */
-  completed?: boolean;
-  /**
-     * Zero-based position within the checklist.
-     * @minimum 0
-     * @maximum 9007199254740991
-     */
-  index?: number;
-  /**
-     * Put the item straight after this item. Use instead of index.
-     * @minLength 12
-     */
-  afterItemPublicId?: string;
-  /**
-     * Put the item straight before this item. Use instead of index.
-     * @minLength 12
-     */
-  beforeItemPublicId?: string;
-  /**
-     * Public ID of the workspace member (not user ID) whose item it is, or null for nobody's. Replaces an agent.
-     * @minLength 12
-     * @nullable
-     */
-  memberPublicId?: string | null;
-  /**
-     * Public ID of the agent whose item it is, from the board's agents, or null for nobody's. Replaces a member.
-     * @minLength 12
-     * @nullable
-     */
-  agentPublicId?: string | null;
-  /**
-     * Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null for none.
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  dueDate?: string | null;
-}
-
-export interface CreateChecklistDto {
-  /**
-     * Checklist name.
-     * @minLength 1
-     * @maxLength 255
-     */
-  name: string;
-}
-
-export interface CreateFeedbackDto {
-  /**
-     * The feedback message.
-     * @minLength 1
-     */
-  feedback: string;
-  /**
-     * The page the feedback is about.
-     * @minLength 1
-     */
-  url: string;
-}
-
-export interface CreateFeedbackResponseDtoOutput {
-  success: boolean;
-}
-
-export interface AddGitHubFileDto {
-  /**
-     * The file's address on GitHub, as the browser shows it.
-     * @maxLength 2000
-     */
-  url: string;
-}
-
-export type GitHubFileDtoOutputStatus = typeof GitHubFileDtoOutputStatus[keyof typeof GitHubFileDtoOutputStatus];
-
-
-export const GitHubFileDtoOutputStatus = {
-  ok: 'ok',
-  restricted: 'restricted',
-  missing: 'missing',
-  not_connected: 'not_connected',
-  too_large: 'too_large',
-  unavailable: 'unavailable',
-} as const;
-
-/**
- * Whether this person can open the repository on GitHub.
- */
-export type GitHubFileDtoOutputLinkAccess = typeof GitHubFileDtoOutputLinkAccess[keyof typeof GitHubFileDtoOutputLinkAccess];
-
-
-export const GitHubFileDtoOutputLinkAccess = {
-  ok: 'ok',
-  sign_in: 'sign_in',
-  no_access: 'no_access',
-  unavailable: 'unavailable',
-} as const;
-
-export type GitHubFileDtoOutputLinksItem = {
-  target: string;
-  url: string;
-};
-
-export interface GitHubFileDtoOutput {
-  publicId: string;
-  status: GitHubFileDtoOutputStatus;
-  title: string;
-  repository: string;
-  path: string;
-  /** The file on GitHub. */
-  url: string;
-  /** Where to change it on GitHub. */
-  editUrl: string;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  updatedAt: string | null;
-  /** What is between the dashes at the top of it, without them. */
-  header: string;
-  /** The rest of it. Empty unless the status is ok. */
-  content: string;
-  /** Whether this person can open the repository on GitHub. */
-  linkAccess: GitHubFileDtoOutputLinkAccess;
-  /** Where the [[links]] in it go, for those who can open them. Without the ones to no file. */
-  links: GitHubFileDtoOutputLinksItem[];
-}
-
-export type CardGitHubFilesDtoOutputResultsItem = {
-  publicId: string;
-  repository: string;
-  path: string;
-};
-
-export interface CardGitHubFilesDtoOutput {
-  /** In the order they were added. */
-  results: CardGitHubFilesDtoOutputResultsItem[];
-}
-
-export type GitHubAccountsDtoOutputResultsItem = {
-  publicId: string;
-  account: string;
-  /**
-     * Null when GitHub won't let Kan in, or didn't answer.
-     * @nullable
-     */
-  repositories: string[] | null;
-};
-
-export interface GitHubAccountsDtoOutput {
-  /** Whether this server has what it needs to ask GitHub. */
-  isSetUp: boolean;
-  results: GitHubAccountsDtoOutputResultsItem[];
-}
-
-export interface ConnectGitHubDto {
-  /** @maxLength 100000 */
-  ticket: string;
-}
-
-export interface GitHubLinkDtoOutput {
-  /** Where to send the browser. */
-  url: string;
-}
-
-export type GitHubFilesDtoOutputResultsItem = {
-  path: string;
-  url: string;
-};
-
-export interface GitHubFilesDtoOutput {
-  results: GitHubFilesDtoOutputResultsItem[];
-  /** Whether there are files that aren't listed here. */
-  hasMore: boolean;
-}
-
-export interface GitHubReaderSignInDto {
-  /**
-     * The page to come back to.
-     * @maxLength 2000
-     */
-  path: string;
-}
-
-export interface GitHubSignInDto {
-  /** @maxLength 500 */
-  code: string;
-  /** @maxLength 5000 */
-  state: string;
-}
-
-export type GitHubSignedInDtoOutputResultsItem = {
-  account: string;
-  /** As on GitHub: owner/name. */
-  repositories: string[];
-  isConnected: boolean;
-  /** Proof of having signed in. Good for an hour. */
-  ticket: string;
-};
-
-export interface GitHubSignedInDtoOutput {
-  workspacePublicId: string;
-  chooseRepositoriesUrl: string;
-  /** The accounts this person can connect. */
-  results: GitHubSignedInDtoOutputResultsItem[];
-}
-
-export interface ExternalSourceItemDtoOutput {
-  id: string;
-  name: string;
-}
-
-export interface ImportTrelloBoardsDto {
-  boardIds: string[];
-  /** @minLength 12 */
-  workspacePublicId: string;
-}
-
-export type ImportTrelloBoardsResponseDtoOutputFailuresItemCode = typeof ImportTrelloBoardsResponseDtoOutputFailuresItemCode[keyof typeof ImportTrelloBoardsResponseDtoOutputFailuresItemCode];
-
-
-export const ImportTrelloBoardsResponseDtoOutputFailuresItemCode = {
-  no_access: 'no_access',
-  not_found: 'not_found',
-  rate_limited: 'rate_limited',
-  timeout: 'timeout',
-  unknown: 'unknown',
-} as const;
-
-export type ImportTrelloBoardsResponseDtoOutputFailuresItem = {
-  boardId: string;
-  /** @nullable */
-  boardName: string | null;
-  code: ImportTrelloBoardsResponseDtoOutputFailuresItemCode;
-};
-
-export interface ImportTrelloBoardsResponseDtoOutput {
-  boardsCreated: number;
-  failures: ImportTrelloBoardsResponseDtoOutputFailuresItem[];
-}
-
-export interface ImportGitHubProjectsDto {
-  projectIds: string[];
-  /** @minLength 12 */
-  workspacePublicId: string;
-}
-
-export interface ImportGitHubProjectsResponseDtoOutput {
-  projectsImported: number;
-}
-
-export interface IntegrationProviderDtoOutput {
-  provider: string;
-  userId: string;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  expiresAt: string;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  createdAt: string;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  updatedAt: string | null;
-}
-
-export type DisconnectIntegrationDtoProvider = typeof DisconnectIntegrationDtoProvider[keyof typeof DisconnectIntegrationDtoProvider];
-
-
-export const DisconnectIntegrationDtoProvider = {
-  trello: 'trello',
-  github: 'github',
-} as const;
-
-export interface DisconnectIntegrationDto {
-  provider: DisconnectIntegrationDtoProvider;
-}
-
-export interface AuthorizationUrlResponseDtoOutput {
-  /**
-     * null when the provider isn't configured on this instance
-     * @nullable
-     */
-  url: string | null;
-}
-
-export interface SaveGitHubTokenDto {
-  token: string;
-}
-
-export interface SaveTrelloTokenDto {
-  /** @minLength 1 */
-  token: string;
-}
-
-export interface GitHubStatusResponseDtoOutput {
-  connected: boolean;
-}
-
-export type LabelListResponseDtoOutputResultsItem = {
-  publicId: string;
-  name: string;
-  /** @nullable */
-  colourCode: string | null;
-};
-
-export interface LabelListResponseDtoOutput {
-  /** The workspace's board labels. */
-  results: LabelListResponseDtoOutputResultsItem[];
-}
-
-export interface UpdateLabelDto {
-  /**
-     * Label name.
-     * @minLength 1
-     * @maxLength 36
-     */
-  name: string;
-  /**
-     * Label colour as a hex code, e.g. #0d9488.
-     * @minLength 7
-     * @maxLength 7
-     */
-  colourCode: string;
-}
-
-export interface LabelResponseDtoOutput {
-  publicId: string;
-  name: string;
-  /** @nullable */
-  colourCode: string | null;
-}
-
-export interface CreateLabelDto {
-  /**
-     * Label name.
-     * @minLength 1
-     * @maxLength 36
-     */
-  name: string;
-  /**
-     * Public ID of the board the label belongs to.
-     * @minLength 12
-     */
-  boardPublicId: string;
-  /**
-     * Label colour as a hex code, e.g. #0d9488.
-     * @minLength 7
-     * @maxLength 7
-     */
-  colourCode: string;
-}
-
-export interface CreateListDto {
-  /**
-     * List name.
-     * @minLength 1
-     */
-  name: string;
-  /**
-     * Public ID of the board to add the list to.
-     * @minLength 12
-     */
-  boardPublicId: string;
-}
-
-/**
- * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
- * @nullable
- */
-export type ListDetailResponseDtoOutputColour = typeof ListDetailResponseDtoOutputColour[keyof typeof ListDetailResponseDtoOutputColour] | null;
-
-
-export const ListDetailResponseDtoOutputColour = {
-  yellow: 'yellow',
-  orange: 'orange',
-  red: 'red',
-  pink: 'pink',
-  purple: 'purple',
-  blue: 'blue',
-  teal: 'teal',
-  green: 'green',
-  brown: 'brown',
-} as const;
-
-export interface ListDetailResponseDtoOutput {
-  publicId: string;
-  name: string;
-  /**
-     * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
-     * @nullable
-     */
-  colour: ListDetailResponseDtoOutputColour;
-  /** Whether cards in this list show their ID, such as FQ-60. */
-  showCardId: boolean;
-  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
-  showDone: boolean;
-  boardPublicId: string;
-}
-
-/**
- * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
- * @nullable
- */
-export type UpdateListDtoColour = typeof UpdateListDtoColour[keyof typeof UpdateListDtoColour] | null;
-
-
-export const UpdateListDtoColour = {
-  yellow: 'yellow',
-  orange: 'orange',
-  red: 'red',
-  pink: 'pink',
-  purple: 'purple',
-  blue: 'blue',
-  teal: 'teal',
-  green: 'green',
-  brown: 'brown',
-} as const;
-
-export interface UpdateListDto {
-  /**
-     * New list name.
-     * @minLength 1
-     */
-  name?: string;
-  /**
-     * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
-     * @nullable
-     */
-  colour?: UpdateListDtoColour;
-  /** Whether cards in this list show their ID, such as FQ-60. */
-  showCardId?: boolean;
-  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
-  showDone?: boolean;
-  /** Zero-based position of the list on the board; 0 is leftmost. */
-  index?: number;
-  /**
-     * Put the list straight after this list. Use instead of index.
-     * @minLength 12
-     */
-  afterListPublicId?: string;
-  /**
-     * Put the list straight before this list. Use instead of index.
-     * @minLength 12
-     */
-  beforeListPublicId?: string;
-}
-
-export interface InviteMemberDto {
-  /**
-     * Email address to invite.
-     * @pattern ^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
-     */
-  email: string;
-}
-
-export interface MemberInviteResponseDtoOutput {
-  publicId: string;
-}
-
-/**
- * New workspace role: 'admin', 'member' or 'guest'.
- */
-export type UpdateMemberRoleDtoRole = typeof UpdateMemberRoleDtoRole[keyof typeof UpdateMemberRoleDtoRole];
-
-
-export const UpdateMemberRoleDtoRole = {
-  admin: 'admin',
-  member: 'member',
-  guest: 'guest',
-} as const;
-
-export interface UpdateMemberRoleDto {
-  /** New workspace role: 'admin', 'member' or 'guest'. */
-  role: UpdateMemberRoleDtoRole;
-}
-
-export type WorkspaceMemberDetailDtoOutputStatus = typeof WorkspaceMemberDetailDtoOutputStatus[keyof typeof WorkspaceMemberDetailDtoOutputStatus];
-
-
-export const WorkspaceMemberDetailDtoOutputStatus = {
-  invited: 'invited',
-  active: 'active',
-  removed: 'removed',
-  paused: 'paused',
-} as const;
-
-/**
- * @nullable
- */
-export type WorkspaceMemberDetailDtoOutputUser = {
-  /** @nullable */
-  id: string | null;
-  /** @nullable */
-  name: string | null;
-  email?: string;
-  /** @nullable */
-  image: string | null;
-} | null;
-
-export interface WorkspaceMemberDetailDtoOutput {
-  publicId: string;
-  email?: string;
-  role: string;
-  /** Whether this person created the workspace. Other admins can't remove, demote or restrict them. */
-  isOwner: boolean;
-  status: WorkspaceMemberDetailDtoOutputStatus;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  createdAt: string;
-  /** @nullable */
-  user: WorkspaceMemberDetailDtoOutputUser;
-}
-
-export interface ActiveInviteLinkResponseDtoOutput {
-  inviteCode?: string;
-  inviteLink?: string;
-  isActive: boolean;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  expiresAt?: string;
-}
-
-export interface CreateInviteLinkResponseDtoOutput {
-  publicId: string;
-  inviteCode: string;
-  inviteLink: string;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  expiresAt: string | null;
-}
-
-export interface InviteByCodeResponseDtoOutput {
-  publicId: string;
-  status: string;
-  /**
-     * @nullable
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-     */
-  expiresAt: string | null;
-}
-
-export interface AcceptInviteLinkDto {
-  /** @minLength 12 */
-  inviteCode: string;
-}
-
-export interface AcceptInviteLinkResponseDtoOutput {
-  workspacePublicId: string;
-  workspaceSlug: string;
-}
-
-export interface GetMyPermissionsResponseDtoOutput {
-  permissions: string[];
-  role: string;
-}
-
-export type GetMemberPermissionsResponseDtoOutputOverridesItem = {
-  permission: string;
-  granted: boolean;
-};
-
-export interface GetMemberPermissionsResponseDtoOutput {
-  memberPublicId: string;
-  role: string;
-  permissions: string[];
-  overrides: GetMemberPermissionsResponseDtoOutputOverridesItem[];
-}
-
-/**
- * The permission, as resource:action, e.g. board:edit.
- */
-export type PermissionActionDtoPermission = typeof PermissionActionDtoPermission[keyof typeof PermissionActionDtoPermission];
-
-
-export const PermissionActionDtoPermission = {
-  'workspace:view': 'workspace:view',
-  'workspace:edit': 'workspace:edit',
-  'workspace:delete': 'workspace:delete',
-  'workspace:manage': 'workspace:manage',
-  'board:view': 'board:view',
-  'board:create': 'board:create',
-  'board:edit': 'board:edit',
-  'board:delete': 'board:delete',
-  'list:view': 'list:view',
-  'list:create': 'list:create',
-  'list:edit': 'list:edit',
-  'list:delete': 'list:delete',
-  'card:view': 'card:view',
-  'card:create': 'card:create',
-  'card:edit': 'card:edit',
-  'card:delete': 'card:delete',
-  'comment:view': 'comment:view',
-  'comment:create': 'comment:create',
-  'comment:edit': 'comment:edit',
-  'comment:delete': 'comment:delete',
-  'member:view': 'member:view',
-  'member:invite': 'member:invite',
-  'member:edit': 'member:edit',
-  'member:remove': 'member:remove',
-} as const;
-
-export interface PermissionActionDto {
-  /** The permission, as resource:action, e.g. board:edit. */
-  permission: PermissionActionDtoPermission;
-}
-
-export type GetWorkspaceRolesResponseDtoOutputResultsItem = {
-  /** @minLength 12 */
-  publicId: string;
-  name: string;
-  /** @nullable */
-  description: string | null;
-  hierarchyLevel: number;
-  isSystem: boolean;
-};
-
-export interface GetWorkspaceRolesResponseDtoOutput {
-  results: GetWorkspaceRolesResponseDtoOutputResultsItem[];
-}
-
-export type GetWorkspaceRolePermissionsResponseDtoOutputResultsItem = {
-  /** @minLength 12 */
-  publicId: string;
-  name: string;
-  permissions: string[];
-};
-
-export interface GetWorkspaceRolePermissionsResponseDtoOutput {
-  results: GetWorkspaceRolePermissionsResponseDtoOutputResultsItem[];
-}
-
-export interface GetRolePermissionsResponseDtoOutput {
-  rolePublicId: string;
-  name: string;
-  permissions: string[];
-}
-
 export type PageQuestionsDtoOutputResultsItemPageBoard = {
   publicId: string;
   name: string;
@@ -4653,6 +1577,3107 @@ export interface QuestionNoteDto {
 }
 
 /**
+ * 'file' is a page that shows a file on GitHub. Read it with getGitHubFile. 'tasks' is My tasks in a For you area. Read it with getForYouTasks.
+ */
+export type BoardTabsDtoOutputResultsItemType = typeof BoardTabsDtoOutputResultsItemType[keyof typeof BoardTabsDtoOutputResultsItemType];
+
+
+export const BoardTabsDtoOutputResultsItemType = {
+  board: 'board',
+  calendar: 'calendar',
+  page: 'page',
+  file: 'file',
+  tasks: 'tasks',
+} as const;
+
+export type BoardTabsDtoOutputResultsItem = {
+  /** A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of. A For you area has 'tasks' instead. */
+  publicId: string;
+  /** 'file' is a page that shows a file on GitHub. Read it with getGitHubFile. 'tasks' is My tasks in a For you area. Read it with getForYouTasks. */
+  type: BoardTabsDtoOutputResultsItemType;
+  /**
+     * Null for Board and Calendar, unless they were renamed, and for My tasks.
+     * @nullable
+     */
+  name: string | null;
+  /** Whether visitors of a public board can read the page. */
+  isPublic: boolean;
+  /** Whether the board opens on this tab. When no tab says so, it opens on Board, or My tasks in a For you area. */
+  isDefault: boolean;
+  /** Whether the page keeps to a readable width. */
+  isNarrow: boolean;
+};
+
+export interface BoardTabsDtoOutput {
+  /** The board's tabs, in order. */
+  results: BoardTabsDtoOutputResultsItem[];
+}
+
+/**
+ * 'file' is a page that shows a file on GitHub. Read it with getGitHubFile. 'tasks' is My tasks in a For you area. Read it with getForYouTasks.
+ */
+export type RemovedBoardTabsDtoOutputResultsItemType = typeof RemovedBoardTabsDtoOutputResultsItemType[keyof typeof RemovedBoardTabsDtoOutputResultsItemType];
+
+
+export const RemovedBoardTabsDtoOutputResultsItemType = {
+  board: 'board',
+  calendar: 'calendar',
+  page: 'page',
+  file: 'file',
+  tasks: 'tasks',
+} as const;
+
+export type RemovedBoardTabsDtoOutputResultsItem = {
+  /** A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of. A For you area has 'tasks' instead. */
+  publicId: string;
+  /** 'file' is a page that shows a file on GitHub. Read it with getGitHubFile. 'tasks' is My tasks in a For you area. Read it with getForYouTasks. */
+  type: RemovedBoardTabsDtoOutputResultsItemType;
+  /**
+     * Null for Board and Calendar, unless they were renamed, and for My tasks.
+     * @nullable
+     */
+  name: string | null;
+  /** How the page's text starts, or where its file is. */
+  excerpt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  removedAt: string;
+  /** @nullable */
+  removedBy: string | null;
+};
+
+export interface RemovedBoardTabsDtoOutput {
+  /** Pages that were removed, newest first. */
+  results: RemovedBoardTabsDtoOutputResultsItem[];
+}
+
+export interface CreatePageDto {
+  /**
+     * The page's name, shown on its tab.
+     * @minLength 1
+     * @maxLength 100
+     */
+  name: string;
+  /**
+     * The page's text as markdown. Tables and links work.
+     * @maxLength 100000
+     */
+  content?: string;
+  /** Public ID of a page on the same board to copy. Its text is used instead of content, and the new page goes right after it. */
+  copyOf?: string;
+}
+
+export type PageDtoOutputVersionSavedByAgentTool = typeof PageDtoOutputVersionSavedByAgentTool[keyof typeof PageDtoOutputVersionSavedByAgentTool];
+
+
+export const PageDtoOutputVersionSavedByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent saved it for that person.
+ * @nullable
+ */
+export type PageDtoOutputVersionSavedByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: PageDtoOutputVersionSavedByAgentTool;
+} | null;
+
+/**
+ * @nullable
+ */
+export type PageDtoOutputVersionSavedBy = {
+  /** @nullable */
+  name: string | null;
+  /**
+     * Set when an agent saved it for that person.
+     * @nullable
+     */
+  agent: PageDtoOutputVersionSavedByAgent;
+} | null;
+
+/**
+ * The newest version. Pass its public ID as basedOn when saving. Null for a page nobody wrote on yet.
+ * @nullable
+ */
+export type PageDtoOutputVersion = {
+  publicId: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  savedAt: string;
+  /** @nullable */
+  savedBy: PageDtoOutputVersionSavedBy;
+} | null;
+
+export type PageDtoOutputBoard = {
+  publicId: string;
+  name: string;
+};
+
+export interface PageDtoOutput {
+  publicId: string;
+  name: string;
+  isPublic: boolean;
+  isNarrow: boolean;
+  commentCount: number;
+  /** The page's text as markdown. */
+  content: string;
+  /**
+     * The newest version. Pass its public ID as basedOn when saving. Null for a page nobody wrote on yet.
+     * @nullable
+     */
+  version: PageDtoOutputVersion;
+  board: PageDtoOutputBoard;
+}
+
+export interface UpdateBoardTabDto {
+  /**
+     * New name for the tab.
+     * @minLength 1
+     * @maxLength 100
+     */
+  name?: string;
+  /** Show a page to visitors of a public board, or stop doing so. */
+  isPublic?: boolean;
+  /** Open the board on this tab from now on. */
+  isDefault?: true;
+  /** Keep a page to a readable width, or let it fill the screen. */
+  isNarrow?: boolean;
+  /** Zero-based place in the row of tabs. */
+  index?: number;
+  /** Put the tab straight after this one: a page's public ID, 'board' or 'calendar'. Use instead of index. */
+  afterTab?: string;
+  /** Put the tab straight before this one: a page's public ID, 'board' or 'calendar'. Use instead of index. */
+  beforeTab?: string;
+}
+
+export interface SavePageDto {
+  /**
+     * The whole page as markdown. Replaces what is there.
+     * @maxLength 100000
+     */
+  content: string;
+  /**
+     * Public ID of the version this was written from, as read with the page, or null if it had none. Refused with 409 if the page was changed since.
+     * @nullable
+     */
+  basedOn: string | null;
+  /** Keep the version before this one in the history, even if it was just saved. */
+  keepPrevious?: boolean;
+}
+
+export type PageVersionsDtoOutputResultsItemSavedByAgentTool = typeof PageVersionsDtoOutputResultsItemSavedByAgentTool[keyof typeof PageVersionsDtoOutputResultsItemSavedByAgentTool];
+
+
+export const PageVersionsDtoOutputResultsItemSavedByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent saved it for that person.
+ * @nullable
+ */
+export type PageVersionsDtoOutputResultsItemSavedByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: PageVersionsDtoOutputResultsItemSavedByAgentTool;
+} | null;
+
+/**
+ * @nullable
+ */
+export type PageVersionsDtoOutputResultsItemSavedBy = {
+  /** @nullable */
+  name: string | null;
+  /**
+     * Set when an agent saved it for that person.
+     * @nullable
+     */
+  agent: PageVersionsDtoOutputResultsItemSavedByAgent;
+} | null;
+
+export type PageVersionsDtoOutputResultsItem = {
+  publicId: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  savedAt: string;
+  /** @nullable */
+  savedBy: PageVersionsDtoOutputResultsItemSavedBy;
+};
+
+export interface PageVersionsDtoOutput {
+  /** Saved versions, newest first. The first one is the page. */
+  results: PageVersionsDtoOutputResultsItem[];
+}
+
+export type PageVersionDtoOutputSavedByAgentTool = typeof PageVersionDtoOutputSavedByAgentTool[keyof typeof PageVersionDtoOutputSavedByAgentTool];
+
+
+export const PageVersionDtoOutputSavedByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent saved it for that person.
+ * @nullable
+ */
+export type PageVersionDtoOutputSavedByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: PageVersionDtoOutputSavedByAgentTool;
+} | null;
+
+/**
+ * @nullable
+ */
+export type PageVersionDtoOutputSavedBy = {
+  /** @nullable */
+  name: string | null;
+  /**
+     * Set when an agent saved it for that person.
+     * @nullable
+     */
+  agent: PageVersionDtoOutputSavedByAgent;
+} | null;
+
+export interface PageVersionDtoOutput {
+  publicId: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  savedAt: string;
+  /** @nullable */
+  savedBy: PageVersionDtoOutputSavedBy;
+  content: string;
+}
+
+/**
+ * Null if the user was deleted.
+ * @nullable
+ */
+export type PageCommentsDtoOutputResultsItemCreatedBy = {
+  id: string;
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+export type PageCommentsDtoOutputResultsItemAgentTool = typeof PageCommentsDtoOutputResultsItemAgentTool[keyof typeof PageCommentsDtoOutputResultsItemAgentTool];
+
+
+export const PageCommentsDtoOutputResultsItemAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent wrote it for that person.
+ * @nullable
+ */
+export type PageCommentsDtoOutputResultsItemAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: PageCommentsDtoOutputResultsItemAgentTool;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+export type PageCommentsDtoOutputResultsItem = {
+  publicId: string;
+  comment: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+  /**
+     * Null if the user was deleted.
+     * @nullable
+     */
+  createdBy: PageCommentsDtoOutputResultsItemCreatedBy;
+  /**
+     * Set when an agent wrote it for that person.
+     * @nullable
+     */
+  agent: PageCommentsDtoOutputResultsItemAgent;
+};
+
+export interface PageCommentsDtoOutput {
+  /** Oldest first. */
+  results: PageCommentsDtoOutputResultsItem[];
+}
+
+export interface PageCommentDto {
+  /**
+     * Comment text. Plain text, or markdown or HTML for formatting.
+     * @minLength 1
+     */
+  comment: string;
+}
+
+/**
+ * Null if the user was deleted.
+ * @nullable
+ */
+export type PageCommentDetailDtoOutputCreatedBy = {
+  id: string;
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+export type PageCommentDetailDtoOutputAgentTool = typeof PageCommentDetailDtoOutputAgentTool[keyof typeof PageCommentDetailDtoOutputAgentTool];
+
+
+export const PageCommentDetailDtoOutputAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent wrote it for that person.
+ * @nullable
+ */
+export type PageCommentDetailDtoOutputAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: PageCommentDetailDtoOutputAgentTool;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+export interface PageCommentDetailDtoOutput {
+  publicId: string;
+  comment: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+  /**
+     * Null if the user was deleted.
+     * @nullable
+     */
+  createdBy: PageCommentDetailDtoOutputCreatedBy;
+  /**
+     * Set when an agent wrote it for that person.
+     * @nullable
+     */
+  agent: PageCommentDetailDtoOutputAgent;
+}
+
+export type AgentResponseDtoOutputOtherWorkspaces = typeof AgentResponseDtoOutputOtherWorkspaces[keyof typeof AgentResponseDtoOutputOtherWorkspaces];
+
+
+export const AgentResponseDtoOutputOtherWorkspaces = {
+  all: 'all',
+  none: 'none',
+} as const;
+
+export type AgentResponseDtoOutputWorkspacesItemAccess = typeof AgentResponseDtoOutputWorkspacesItemAccess[keyof typeof AgentResponseDtoOutputWorkspacesItemAccess];
+
+
+export const AgentResponseDtoOutputWorkspacesItemAccess = {
+  all: 'all',
+  boards: 'boards',
+  none: 'none',
+} as const;
+
+export type AgentResponseDtoOutputWorkspacesItem = {
+  publicId: string;
+  access: AgentResponseDtoOutputWorkspacesItemAccess;
+  boardPublicIds: string[];
+};
+
+export type AgentResponseDtoOutputConnectionsItemTool = typeof AgentResponseDtoOutputConnectionsItemTool[keyof typeof AgentResponseDtoOutputConnectionsItemTool];
+
+
+export const AgentResponseDtoOutputConnectionsItemTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+export type AgentResponseDtoOutputConnectionsItem = {
+  publicId: string;
+  tool: AgentResponseDtoOutputConnectionsItemTool;
+  /** False until it has been set up. */
+  connected: boolean;
+  /** @nullable */
+  lastActive: string | null;
+};
+
+export interface AgentResponseDtoOutput {
+  publicId: string;
+  /** @nullable */
+  name: string | null;
+  otherWorkspaces: AgentResponseDtoOutputOtherWorkspaces;
+  workspaces: AgentResponseDtoOutputWorkspacesItem[];
+  canDelete: boolean;
+  canManagePeople: boolean;
+  canManageSettings: boolean;
+  othersCanAssign: boolean;
+  /** @nullable */
+  image: string | null;
+  paused: boolean;
+  connections: AgentResponseDtoOutputConnectionsItem[];
+}
+
+/**
+ * Access to every workspace not listed, new ones included.
+ */
+export type CreateAgentDtoOtherWorkspaces = typeof CreateAgentDtoOtherWorkspaces[keyof typeof CreateAgentDtoOtherWorkspaces];
+
+
+export const CreateAgentDtoOtherWorkspaces = {
+  all: 'all',
+  none: 'none',
+} as const;
+
+export type CreateAgentDtoWorkspacesItemAccess = typeof CreateAgentDtoWorkspacesItemAccess[keyof typeof CreateAgentDtoWorkspacesItemAccess];
+
+
+export const CreateAgentDtoWorkspacesItemAccess = {
+  all: 'all',
+  boards: 'boards',
+  none: 'none',
+} as const;
+
+export type CreateAgentDtoWorkspacesItem = {
+  publicId: string;
+  access: CreateAgentDtoWorkspacesItemAccess;
+  /**
+     * The boards it may open, when access is "boards".
+     * @maxItems 500
+     */
+  boardPublicIds: string[];
+};
+
+export type CreateAgentDtoTool = typeof CreateAgentDtoTool[keyof typeof CreateAgentDtoTool];
+
+
+export const CreateAgentDtoTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+export interface CreateAgentDto {
+  /**
+     * Optional. Without one, its work shows the tool's name.
+     * @maxLength 40
+     * @nullable
+     */
+  name: string | null;
+  /** Access to every workspace not listed, new ones included. */
+  otherWorkspaces: CreateAgentDtoOtherWorkspaces;
+  /** @maxItems 200 */
+  workspaces: CreateAgentDtoWorkspacesItem[];
+  canDelete: boolean;
+  canManagePeople: boolean;
+  canManageSettings: boolean;
+  /** Let other people on a board assign its cards to this agent. */
+  othersCanAssign: boolean;
+  tool: CreateAgentDtoTool;
+}
+
+export type AgentSetupResponseDtoOutputTool = typeof AgentSetupResponseDtoOutputTool[keyof typeof AgentSetupResponseDtoOutputTool];
+
+
+export const AgentSetupResponseDtoOutputTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+export interface AgentSetupResponseDtoOutput {
+  /** Works once, for one hour. */
+  code: string;
+  /** What the kan command calls this agent on a computer. */
+  profile: string;
+  tool: AgentSetupResponseDtoOutputTool;
+}
+
+export type AssignedCardsResponseDtoOutputResultsItemStepsItem = {
+  publicId: string;
+  title: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+};
+
+export type AssignedCardsResponseDtoOutputResultsItemList = {
+  publicId: string;
+  name: string;
+};
+
+export type AssignedCardsResponseDtoOutputResultsItemBoard = {
+  publicId: string;
+  name: string;
+};
+
+export type AssignedCardsResponseDtoOutputResultsItemWorkspace = {
+  publicId: string;
+  name: string;
+  cardPrefix: string;
+};
+
+export type AssignedCardsResponseDtoOutputResultsItem = {
+  publicId: string;
+  title: string;
+  /** @nullable */
+  cardNumber: number | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  /** @nullable */
+  assignedBy: string | null;
+  /**
+     * Null when only steps on the card are yours.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  assignedAt: string | null;
+  /** The checklist items on it that are yours and not done. */
+  steps: AssignedCardsResponseDtoOutputResultsItemStepsItem[];
+  list: AssignedCardsResponseDtoOutputResultsItemList;
+  board: AssignedCardsResponseDtoOutputResultsItemBoard;
+  workspace: AssignedCardsResponseDtoOutputResultsItemWorkspace;
+};
+
+export interface AssignedCardsResponseDtoOutput {
+  results: AssignedCardsResponseDtoOutputResultsItem[];
+}
+
+/**
+ * Access to every workspace not listed, new ones included.
+ */
+export type UpdateAgentDtoOtherWorkspaces = typeof UpdateAgentDtoOtherWorkspaces[keyof typeof UpdateAgentDtoOtherWorkspaces];
+
+
+export const UpdateAgentDtoOtherWorkspaces = {
+  all: 'all',
+  none: 'none',
+} as const;
+
+export type UpdateAgentDtoWorkspacesItemAccess = typeof UpdateAgentDtoWorkspacesItemAccess[keyof typeof UpdateAgentDtoWorkspacesItemAccess];
+
+
+export const UpdateAgentDtoWorkspacesItemAccess = {
+  all: 'all',
+  boards: 'boards',
+  none: 'none',
+} as const;
+
+export type UpdateAgentDtoWorkspacesItem = {
+  publicId: string;
+  access: UpdateAgentDtoWorkspacesItemAccess;
+  /**
+     * The boards it may open, when access is "boards".
+     * @maxItems 500
+     */
+  boardPublicIds: string[];
+};
+
+export interface UpdateAgentDto {
+  /**
+     * Optional. Without one, its work shows the tool's name.
+     * @maxLength 40
+     * @nullable
+     */
+  name: string | null;
+  /** Access to every workspace not listed, new ones included. */
+  otherWorkspaces: UpdateAgentDtoOtherWorkspaces;
+  /** @maxItems 200 */
+  workspaces: UpdateAgentDtoWorkspacesItem[];
+  canDelete: boolean;
+  canManagePeople: boolean;
+  canManageSettings: boolean;
+  /** Let other people on a board assign its cards to this agent. */
+  othersCanAssign: boolean;
+}
+
+export interface SuccessResponseDtoOutput {
+  success: boolean;
+}
+
+export interface PauseAgentDto {
+  paused: boolean;
+}
+
+export type ConnectAgentToolDtoTool = typeof ConnectAgentToolDtoTool[keyof typeof ConnectAgentToolDtoTool];
+
+
+export const ConnectAgentToolDtoTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+export interface ConnectAgentToolDto {
+  tool: ConnectAgentToolDtoTool;
+}
+
+export interface FinishAgentSetupDto {
+  /** @maxLength 100 */
+  code: string;
+}
+
+export type FinishAgentSetupResponseDtoOutputTool = typeof FinishAgentSetupResponseDtoOutputTool[keyof typeof FinishAgentSetupResponseDtoOutputTool];
+
+
+export const FinishAgentSetupResponseDtoOutputTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+export interface FinishAgentSetupResponseDtoOutput {
+  key: string;
+  profile: string;
+  tool: FinishAgentSetupResponseDtoOutputTool;
+}
+
+export type BoardAgentsResponseDtoOutputResultsItemToolsItem = typeof BoardAgentsResponseDtoOutputResultsItemToolsItem[keyof typeof BoardAgentsResponseDtoOutputResultsItemToolsItem];
+
+
+export const BoardAgentsResponseDtoOutputResultsItemToolsItem = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * "gone" was removed, or can no longer open this board.
+ */
+export type BoardAgentsResponseDtoOutputResultsItemStatus = typeof BoardAgentsResponseDtoOutputResultsItemStatus[keyof typeof BoardAgentsResponseDtoOutputResultsItemStatus];
+
+
+export const BoardAgentsResponseDtoOutputResultsItemStatus = {
+  active: 'active',
+  paused: 'paused',
+  gone: 'gone',
+} as const;
+
+export type BoardAgentsResponseDtoOutputResultsItem = {
+  publicId: string;
+  /** @nullable */
+  name: string | null;
+  /** What it goes by when it has no name. */
+  tools: BoardAgentsResponseDtoOutputResultsItemToolsItem[];
+  /** @nullable */
+  image: string | null;
+  /**
+     * Whose agent it is.
+     * @nullable
+     */
+  ownerName: string | null;
+  /** Whether it is yours. */
+  isOwn: boolean;
+  /** "gone" was removed, or can no longer open this board. */
+  status: BoardAgentsResponseDtoOutputResultsItemStatus;
+  /** Whether you may assign cards to it. */
+  canAssign: boolean;
+  /** Whether it has a card on this board. */
+  isAssigned: boolean;
+};
+
+export interface BoardAgentsResponseDtoOutput {
+  results: BoardAgentsResponseDtoOutputResultsItem[];
+}
+
+export interface AttachmentResponseDtoOutput {
+  publicId: string;
+  filename: string;
+  originalFilename: string;
+  contentType: string;
+  size: number;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+}
+
+export interface GenerateUploadUrlDto {
+  /**
+     * @minLength 1
+     * @maxLength 255
+     */
+  filename: string;
+  contentType: string;
+  /**
+     * @maximum 52428800
+     * @exclusiveMinimum 0
+     */
+  size: number;
+}
+
+export interface UploadUrlResponseDtoOutput {
+  url: string;
+  key: string;
+}
+
+export interface ConfirmAttachmentDto {
+  /** The key returned by the upload URL endpoint. */
+  key: string;
+  filename: string;
+  originalFilename: string;
+  contentType: string;
+  /** @exclusiveMinimum 0 */
+  size: number;
+}
+
+export type BoardListResponseDtoOutputResultsItemListsItem = {
+  publicId: string;
+  name: string;
+  index: number;
+};
+
+export type BoardListResponseDtoOutputResultsItemLabelsItem = {
+  publicId: string;
+  name: string;
+  /** @nullable */
+  colourCode: string | null;
+};
+
+export type BoardListResponseDtoOutputResultsItemBoardLabelsItem = {
+  publicId: string;
+  name: string;
+  /** @nullable */
+  colourCode: string | null;
+};
+
+/**
+ * What the board is drawn on. Null is the plain page.
+ */
+export type BoardListResponseDtoOutputResultsItemBackground = {
+  type: 'gradient';
+  key: 'bubble' | 'snow' | 'ocean' | 'crystal' | 'rainbow' | 'peach' | 'flower' | 'earth' | 'alien' | 'volcano';
+} | {
+  type: 'colour';
+  key: 'blue' | 'orange' | 'green' | 'red' | 'purple' | 'pink' | 'lime' | 'sky' | 'gray';
+} | {
+  /** The photo's ID on Unsplash. */
+  photoId: string;
+  /** Image URL; add w and q parameters to resize it. */
+  url: string;
+  authorName: string;
+  authorUsername: string;
+  type: 'photo';
+} | {
+  imagePublicId: string;
+  /**
+     * Signed image URL. Null when file storage isn't set up.
+     * @nullable
+     */
+  url: string | null;
+  type: 'upload';
+} | null;
+
+/**
+ * The kind of tab the board opens on.
+ */
+export type BoardListResponseDtoOutputResultsItemOpensOn = typeof BoardListResponseDtoOutputResultsItemOpensOn[keyof typeof BoardListResponseDtoOutputResultsItemOpensOn];
+
+
+export const BoardListResponseDtoOutputResultsItemOpensOn = {
+  board: 'board',
+  calendar: 'calendar',
+  page: 'page',
+} as const;
+
+export type BoardListResponseDtoOutputResultsItem = {
+  publicId: string;
+  name: string;
+  favorite: boolean;
+  lists: BoardListResponseDtoOutputResultsItemListsItem[];
+  labels: BoardListResponseDtoOutputResultsItemLabelsItem[];
+  boardLabels: BoardListResponseDtoOutputResultsItemBoardLabelsItem[];
+  /** What the board is drawn on. Null is the plain page. */
+  background: BoardListResponseDtoOutputResultsItemBackground;
+  /** The kind of tab the board opens on. */
+  opensOn: BoardListResponseDtoOutputResultsItemOpensOn;
+};
+
+export interface BoardListResponseDtoOutput {
+  /** The workspace's boards. */
+  results: BoardListResponseDtoOutputResultsItem[];
+}
+
+/**
+ * 'regular' for a board (default), 'template' for a board template.
+ */
+export type CreateBoardDtoType = typeof CreateBoardDtoType[keyof typeof CreateBoardDtoType];
+
+
+export const CreateBoardDtoType = {
+  regular: 'regular',
+  template: 'template',
+} as const;
+
+export interface CreateBoardDto {
+  /**
+     * Board name.
+     * @minLength 1
+     * @maxLength 100
+     */
+  name: string;
+  /**
+     * Names of the lists to create, in order, e.g. ['To do', 'Done'].
+     * @items.minLength 1
+     */
+  lists: string[];
+  /**
+     * Names of the labels to create, e.g. ['Bug', 'Feature'].
+     * @items.minLength 1
+     */
+  labels: string[];
+  /** 'regular' for a board (default), 'template' for a board template. */
+  type?: CreateBoardDtoType;
+  /**
+     * Public ID of a board or template to copy lists and labels from.
+     * @minLength 12
+     */
+  sourceBoardPublicId?: string;
+}
+
+export type BoardSummaryDtoOutputVisibility = typeof BoardSummaryDtoOutputVisibility[keyof typeof BoardSummaryDtoOutputVisibility];
+
+
+export const BoardSummaryDtoOutputVisibility = {
+  private: 'private',
+  public: 'public',
+} as const;
+
+export interface BoardSummaryDtoOutput {
+  publicId: string;
+  name: string;
+  slug: string;
+  visibility: BoardSummaryDtoOutputVisibility;
+  isArchived: boolean;
+}
+
+export type BoardDetailDtoOutputVisibility = typeof BoardDetailDtoOutputVisibility[keyof typeof BoardDetailDtoOutputVisibility];
+
+
+export const BoardDetailDtoOutputVisibility = {
+  private: 'private',
+  public: 'public',
+} as const;
+
+/**
+ * What the board is drawn on. Null is the plain page.
+ */
+export type BoardDetailDtoOutputBackground = {
+  type: 'gradient';
+  key: 'bubble' | 'snow' | 'ocean' | 'crystal' | 'rainbow' | 'peach' | 'flower' | 'earth' | 'alien' | 'volcano';
+} | {
+  type: 'colour';
+  key: 'blue' | 'orange' | 'green' | 'red' | 'purple' | 'pink' | 'lime' | 'sky' | 'gray';
+} | {
+  /** The photo's ID on Unsplash. */
+  photoId: string;
+  /** Image URL; add w and q parameters to resize it. */
+  url: string;
+  authorName: string;
+  authorUsername: string;
+  type: 'photo';
+} | {
+  imagePublicId: string;
+  /**
+     * Signed image URL. Null when file storage isn't set up.
+     * @nullable
+     */
+  url: string | null;
+  type: 'upload';
+} | null;
+
+export type BoardDetailDtoOutputWorkspaceMembersItemStatus = typeof BoardDetailDtoOutputWorkspaceMembersItemStatus[keyof typeof BoardDetailDtoOutputWorkspaceMembersItemStatus];
+
+
+export const BoardDetailDtoOutputWorkspaceMembersItemStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+/**
+ * @nullable
+ */
+export type BoardDetailDtoOutputWorkspaceMembersItemUser = {
+  /** @nullable */
+  id: string | null;
+  /** @nullable */
+  name: string | null;
+  /** Only returned to workspace admins, or to members when the workspace shows emails. */
+  email?: string;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+export type BoardDetailDtoOutputWorkspaceMembersItem = {
+  publicId: string;
+  /** Only returned to workspace admins, or to members when the workspace shows emails. */
+  email?: string;
+  status: BoardDetailDtoOutputWorkspaceMembersItemStatus;
+  /** @nullable */
+  user: BoardDetailDtoOutputWorkspaceMembersItemUser;
+};
+
+export type BoardDetailDtoOutputWorkspace = {
+  publicId: string;
+  cardPrefix: string;
+  members: BoardDetailDtoOutputWorkspaceMembersItem[];
+};
+
+export type BoardDetailDtoOutputLabelsItem = {
+  publicId: string;
+  name: string;
+  /** @nullable */
+  colourCode: string | null;
+};
+
+export type BoardDetailDtoOutputMembersItemStatus = typeof BoardDetailDtoOutputMembersItemStatus[keyof typeof BoardDetailDtoOutputMembersItemStatus];
+
+
+export const BoardDetailDtoOutputMembersItemStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+/**
+ * @nullable
+ */
+export type BoardDetailDtoOutputMembersItemUser = {
+  /** @nullable */
+  name: string | null;
+  /** Only returned to workspace admins, or to members when the workspace shows emails. */
+  email?: string;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+export type BoardDetailDtoOutputMembersItem = {
+  publicId: string;
+  /** Only returned to workspace admins, or to members when the workspace shows emails. */
+  email?: string;
+  status: BoardDetailDtoOutputMembersItemStatus;
+  /** @nullable */
+  user: BoardDetailDtoOutputMembersItemUser;
+};
+
+export type BoardDetailDtoOutputAgentsItemToolsItem = typeof BoardDetailDtoOutputAgentsItemToolsItem[keyof typeof BoardDetailDtoOutputAgentsItemToolsItem];
+
+
+export const BoardDetailDtoOutputAgentsItemToolsItem = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * "gone" was removed, or can no longer open this board.
+ */
+export type BoardDetailDtoOutputAgentsItemStatus = typeof BoardDetailDtoOutputAgentsItemStatus[keyof typeof BoardDetailDtoOutputAgentsItemStatus];
+
+
+export const BoardDetailDtoOutputAgentsItemStatus = {
+  active: 'active',
+  paused: 'paused',
+  gone: 'gone',
+} as const;
+
+export type BoardDetailDtoOutputAgentsItem = {
+  publicId: string;
+  /** @nullable */
+  name: string | null;
+  /** What it goes by when it has no name. */
+  tools: BoardDetailDtoOutputAgentsItemToolsItem[];
+  /** @nullable */
+  image: string | null;
+  /**
+     * Whose agent it is.
+     * @nullable
+     */
+  ownerName: string | null;
+  /** Whether it is yours. */
+  isOwn: boolean;
+  /** "gone" was removed, or can no longer open this board. */
+  status: BoardDetailDtoOutputAgentsItemStatus;
+  /** Whether you may assign cards to it. */
+  canAssign: boolean;
+  /** Whether it has a card on this board. */
+  isAssigned: boolean;
+};
+
+/**
+ * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
+ * @nullable
+ */
+export type BoardDetailDtoOutputListsItemColour = typeof BoardDetailDtoOutputListsItemColour[keyof typeof BoardDetailDtoOutputListsItemColour] | null;
+
+
+export const BoardDetailDtoOutputListsItemColour = {
+  yellow: 'yellow',
+  orange: 'orange',
+  red: 'red',
+  pink: 'pink',
+  purple: 'purple',
+  blue: 'blue',
+  teal: 'teal',
+  green: 'green',
+  brown: 'brown',
+} as const;
+
+export type BoardDetailDtoOutputListsItemCardsItemAttachmentsItem = {
+  publicId: string;
+};
+
+export type BoardDetailDtoOutputListsItemCardsItemChecklistsItemItemsItem = {
+  publicId: string;
+  title: string;
+  completed: boolean;
+  index: number;
+};
+
+export type BoardDetailDtoOutputListsItemCardsItemChecklistsItem = {
+  publicId: string;
+  name: string;
+  index: number;
+  items: BoardDetailDtoOutputListsItemCardsItemChecklistsItemItemsItem[];
+};
+
+export type BoardDetailDtoOutputListsItemCardsItemCommentsItem = {
+  publicId: string;
+};
+
+export type BoardDetailDtoOutputListsItemCardsItemSummary = {
+  hasDescription: boolean;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  attachmentCount: number;
+  hasComments: boolean;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  checklistItemCount: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  completedChecklistItemCount: number;
+};
+
+export type BoardDetailDtoOutputListsItemCardsItem = {
+  publicId: string;
+  title: string;
+  /** @nullable */
+  description: string | null;
+  index: number;
+  /** @nullable */
+  cardNumber: number | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  /**
+     * When the card was marked done. Null if it isn't.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  completedAt: string | null;
+  /**
+     * The image shown across the top of the card.
+     * @nullable
+     */
+  coverUrl: string | null;
+  /** The card's labels, found in the board's labels. */
+  labelPublicIds: string[];
+  /** The card's members, found in the board's members. */
+  memberPublicIds: string[];
+  /** The agents it is assigned to, found in the board's agents. */
+  agentPublicIds: string[];
+  attachments: BoardDetailDtoOutputListsItemCardsItemAttachmentsItem[];
+  checklists: BoardDetailDtoOutputListsItemCardsItemChecklistsItem[];
+  comments: BoardDetailDtoOutputListsItemCardsItemCommentsItem[];
+  summary?: BoardDetailDtoOutputListsItemCardsItemSummary;
+};
+
+export type BoardDetailDtoOutputListsItem = {
+  publicId: string;
+  name: string;
+  index: number;
+  /**
+     * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
+     * @nullable
+     */
+  colour: BoardDetailDtoOutputListsItemColour;
+  /** Whether cards in this list show their ID, such as FQ-60. */
+  showCardId: boolean;
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone: boolean;
+  cards: BoardDetailDtoOutputListsItemCardsItem[];
+};
+
+export type BoardDetailDtoOutputAllListsItem = {
+  publicId: string;
+  name: string;
+};
+
+/**
+ * Whose For you area this is. Null for every ordinary board. An area has pages and a 'tasks' tab, and no lists.
+ * @nullable
+ */
+export type BoardDetailDtoOutputForYou = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Null once they left the workspace.
+     * @nullable
+     */
+  memberPublicId: string | null;
+  isYou: boolean;
+} | null;
+
+/**
+ * 'file' is a page that shows a file on GitHub. Read it with getGitHubFile. 'tasks' is My tasks in a For you area. Read it with getForYouTasks.
+ */
+export type BoardDetailDtoOutputTabsItemType = typeof BoardDetailDtoOutputTabsItemType[keyof typeof BoardDetailDtoOutputTabsItemType];
+
+
+export const BoardDetailDtoOutputTabsItemType = {
+  board: 'board',
+  calendar: 'calendar',
+  page: 'page',
+  file: 'file',
+  tasks: 'tasks',
+} as const;
+
+export type BoardDetailDtoOutputTabsItem = {
+  /** A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of. A For you area has 'tasks' instead. */
+  publicId: string;
+  /** 'file' is a page that shows a file on GitHub. Read it with getGitHubFile. 'tasks' is My tasks in a For you area. Read it with getForYouTasks. */
+  type: BoardDetailDtoOutputTabsItemType;
+  /**
+     * Null for Board and Calendar, unless they were renamed, and for My tasks.
+     * @nullable
+     */
+  name: string | null;
+  /** Whether visitors of a public board can read the page. */
+  isPublic: boolean;
+  /** Whether the board opens on this tab. When no tab says so, it opens on Board, or My tasks in a For you area. */
+  isDefault: boolean;
+  /** Whether the page keeps to a readable width. */
+  isNarrow: boolean;
+};
+
+export interface BoardDetailDtoOutput {
+  publicId: string;
+  name: string;
+  slug: string;
+  visibility: BoardDetailDtoOutputVisibility;
+  isArchived: boolean;
+  favorite: boolean;
+  /** What the board is drawn on. Null is the plain page. */
+  background: BoardDetailDtoOutputBackground;
+  /** Members assigned to at least one card on the board. */
+  assignedMemberPublicIds: string[];
+  workspace: BoardDetailDtoOutputWorkspace;
+  labels: BoardDetailDtoOutputLabelsItem[];
+  /** Everyone assigned to a card in this response. */
+  members: BoardDetailDtoOutputMembersItem[];
+  /** The agents you can see on this board: your own, those others let you assign, and any assigned to its cards. */
+  agents: BoardDetailDtoOutputAgentsItem[];
+  lists: BoardDetailDtoOutputListsItem[];
+  allLists: BoardDetailDtoOutputAllListsItem[];
+  /**
+     * Whose For you area this is. Null for every ordinary board. An area has pages and a 'tasks' tab, and no lists.
+     * @nullable
+     */
+  forYou: BoardDetailDtoOutputForYou;
+  /** What the board can be looked at through, in order. Read a page's text by its public ID. */
+  tabs: BoardDetailDtoOutputTabsItem[];
+}
+
+/**
+ * @nullable
+ */
+export type ArchivedCardsDtoOutputResultsItemArchivedBy = {
+  /** @nullable */
+  name: string | null;
+} | null;
+
+export type ArchivedCardsDtoOutputResultsItemLabelsItem = {
+  publicId: string;
+  name: string;
+  /** @nullable */
+  colourCode: string | null;
+};
+
+export type ArchivedCardsDtoOutputResultsItemList = {
+  publicId: string;
+  name: string;
+};
+
+export type ArchivedCardsDtoOutputResultsItem = {
+  publicId: string;
+  title: string;
+  /** @nullable */
+  cardNumber: number | null;
+  /** @nullable */
+  createdBy: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  archivedAt: string;
+  /** @nullable */
+  archivedBy: ArchivedCardsDtoOutputResultsItemArchivedBy;
+  labels: ArchivedCardsDtoOutputResultsItemLabelsItem[];
+  list: ArchivedCardsDtoOutputResultsItemList;
+};
+
+export interface ArchivedCardsDtoOutput {
+  results: ArchivedCardsDtoOutputResultsItem[];
+  /**
+     * Pass as cursor to get the next page. Null on the last page.
+     * @minLength 12
+     * @maxLength 12
+     * @nullable
+     */
+  nextCursor: string | null;
+}
+
+/**
+ * 'public' boards can be viewed by anyone with the link, 'private' only by members.
+ */
+export type UpdateBoardDtoVisibility = typeof UpdateBoardDtoVisibility[keyof typeof UpdateBoardDtoVisibility];
+
+
+export const UpdateBoardDtoVisibility = {
+  public: 'public',
+  private: 'private',
+} as const;
+
+/**
+ * What to draw the board on. Null goes back to the plain page.
+ */
+export type UpdateBoardDtoBackground = {
+  type: 'gradient';
+  key: 'bubble' | 'snow' | 'ocean' | 'crystal' | 'rainbow' | 'peach' | 'flower' | 'earth' | 'alien' | 'volcano';
+} | {
+  type: 'colour';
+  key: 'blue' | 'orange' | 'green' | 'red' | 'purple' | 'pink' | 'lime' | 'sky' | 'gray';
+} | {
+  type: 'photo';
+  /**
+     * An Unsplash photo ID.
+     * @pattern ^[A-Za-z0-9_-]{1,32}$
+     */
+  photoId: string;
+} | {
+  type: 'upload';
+  /**
+     * One of the workspace's uploaded background images.
+     * @minLength 12
+     * @maxLength 12
+     */
+  imagePublicId: string;
+} | null;
+
+export interface UpdateBoardDto {
+  /**
+     * New board name.
+     * @minLength 1
+     */
+  name?: string;
+  /**
+     * New URL slug of letters, numbers and hyphens.
+     * @minLength 1
+     * @maxLength 60
+     * @pattern ^(?![-]+$)[a-zA-Z0-9-]+$
+     */
+  slug?: string;
+  /** 'public' boards can be viewed by anyone with the link, 'private' only by members. */
+  visibility?: UpdateBoardDtoVisibility;
+  /** Whether the board is in the current user's favourites. */
+  favorite?: boolean;
+  /** Archive (true) or restore (false) the board. */
+  isArchived?: boolean;
+  /** What to draw the board on. Null goes back to the plain page. */
+  background?: UpdateBoardDtoBackground;
+  /**
+     * Public IDs of the workspace board labels to set on the board, replacing the current ones.
+     * @maxItems 50
+     * @items.minLength 12
+     */
+  labelPublicIds?: string[];
+}
+
+export interface MoveBoardDto {
+  /**
+     * Public ID of the workspace to move the board to.
+     * @minLength 12
+     */
+  targetWorkspacePublicId: string;
+}
+
+export interface BoardSlugAvailabilityDtoOutput {
+  isAvailable: boolean;
+}
+
+export type BoardBySlugDtoOutputVisibility = typeof BoardBySlugDtoOutputVisibility[keyof typeof BoardBySlugDtoOutputVisibility];
+
+
+export const BoardBySlugDtoOutputVisibility = {
+  private: 'private',
+  public: 'public',
+} as const;
+
+/**
+ * What the board is drawn on. Null is the plain page.
+ */
+export type BoardBySlugDtoOutputBackground = {
+  type: 'gradient';
+  key: 'bubble' | 'snow' | 'ocean' | 'crystal' | 'rainbow' | 'peach' | 'flower' | 'earth' | 'alien' | 'volcano';
+} | {
+  type: 'colour';
+  key: 'blue' | 'orange' | 'green' | 'red' | 'purple' | 'pink' | 'lime' | 'sky' | 'gray';
+} | {
+  /** The photo's ID on Unsplash. */
+  photoId: string;
+  /** Image URL; add w and q parameters to resize it. */
+  url: string;
+  authorName: string;
+  authorUsername: string;
+  type: 'photo';
+} | {
+  imagePublicId: string;
+  /**
+     * Signed image URL. Null when file storage isn't set up.
+     * @nullable
+     */
+  url: string | null;
+  type: 'upload';
+} | null;
+
+export type BoardBySlugDtoOutputWorkspace = {
+  publicId: string;
+  name: string;
+  slug: string;
+};
+
+export type BoardBySlugDtoOutputLabelsItem = {
+  publicId: string;
+  name: string;
+  /** @nullable */
+  colourCode: string | null;
+};
+
+/**
+ * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
+ * @nullable
+ */
+export type BoardBySlugDtoOutputListsItemColour = typeof BoardBySlugDtoOutputListsItemColour[keyof typeof BoardBySlugDtoOutputListsItemColour] | null;
+
+
+export const BoardBySlugDtoOutputListsItemColour = {
+  yellow: 'yellow',
+  orange: 'orange',
+  red: 'red',
+  pink: 'pink',
+  purple: 'purple',
+  blue: 'blue',
+  teal: 'teal',
+  green: 'green',
+  brown: 'brown',
+} as const;
+
+export type BoardBySlugDtoOutputListsItemCardsItemAttachmentsItem = {
+  publicId: string;
+};
+
+export type BoardBySlugDtoOutputListsItemCardsItemChecklistsItemItemsItem = {
+  publicId: string;
+  title: string;
+  completed: boolean;
+  index: number;
+};
+
+export type BoardBySlugDtoOutputListsItemCardsItemChecklistsItem = {
+  publicId: string;
+  name: string;
+  index: number;
+  items: BoardBySlugDtoOutputListsItemCardsItemChecklistsItemItemsItem[];
+};
+
+export type BoardBySlugDtoOutputListsItemCardsItemCommentsItem = {
+  publicId: string;
+};
+
+export type BoardBySlugDtoOutputListsItemCardsItem = {
+  publicId: string;
+  title: string;
+  /** @nullable */
+  description: string | null;
+  index: number;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  /**
+     * When the card was marked done. Null if it isn't.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  completedAt: string | null;
+  /**
+     * The image shown across the top of the card.
+     * @nullable
+     */
+  coverUrl: string | null;
+  /** The card's labels, found in the board's labels. */
+  labelPublicIds: string[];
+  attachments: BoardBySlugDtoOutputListsItemCardsItemAttachmentsItem[];
+  checklists: BoardBySlugDtoOutputListsItemCardsItemChecklistsItem[];
+  comments: BoardBySlugDtoOutputListsItemCardsItemCommentsItem[];
+};
+
+export type BoardBySlugDtoOutputListsItem = {
+  publicId: string;
+  name: string;
+  index: number;
+  /**
+     * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
+     * @nullable
+     */
+  colour: BoardBySlugDtoOutputListsItemColour;
+  /** Whether cards in this list show their ID, such as FQ-60. */
+  showCardId: boolean;
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone: boolean;
+  cards: BoardBySlugDtoOutputListsItemCardsItem[];
+};
+
+export type BoardBySlugDtoOutputAllListsItem = {
+  publicId: string;
+  name: string;
+};
+
+export type BoardBySlugDtoOutputPagesItem = {
+  publicId: string;
+  name: string;
+  isNarrow: boolean;
+  /** The page's text as markdown. */
+  content: string;
+};
+
+export interface BoardBySlugDtoOutput {
+  publicId: string;
+  name: string;
+  slug: string;
+  visibility: BoardBySlugDtoOutputVisibility;
+  /** What the board is drawn on. Null is the plain page. */
+  background: BoardBySlugDtoOutputBackground;
+  workspace: BoardBySlugDtoOutputWorkspace;
+  labels: BoardBySlugDtoOutputLabelsItem[];
+  lists: BoardBySlugDtoOutputListsItem[];
+  allLists: BoardBySlugDtoOutputAllListsItem[];
+  /** The pages visitors may read. */
+  pages: BoardBySlugDtoOutputPagesItem[];
+}
+
+export type BackgroundImagesDtoOutputResultsItem = {
+  imagePublicId: string;
+  /**
+     * Signed image URL. Null when file storage isn't set up.
+     * @nullable
+     */
+  url: string | null;
+};
+
+export interface BackgroundImagesDtoOutput {
+  /** Images uploaded to the board's workspace, newest first. */
+  results: BackgroundImagesDtoOutputResultsItem[];
+}
+
+export interface BackgroundImageDtoOutput {
+  imagePublicId: string;
+  /**
+     * Signed image URL. Null when file storage isn't set up.
+     * @nullable
+     */
+  url: string | null;
+}
+
+export type BackgroundPhotosDtoOutputResultsItem = {
+  /** The photo's ID on Unsplash. */
+  photoId: string;
+  /** Image URL; add w and q parameters to resize it. */
+  url: string;
+  authorName: string;
+  authorUsername: string;
+};
+
+export interface BackgroundPhotosDtoOutput {
+  results: BackgroundPhotosDtoOutputResultsItem[];
+  hasMore: boolean;
+  /** Whether this server has an Unsplash key to search with. */
+  searchEnabled: boolean;
+}
+
+export type BoardMemberListResponseDtoOutputResultsItemRole = typeof BoardMemberListResponseDtoOutputResultsItemRole[keyof typeof BoardMemberListResponseDtoOutputResultsItemRole];
+
+
+export const BoardMemberListResponseDtoOutputResultsItemRole = {
+  admin: 'admin',
+  member: 'member',
+} as const;
+
+/**
+ * @nullable
+ */
+export type BoardMemberListResponseDtoOutputResultsItemUser = {
+  /** @nullable */
+  id: string | null;
+  /** @nullable */
+  name: string | null;
+  /** Only returned to workspace admins, or to members when the workspace shows emails. */
+  email?: string;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+export type BoardMemberListResponseDtoOutputResultsItem = {
+  publicId: string;
+  /** Only returned to workspace admins, or to members when the workspace shows emails. */
+  email?: string;
+  status: string;
+  role: BoardMemberListResponseDtoOutputResultsItemRole;
+  workspaceRole: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /** @nullable */
+  user: BoardMemberListResponseDtoOutputResultsItemUser;
+};
+
+export interface BoardMemberListResponseDtoOutput {
+  /** The board's members. */
+  results: BoardMemberListResponseDtoOutputResultsItem[];
+}
+
+/**
+ * Board role: 'admin' or 'member' (default).
+ */
+export type AddBoardMemberDtoRole = typeof AddBoardMemberDtoRole[keyof typeof AddBoardMemberDtoRole];
+
+
+export const AddBoardMemberDtoRole = {
+  admin: 'admin',
+  member: 'member',
+} as const;
+
+export interface AddBoardMemberDto {
+  /**
+     * Public ID of the workspace member (not the user ID) to add.
+     * @minLength 12
+     */
+  workspaceMemberPublicId: string;
+  /** Board role: 'admin' or 'member' (default). */
+  role?: AddBoardMemberDtoRole;
+}
+
+export type BoardMemberDtoOutputRole = typeof BoardMemberDtoOutputRole[keyof typeof BoardMemberDtoOutputRole];
+
+
+export const BoardMemberDtoOutputRole = {
+  admin: 'admin',
+  member: 'member',
+} as const;
+
+/**
+ * @nullable
+ */
+export type BoardMemberDtoOutputUser = {
+  /** @nullable */
+  id: string | null;
+  /** @nullable */
+  name: string | null;
+  /** Only returned to workspace admins, or to members when the workspace shows emails. */
+  email?: string;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+export interface BoardMemberDtoOutput {
+  publicId: string;
+  /** Only returned to workspace admins, or to members when the workspace shows emails. */
+  email?: string;
+  status: string;
+  role: BoardMemberDtoOutputRole;
+  workspaceRole: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /** @nullable */
+  user: BoardMemberDtoOutputUser;
+}
+
+/**
+ * New board role: 'admin' or 'member'.
+ */
+export type UpdateBoardMemberRoleDtoRole = typeof UpdateBoardMemberRoleDtoRole[keyof typeof UpdateBoardMemberRoleDtoRole];
+
+
+export const UpdateBoardMemberRoleDtoRole = {
+  admin: 'admin',
+  member: 'member',
+} as const;
+
+export interface UpdateBoardMemberRoleDto {
+  /** New board role: 'admin' or 'member'. */
+  role: UpdateBoardMemberRoleDtoRole;
+}
+
+/**
+ * Add the card at the start or end of the list.
+ */
+export type CreateCardDtoPosition = typeof CreateCardDtoPosition[keyof typeof CreateCardDtoPosition];
+
+
+export const CreateCardDtoPosition = {
+  start: 'start',
+  end: 'end',
+} as const;
+
+export interface CreateCardDto {
+  /**
+     * Card title.
+     * @minLength 1
+     * @maxLength 2000
+     */
+  title: string;
+  /**
+     * Card description. Plain text, or markdown or HTML for formatting.
+     * @maxLength 10000
+     */
+  description: string;
+  /**
+     * Public ID of the list to add the card to.
+     * @minLength 12
+     */
+  listPublicId: string;
+  /**
+     * Public IDs of board labels to attach.
+     * @items.minLength 12
+     */
+  labelPublicIds: string[];
+  /**
+     * Public IDs of workspace members (not user IDs) to assign.
+     * @items.minLength 12
+     */
+  memberPublicIds: string[];
+  /**
+     * Public IDs of agents to assign, from the board's agents.
+     * @items.minLength 12
+     */
+  agentPublicIds?: string[];
+  /** Add the card at the start or end of the list. */
+  position: CreateCardDtoPosition;
+  /**
+     * Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate?: string | null;
+}
+
+export type CardDetailDtoOutputCompletedByAgentTool = typeof CardDetailDtoOutputCompletedByAgentTool[keyof typeof CardDetailDtoOutputCompletedByAgentTool];
+
+
+export const CardDetailDtoOutputCompletedByAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * The agent that did this for the user, if one did.
+ * @nullable
+ */
+export type CardDetailDtoOutputCompletedByAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: CardDetailDtoOutputCompletedByAgentTool;
+} | null;
+
+/**
+ * @nullable
+ */
+export type CardDetailDtoOutputCompletedBy = {
+  /** @nullable */
+  name: string | null;
+  /**
+     * The agent that did this for the user, if one did.
+     * @nullable
+     */
+  agent: CardDetailDtoOutputCompletedByAgent;
+} | null;
+
+/**
+ * The image attachment shown across the top of the card.
+ * @nullable
+ */
+export type CardDetailDtoOutputCover = {
+  attachmentPublicId: string;
+  /** @nullable */
+  url: string | null;
+} | null;
+
+export type CardDetailDtoOutputLabelsItem = {
+  publicId: string;
+  name: string;
+  /** @nullable */
+  colourCode: string | null;
+};
+
+export type CardDetailDtoOutputAttachmentsItem = {
+  publicId: string;
+  contentType: string;
+  /** @nullable */
+  originalFilename: string | null;
+  /** @nullable */
+  size: number | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /** @nullable */
+  url: string | null;
+  /** @nullable */
+  downloadUrl: string | null;
+};
+
+/**
+ * @nullable
+ */
+export type CardDetailDtoOutputChecklistsItemItemsItemMemberUser = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+/**
+ * The person whose item it is, if it is a person's.
+ * @nullable
+ */
+export type CardDetailDtoOutputChecklistsItemItemsItemMember = {
+  publicId: string;
+  /** Only returned to members of the card's workspace. */
+  email?: string;
+  /** @nullable */
+  user: CardDetailDtoOutputChecklistsItemItemsItemMemberUser;
+} | null;
+
+export type CardDetailDtoOutputChecklistsItemItemsItemAgentToolsItem = typeof CardDetailDtoOutputChecklistsItemItemsItemAgentToolsItem[keyof typeof CardDetailDtoOutputChecklistsItemItemsItemAgentToolsItem];
+
+
+export const CardDetailDtoOutputChecklistsItemItemsItemAgentToolsItem = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * "gone" was removed, or can no longer open this board.
+ */
+export type CardDetailDtoOutputChecklistsItemItemsItemAgentStatus = typeof CardDetailDtoOutputChecklistsItemItemsItemAgentStatus[keyof typeof CardDetailDtoOutputChecklistsItemItemsItemAgentStatus];
+
+
+export const CardDetailDtoOutputChecklistsItemItemsItemAgentStatus = {
+  active: 'active',
+  paused: 'paused',
+  gone: 'gone',
+} as const;
+
+/**
+ * The agent whose item it is, if it is an agent's.
+ * @nullable
+ */
+export type CardDetailDtoOutputChecklistsItemItemsItemAgent = {
+  publicId: string;
+  /** @nullable */
+  name: string | null;
+  /** What it goes by when it has no name. */
+  tools: CardDetailDtoOutputChecklistsItemItemsItemAgentToolsItem[];
+  /** @nullable */
+  image: string | null;
+  /**
+     * Whose agent it is.
+     * @nullable
+     */
+  ownerName: string | null;
+  /** Whether it is yours. */
+  isOwn: boolean;
+  /** "gone" was removed, or can no longer open this board. */
+  status: CardDetailDtoOutputChecklistsItemItemsItemAgentStatus;
+  /** Whether you may assign cards to it. */
+  canAssign: boolean;
+  /** Whether it has a card on this board. */
+  isAssigned: boolean;
+} | null;
+
+export type CardDetailDtoOutputChecklistsItemItemsItem = {
+  publicId: string;
+  title: string;
+  completed: boolean;
+  index: number;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  /**
+     * The person whose item it is, if it is a person's.
+     * @nullable
+     */
+  member: CardDetailDtoOutputChecklistsItemItemsItemMember;
+  /**
+     * The agent whose item it is, if it is an agent's.
+     * @nullable
+     */
+  agent: CardDetailDtoOutputChecklistsItemItemsItemAgent;
+};
+
+export type CardDetailDtoOutputChecklistsItem = {
+  publicId: string;
+  name: string;
+  index: number;
+  items: CardDetailDtoOutputChecklistsItemItemsItem[];
+};
+
+export type CardDetailDtoOutputListBoardLabelsItem = {
+  publicId: string;
+  name: string;
+  /** @nullable */
+  colourCode: string | null;
+};
+
+export type CardDetailDtoOutputListBoardListsItem = {
+  publicId: string;
+  name: string;
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone: boolean;
+};
+
+export type CardDetailDtoOutputListBoardWorkspace = {
+  publicId: string;
+  cardPrefix: string;
+};
+
+export type CardDetailDtoOutputListBoard = {
+  publicId: string;
+  name: string;
+  labels: CardDetailDtoOutputListBoardLabelsItem[];
+  lists: CardDetailDtoOutputListBoardListsItem[];
+  workspace: CardDetailDtoOutputListBoardWorkspace;
+};
+
+export type CardDetailDtoOutputList = {
+  publicId: string;
+  name: string;
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone: boolean;
+  board: CardDetailDtoOutputListBoard;
+};
+
+export type CardDetailDtoOutputMembersItemStatus = typeof CardDetailDtoOutputMembersItemStatus[keyof typeof CardDetailDtoOutputMembersItemStatus];
+
+
+export const CardDetailDtoOutputMembersItemStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+/**
+ * @nullable
+ */
+export type CardDetailDtoOutputMembersItemUser = {
+  /** @nullable */
+  id: string | null;
+  /** @nullable */
+  name: string | null;
+} | null;
+
+export type CardDetailDtoOutputMembersItem = {
+  publicId: string;
+  /** Only returned to members of the card's workspace. */
+  email?: string;
+  status: CardDetailDtoOutputMembersItemStatus;
+  /** @nullable */
+  user: CardDetailDtoOutputMembersItemUser;
+};
+
+export type CardDetailDtoOutputAgentsItemToolsItem = typeof CardDetailDtoOutputAgentsItemToolsItem[keyof typeof CardDetailDtoOutputAgentsItemToolsItem];
+
+
+export const CardDetailDtoOutputAgentsItemToolsItem = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * "gone" was removed, or can no longer open this board.
+ */
+export type CardDetailDtoOutputAgentsItemStatus = typeof CardDetailDtoOutputAgentsItemStatus[keyof typeof CardDetailDtoOutputAgentsItemStatus];
+
+
+export const CardDetailDtoOutputAgentsItemStatus = {
+  active: 'active',
+  paused: 'paused',
+  gone: 'gone',
+} as const;
+
+export type CardDetailDtoOutputAgentsItem = {
+  publicId: string;
+  /** @nullable */
+  name: string | null;
+  /** What it goes by when it has no name. */
+  tools: CardDetailDtoOutputAgentsItemToolsItem[];
+  /** @nullable */
+  image: string | null;
+  /**
+     * Whose agent it is.
+     * @nullable
+     */
+  ownerName: string | null;
+  /** Whether it is yours. */
+  isOwn: boolean;
+  /** "gone" was removed, or can no longer open this board. */
+  status: CardDetailDtoOutputAgentsItemStatus;
+  /** Whether you may assign cards to it. */
+  canAssign: boolean;
+  /** Whether it has a card on this board. */
+  isAssigned: boolean;
+  /** @nullable */
+  assignedBy: string | null;
+};
+
+export interface CardDetailDtoOutput {
+  publicId: string;
+  title: string;
+  /** @nullable */
+  description: string | null;
+  /** @nullable */
+  cardNumber: number | null;
+  index: number;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  /**
+     * When the card was marked done. Null if it isn't.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  completedAt: string | null;
+  /** @nullable */
+  completedBy: CardDetailDtoOutputCompletedBy;
+  /**
+     * The image attachment shown across the top of the card.
+     * @nullable
+     */
+  cover: CardDetailDtoOutputCover;
+  /** @nullable */
+  createdBy: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  archivedAt: string | null;
+  labels: CardDetailDtoOutputLabelsItem[];
+  attachments: CardDetailDtoOutputAttachmentsItem[];
+  checklists: CardDetailDtoOutputChecklistsItem[];
+  list: CardDetailDtoOutputList;
+  members: CardDetailDtoOutputMembersItem[];
+  /** The agents this card is assigned to, next to its members. */
+  agents: CardDetailDtoOutputAgentsItem[];
+}
+
+export interface UpdateCardDto {
+  /**
+     * New card title.
+     * @minLength 1
+     * @maxLength 2000
+     */
+  title?: string;
+  /** New card description. Plain text, or markdown or HTML for formatting. */
+  description?: string;
+  /** Zero-based position in the card's list, or in listPublicId when moving; 0 is the top. */
+  index?: number;
+  /**
+     * Put the card straight after this card. Use instead of index.
+     * @minLength 12
+     */
+  afterCardPublicId?: string;
+  /**
+     * Put the card straight before this card. Use instead of index.
+     * @minLength 12
+     */
+  beforeCardPublicId?: string;
+  /**
+     * Public ID of a list to move the card to.
+     * @minLength 12
+     */
+  listPublicId?: string;
+  /**
+     * Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null to clear it.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate?: string | null;
+  /** Mark the card done, or not done. It stays in its list. */
+  completed?: boolean;
+  /**
+     * Public ID of one of the card's image attachments to show as its cover, or null for none.
+     * @minLength 12
+     * @nullable
+     */
+  coverAttachmentPublicId?: string | null;
+}
+
+export interface DuplicateCardDto {
+  /**
+     * Public ID of the list to put the copy in.
+     * @minLength 12
+     */
+  listPublicId: string;
+  /**
+     * Zero-based position in that list. Defaults to the end.
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  index?: number;
+  /**
+     * Put the copy straight after this card. Use instead of index.
+     * @minLength 12
+     */
+  afterCardPublicId?: string;
+  /**
+     * Put the copy straight before this card. Use instead of index.
+     * @minLength 12
+     */
+  beforeCardPublicId?: string;
+  /**
+     * Title for the copy. Defaults to the original title.
+     * @minLength 1
+     * @maxLength 2000
+     */
+  title?: string;
+  /** Copy the card's labels. */
+  copyLabels: boolean;
+  /** Copy the card's assigned members. */
+  copyMembers: boolean;
+  /** Copy the card's checklists. */
+  copyChecklists: boolean;
+}
+
+export interface CommentDto {
+  /**
+     * Comment text. Plain text, or markdown or HTML for formatting.
+     * @minLength 1
+     */
+  comment: string;
+}
+
+export interface CommentDetailResponseDtoOutput {
+  publicId: string;
+  comment: string;
+  /**
+     * User ID of the author, as in card activity. Null if the user was deleted.
+     * @nullable
+     */
+  createdBy: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+}
+
+/**
+ * @nullable
+ */
+export type ActivitiesResponseDtoOutputResultsItemFromList = {
+  publicId: string;
+  name: string;
+  index: number;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ActivitiesResponseDtoOutputResultsItemToList = {
+  publicId: string;
+  name: string;
+  index: number;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ActivitiesResponseDtoOutputResultsItemLabel = {
+  publicId: string;
+  name: string;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ActivitiesResponseDtoOutputResultsItemComment = {
+  publicId: string;
+  comment: string;
+  /** @nullable */
+  createdBy: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  deletedAt: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ActivitiesResponseDtoOutputResultsItemMemberUser = {
+  /** @nullable */
+  id: string | null;
+  /** @nullable */
+  name: string | null;
+  /** Only returned to members of the card's workspace. */
+  email?: string;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ActivitiesResponseDtoOutputResultsItemMember = {
+  publicId: string;
+  /** @nullable */
+  user: ActivitiesResponseDtoOutputResultsItemMemberUser;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ActivitiesResponseDtoOutputResultsItemUser = {
+  /** @nullable */
+  id: string | null;
+  /** @nullable */
+  name: string | null;
+  /** Only returned to members of the card's workspace. */
+  email?: string;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+export type ActivitiesResponseDtoOutputResultsItemAgentTool = typeof ActivitiesResponseDtoOutputResultsItemAgentTool[keyof typeof ActivitiesResponseDtoOutputResultsItemAgentTool];
+
+
+export const ActivitiesResponseDtoOutputResultsItemAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * The agent that did this for the user, if one did.
+ * @nullable
+ */
+export type ActivitiesResponseDtoOutputResultsItemAgent = {
+  /** @nullable */
+  name: string | null;
+  tool: ActivitiesResponseDtoOutputResultsItemAgentTool;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+export type ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem = typeof ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem[keyof typeof ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem];
+
+
+export const ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when the member added to or removed from the card, or from one of its checklist items, was an agent.
+ * @nullable
+ */
+export type ActivitiesResponseDtoOutputResultsItemAssignedAgent = {
+  publicId: string;
+  /** @nullable */
+  name: string | null;
+  tools: ActivitiesResponseDtoOutputResultsItemAssignedAgentToolsItem[];
+  /** @nullable */
+  ownerName: string | null;
+  isOwn: boolean;
+} | null;
+
+/**
+ * @nullable
+ */
+export type ActivitiesResponseDtoOutputResultsItemAttachment = {
+  publicId: string;
+  filename: string;
+  /** @nullable */
+  originalFilename: string | null;
+} | null;
+
+export type ActivitiesResponseDtoOutputResultsItem = {
+  publicId: string;
+  type: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /** @nullable */
+  fromIndex: number | null;
+  /** @nullable */
+  toIndex: number | null;
+  /** @nullable */
+  fromTitle: string | null;
+  /** @nullable */
+  toTitle: string | null;
+  /** @nullable */
+  fromDescription: string | null;
+  /** @nullable */
+  toDescription: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  fromDueDate: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  toDueDate: string | null;
+  /** @nullable */
+  fromList: ActivitiesResponseDtoOutputResultsItemFromList;
+  /** @nullable */
+  toList: ActivitiesResponseDtoOutputResultsItemToList;
+  /** @nullable */
+  label: ActivitiesResponseDtoOutputResultsItemLabel;
+  /** @nullable */
+  comment: ActivitiesResponseDtoOutputResultsItemComment;
+  /** @nullable */
+  member: ActivitiesResponseDtoOutputResultsItemMember;
+  /** @nullable */
+  user: ActivitiesResponseDtoOutputResultsItemUser;
+  /**
+     * The agent that did this for the user, if one did.
+     * @nullable
+     */
+  agent: ActivitiesResponseDtoOutputResultsItemAgent;
+  /**
+     * Set when the member added to or removed from the card, or from one of its checklist items, was an agent.
+     * @nullable
+     */
+  assignedAgent: ActivitiesResponseDtoOutputResultsItemAssignedAgent;
+  /** @nullable */
+  attachment: ActivitiesResponseDtoOutputResultsItemAttachment;
+  mergedLabels?: string[];
+};
+
+export interface ActivitiesResponseDtoOutput {
+  results: ActivitiesResponseDtoOutputResultsItem[];
+  /**
+     * Pass as cursor to get the next page. Null on the last page.
+     * @minLength 12
+     * @maxLength 12
+     * @nullable
+     */
+  nextCursor: string | null;
+}
+
+export type ChecklistDetailResponseDtoOutputItemsItem = {
+  publicId: string;
+  title: string;
+  completed: boolean;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  /**
+     * The workspace member whose item it is, if it is a person's.
+     * @nullable
+     */
+  memberPublicId: string | null;
+  /**
+     * The agent whose item it is, if it is an agent's.
+     * @nullable
+     */
+  agentPublicId: string | null;
+  /** Zero-based position in the checklist. */
+  index: number;
+};
+
+export interface ChecklistDetailResponseDtoOutput {
+  publicId: string;
+  name: string;
+  cardPublicId: string;
+  items: ChecklistDetailResponseDtoOutputItemsItem[];
+}
+
+export interface UpdateChecklistDto {
+  /**
+     * New checklist name.
+     * @minLength 1
+     * @maxLength 255
+     */
+  name: string;
+}
+
+export interface CreateChecklistItemDto {
+  /**
+     * Checklist item text.
+     * @minLength 1
+     * @maxLength 500
+     */
+  title: string;
+  /**
+     * Public ID of the workspace member (not user ID) whose item it is, or null for nobody's. Replaces an agent.
+     * @minLength 12
+     * @nullable
+     */
+  memberPublicId?: string | null;
+  /**
+     * Public ID of the agent whose item it is, from the board's agents, or null for nobody's. Replaces a member.
+     * @minLength 12
+     * @nullable
+     */
+  agentPublicId?: string | null;
+  /**
+     * Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null for none.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate?: string | null;
+}
+
+export interface ChecklistItemResponseDtoOutput {
+  publicId: string;
+  title: string;
+  completed: boolean;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  /**
+     * The workspace member whose item it is, if it is a person's.
+     * @nullable
+     */
+  memberPublicId: string | null;
+  /**
+     * The agent whose item it is, if it is an agent's.
+     * @nullable
+     */
+  agentPublicId: string | null;
+}
+
+export interface UpdateChecklistItemDto {
+  /**
+     * New checklist item text.
+     * @minLength 1
+     * @maxLength 500
+     */
+  title?: string;
+  /** Whether the item is done. */
+  completed?: boolean;
+  /**
+     * Zero-based position within the checklist.
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  index?: number;
+  /**
+     * Put the item straight after this item. Use instead of index.
+     * @minLength 12
+     */
+  afterItemPublicId?: string;
+  /**
+     * Put the item straight before this item. Use instead of index.
+     * @minLength 12
+     */
+  beforeItemPublicId?: string;
+  /**
+     * Public ID of the workspace member (not user ID) whose item it is, or null for nobody's. Replaces an agent.
+     * @minLength 12
+     * @nullable
+     */
+  memberPublicId?: string | null;
+  /**
+     * Public ID of the agent whose item it is, from the board's agents, or null for nobody's. Replaces a member.
+     * @minLength 12
+     * @nullable
+     */
+  agentPublicId?: string | null;
+  /**
+     * Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null for none.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate?: string | null;
+}
+
+export interface CreateChecklistDto {
+  /**
+     * Checklist name.
+     * @minLength 1
+     * @maxLength 255
+     */
+  name: string;
+}
+
+export interface CreateFeedbackDto {
+  /**
+     * The feedback message.
+     * @minLength 1
+     */
+  feedback: string;
+  /**
+     * The page the feedback is about.
+     * @minLength 1
+     */
+  url: string;
+}
+
+export interface CreateFeedbackResponseDtoOutput {
+  success: boolean;
+}
+
+export interface AddGitHubFileDto {
+  /**
+     * The file's address on GitHub, as the browser shows it.
+     * @maxLength 2000
+     */
+  url: string;
+}
+
+export type GitHubFileDtoOutputStatus = typeof GitHubFileDtoOutputStatus[keyof typeof GitHubFileDtoOutputStatus];
+
+
+export const GitHubFileDtoOutputStatus = {
+  ok: 'ok',
+  restricted: 'restricted',
+  missing: 'missing',
+  not_connected: 'not_connected',
+  too_large: 'too_large',
+  unavailable: 'unavailable',
+} as const;
+
+/**
+ * Whether this person can open the repository on GitHub.
+ */
+export type GitHubFileDtoOutputLinkAccess = typeof GitHubFileDtoOutputLinkAccess[keyof typeof GitHubFileDtoOutputLinkAccess];
+
+
+export const GitHubFileDtoOutputLinkAccess = {
+  ok: 'ok',
+  sign_in: 'sign_in',
+  no_access: 'no_access',
+  unavailable: 'unavailable',
+} as const;
+
+export type GitHubFileDtoOutputLinksItem = {
+  target: string;
+  url: string;
+};
+
+export interface GitHubFileDtoOutput {
+  publicId: string;
+  status: GitHubFileDtoOutputStatus;
+  title: string;
+  repository: string;
+  path: string;
+  /** The file on GitHub. */
+  url: string;
+  /** Where to change it on GitHub. */
+  editUrl: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+  /** What is between the dashes at the top of it, without them. */
+  header: string;
+  /** The rest of it. Empty unless the status is ok. */
+  content: string;
+  /** Whether this person can open the repository on GitHub. */
+  linkAccess: GitHubFileDtoOutputLinkAccess;
+  /** Where the [[links]] in it go, for those who can open them. Without the ones to no file. */
+  links: GitHubFileDtoOutputLinksItem[];
+}
+
+export type CardGitHubFilesDtoOutputResultsItem = {
+  publicId: string;
+  repository: string;
+  path: string;
+};
+
+export interface CardGitHubFilesDtoOutput {
+  /** In the order they were added. */
+  results: CardGitHubFilesDtoOutputResultsItem[];
+}
+
+export type GitHubAccountsDtoOutputResultsItem = {
+  publicId: string;
+  account: string;
+  /**
+     * Null when GitHub won't let Kan in, or didn't answer.
+     * @nullable
+     */
+  repositories: string[] | null;
+};
+
+export interface GitHubAccountsDtoOutput {
+  /** Whether this server has what it needs to ask GitHub. */
+  isSetUp: boolean;
+  results: GitHubAccountsDtoOutputResultsItem[];
+}
+
+export interface ConnectGitHubDto {
+  /** @maxLength 100000 */
+  ticket: string;
+}
+
+export interface GitHubLinkDtoOutput {
+  /** Where to send the browser. */
+  url: string;
+}
+
+export type GitHubFilesDtoOutputResultsItem = {
+  path: string;
+  url: string;
+};
+
+export interface GitHubFilesDtoOutput {
+  results: GitHubFilesDtoOutputResultsItem[];
+  /** Whether there are files that aren't listed here. */
+  hasMore: boolean;
+}
+
+export interface GitHubReaderSignInDto {
+  /**
+     * The page to come back to.
+     * @maxLength 2000
+     */
+  path: string;
+}
+
+export interface GitHubSignInDto {
+  /** @maxLength 500 */
+  code: string;
+  /** @maxLength 5000 */
+  state: string;
+}
+
+export type GitHubSignedInDtoOutputResultsItem = {
+  account: string;
+  /** As on GitHub: owner/name. */
+  repositories: string[];
+  isConnected: boolean;
+  /** Proof of having signed in. Good for an hour. */
+  ticket: string;
+};
+
+export interface GitHubSignedInDtoOutput {
+  workspacePublicId: string;
+  chooseRepositoriesUrl: string;
+  /** The accounts this person can connect. */
+  results: GitHubSignedInDtoOutputResultsItem[];
+}
+
+export interface ExternalSourceItemDtoOutput {
+  id: string;
+  name: string;
+}
+
+export interface ImportTrelloBoardsDto {
+  boardIds: string[];
+  /** @minLength 12 */
+  workspacePublicId: string;
+}
+
+export type ImportTrelloBoardsResponseDtoOutputFailuresItemCode = typeof ImportTrelloBoardsResponseDtoOutputFailuresItemCode[keyof typeof ImportTrelloBoardsResponseDtoOutputFailuresItemCode];
+
+
+export const ImportTrelloBoardsResponseDtoOutputFailuresItemCode = {
+  no_access: 'no_access',
+  not_found: 'not_found',
+  rate_limited: 'rate_limited',
+  timeout: 'timeout',
+  unknown: 'unknown',
+} as const;
+
+export type ImportTrelloBoardsResponseDtoOutputFailuresItem = {
+  boardId: string;
+  /** @nullable */
+  boardName: string | null;
+  code: ImportTrelloBoardsResponseDtoOutputFailuresItemCode;
+};
+
+export interface ImportTrelloBoardsResponseDtoOutput {
+  boardsCreated: number;
+  failures: ImportTrelloBoardsResponseDtoOutputFailuresItem[];
+}
+
+export interface ImportGitHubProjectsDto {
+  projectIds: string[];
+  /** @minLength 12 */
+  workspacePublicId: string;
+}
+
+export interface ImportGitHubProjectsResponseDtoOutput {
+  projectsImported: number;
+}
+
+export interface IntegrationProviderDtoOutput {
+  provider: string;
+  userId: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  expiresAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+}
+
+export type DisconnectIntegrationDtoProvider = typeof DisconnectIntegrationDtoProvider[keyof typeof DisconnectIntegrationDtoProvider];
+
+
+export const DisconnectIntegrationDtoProvider = {
+  trello: 'trello',
+  github: 'github',
+} as const;
+
+export interface DisconnectIntegrationDto {
+  provider: DisconnectIntegrationDtoProvider;
+}
+
+export interface AuthorizationUrlResponseDtoOutput {
+  /**
+     * null when the provider isn't configured on this instance
+     * @nullable
+     */
+  url: string | null;
+}
+
+export interface SaveGitHubTokenDto {
+  token: string;
+}
+
+export interface SaveTrelloTokenDto {
+  /** @minLength 1 */
+  token: string;
+}
+
+export interface GitHubStatusResponseDtoOutput {
+  connected: boolean;
+}
+
+export type LabelListResponseDtoOutputResultsItem = {
+  publicId: string;
+  name: string;
+  /** @nullable */
+  colourCode: string | null;
+};
+
+export interface LabelListResponseDtoOutput {
+  /** The workspace's board labels. */
+  results: LabelListResponseDtoOutputResultsItem[];
+}
+
+export interface UpdateLabelDto {
+  /**
+     * Label name.
+     * @minLength 1
+     * @maxLength 36
+     */
+  name: string;
+  /**
+     * Label colour as a hex code, e.g. #0d9488.
+     * @minLength 7
+     * @maxLength 7
+     */
+  colourCode: string;
+}
+
+export interface LabelResponseDtoOutput {
+  publicId: string;
+  name: string;
+  /** @nullable */
+  colourCode: string | null;
+}
+
+export interface CreateLabelDto {
+  /**
+     * Label name.
+     * @minLength 1
+     * @maxLength 36
+     */
+  name: string;
+  /**
+     * Public ID of the board the label belongs to.
+     * @minLength 12
+     */
+  boardPublicId: string;
+  /**
+     * Label colour as a hex code, e.g. #0d9488.
+     * @minLength 7
+     * @maxLength 7
+     */
+  colourCode: string;
+}
+
+export interface CreateListDto {
+  /**
+     * List name.
+     * @minLength 1
+     */
+  name: string;
+  /**
+     * Public ID of the board to add the list to.
+     * @minLength 12
+     */
+  boardPublicId: string;
+}
+
+/**
+ * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
+ * @nullable
+ */
+export type ListDetailResponseDtoOutputColour = typeof ListDetailResponseDtoOutputColour[keyof typeof ListDetailResponseDtoOutputColour] | null;
+
+
+export const ListDetailResponseDtoOutputColour = {
+  yellow: 'yellow',
+  orange: 'orange',
+  red: 'red',
+  pink: 'pink',
+  purple: 'purple',
+  blue: 'blue',
+  teal: 'teal',
+  green: 'green',
+  brown: 'brown',
+} as const;
+
+export interface ListDetailResponseDtoOutput {
+  publicId: string;
+  name: string;
+  /**
+     * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
+     * @nullable
+     */
+  colour: ListDetailResponseDtoOutputColour;
+  /** Whether cards in this list show their ID, such as FQ-60. */
+  showCardId: boolean;
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone: boolean;
+  boardPublicId: string;
+}
+
+/**
+ * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
+ * @nullable
+ */
+export type UpdateListDtoColour = typeof UpdateListDtoColour[keyof typeof UpdateListDtoColour] | null;
+
+
+export const UpdateListDtoColour = {
+  yellow: 'yellow',
+  orange: 'orange',
+  red: 'red',
+  pink: 'pink',
+  purple: 'purple',
+  blue: 'blue',
+  teal: 'teal',
+  green: 'green',
+  brown: 'brown',
+} as const;
+
+export interface UpdateListDto {
+  /**
+     * New list name.
+     * @minLength 1
+     */
+  name?: string;
+  /**
+     * List colour: one of yellow, orange, red, pink, purple, blue, teal, green, brown, or null for none.
+     * @nullable
+     */
+  colour?: UpdateListDtoColour;
+  /** Whether cards in this list show their ID, such as FQ-60. */
+  showCardId?: boolean;
+  /** Whether cards in this list show the circle that marks them done. False means the list holds information, not tasks. */
+  showDone?: boolean;
+  /** Zero-based position of the list on the board; 0 is leftmost. */
+  index?: number;
+  /**
+     * Put the list straight after this list. Use instead of index.
+     * @minLength 12
+     */
+  afterListPublicId?: string;
+  /**
+     * Put the list straight before this list. Use instead of index.
+     * @minLength 12
+     */
+  beforeListPublicId?: string;
+}
+
+export interface InviteMemberDto {
+  /**
+     * Email address to invite.
+     * @pattern ^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
+     */
+  email: string;
+}
+
+export interface MemberInviteResponseDtoOutput {
+  publicId: string;
+}
+
+/**
+ * New workspace role: 'admin', 'member' or 'guest'.
+ */
+export type UpdateMemberRoleDtoRole = typeof UpdateMemberRoleDtoRole[keyof typeof UpdateMemberRoleDtoRole];
+
+
+export const UpdateMemberRoleDtoRole = {
+  admin: 'admin',
+  member: 'member',
+  guest: 'guest',
+} as const;
+
+export interface UpdateMemberRoleDto {
+  /** New workspace role: 'admin', 'member' or 'guest'. */
+  role: UpdateMemberRoleDtoRole;
+}
+
+export type WorkspaceMemberDetailDtoOutputStatus = typeof WorkspaceMemberDetailDtoOutputStatus[keyof typeof WorkspaceMemberDetailDtoOutputStatus];
+
+
+export const WorkspaceMemberDetailDtoOutputStatus = {
+  invited: 'invited',
+  active: 'active',
+  removed: 'removed',
+  paused: 'paused',
+} as const;
+
+/**
+ * @nullable
+ */
+export type WorkspaceMemberDetailDtoOutputUser = {
+  /** @nullable */
+  id: string | null;
+  /** @nullable */
+  name: string | null;
+  email?: string;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+export interface WorkspaceMemberDetailDtoOutput {
+  publicId: string;
+  email?: string;
+  role: string;
+  /** Whether this person created the workspace. Other admins can't remove, demote or restrict them. */
+  isOwner: boolean;
+  status: WorkspaceMemberDetailDtoOutputStatus;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /** @nullable */
+  user: WorkspaceMemberDetailDtoOutputUser;
+}
+
+export interface ActiveInviteLinkResponseDtoOutput {
+  inviteCode?: string;
+  inviteLink?: string;
+  isActive: boolean;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  expiresAt?: string;
+}
+
+export interface CreateInviteLinkResponseDtoOutput {
+  publicId: string;
+  inviteCode: string;
+  inviteLink: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  expiresAt: string | null;
+}
+
+export interface InviteByCodeResponseDtoOutput {
+  publicId: string;
+  status: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  expiresAt: string | null;
+}
+
+export interface AcceptInviteLinkDto {
+  /** @minLength 12 */
+  inviteCode: string;
+}
+
+export interface AcceptInviteLinkResponseDtoOutput {
+  workspacePublicId: string;
+  workspaceSlug: string;
+}
+
+export interface GetMyPermissionsResponseDtoOutput {
+  permissions: string[];
+  role: string;
+}
+
+export type GetMemberPermissionsResponseDtoOutputOverridesItem = {
+  permission: string;
+  granted: boolean;
+};
+
+export interface GetMemberPermissionsResponseDtoOutput {
+  memberPublicId: string;
+  role: string;
+  permissions: string[];
+  overrides: GetMemberPermissionsResponseDtoOutputOverridesItem[];
+}
+
+/**
+ * The permission, as resource:action, e.g. board:edit.
+ */
+export type PermissionActionDtoPermission = typeof PermissionActionDtoPermission[keyof typeof PermissionActionDtoPermission];
+
+
+export const PermissionActionDtoPermission = {
+  'workspace:view': 'workspace:view',
+  'workspace:edit': 'workspace:edit',
+  'workspace:delete': 'workspace:delete',
+  'workspace:manage': 'workspace:manage',
+  'board:view': 'board:view',
+  'board:create': 'board:create',
+  'board:edit': 'board:edit',
+  'board:delete': 'board:delete',
+  'list:view': 'list:view',
+  'list:create': 'list:create',
+  'list:edit': 'list:edit',
+  'list:delete': 'list:delete',
+  'card:view': 'card:view',
+  'card:create': 'card:create',
+  'card:edit': 'card:edit',
+  'card:delete': 'card:delete',
+  'comment:view': 'comment:view',
+  'comment:create': 'comment:create',
+  'comment:edit': 'comment:edit',
+  'comment:delete': 'comment:delete',
+  'member:view': 'member:view',
+  'member:invite': 'member:invite',
+  'member:edit': 'member:edit',
+  'member:remove': 'member:remove',
+} as const;
+
+export interface PermissionActionDto {
+  /** The permission, as resource:action, e.g. board:edit. */
+  permission: PermissionActionDtoPermission;
+}
+
+export type GetWorkspaceRolesResponseDtoOutputResultsItem = {
+  /** @minLength 12 */
+  publicId: string;
+  name: string;
+  /** @nullable */
+  description: string | null;
+  hierarchyLevel: number;
+  isSystem: boolean;
+};
+
+export interface GetWorkspaceRolesResponseDtoOutput {
+  results: GetWorkspaceRolesResponseDtoOutputResultsItem[];
+}
+
+export type GetWorkspaceRolePermissionsResponseDtoOutputResultsItem = {
+  /** @minLength 12 */
+  publicId: string;
+  name: string;
+  permissions: string[];
+};
+
+export interface GetWorkspaceRolePermissionsResponseDtoOutput {
+  results: GetWorkspaceRolePermissionsResponseDtoOutputResultsItem[];
+}
+
+export interface GetRolePermissionsResponseDtoOutput {
+  rolePublicId: string;
+  name: string;
+  permissions: string[];
+}
+
+/**
  * @nullable
  */
 export type UserResponseDtoOutputApiKey = {
@@ -5138,6 +5163,188 @@ export interface WorkspaceSlugExistsResponseDtoOutput {
   exists: boolean;
 }
 
+export type ForYouDtoOutputPerson = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Null once they left the workspace.
+     * @nullable
+     */
+  memberPublicId: string | null;
+  isYou: boolean;
+};
+
+export interface ForYouDtoOutput {
+  /** The area's public ID. Use it where a board's is asked for: to read it with getBoard, and to list, add and change its pages. */
+  boardPublicId: string;
+  person: ForYouDtoOutputPerson;
+}
+
+export type ForYouPeopleDtoOutputResultsItem = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  memberPublicId: string;
+  isYou: boolean;
+  /**
+     * Their area's public ID. Null if it was never opened: getForYou makes it.
+     * @nullable
+     */
+  boardPublicId: string | null;
+};
+
+export interface ForYouPeopleDtoOutput {
+  /** Whose areas you can open: everyone's as a workspace admin, otherwise only your own. */
+  results: ForYouPeopleDtoOutputResultsItem[];
+}
+
+export type ForYouCountsDtoOutputResultsItem = {
+  workspacePublicId: string;
+  /** Pages with questions for you. */
+  pages: number;
+  /** Cards and steps that are late. */
+  late: number;
+  /** Cards and steps due today. */
+  today: number;
+};
+
+export interface ForYouCountsDtoOutput {
+  /** What needs you now, for each of your workspaces. */
+  results: ForYouCountsDtoOutputResultsItem[];
+}
+
+export type ForYouTasksDtoOutputPerson = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Null once they left the workspace.
+     * @nullable
+     */
+  memberPublicId: string | null;
+  isYou: boolean;
+};
+
+export type ForYouTasksDtoOutputPagesItemBoard = {
+  publicId: string;
+  name: string;
+  /** Whether it is a For you area. */
+  isForYou: boolean;
+};
+
+export type ForYouTasksDtoOutputPagesItemAskedByItemAgentTool = typeof ForYouTasksDtoOutputPagesItemAskedByItemAgentTool[keyof typeof ForYouTasksDtoOutputPagesItemAskedByItemAgentTool];
+
+
+export const ForYouTasksDtoOutputPagesItemAskedByItemAgentTool = {
+  'claude-code': 'claude-code',
+  codex: 'codex',
+  grokbot: 'grokbot',
+  other: 'other',
+} as const;
+
+/**
+ * Set when an agent asked for that person.
+ * @nullable
+ */
+export type ForYouTasksDtoOutputPagesItemAskedByItemAgent = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  tool: ForYouTasksDtoOutputPagesItemAskedByItemAgentTool;
+} | null;
+
+export type ForYouTasksDtoOutputPagesItemAskedByItem = {
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+  /**
+     * Set when an agent asked for that person.
+     * @nullable
+     */
+  agent: ForYouTasksDtoOutputPagesItemAskedByItemAgent;
+};
+
+export type ForYouTasksDtoOutputPagesItem = {
+  publicId: string;
+  name: string;
+  board: ForYouTasksDtoOutputPagesItemBoard;
+  /** The questions that wait for an answer, as they are on the page. */
+  questionPublicIds: string[];
+  /** Everyone who asked one of them. */
+  askedBy: ForYouTasksDtoOutputPagesItemAskedByItem[];
+  /**
+     * When the oldest of them was asked.
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  since: string;
+  /**
+     * The first day an answer is needed by, if any.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+     */
+  dueDate: string | null;
+};
+
+/**
+ * A card with their name on it, or a checklist item on a card.
+ */
+export type ForYouTasksDtoOutputTasksItemType = typeof ForYouTasksDtoOutputTasksItemType[keyof typeof ForYouTasksDtoOutputTasksItemType];
+
+
+export const ForYouTasksDtoOutputTasksItemType = {
+  card: 'card',
+  step: 'step',
+} as const;
+
+export type ForYouTasksDtoOutputTasksItemCard = {
+  publicId: string;
+  title: string;
+  /** @nullable */
+  cardNumber: number | null;
+  listName: string;
+};
+
+export type ForYouTasksDtoOutputTasksItemBoard = {
+  publicId: string;
+  name: string;
+};
+
+export type ForYouTasksDtoOutputTasksItem = {
+  /** A card with their name on it, or a checklist item on a card. */
+  type: ForYouTasksDtoOutputTasksItemType;
+  /** Of the card, or of the checklist item. */
+  publicId: string;
+  title: string;
+  /**
+     * A step without a date of its own is due when its card is.
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  dueDate: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  card: ForYouTasksDtoOutputTasksItemCard;
+  board: ForYouTasksDtoOutputTasksItemBoard;
+};
+
+export interface ForYouTasksDtoOutput {
+  person: ForYouTasksDtoOutputPerson;
+  /** Goes before a card's number. */
+  cardPrefix: string;
+  /** Whether you may mark these cards and steps done. */
+  canCheckOff: boolean;
+  /** Pages with questions that wait for them, oldest first. */
+  pages: ForYouTasksDtoOutputPagesItem[];
+  /** What isn't done yet, on every board both you and they can open. By due date, the ones without last. */
+  tasks: ForYouTasksDtoOutputTasksItem[];
+}
+
 export interface StatsDtoOutput {
   users: number;
   workspaces: number;
@@ -5181,6 +5388,14 @@ export type GetWorkspacesOfParams = {
    * @pattern ^[a-z0-9]{12}(,[a-z0-9]{12}){0,49}$
    */
   ids: string;
+};
+
+export type GetDecisionsParams = {
+  /**
+   * Words to look for, in the questions and the answers.
+   * @maxLength 300
+   */
+  q?: string;
 };
 
 export type GetBoardsParams = {
@@ -5369,14 +5584,6 @@ export const GetIntegrationAuthorizationUrlProvider = {
   trello: 'trello',
 } as const;
 
-export type GetDecisionsParams = {
-  /**
-   * Words to look for, in the questions and the answers.
-   * @maxLength 300
-   */
-  q?: string;
-};
-
 export type CheckSlugAvailabilityParams = {
   /**
    * The slug to check.
@@ -5430,6 +5637,27 @@ export const SearchWorkspaceType = {
   card: 'card',
   page: 'page',
 } as const;
+
+export type GetForYouParams = {
+  /** Public ID of the workspace member whose area to open. Yours without it. Only workspace admins can open someone else's. */
+  member?: string;
+};
+
+export type GetForYouCountsParams = {
+  /**
+   * Where it is today, such as 'America/New_York'. Decides what was put away until today, and what is due.
+   * @maxLength 64
+   */
+  timeZone?: string;
+};
+
+export type GetForYouTasksParams = {
+  /**
+   * Where it is today, such as 'America/New_York'. Decides what was put away until today, and what is due.
+   * @maxLength 64
+   */
+  timeZone?: string;
+};
 
 export type HTTPStatusCode1xx = 100 | 101 | 102 | 103;
 export type HTTPStatusCode2xx = 200 | 201 | 202 | 203 | 204 | 205 | 206 | 207;
@@ -6155,6 +6383,2628 @@ export const useSaveMyAgentInstructions = <TError = ApiError,
         TContext
       > => {
       return useMutation(getSaveMyAgentInstructionsMutationOptions(options), queryClient);
+    }
+
+export type getPageQuestionsResponse200 = {
+  data: PageQuestionsDtoOutput
+  status: 200
+}
+
+export type getPageQuestionsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getPageQuestionsResponseSuccess = (getPageQuestionsResponse200) & {
+  headers: Headers;
+};
+export type getPageQuestionsResponseError = (getPageQuestionsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetPageQuestionsUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/questions`
+}
+
+/**
+ * @summary List the questions asked on a page, with their answers
+ */
+export const getPageQuestions = async (pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPageQuestionsResponseSuccess> => {
+
+  return customFetch<getPageQuestionsResponseSuccess>(getGetPageQuestionsUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPageQuestionsQueryKey = (pagePublicId: string,) => {
+    return [
+    `/pages/${pagePublicId}/questions`
+    ] as const;
+    }
+
+
+export const getGetPageQuestionsQueryOptions = <TData = Awaited<ReturnType<typeof getPageQuestions>>, TError = ApiError>(pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPageQuestionsQueryKey(pagePublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPageQuestions>>> = ({ signal }) => getPageQuestions(pagePublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPageQuestionsQueryResult = NonNullable<Awaited<ReturnType<typeof getPageQuestions>>>
+export type GetPageQuestionsQueryError = ApiError
+
+
+/** @summary List the questions asked on a page, with their answers */
+export function useGetPageQuestions<TData = Awaited<ReturnType<typeof getPageQuestions>>, TError = ApiError>(
+ pagePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageQuestions>>,
+          TError,
+          Awaited<ReturnType<typeof getPageQuestions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the questions asked on a page, with their answers */
+export function useGetPageQuestions<TData = Awaited<ReturnType<typeof getPageQuestions>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageQuestions>>,
+          TError,
+          Awaited<ReturnType<typeof getPageQuestions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the questions asked on a page, with their answers */
+export function useGetPageQuestions<TData = Awaited<ReturnType<typeof getPageQuestions>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the questions asked on a page, with their answers */
+export function useGetPageQuestions<TData = Awaited<ReturnType<typeof getPageQuestions>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPageQuestionsQueryOptions(pagePublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type askQuestionResponse201 = {
+  data: QuestionDtoOutput
+  status: 201
+}
+
+export type askQuestionResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type askQuestionResponseSuccess = (askQuestionResponse201) & {
+  headers: Headers;
+};
+export type askQuestionResponseError = (askQuestionResponseDefault) & {
+  headers: Headers;
+};
+
+export const getAskQuestionUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/questions`
+}
+
+/**
+ * @summary Ask people something on a page
+ */
+export const askQuestion = async (pagePublicId: string,
+    askQuestionDto: AskQuestionDto, options?: Parameters<typeof customFetch>[1]): Promise<askQuestionResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<askQuestionResponseSuccess>(getAskQuestionUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(askQuestionDto)
+  }
+);}
+
+
+
+
+
+export const getAskQuestionMutationKey = () => ['askQuestion'] as const;
+
+export const getAskQuestionMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof askQuestion>>, TError,AskQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof askQuestion>>, TError,AskQuestionMutationVariables, TContext> => {
+
+const mutationKey = getAskQuestionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof askQuestion>>, AskQuestionMutationVariables> = (props) => {
+          const {pagePublicId,data} = props ?? {};
+
+          return  askQuestion(pagePublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AskQuestionMutationResult = NonNullable<Awaited<ReturnType<typeof askQuestion>>>
+    export type AskQuestionMutationBody = AskQuestionDto
+    export type AskQuestionMutationError = ApiError
+    export type AskQuestionMutationVariables = {pagePublicId: string;data: AskQuestionDto}
+
+    /** @summary Ask people something on a page */
+export const useAskQuestion = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof askQuestion>>, TError,AskQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof askQuestion>>,
+        TError,
+        AskQuestionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAskQuestionMutationOptions(options), queryClient);
+    }
+
+export type getDecisionsResponse200 = {
+  data: QuestionsDtoOutput
+  status: 200
+}
+
+export type getDecisionsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getDecisionsResponseSuccess = (getDecisionsResponse200) & {
+  headers: Headers;
+};
+export type getDecisionsResponseError = (getDecisionsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetDecisionsUrl = (workspacePublicId: string,
+    params?: GetDecisionsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/workspaces/${workspacePublicId}/decisions?${stringifiedParams}` : `/workspaces/${workspacePublicId}/decisions`
+}
+
+/**
+ * @summary Look up answered questions in a workspace
+ */
+export const getDecisions = async (workspacePublicId: string,
+    params?: GetDecisionsParams, options?: Parameters<typeof customFetch>[1]): Promise<getDecisionsResponseSuccess> => {
+
+  return customFetch<getDecisionsResponseSuccess>(getGetDecisionsUrl(workspacePublicId,params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDecisionsQueryKey = (workspacePublicId: string,
+    params?: GetDecisionsParams,) => {
+    return [
+    `/workspaces/${workspacePublicId}/decisions`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetDecisionsQueryOptions = <TData = Awaited<ReturnType<typeof getDecisions>>, TError = ApiError>(workspacePublicId: string,
+    params?: GetDecisionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDecisionsQueryKey(workspacePublicId,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDecisions>>> = ({ signal }) => getDecisions(workspacePublicId,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: workspacePublicId !== null && workspacePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDecisionsQueryResult = NonNullable<Awaited<ReturnType<typeof getDecisions>>>
+export type GetDecisionsQueryError = ApiError
+
+
+/** @summary Look up answered questions in a workspace */
+export function useGetDecisions<TData = Awaited<ReturnType<typeof getDecisions>>, TError = ApiError>(
+ workspacePublicId: string,
+    params: undefined |  GetDecisionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDecisions>>,
+          TError,
+          Awaited<ReturnType<typeof getDecisions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Look up answered questions in a workspace */
+export function useGetDecisions<TData = Awaited<ReturnType<typeof getDecisions>>, TError = ApiError>(
+ workspacePublicId: string,
+    params?: GetDecisionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDecisions>>,
+          TError,
+          Awaited<ReturnType<typeof getDecisions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Look up answered questions in a workspace */
+export function useGetDecisions<TData = Awaited<ReturnType<typeof getDecisions>>, TError = ApiError>(
+ workspacePublicId: string,
+    params?: GetDecisionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Look up answered questions in a workspace */
+export function useGetDecisions<TData = Awaited<ReturnType<typeof getDecisions>>, TError = ApiError>(
+ workspacePublicId: string,
+    params?: GetDecisionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDecisionsQueryOptions(workspacePublicId,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getAskedQuestionsResponse200 = {
+  data: QuestionsDtoOutput
+  status: 200
+}
+
+export type getAskedQuestionsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getAskedQuestionsResponseSuccess = (getAskedQuestionsResponse200) & {
+  headers: Headers;
+};
+export type getAskedQuestionsResponseError = (getAskedQuestionsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetAskedQuestionsUrl = () => {
+
+
+
+
+  return `/questions/asked`
+}
+
+/**
+ * @summary List the questions you asked that are open, sent back, or have news for you
+ */
+export const getAskedQuestions = async ( options?: Parameters<typeof customFetch>[1]): Promise<getAskedQuestionsResponseSuccess> => {
+
+  return customFetch<getAskedQuestionsResponseSuccess>(getGetAskedQuestionsUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAskedQuestionsQueryKey = () => {
+    return [
+    `/questions/asked`
+    ] as const;
+    }
+
+
+export const getGetAskedQuestionsQueryOptions = <TData = Awaited<ReturnType<typeof getAskedQuestions>>, TError = ApiError>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAskedQuestionsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAskedQuestions>>> = ({ signal }) => getAskedQuestions({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetAskedQuestionsQueryResult = NonNullable<Awaited<ReturnType<typeof getAskedQuestions>>>
+export type GetAskedQuestionsQueryError = ApiError
+
+
+/** @summary List the questions you asked that are open, sent back, or have news for you */
+export function useGetAskedQuestions<TData = Awaited<ReturnType<typeof getAskedQuestions>>, TError = ApiError>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAskedQuestions>>,
+          TError,
+          Awaited<ReturnType<typeof getAskedQuestions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the questions you asked that are open, sent back, or have news for you */
+export function useGetAskedQuestions<TData = Awaited<ReturnType<typeof getAskedQuestions>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAskedQuestions>>,
+          TError,
+          Awaited<ReturnType<typeof getAskedQuestions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the questions you asked that are open, sent back, or have news for you */
+export function useGetAskedQuestions<TData = Awaited<ReturnType<typeof getAskedQuestions>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the questions you asked that are open, sent back, or have news for you */
+export function useGetAskedQuestions<TData = Awaited<ReturnType<typeof getAskedQuestions>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetAskedQuestionsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getQuestionResponse200 = {
+  data: QuestionDtoOutput
+  status: 200
+}
+
+export type getQuestionResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getQuestionResponseSuccess = (getQuestionResponse200) & {
+  headers: Headers;
+};
+export type getQuestionResponseError = (getQuestionResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetQuestionUrl = (questionPublicId: string,) => {
+
+
+
+
+  return `/questions/${questionPublicId}`
+}
+
+/**
+ * @summary Get a question with its answer and all that was said about it
+ */
+export const getQuestion = async (questionPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getQuestionResponseSuccess> => {
+
+  return customFetch<getQuestionResponseSuccess>(getGetQuestionUrl(questionPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetQuestionQueryKey = (questionPublicId: string,) => {
+    return [
+    `/questions/${questionPublicId}`
+    ] as const;
+    }
+
+
+export const getGetQuestionQueryOptions = <TData = Awaited<ReturnType<typeof getQuestion>>, TError = ApiError>(questionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetQuestionQueryKey(questionPublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getQuestion>>> = ({ signal }) => getQuestion(questionPublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: questionPublicId !== null && questionPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetQuestionQueryResult = NonNullable<Awaited<ReturnType<typeof getQuestion>>>
+export type GetQuestionQueryError = ApiError
+
+
+/** @summary Get a question with its answer and all that was said about it */
+export function useGetQuestion<TData = Awaited<ReturnType<typeof getQuestion>>, TError = ApiError>(
+ questionPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getQuestion>>,
+          TError,
+          Awaited<ReturnType<typeof getQuestion>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a question with its answer and all that was said about it */
+export function useGetQuestion<TData = Awaited<ReturnType<typeof getQuestion>>, TError = ApiError>(
+ questionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getQuestion>>,
+          TError,
+          Awaited<ReturnType<typeof getQuestion>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a question with its answer and all that was said about it */
+export function useGetQuestion<TData = Awaited<ReturnType<typeof getQuestion>>, TError = ApiError>(
+ questionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a question with its answer and all that was said about it */
+export function useGetQuestion<TData = Awaited<ReturnType<typeof getQuestion>>, TError = ApiError>(
+ questionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetQuestionQueryOptions(questionPublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type reviseQuestionResponse200 = {
+  data: QuestionDtoOutput
+  status: 200
+}
+
+export type reviseQuestionResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type reviseQuestionResponseSuccess = (reviseQuestionResponse200) & {
+  headers: Headers;
+};
+export type reviseQuestionResponseError = (reviseQuestionResponseDefault) & {
+  headers: Headers;
+};
+
+export const getReviseQuestionUrl = (questionPublicId: string,) => {
+
+
+
+
+  return `/questions/${questionPublicId}`
+}
+
+/**
+ * @summary Change a question you asked and ask it again. An earlier answer no longer counts
+ */
+export const reviseQuestion = async (questionPublicId: string,
+    reviseQuestionDto: ReviseQuestionDto, options?: Parameters<typeof customFetch>[1]): Promise<reviseQuestionResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<reviseQuestionResponseSuccess>(getReviseQuestionUrl(questionPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(reviseQuestionDto)
+  }
+);}
+
+
+
+
+
+export const getReviseQuestionMutationKey = () => ['reviseQuestion'] as const;
+
+export const getReviseQuestionMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reviseQuestion>>, TError,ReviseQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof reviseQuestion>>, TError,ReviseQuestionMutationVariables, TContext> => {
+
+const mutationKey = getReviseQuestionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof reviseQuestion>>, ReviseQuestionMutationVariables> = (props) => {
+          const {questionPublicId,data} = props ?? {};
+
+          return  reviseQuestion(questionPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ReviseQuestionMutationResult = NonNullable<Awaited<ReturnType<typeof reviseQuestion>>>
+    export type ReviseQuestionMutationBody = ReviseQuestionDto
+    export type ReviseQuestionMutationError = ApiError
+    export type ReviseQuestionMutationVariables = {questionPublicId: string;data: ReviseQuestionDto}
+
+    /** @summary Change a question you asked and ask it again. An earlier answer no longer counts */
+export const useReviseQuestion = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reviseQuestion>>, TError,ReviseQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof reviseQuestion>>,
+        TError,
+        ReviseQuestionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getReviseQuestionMutationOptions(options), queryClient);
+    }
+
+export type respondToQuestionResponse201 = {
+  data: QuestionDtoOutput
+  status: 201
+}
+
+export type respondToQuestionResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type respondToQuestionResponseSuccess = (respondToQuestionResponse201) & {
+  headers: Headers;
+};
+export type respondToQuestionResponseError = (respondToQuestionResponseDefault) & {
+  headers: Headers;
+};
+
+export const getRespondToQuestionUrl = (questionPublicId: string,) => {
+
+
+
+
+  return `/questions/${questionPublicId}/responses`
+}
+
+/**
+ * @summary Answer a question for you, send it back, pass it on or put it away. Only in person
+ */
+export const respondToQuestion = async (questionPublicId: string,
+    respondToQuestionDto: RespondToQuestionDto, options?: Parameters<typeof customFetch>[1]): Promise<respondToQuestionResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<respondToQuestionResponseSuccess>(getRespondToQuestionUrl(questionPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(respondToQuestionDto)
+  }
+);}
+
+
+
+
+
+export const getRespondToQuestionMutationKey = () => ['respondToQuestion'] as const;
+
+export const getRespondToQuestionMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof respondToQuestion>>, TError,RespondToQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof respondToQuestion>>, TError,RespondToQuestionMutationVariables, TContext> => {
+
+const mutationKey = getRespondToQuestionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof respondToQuestion>>, RespondToQuestionMutationVariables> = (props) => {
+          const {questionPublicId,data} = props ?? {};
+
+          return  respondToQuestion(questionPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RespondToQuestionMutationResult = NonNullable<Awaited<ReturnType<typeof respondToQuestion>>>
+    export type RespondToQuestionMutationBody = RespondToQuestionDto
+    export type RespondToQuestionMutationError = ApiError
+    export type RespondToQuestionMutationVariables = {questionPublicId: string;data: RespondToQuestionDto}
+
+    /** @summary Answer a question for you, send it back, pass it on or put it away. Only in person */
+export const useRespondToQuestion = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof respondToQuestion>>, TError,RespondToQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof respondToQuestion>>,
+        TError,
+        RespondToQuestionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRespondToQuestionMutationOptions(options), queryClient);
+    }
+
+export type addQuestionNoteResponse201 = {
+  data: QuestionDtoOutput
+  status: 201
+}
+
+export type addQuestionNoteResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type addQuestionNoteResponseSuccess = (addQuestionNoteResponse201) & {
+  headers: Headers;
+};
+export type addQuestionNoteResponseError = (addQuestionNoteResponseDefault) & {
+  headers: Headers;
+};
+
+export const getAddQuestionNoteUrl = (questionPublicId: string,) => {
+
+
+
+
+  return `/questions/${questionPublicId}/notes`
+}
+
+/**
+ * @summary Comment on a question, or as its asker say what you understood, what you decided, or withdraw it
+ */
+export const addQuestionNote = async (questionPublicId: string,
+    questionNoteDto: QuestionNoteDto, options?: Parameters<typeof customFetch>[1]): Promise<addQuestionNoteResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<addQuestionNoteResponseSuccess>(getAddQuestionNoteUrl(questionPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(questionNoteDto)
+  }
+);}
+
+
+
+
+
+export const getAddQuestionNoteMutationKey = () => ['addQuestionNote'] as const;
+
+export const getAddQuestionNoteMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addQuestionNote>>, TError,AddQuestionNoteMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof addQuestionNote>>, TError,AddQuestionNoteMutationVariables, TContext> => {
+
+const mutationKey = getAddQuestionNoteMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addQuestionNote>>, AddQuestionNoteMutationVariables> = (props) => {
+          const {questionPublicId,data} = props ?? {};
+
+          return  addQuestionNote(questionPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AddQuestionNoteMutationResult = NonNullable<Awaited<ReturnType<typeof addQuestionNote>>>
+    export type AddQuestionNoteMutationBody = QuestionNoteDto
+    export type AddQuestionNoteMutationError = ApiError
+    export type AddQuestionNoteMutationVariables = {questionPublicId: string;data: QuestionNoteDto}
+
+    /** @summary Comment on a question, or as its asker say what you understood, what you decided, or withdraw it */
+export const useAddQuestionNote = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addQuestionNote>>, TError,AddQuestionNoteMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof addQuestionNote>>,
+        TError,
+        AddQuestionNoteMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAddQuestionNoteMutationOptions(options), queryClient);
+    }
+
+export type getBoardTabsResponse200 = {
+  data: BoardTabsDtoOutput
+  status: 200
+}
+
+export type getBoardTabsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getBoardTabsResponseSuccess = (getBoardTabsResponse200) & {
+  headers: Headers;
+};
+export type getBoardTabsResponseError = (getBoardTabsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetBoardTabsUrl = (boardPublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/tabs`
+}
+
+/**
+ * @summary List a board's tabs
+ */
+export const getBoardTabs = async (boardPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getBoardTabsResponseSuccess> => {
+
+  return customFetch<getBoardTabsResponseSuccess>(getGetBoardTabsUrl(boardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetBoardTabsQueryKey = (boardPublicId: string,) => {
+    return [
+    `/boards/${boardPublicId}/tabs`
+    ] as const;
+    }
+
+
+export const getGetBoardTabsQueryOptions = <TData = Awaited<ReturnType<typeof getBoardTabs>>, TError = ApiError>(boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetBoardTabsQueryKey(boardPublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getBoardTabs>>> = ({ signal }) => getBoardTabs(boardPublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: boardPublicId !== null && boardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetBoardTabsQueryResult = NonNullable<Awaited<ReturnType<typeof getBoardTabs>>>
+export type GetBoardTabsQueryError = ApiError
+
+
+/** @summary List a board's tabs */
+export function useGetBoardTabs<TData = Awaited<ReturnType<typeof getBoardTabs>>, TError = ApiError>(
+ boardPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBoardTabs>>,
+          TError,
+          Awaited<ReturnType<typeof getBoardTabs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List a board's tabs */
+export function useGetBoardTabs<TData = Awaited<ReturnType<typeof getBoardTabs>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getBoardTabs>>,
+          TError,
+          Awaited<ReturnType<typeof getBoardTabs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List a board's tabs */
+export function useGetBoardTabs<TData = Awaited<ReturnType<typeof getBoardTabs>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List a board's tabs */
+export function useGetBoardTabs<TData = Awaited<ReturnType<typeof getBoardTabs>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetBoardTabsQueryOptions(boardPublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getRemovedBoardTabsResponse200 = {
+  data: RemovedBoardTabsDtoOutput
+  status: 200
+}
+
+export type getRemovedBoardTabsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getRemovedBoardTabsResponseSuccess = (getRemovedBoardTabsResponse200) & {
+  headers: Headers;
+};
+export type getRemovedBoardTabsResponseError = (getRemovedBoardTabsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetRemovedBoardTabsUrl = (boardPublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/removed-tabs`
+}
+
+/**
+ * @summary List pages that were removed from a board
+ */
+export const getRemovedBoardTabs = async (boardPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getRemovedBoardTabsResponseSuccess> => {
+
+  return customFetch<getRemovedBoardTabsResponseSuccess>(getGetRemovedBoardTabsUrl(boardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetRemovedBoardTabsQueryKey = (boardPublicId: string,) => {
+    return [
+    `/boards/${boardPublicId}/removed-tabs`
+    ] as const;
+    }
+
+
+export const getGetRemovedBoardTabsQueryOptions = <TData = Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError = ApiError>(boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetRemovedBoardTabsQueryKey(boardPublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getRemovedBoardTabs>>> = ({ signal }) => getRemovedBoardTabs(boardPublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: boardPublicId !== null && boardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetRemovedBoardTabsQueryResult = NonNullable<Awaited<ReturnType<typeof getRemovedBoardTabs>>>
+export type GetRemovedBoardTabsQueryError = ApiError
+
+
+/** @summary List pages that were removed from a board */
+export function useGetRemovedBoardTabs<TData = Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError = ApiError>(
+ boardPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getRemovedBoardTabs>>,
+          TError,
+          Awaited<ReturnType<typeof getRemovedBoardTabs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List pages that were removed from a board */
+export function useGetRemovedBoardTabs<TData = Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getRemovedBoardTabs>>,
+          TError,
+          Awaited<ReturnType<typeof getRemovedBoardTabs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List pages that were removed from a board */
+export function useGetRemovedBoardTabs<TData = Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List pages that were removed from a board */
+export function useGetRemovedBoardTabs<TData = Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError = ApiError>(
+ boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetRemovedBoardTabsQueryOptions(boardPublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type deleteRemovedPageResponse204 = {
+  data: void
+  status: 204
+}
+
+export type deleteRemovedPageResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 204>
+}
+
+export type deleteRemovedPageResponseSuccess = (deleteRemovedPageResponse204) & {
+  headers: Headers;
+};
+export type deleteRemovedPageResponseError = (deleteRemovedPageResponseDefault) & {
+  headers: Headers;
+};
+
+export const getDeleteRemovedPageUrl = (boardPublicId: string,
+    pagePublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/removed-tabs/${pagePublicId}`
+}
+
+/**
+ * @summary Delete a removed page for good, with its history and comments. It can't be brought back
+ */
+export const deleteRemovedPage = async (boardPublicId: string,
+    pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<deleteRemovedPageResponseSuccess> => {
+
+  return customFetch<deleteRemovedPageResponseSuccess>(getDeleteRemovedPageUrl(boardPublicId,pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteRemovedPageMutationKey = () => ['deleteRemovedPage'] as const;
+
+export const getDeleteRemovedPageMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteRemovedPage>>, TError,DeleteRemovedPageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteRemovedPage>>, TError,DeleteRemovedPageMutationVariables, TContext> => {
+
+const mutationKey = getDeleteRemovedPageMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteRemovedPage>>, DeleteRemovedPageMutationVariables> = (props) => {
+          const {boardPublicId,pagePublicId} = props ?? {};
+
+          return  deleteRemovedPage(boardPublicId,pagePublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteRemovedPageMutationResult = NonNullable<Awaited<ReturnType<typeof deleteRemovedPage>>>
+
+    export type DeleteRemovedPageMutationError = ApiError
+    export type DeleteRemovedPageMutationVariables = {boardPublicId: string;pagePublicId: string}
+
+    /** @summary Delete a removed page for good, with its history and comments. It can't be brought back */
+export const useDeleteRemovedPage = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteRemovedPage>>, TError,DeleteRemovedPageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deleteRemovedPage>>,
+        TError,
+        DeleteRemovedPageMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeleteRemovedPageMutationOptions(options), queryClient);
+    }
+
+export type createPageResponse201 = {
+  data: PageDtoOutput
+  status: 201
+}
+
+export type createPageResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type createPageResponseSuccess = (createPageResponse201) & {
+  headers: Headers;
+};
+export type createPageResponseError = (createPageResponseDefault) & {
+  headers: Headers;
+};
+
+export const getCreatePageUrl = (boardPublicId: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/pages`
+}
+
+/**
+ * @summary Add a page to a board's tabs
+ */
+export const createPage = async (boardPublicId: string,
+    createPageDto: CreatePageDto, options?: Parameters<typeof customFetch>[1]): Promise<createPageResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<createPageResponseSuccess>(getCreatePageUrl(boardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(createPageDto)
+  }
+);}
+
+
+
+
+
+export const getCreatePageMutationKey = () => ['createPage'] as const;
+
+export const getCreatePageMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPage>>, TError,CreatePageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createPage>>, TError,CreatePageMutationVariables, TContext> => {
+
+const mutationKey = getCreatePageMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createPage>>, CreatePageMutationVariables> = (props) => {
+          const {boardPublicId,data} = props ?? {};
+
+          return  createPage(boardPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreatePageMutationResult = NonNullable<Awaited<ReturnType<typeof createPage>>>
+    export type CreatePageMutationBody = CreatePageDto
+    export type CreatePageMutationError = ApiError
+    export type CreatePageMutationVariables = {boardPublicId: string;data: CreatePageDto}
+
+    /** @summary Add a page to a board's tabs */
+export const useCreatePage = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPage>>, TError,CreatePageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createPage>>,
+        TError,
+        CreatePageMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreatePageMutationOptions(options), queryClient);
+    }
+
+export type updateBoardTabResponse200 = {
+  data: BoardTabsDtoOutput
+  status: 200
+}
+
+export type updateBoardTabResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type updateBoardTabResponseSuccess = (updateBoardTabResponse200) & {
+  headers: Headers;
+};
+export type updateBoardTabResponseError = (updateBoardTabResponseDefault) & {
+  headers: Headers;
+};
+
+export const getUpdateBoardTabUrl = (boardPublicId: string,
+    tab: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/tabs/${tab}`
+}
+
+/**
+ * @summary Change a tab: its name, place, width or who sees it
+ */
+export const updateBoardTab = async (boardPublicId: string,
+    tab: string,
+    updateBoardTabDto: UpdateBoardTabDto, options?: Parameters<typeof customFetch>[1]): Promise<updateBoardTabResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<updateBoardTabResponseSuccess>(getUpdateBoardTabUrl(boardPublicId,tab),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(updateBoardTabDto)
+  }
+);}
+
+
+
+
+
+export const getUpdateBoardTabMutationKey = () => ['updateBoardTab'] as const;
+
+export const getUpdateBoardTabMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateBoardTab>>, TError,UpdateBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateBoardTab>>, TError,UpdateBoardTabMutationVariables, TContext> => {
+
+const mutationKey = getUpdateBoardTabMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateBoardTab>>, UpdateBoardTabMutationVariables> = (props) => {
+          const {boardPublicId,tab,data} = props ?? {};
+
+          return  updateBoardTab(boardPublicId,tab,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateBoardTabMutationResult = NonNullable<Awaited<ReturnType<typeof updateBoardTab>>>
+    export type UpdateBoardTabMutationBody = UpdateBoardTabDto
+    export type UpdateBoardTabMutationError = ApiError
+    export type UpdateBoardTabMutationVariables = {boardPublicId: string;tab: string;data: UpdateBoardTabDto}
+
+    /** @summary Change a tab: its name, place, width or who sees it */
+export const useUpdateBoardTab = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateBoardTab>>, TError,UpdateBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateBoardTab>>,
+        TError,
+        UpdateBoardTabMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateBoardTabMutationOptions(options), queryClient);
+    }
+
+export type removeBoardTabResponse200 = {
+  data: BoardTabsDtoOutput
+  status: 200
+}
+
+export type removeBoardTabResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type removeBoardTabResponseSuccess = (removeBoardTabResponse200) & {
+  headers: Headers;
+};
+export type removeBoardTabResponseError = (removeBoardTabResponseDefault) & {
+  headers: Headers;
+};
+
+export const getRemoveBoardTabUrl = (boardPublicId: string,
+    tab: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/tabs/${tab}`
+}
+
+/**
+ * @summary Remove a page from a board. It can be brought back
+ */
+export const removeBoardTab = async (boardPublicId: string,
+    tab: string, options?: Parameters<typeof customFetch>[1]): Promise<removeBoardTabResponseSuccess> => {
+
+  return customFetch<removeBoardTabResponseSuccess>(getRemoveBoardTabUrl(boardPublicId,tab),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getRemoveBoardTabMutationKey = () => ['removeBoardTab'] as const;
+
+export const getRemoveBoardTabMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeBoardTab>>, TError,RemoveBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof removeBoardTab>>, TError,RemoveBoardTabMutationVariables, TContext> => {
+
+const mutationKey = getRemoveBoardTabMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof removeBoardTab>>, RemoveBoardTabMutationVariables> = (props) => {
+          const {boardPublicId,tab} = props ?? {};
+
+          return  removeBoardTab(boardPublicId,tab,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RemoveBoardTabMutationResult = NonNullable<Awaited<ReturnType<typeof removeBoardTab>>>
+
+    export type RemoveBoardTabMutationError = ApiError
+    export type RemoveBoardTabMutationVariables = {boardPublicId: string;tab: string}
+
+    /** @summary Remove a page from a board. It can be brought back */
+export const useRemoveBoardTab = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeBoardTab>>, TError,RemoveBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof removeBoardTab>>,
+        TError,
+        RemoveBoardTabMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRemoveBoardTabMutationOptions(options), queryClient);
+    }
+
+export type restoreBoardTabResponse201 = {
+  data: BoardTabsDtoOutput
+  status: 201
+}
+
+export type restoreBoardTabResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type restoreBoardTabResponseSuccess = (restoreBoardTabResponse201) & {
+  headers: Headers;
+};
+export type restoreBoardTabResponseError = (restoreBoardTabResponseDefault) & {
+  headers: Headers;
+};
+
+export const getRestoreBoardTabUrl = (boardPublicId: string,
+    tab: string,) => {
+
+
+
+
+  return `/boards/${boardPublicId}/tabs/${tab}/restore`
+}
+
+/**
+ * @summary Bring a removed page back
+ */
+export const restoreBoardTab = async (boardPublicId: string,
+    tab: string, options?: Parameters<typeof customFetch>[1]): Promise<restoreBoardTabResponseSuccess> => {
+
+  return customFetch<restoreBoardTabResponseSuccess>(getRestoreBoardTabUrl(boardPublicId,tab),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getRestoreBoardTabMutationKey = () => ['restoreBoardTab'] as const;
+
+export const getRestoreBoardTabMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restoreBoardTab>>, TError,RestoreBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof restoreBoardTab>>, TError,RestoreBoardTabMutationVariables, TContext> => {
+
+const mutationKey = getRestoreBoardTabMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof restoreBoardTab>>, RestoreBoardTabMutationVariables> = (props) => {
+          const {boardPublicId,tab} = props ?? {};
+
+          return  restoreBoardTab(boardPublicId,tab,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RestoreBoardTabMutationResult = NonNullable<Awaited<ReturnType<typeof restoreBoardTab>>>
+
+    export type RestoreBoardTabMutationError = ApiError
+    export type RestoreBoardTabMutationVariables = {boardPublicId: string;tab: string}
+
+    /** @summary Bring a removed page back */
+export const useRestoreBoardTab = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restoreBoardTab>>, TError,RestoreBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof restoreBoardTab>>,
+        TError,
+        RestoreBoardTabMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRestoreBoardTabMutationOptions(options), queryClient);
+    }
+
+export type getPageResponse200 = {
+  data: PageDtoOutput
+  status: 200
+}
+
+export type getPageResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getPageResponseSuccess = (getPageResponse200) & {
+  headers: Headers;
+};
+export type getPageResponseError = (getPageResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetPageUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}`
+}
+
+/**
+ * @summary Get a page
+ */
+export const getPage = async (pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPageResponseSuccess> => {
+
+  return customFetch<getPageResponseSuccess>(getGetPageUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPageQueryKey = (pagePublicId: string,) => {
+    return [
+    `/pages/${pagePublicId}`
+    ] as const;
+    }
+
+
+export const getGetPageQueryOptions = <TData = Awaited<ReturnType<typeof getPage>>, TError = ApiError>(pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPageQueryKey(pagePublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPage>>> = ({ signal }) => getPage(pagePublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPageQueryResult = NonNullable<Awaited<ReturnType<typeof getPage>>>
+export type GetPageQueryError = ApiError
+
+
+/** @summary Get a page */
+export function useGetPage<TData = Awaited<ReturnType<typeof getPage>>, TError = ApiError>(
+ pagePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPage>>,
+          TError,
+          Awaited<ReturnType<typeof getPage>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a page */
+export function useGetPage<TData = Awaited<ReturnType<typeof getPage>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPage>>,
+          TError,
+          Awaited<ReturnType<typeof getPage>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a page */
+export function useGetPage<TData = Awaited<ReturnType<typeof getPage>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a page */
+export function useGetPage<TData = Awaited<ReturnType<typeof getPage>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPageQueryOptions(pagePublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type savePageResponse200 = {
+  data: PageDtoOutput
+  status: 200
+}
+
+export type savePageResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type savePageResponseSuccess = (savePageResponse200) & {
+  headers: Headers;
+};
+export type savePageResponseError = (savePageResponseDefault) & {
+  headers: Headers;
+};
+
+export const getSavePageUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}`
+}
+
+/**
+ * @summary Save a page's text
+ */
+export const savePage = async (pagePublicId: string,
+    savePageDto: SavePageDto, options?: Parameters<typeof customFetch>[1]): Promise<savePageResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<savePageResponseSuccess>(getSavePageUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(savePageDto)
+  }
+);}
+
+
+
+
+
+export const getSavePageMutationKey = () => ['savePage'] as const;
+
+export const getSavePageMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof savePage>>, TError,SavePageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof savePage>>, TError,SavePageMutationVariables, TContext> => {
+
+const mutationKey = getSavePageMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof savePage>>, SavePageMutationVariables> = (props) => {
+          const {pagePublicId,data} = props ?? {};
+
+          return  savePage(pagePublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SavePageMutationResult = NonNullable<Awaited<ReturnType<typeof savePage>>>
+    export type SavePageMutationBody = SavePageDto
+    export type SavePageMutationError = ApiError
+    export type SavePageMutationVariables = {pagePublicId: string;data: SavePageDto}
+
+    /** @summary Save a page's text */
+export const useSavePage = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof savePage>>, TError,SavePageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof savePage>>,
+        TError,
+        SavePageMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSavePageMutationOptions(options), queryClient);
+    }
+
+export type getPageVersionsResponse200 = {
+  data: PageVersionsDtoOutput
+  status: 200
+}
+
+export type getPageVersionsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getPageVersionsResponseSuccess = (getPageVersionsResponse200) & {
+  headers: Headers;
+};
+export type getPageVersionsResponseError = (getPageVersionsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetPageVersionsUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/versions`
+}
+
+/**
+ * @summary List a page's saved versions
+ */
+export const getPageVersions = async (pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPageVersionsResponseSuccess> => {
+
+  return customFetch<getPageVersionsResponseSuccess>(getGetPageVersionsUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPageVersionsQueryKey = (pagePublicId: string,) => {
+    return [
+    `/pages/${pagePublicId}/versions`
+    ] as const;
+    }
+
+
+export const getGetPageVersionsQueryOptions = <TData = Awaited<ReturnType<typeof getPageVersions>>, TError = ApiError>(pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPageVersionsQueryKey(pagePublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPageVersions>>> = ({ signal }) => getPageVersions(pagePublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPageVersionsQueryResult = NonNullable<Awaited<ReturnType<typeof getPageVersions>>>
+export type GetPageVersionsQueryError = ApiError
+
+
+/** @summary List a page's saved versions */
+export function useGetPageVersions<TData = Awaited<ReturnType<typeof getPageVersions>>, TError = ApiError>(
+ pagePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageVersions>>,
+          TError,
+          Awaited<ReturnType<typeof getPageVersions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List a page's saved versions */
+export function useGetPageVersions<TData = Awaited<ReturnType<typeof getPageVersions>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageVersions>>,
+          TError,
+          Awaited<ReturnType<typeof getPageVersions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List a page's saved versions */
+export function useGetPageVersions<TData = Awaited<ReturnType<typeof getPageVersions>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List a page's saved versions */
+export function useGetPageVersions<TData = Awaited<ReturnType<typeof getPageVersions>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPageVersionsQueryOptions(pagePublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getPageVersionResponse200 = {
+  data: PageVersionDtoOutput
+  status: 200
+}
+
+export type getPageVersionResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getPageVersionResponseSuccess = (getPageVersionResponse200) & {
+  headers: Headers;
+};
+export type getPageVersionResponseError = (getPageVersionResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetPageVersionUrl = (pagePublicId: string,
+    versionPublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/versions/${versionPublicId}`
+}
+
+/**
+ * @summary Get a saved version of a page
+ */
+export const getPageVersion = async (pagePublicId: string,
+    versionPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPageVersionResponseSuccess> => {
+
+  return customFetch<getPageVersionResponseSuccess>(getGetPageVersionUrl(pagePublicId,versionPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPageVersionQueryKey = (pagePublicId: string,
+    versionPublicId: string,) => {
+    return [
+    `/pages/${pagePublicId}/versions/${versionPublicId}`
+    ] as const;
+    }
+
+
+export const getGetPageVersionQueryOptions = <TData = Awaited<ReturnType<typeof getPageVersion>>, TError = ApiError>(pagePublicId: string,
+    versionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPageVersionQueryKey(pagePublicId,versionPublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPageVersion>>> = ({ signal }) => getPageVersion(pagePublicId,versionPublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined && versionPublicId !== null && versionPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPageVersionQueryResult = NonNullable<Awaited<ReturnType<typeof getPageVersion>>>
+export type GetPageVersionQueryError = ApiError
+
+
+/** @summary Get a saved version of a page */
+export function useGetPageVersion<TData = Awaited<ReturnType<typeof getPageVersion>>, TError = ApiError>(
+ pagePublicId: string,
+    versionPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageVersion>>,
+          TError,
+          Awaited<ReturnType<typeof getPageVersion>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a saved version of a page */
+export function useGetPageVersion<TData = Awaited<ReturnType<typeof getPageVersion>>, TError = ApiError>(
+ pagePublicId: string,
+    versionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageVersion>>,
+          TError,
+          Awaited<ReturnType<typeof getPageVersion>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a saved version of a page */
+export function useGetPageVersion<TData = Awaited<ReturnType<typeof getPageVersion>>, TError = ApiError>(
+ pagePublicId: string,
+    versionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get a saved version of a page */
+export function useGetPageVersion<TData = Awaited<ReturnType<typeof getPageVersion>>, TError = ApiError>(
+ pagePublicId: string,
+    versionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPageVersionQueryOptions(pagePublicId,versionPublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type restorePageVersionResponse201 = {
+  data: PageDtoOutput
+  status: 201
+}
+
+export type restorePageVersionResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type restorePageVersionResponseSuccess = (restorePageVersionResponse201) & {
+  headers: Headers;
+};
+export type restorePageVersionResponseError = (restorePageVersionResponseDefault) & {
+  headers: Headers;
+};
+
+export const getRestorePageVersionUrl = (pagePublicId: string,
+    versionPublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/versions/${versionPublicId}/restore`
+}
+
+/**
+ * @summary Go back to a saved version of a page
+ */
+export const restorePageVersion = async (pagePublicId: string,
+    versionPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<restorePageVersionResponseSuccess> => {
+
+  return customFetch<restorePageVersionResponseSuccess>(getRestorePageVersionUrl(pagePublicId,versionPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getRestorePageVersionMutationKey = () => ['restorePageVersion'] as const;
+
+export const getRestorePageVersionMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restorePageVersion>>, TError,RestorePageVersionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof restorePageVersion>>, TError,RestorePageVersionMutationVariables, TContext> => {
+
+const mutationKey = getRestorePageVersionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof restorePageVersion>>, RestorePageVersionMutationVariables> = (props) => {
+          const {pagePublicId,versionPublicId} = props ?? {};
+
+          return  restorePageVersion(pagePublicId,versionPublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RestorePageVersionMutationResult = NonNullable<Awaited<ReturnType<typeof restorePageVersion>>>
+
+    export type RestorePageVersionMutationError = ApiError
+    export type RestorePageVersionMutationVariables = {pagePublicId: string;versionPublicId: string}
+
+    /** @summary Go back to a saved version of a page */
+export const useRestorePageVersion = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restorePageVersion>>, TError,RestorePageVersionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof restorePageVersion>>,
+        TError,
+        RestorePageVersionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRestorePageVersionMutationOptions(options), queryClient);
+    }
+
+export type getPageCommentsResponse200 = {
+  data: PageCommentsDtoOutput
+  status: 200
+}
+
+export type getPageCommentsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getPageCommentsResponseSuccess = (getPageCommentsResponse200) & {
+  headers: Headers;
+};
+export type getPageCommentsResponseError = (getPageCommentsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetPageCommentsUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/comments`
+}
+
+/**
+ * @summary List the comments on a page
+ */
+export const getPageComments = async (pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPageCommentsResponseSuccess> => {
+
+  return customFetch<getPageCommentsResponseSuccess>(getGetPageCommentsUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPageCommentsQueryKey = (pagePublicId: string,) => {
+    return [
+    `/pages/${pagePublicId}/comments`
+    ] as const;
+    }
+
+
+export const getGetPageCommentsQueryOptions = <TData = Awaited<ReturnType<typeof getPageComments>>, TError = ApiError>(pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPageCommentsQueryKey(pagePublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPageComments>>> = ({ signal }) => getPageComments(pagePublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPageCommentsQueryResult = NonNullable<Awaited<ReturnType<typeof getPageComments>>>
+export type GetPageCommentsQueryError = ApiError
+
+
+/** @summary List the comments on a page */
+export function useGetPageComments<TData = Awaited<ReturnType<typeof getPageComments>>, TError = ApiError>(
+ pagePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageComments>>,
+          TError,
+          Awaited<ReturnType<typeof getPageComments>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the comments on a page */
+export function useGetPageComments<TData = Awaited<ReturnType<typeof getPageComments>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPageComments>>,
+          TError,
+          Awaited<ReturnType<typeof getPageComments>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the comments on a page */
+export function useGetPageComments<TData = Awaited<ReturnType<typeof getPageComments>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List the comments on a page */
+export function useGetPageComments<TData = Awaited<ReturnType<typeof getPageComments>>, TError = ApiError>(
+ pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPageCommentsQueryOptions(pagePublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type addPageCommentResponse201 = {
+  data: PageCommentDetailDtoOutput
+  status: 201
+}
+
+export type addPageCommentResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type addPageCommentResponseSuccess = (addPageCommentResponse201) & {
+  headers: Headers;
+};
+export type addPageCommentResponseError = (addPageCommentResponseDefault) & {
+  headers: Headers;
+};
+
+export const getAddPageCommentUrl = (pagePublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/comments`
+}
+
+/**
+ * @summary Add a comment to a page
+ */
+export const addPageComment = async (pagePublicId: string,
+    pageCommentDto: PageCommentDto, options?: Parameters<typeof customFetch>[1]): Promise<addPageCommentResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<addPageCommentResponseSuccess>(getAddPageCommentUrl(pagePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(pageCommentDto)
+  }
+);}
+
+
+
+
+
+export const getAddPageCommentMutationKey = () => ['addPageComment'] as const;
+
+export const getAddPageCommentMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addPageComment>>, TError,AddPageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof addPageComment>>, TError,AddPageCommentMutationVariables, TContext> => {
+
+const mutationKey = getAddPageCommentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addPageComment>>, AddPageCommentMutationVariables> = (props) => {
+          const {pagePublicId,data} = props ?? {};
+
+          return  addPageComment(pagePublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AddPageCommentMutationResult = NonNullable<Awaited<ReturnType<typeof addPageComment>>>
+    export type AddPageCommentMutationBody = PageCommentDto
+    export type AddPageCommentMutationError = ApiError
+    export type AddPageCommentMutationVariables = {pagePublicId: string;data: PageCommentDto}
+
+    /** @summary Add a comment to a page */
+export const useAddPageComment = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addPageComment>>, TError,AddPageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof addPageComment>>,
+        TError,
+        AddPageCommentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAddPageCommentMutationOptions(options), queryClient);
+    }
+
+export type updatePageCommentResponse200 = {
+  data: PageCommentDetailDtoOutput
+  status: 200
+}
+
+export type updatePageCommentResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type updatePageCommentResponseSuccess = (updatePageCommentResponse200) & {
+  headers: Headers;
+};
+export type updatePageCommentResponseError = (updatePageCommentResponseDefault) & {
+  headers: Headers;
+};
+
+export const getUpdatePageCommentUrl = (pagePublicId: string,
+    commentPublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/comments/${commentPublicId}`
+}
+
+/**
+ * @summary Update a comment on a page
+ */
+export const updatePageComment = async (pagePublicId: string,
+    commentPublicId: string,
+    pageCommentDto: PageCommentDto, options?: Parameters<typeof customFetch>[1]): Promise<updatePageCommentResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<updatePageCommentResponseSuccess>(getUpdatePageCommentUrl(pagePublicId,commentPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(pageCommentDto)
+  }
+);}
+
+
+
+
+
+export const getUpdatePageCommentMutationKey = () => ['updatePageComment'] as const;
+
+export const getUpdatePageCommentMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updatePageComment>>, TError,UpdatePageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updatePageComment>>, TError,UpdatePageCommentMutationVariables, TContext> => {
+
+const mutationKey = getUpdatePageCommentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updatePageComment>>, UpdatePageCommentMutationVariables> = (props) => {
+          const {pagePublicId,commentPublicId,data} = props ?? {};
+
+          return  updatePageComment(pagePublicId,commentPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdatePageCommentMutationResult = NonNullable<Awaited<ReturnType<typeof updatePageComment>>>
+    export type UpdatePageCommentMutationBody = PageCommentDto
+    export type UpdatePageCommentMutationError = ApiError
+    export type UpdatePageCommentMutationVariables = {pagePublicId: string;commentPublicId: string;data: PageCommentDto}
+
+    /** @summary Update a comment on a page */
+export const useUpdatePageComment = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updatePageComment>>, TError,UpdatePageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updatePageComment>>,
+        TError,
+        UpdatePageCommentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdatePageCommentMutationOptions(options), queryClient);
+    }
+
+export type deletePageCommentResponse204 = {
+  data: void
+  status: 204
+}
+
+export type deletePageCommentResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 204>
+}
+
+export type deletePageCommentResponseSuccess = (deletePageCommentResponse204) & {
+  headers: Headers;
+};
+export type deletePageCommentResponseError = (deletePageCommentResponseDefault) & {
+  headers: Headers;
+};
+
+export const getDeletePageCommentUrl = (pagePublicId: string,
+    commentPublicId: string,) => {
+
+
+
+
+  return `/pages/${pagePublicId}/comments/${commentPublicId}`
+}
+
+/**
+ * @summary Delete a comment on a page
+ */
+export const deletePageComment = async (pagePublicId: string,
+    commentPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<deletePageCommentResponseSuccess> => {
+
+  return customFetch<deletePageCommentResponseSuccess>(getDeletePageCommentUrl(pagePublicId,commentPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeletePageCommentMutationKey = () => ['deletePageComment'] as const;
+
+export const getDeletePageCommentMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deletePageComment>>, TError,DeletePageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deletePageComment>>, TError,DeletePageCommentMutationVariables, TContext> => {
+
+const mutationKey = getDeletePageCommentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deletePageComment>>, DeletePageCommentMutationVariables> = (props) => {
+          const {pagePublicId,commentPublicId} = props ?? {};
+
+          return  deletePageComment(pagePublicId,commentPublicId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeletePageCommentMutationResult = NonNullable<Awaited<ReturnType<typeof deletePageComment>>>
+
+    export type DeletePageCommentMutationError = ApiError
+    export type DeletePageCommentMutationVariables = {pagePublicId: string;commentPublicId: string}
+
+    /** @summary Delete a comment on a page */
+export const useDeletePageComment = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deletePageComment>>, TError,DeletePageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deletePageComment>>,
+        TError,
+        DeletePageCommentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeletePageCommentMutationOptions(options), queryClient);
     }
 
 export type getAgentsResponse200 = {
@@ -9880,1717 +12730,6 @@ export const useRemoveBoardMember = <TError = ApiError,
         TContext
       > => {
       return useMutation(getRemoveBoardMemberMutationOptions(options), queryClient);
-    }
-
-export type getBoardTabsResponse200 = {
-  data: BoardTabsDtoOutput
-  status: 200
-}
-
-export type getBoardTabsResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type getBoardTabsResponseSuccess = (getBoardTabsResponse200) & {
-  headers: Headers;
-};
-export type getBoardTabsResponseError = (getBoardTabsResponseDefault) & {
-  headers: Headers;
-};
-
-export const getGetBoardTabsUrl = (boardPublicId: string,) => {
-
-
-
-
-  return `/boards/${boardPublicId}/tabs`
-}
-
-/**
- * @summary List a board's tabs
- */
-export const getBoardTabs = async (boardPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getBoardTabsResponseSuccess> => {
-
-  return customFetch<getBoardTabsResponseSuccess>(getGetBoardTabsUrl(boardPublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
-
-export const getGetBoardTabsQueryKey = (boardPublicId: string,) => {
-    return [
-    `/boards/${boardPublicId}/tabs`
-    ] as const;
-    }
-
-
-export const getGetBoardTabsQueryOptions = <TData = Awaited<ReturnType<typeof getBoardTabs>>, TError = ApiError>(boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetBoardTabsQueryKey(boardPublicId);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getBoardTabs>>> = ({ signal }) => getBoardTabs(boardPublicId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: boardPublicId !== null && boardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetBoardTabsQueryResult = NonNullable<Awaited<ReturnType<typeof getBoardTabs>>>
-export type GetBoardTabsQueryError = ApiError
-
-
-/** @summary List a board's tabs */
-export function useGetBoardTabs<TData = Awaited<ReturnType<typeof getBoardTabs>>, TError = ApiError>(
- boardPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getBoardTabs>>,
-          TError,
-          Awaited<ReturnType<typeof getBoardTabs>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List a board's tabs */
-export function useGetBoardTabs<TData = Awaited<ReturnType<typeof getBoardTabs>>, TError = ApiError>(
- boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getBoardTabs>>,
-          TError,
-          Awaited<ReturnType<typeof getBoardTabs>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List a board's tabs */
-export function useGetBoardTabs<TData = Awaited<ReturnType<typeof getBoardTabs>>, TError = ApiError>(
- boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List a board's tabs */
-export function useGetBoardTabs<TData = Awaited<ReturnType<typeof getBoardTabs>>, TError = ApiError>(
- boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getGetBoardTabsQueryOptions(boardPublicId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
-
-export type getRemovedBoardTabsResponse200 = {
-  data: RemovedBoardTabsDtoOutput
-  status: 200
-}
-
-export type getRemovedBoardTabsResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type getRemovedBoardTabsResponseSuccess = (getRemovedBoardTabsResponse200) & {
-  headers: Headers;
-};
-export type getRemovedBoardTabsResponseError = (getRemovedBoardTabsResponseDefault) & {
-  headers: Headers;
-};
-
-export const getGetRemovedBoardTabsUrl = (boardPublicId: string,) => {
-
-
-
-
-  return `/boards/${boardPublicId}/removed-tabs`
-}
-
-/**
- * @summary List pages that were removed from a board
- */
-export const getRemovedBoardTabs = async (boardPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getRemovedBoardTabsResponseSuccess> => {
-
-  return customFetch<getRemovedBoardTabsResponseSuccess>(getGetRemovedBoardTabsUrl(boardPublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
-
-export const getGetRemovedBoardTabsQueryKey = (boardPublicId: string,) => {
-    return [
-    `/boards/${boardPublicId}/removed-tabs`
-    ] as const;
-    }
-
-
-export const getGetRemovedBoardTabsQueryOptions = <TData = Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError = ApiError>(boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetRemovedBoardTabsQueryKey(boardPublicId);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getRemovedBoardTabs>>> = ({ signal }) => getRemovedBoardTabs(boardPublicId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: boardPublicId !== null && boardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetRemovedBoardTabsQueryResult = NonNullable<Awaited<ReturnType<typeof getRemovedBoardTabs>>>
-export type GetRemovedBoardTabsQueryError = ApiError
-
-
-/** @summary List pages that were removed from a board */
-export function useGetRemovedBoardTabs<TData = Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError = ApiError>(
- boardPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getRemovedBoardTabs>>,
-          TError,
-          Awaited<ReturnType<typeof getRemovedBoardTabs>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List pages that were removed from a board */
-export function useGetRemovedBoardTabs<TData = Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError = ApiError>(
- boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getRemovedBoardTabs>>,
-          TError,
-          Awaited<ReturnType<typeof getRemovedBoardTabs>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List pages that were removed from a board */
-export function useGetRemovedBoardTabs<TData = Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError = ApiError>(
- boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List pages that were removed from a board */
-export function useGetRemovedBoardTabs<TData = Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError = ApiError>(
- boardPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRemovedBoardTabs>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getGetRemovedBoardTabsQueryOptions(boardPublicId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
-
-export type deleteRemovedPageResponse204 = {
-  data: void
-  status: 204
-}
-
-export type deleteRemovedPageResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 204>
-}
-
-export type deleteRemovedPageResponseSuccess = (deleteRemovedPageResponse204) & {
-  headers: Headers;
-};
-export type deleteRemovedPageResponseError = (deleteRemovedPageResponseDefault) & {
-  headers: Headers;
-};
-
-export const getDeleteRemovedPageUrl = (boardPublicId: string,
-    pagePublicId: string,) => {
-
-
-
-
-  return `/boards/${boardPublicId}/removed-tabs/${pagePublicId}`
-}
-
-/**
- * @summary Delete a removed page for good, with its history and comments. It can't be brought back
- */
-export const deleteRemovedPage = async (boardPublicId: string,
-    pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<deleteRemovedPageResponseSuccess> => {
-
-  return customFetch<deleteRemovedPageResponseSuccess>(getDeleteRemovedPageUrl(boardPublicId,pagePublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'DELETE'
-
-
-  }
-);}
-
-
-
-
-
-export const getDeleteRemovedPageMutationKey = () => ['deleteRemovedPage'] as const;
-
-export const getDeleteRemovedPageMutationOptions = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteRemovedPage>>, TError,DeleteRemovedPageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof deleteRemovedPage>>, TError,DeleteRemovedPageMutationVariables, TContext> => {
-
-const mutationKey = getDeleteRemovedPageMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteRemovedPage>>, DeleteRemovedPageMutationVariables> = (props) => {
-          const {boardPublicId,pagePublicId} = props ?? {};
-
-          return  deleteRemovedPage(boardPublicId,pagePublicId,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type DeleteRemovedPageMutationResult = NonNullable<Awaited<ReturnType<typeof deleteRemovedPage>>>
-
-    export type DeleteRemovedPageMutationError = ApiError
-    export type DeleteRemovedPageMutationVariables = {boardPublicId: string;pagePublicId: string}
-
-    /** @summary Delete a removed page for good, with its history and comments. It can't be brought back */
-export const useDeleteRemovedPage = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteRemovedPage>>, TError,DeleteRemovedPageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof deleteRemovedPage>>,
-        TError,
-        DeleteRemovedPageMutationVariables,
-        TContext
-      > => {
-      return useMutation(getDeleteRemovedPageMutationOptions(options), queryClient);
-    }
-
-export type createPageResponse201 = {
-  data: PageDtoOutput
-  status: 201
-}
-
-export type createPageResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 201>
-}
-
-export type createPageResponseSuccess = (createPageResponse201) & {
-  headers: Headers;
-};
-export type createPageResponseError = (createPageResponseDefault) & {
-  headers: Headers;
-};
-
-export const getCreatePageUrl = (boardPublicId: string,) => {
-
-
-
-
-  return `/boards/${boardPublicId}/pages`
-}
-
-/**
- * @summary Add a page to a board's tabs
- */
-export const createPage = async (boardPublicId: string,
-    createPageDto: CreatePageDto, options?: Parameters<typeof customFetch>[1]): Promise<createPageResponseSuccess> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<createPageResponseSuccess>(getCreatePageUrl(boardPublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(createPageDto)
-  }
-);}
-
-
-
-
-
-export const getCreatePageMutationKey = () => ['createPage'] as const;
-
-export const getCreatePageMutationOptions = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPage>>, TError,CreatePageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof createPage>>, TError,CreatePageMutationVariables, TContext> => {
-
-const mutationKey = getCreatePageMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createPage>>, CreatePageMutationVariables> = (props) => {
-          const {boardPublicId,data} = props ?? {};
-
-          return  createPage(boardPublicId,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type CreatePageMutationResult = NonNullable<Awaited<ReturnType<typeof createPage>>>
-    export type CreatePageMutationBody = CreatePageDto
-    export type CreatePageMutationError = ApiError
-    export type CreatePageMutationVariables = {boardPublicId: string;data: CreatePageDto}
-
-    /** @summary Add a page to a board's tabs */
-export const useCreatePage = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPage>>, TError,CreatePageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof createPage>>,
-        TError,
-        CreatePageMutationVariables,
-        TContext
-      > => {
-      return useMutation(getCreatePageMutationOptions(options), queryClient);
-    }
-
-export type updateBoardTabResponse200 = {
-  data: BoardTabsDtoOutput
-  status: 200
-}
-
-export type updateBoardTabResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type updateBoardTabResponseSuccess = (updateBoardTabResponse200) & {
-  headers: Headers;
-};
-export type updateBoardTabResponseError = (updateBoardTabResponseDefault) & {
-  headers: Headers;
-};
-
-export const getUpdateBoardTabUrl = (boardPublicId: string,
-    tab: string,) => {
-
-
-
-
-  return `/boards/${boardPublicId}/tabs/${tab}`
-}
-
-/**
- * @summary Change a tab: its name, place, width or who sees it
- */
-export const updateBoardTab = async (boardPublicId: string,
-    tab: string,
-    updateBoardTabDto: UpdateBoardTabDto, options?: Parameters<typeof customFetch>[1]): Promise<updateBoardTabResponseSuccess> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<updateBoardTabResponseSuccess>(getUpdateBoardTabUrl(boardPublicId,tab),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(updateBoardTabDto)
-  }
-);}
-
-
-
-
-
-export const getUpdateBoardTabMutationKey = () => ['updateBoardTab'] as const;
-
-export const getUpdateBoardTabMutationOptions = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateBoardTab>>, TError,UpdateBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof updateBoardTab>>, TError,UpdateBoardTabMutationVariables, TContext> => {
-
-const mutationKey = getUpdateBoardTabMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateBoardTab>>, UpdateBoardTabMutationVariables> = (props) => {
-          const {boardPublicId,tab,data} = props ?? {};
-
-          return  updateBoardTab(boardPublicId,tab,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type UpdateBoardTabMutationResult = NonNullable<Awaited<ReturnType<typeof updateBoardTab>>>
-    export type UpdateBoardTabMutationBody = UpdateBoardTabDto
-    export type UpdateBoardTabMutationError = ApiError
-    export type UpdateBoardTabMutationVariables = {boardPublicId: string;tab: string;data: UpdateBoardTabDto}
-
-    /** @summary Change a tab: its name, place, width or who sees it */
-export const useUpdateBoardTab = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateBoardTab>>, TError,UpdateBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof updateBoardTab>>,
-        TError,
-        UpdateBoardTabMutationVariables,
-        TContext
-      > => {
-      return useMutation(getUpdateBoardTabMutationOptions(options), queryClient);
-    }
-
-export type removeBoardTabResponse200 = {
-  data: BoardTabsDtoOutput
-  status: 200
-}
-
-export type removeBoardTabResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type removeBoardTabResponseSuccess = (removeBoardTabResponse200) & {
-  headers: Headers;
-};
-export type removeBoardTabResponseError = (removeBoardTabResponseDefault) & {
-  headers: Headers;
-};
-
-export const getRemoveBoardTabUrl = (boardPublicId: string,
-    tab: string,) => {
-
-
-
-
-  return `/boards/${boardPublicId}/tabs/${tab}`
-}
-
-/**
- * @summary Remove a page from a board. It can be brought back
- */
-export const removeBoardTab = async (boardPublicId: string,
-    tab: string, options?: Parameters<typeof customFetch>[1]): Promise<removeBoardTabResponseSuccess> => {
-
-  return customFetch<removeBoardTabResponseSuccess>(getRemoveBoardTabUrl(boardPublicId,tab),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'DELETE'
-
-
-  }
-);}
-
-
-
-
-
-export const getRemoveBoardTabMutationKey = () => ['removeBoardTab'] as const;
-
-export const getRemoveBoardTabMutationOptions = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeBoardTab>>, TError,RemoveBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof removeBoardTab>>, TError,RemoveBoardTabMutationVariables, TContext> => {
-
-const mutationKey = getRemoveBoardTabMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof removeBoardTab>>, RemoveBoardTabMutationVariables> = (props) => {
-          const {boardPublicId,tab} = props ?? {};
-
-          return  removeBoardTab(boardPublicId,tab,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type RemoveBoardTabMutationResult = NonNullable<Awaited<ReturnType<typeof removeBoardTab>>>
-
-    export type RemoveBoardTabMutationError = ApiError
-    export type RemoveBoardTabMutationVariables = {boardPublicId: string;tab: string}
-
-    /** @summary Remove a page from a board. It can be brought back */
-export const useRemoveBoardTab = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof removeBoardTab>>, TError,RemoveBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof removeBoardTab>>,
-        TError,
-        RemoveBoardTabMutationVariables,
-        TContext
-      > => {
-      return useMutation(getRemoveBoardTabMutationOptions(options), queryClient);
-    }
-
-export type restoreBoardTabResponse201 = {
-  data: BoardTabsDtoOutput
-  status: 201
-}
-
-export type restoreBoardTabResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 201>
-}
-
-export type restoreBoardTabResponseSuccess = (restoreBoardTabResponse201) & {
-  headers: Headers;
-};
-export type restoreBoardTabResponseError = (restoreBoardTabResponseDefault) & {
-  headers: Headers;
-};
-
-export const getRestoreBoardTabUrl = (boardPublicId: string,
-    tab: string,) => {
-
-
-
-
-  return `/boards/${boardPublicId}/tabs/${tab}/restore`
-}
-
-/**
- * @summary Bring a removed page back
- */
-export const restoreBoardTab = async (boardPublicId: string,
-    tab: string, options?: Parameters<typeof customFetch>[1]): Promise<restoreBoardTabResponseSuccess> => {
-
-  return customFetch<restoreBoardTabResponseSuccess>(getRestoreBoardTabUrl(boardPublicId,tab),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'POST'
-
-
-  }
-);}
-
-
-
-
-
-export const getRestoreBoardTabMutationKey = () => ['restoreBoardTab'] as const;
-
-export const getRestoreBoardTabMutationOptions = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restoreBoardTab>>, TError,RestoreBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof restoreBoardTab>>, TError,RestoreBoardTabMutationVariables, TContext> => {
-
-const mutationKey = getRestoreBoardTabMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof restoreBoardTab>>, RestoreBoardTabMutationVariables> = (props) => {
-          const {boardPublicId,tab} = props ?? {};
-
-          return  restoreBoardTab(boardPublicId,tab,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type RestoreBoardTabMutationResult = NonNullable<Awaited<ReturnType<typeof restoreBoardTab>>>
-
-    export type RestoreBoardTabMutationError = ApiError
-    export type RestoreBoardTabMutationVariables = {boardPublicId: string;tab: string}
-
-    /** @summary Bring a removed page back */
-export const useRestoreBoardTab = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restoreBoardTab>>, TError,RestoreBoardTabMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof restoreBoardTab>>,
-        TError,
-        RestoreBoardTabMutationVariables,
-        TContext
-      > => {
-      return useMutation(getRestoreBoardTabMutationOptions(options), queryClient);
-    }
-
-export type getPageResponse200 = {
-  data: PageDtoOutput
-  status: 200
-}
-
-export type getPageResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type getPageResponseSuccess = (getPageResponse200) & {
-  headers: Headers;
-};
-export type getPageResponseError = (getPageResponseDefault) & {
-  headers: Headers;
-};
-
-export const getGetPageUrl = (pagePublicId: string,) => {
-
-
-
-
-  return `/pages/${pagePublicId}`
-}
-
-/**
- * @summary Get a page
- */
-export const getPage = async (pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPageResponseSuccess> => {
-
-  return customFetch<getPageResponseSuccess>(getGetPageUrl(pagePublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
-
-export const getGetPageQueryKey = (pagePublicId: string,) => {
-    return [
-    `/pages/${pagePublicId}`
-    ] as const;
-    }
-
-
-export const getGetPageQueryOptions = <TData = Awaited<ReturnType<typeof getPage>>, TError = ApiError>(pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetPageQueryKey(pagePublicId);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPage>>> = ({ signal }) => getPage(pagePublicId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetPageQueryResult = NonNullable<Awaited<ReturnType<typeof getPage>>>
-export type GetPageQueryError = ApiError
-
-
-/** @summary Get a page */
-export function useGetPage<TData = Awaited<ReturnType<typeof getPage>>, TError = ApiError>(
- pagePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getPage>>,
-          TError,
-          Awaited<ReturnType<typeof getPage>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Get a page */
-export function useGetPage<TData = Awaited<ReturnType<typeof getPage>>, TError = ApiError>(
- pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getPage>>,
-          TError,
-          Awaited<ReturnType<typeof getPage>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Get a page */
-export function useGetPage<TData = Awaited<ReturnType<typeof getPage>>, TError = ApiError>(
- pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Get a page */
-export function useGetPage<TData = Awaited<ReturnType<typeof getPage>>, TError = ApiError>(
- pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPage>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getGetPageQueryOptions(pagePublicId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
-
-export type savePageResponse200 = {
-  data: PageDtoOutput
-  status: 200
-}
-
-export type savePageResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type savePageResponseSuccess = (savePageResponse200) & {
-  headers: Headers;
-};
-export type savePageResponseError = (savePageResponseDefault) & {
-  headers: Headers;
-};
-
-export const getSavePageUrl = (pagePublicId: string,) => {
-
-
-
-
-  return `/pages/${pagePublicId}`
-}
-
-/**
- * @summary Save a page's text
- */
-export const savePage = async (pagePublicId: string,
-    savePageDto: SavePageDto, options?: Parameters<typeof customFetch>[1]): Promise<savePageResponseSuccess> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<savePageResponseSuccess>(getSavePageUrl(pagePublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(savePageDto)
-  }
-);}
-
-
-
-
-
-export const getSavePageMutationKey = () => ['savePage'] as const;
-
-export const getSavePageMutationOptions = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof savePage>>, TError,SavePageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof savePage>>, TError,SavePageMutationVariables, TContext> => {
-
-const mutationKey = getSavePageMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof savePage>>, SavePageMutationVariables> = (props) => {
-          const {pagePublicId,data} = props ?? {};
-
-          return  savePage(pagePublicId,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type SavePageMutationResult = NonNullable<Awaited<ReturnType<typeof savePage>>>
-    export type SavePageMutationBody = SavePageDto
-    export type SavePageMutationError = ApiError
-    export type SavePageMutationVariables = {pagePublicId: string;data: SavePageDto}
-
-    /** @summary Save a page's text */
-export const useSavePage = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof savePage>>, TError,SavePageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof savePage>>,
-        TError,
-        SavePageMutationVariables,
-        TContext
-      > => {
-      return useMutation(getSavePageMutationOptions(options), queryClient);
-    }
-
-export type getPageVersionsResponse200 = {
-  data: PageVersionsDtoOutput
-  status: 200
-}
-
-export type getPageVersionsResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type getPageVersionsResponseSuccess = (getPageVersionsResponse200) & {
-  headers: Headers;
-};
-export type getPageVersionsResponseError = (getPageVersionsResponseDefault) & {
-  headers: Headers;
-};
-
-export const getGetPageVersionsUrl = (pagePublicId: string,) => {
-
-
-
-
-  return `/pages/${pagePublicId}/versions`
-}
-
-/**
- * @summary List a page's saved versions
- */
-export const getPageVersions = async (pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPageVersionsResponseSuccess> => {
-
-  return customFetch<getPageVersionsResponseSuccess>(getGetPageVersionsUrl(pagePublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
-
-export const getGetPageVersionsQueryKey = (pagePublicId: string,) => {
-    return [
-    `/pages/${pagePublicId}/versions`
-    ] as const;
-    }
-
-
-export const getGetPageVersionsQueryOptions = <TData = Awaited<ReturnType<typeof getPageVersions>>, TError = ApiError>(pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetPageVersionsQueryKey(pagePublicId);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPageVersions>>> = ({ signal }) => getPageVersions(pagePublicId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetPageVersionsQueryResult = NonNullable<Awaited<ReturnType<typeof getPageVersions>>>
-export type GetPageVersionsQueryError = ApiError
-
-
-/** @summary List a page's saved versions */
-export function useGetPageVersions<TData = Awaited<ReturnType<typeof getPageVersions>>, TError = ApiError>(
- pagePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getPageVersions>>,
-          TError,
-          Awaited<ReturnType<typeof getPageVersions>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List a page's saved versions */
-export function useGetPageVersions<TData = Awaited<ReturnType<typeof getPageVersions>>, TError = ApiError>(
- pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getPageVersions>>,
-          TError,
-          Awaited<ReturnType<typeof getPageVersions>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List a page's saved versions */
-export function useGetPageVersions<TData = Awaited<ReturnType<typeof getPageVersions>>, TError = ApiError>(
- pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List a page's saved versions */
-export function useGetPageVersions<TData = Awaited<ReturnType<typeof getPageVersions>>, TError = ApiError>(
- pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getGetPageVersionsQueryOptions(pagePublicId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
-
-export type getPageVersionResponse200 = {
-  data: PageVersionDtoOutput
-  status: 200
-}
-
-export type getPageVersionResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type getPageVersionResponseSuccess = (getPageVersionResponse200) & {
-  headers: Headers;
-};
-export type getPageVersionResponseError = (getPageVersionResponseDefault) & {
-  headers: Headers;
-};
-
-export const getGetPageVersionUrl = (pagePublicId: string,
-    versionPublicId: string,) => {
-
-
-
-
-  return `/pages/${pagePublicId}/versions/${versionPublicId}`
-}
-
-/**
- * @summary Get a saved version of a page
- */
-export const getPageVersion = async (pagePublicId: string,
-    versionPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPageVersionResponseSuccess> => {
-
-  return customFetch<getPageVersionResponseSuccess>(getGetPageVersionUrl(pagePublicId,versionPublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
-
-export const getGetPageVersionQueryKey = (pagePublicId: string,
-    versionPublicId: string,) => {
-    return [
-    `/pages/${pagePublicId}/versions/${versionPublicId}`
-    ] as const;
-    }
-
-
-export const getGetPageVersionQueryOptions = <TData = Awaited<ReturnType<typeof getPageVersion>>, TError = ApiError>(pagePublicId: string,
-    versionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetPageVersionQueryKey(pagePublicId,versionPublicId);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPageVersion>>> = ({ signal }) => getPageVersion(pagePublicId,versionPublicId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined && versionPublicId !== null && versionPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetPageVersionQueryResult = NonNullable<Awaited<ReturnType<typeof getPageVersion>>>
-export type GetPageVersionQueryError = ApiError
-
-
-/** @summary Get a saved version of a page */
-export function useGetPageVersion<TData = Awaited<ReturnType<typeof getPageVersion>>, TError = ApiError>(
- pagePublicId: string,
-    versionPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getPageVersion>>,
-          TError,
-          Awaited<ReturnType<typeof getPageVersion>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Get a saved version of a page */
-export function useGetPageVersion<TData = Awaited<ReturnType<typeof getPageVersion>>, TError = ApiError>(
- pagePublicId: string,
-    versionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getPageVersion>>,
-          TError,
-          Awaited<ReturnType<typeof getPageVersion>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Get a saved version of a page */
-export function useGetPageVersion<TData = Awaited<ReturnType<typeof getPageVersion>>, TError = ApiError>(
- pagePublicId: string,
-    versionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Get a saved version of a page */
-export function useGetPageVersion<TData = Awaited<ReturnType<typeof getPageVersion>>, TError = ApiError>(
- pagePublicId: string,
-    versionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageVersion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getGetPageVersionQueryOptions(pagePublicId,versionPublicId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
-
-export type restorePageVersionResponse201 = {
-  data: PageDtoOutput
-  status: 201
-}
-
-export type restorePageVersionResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 201>
-}
-
-export type restorePageVersionResponseSuccess = (restorePageVersionResponse201) & {
-  headers: Headers;
-};
-export type restorePageVersionResponseError = (restorePageVersionResponseDefault) & {
-  headers: Headers;
-};
-
-export const getRestorePageVersionUrl = (pagePublicId: string,
-    versionPublicId: string,) => {
-
-
-
-
-  return `/pages/${pagePublicId}/versions/${versionPublicId}/restore`
-}
-
-/**
- * @summary Go back to a saved version of a page
- */
-export const restorePageVersion = async (pagePublicId: string,
-    versionPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<restorePageVersionResponseSuccess> => {
-
-  return customFetch<restorePageVersionResponseSuccess>(getRestorePageVersionUrl(pagePublicId,versionPublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'POST'
-
-
-  }
-);}
-
-
-
-
-
-export const getRestorePageVersionMutationKey = () => ['restorePageVersion'] as const;
-
-export const getRestorePageVersionMutationOptions = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restorePageVersion>>, TError,RestorePageVersionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof restorePageVersion>>, TError,RestorePageVersionMutationVariables, TContext> => {
-
-const mutationKey = getRestorePageVersionMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof restorePageVersion>>, RestorePageVersionMutationVariables> = (props) => {
-          const {pagePublicId,versionPublicId} = props ?? {};
-
-          return  restorePageVersion(pagePublicId,versionPublicId,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type RestorePageVersionMutationResult = NonNullable<Awaited<ReturnType<typeof restorePageVersion>>>
-
-    export type RestorePageVersionMutationError = ApiError
-    export type RestorePageVersionMutationVariables = {pagePublicId: string;versionPublicId: string}
-
-    /** @summary Go back to a saved version of a page */
-export const useRestorePageVersion = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restorePageVersion>>, TError,RestorePageVersionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof restorePageVersion>>,
-        TError,
-        RestorePageVersionMutationVariables,
-        TContext
-      > => {
-      return useMutation(getRestorePageVersionMutationOptions(options), queryClient);
-    }
-
-export type getPageCommentsResponse200 = {
-  data: PageCommentsDtoOutput
-  status: 200
-}
-
-export type getPageCommentsResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type getPageCommentsResponseSuccess = (getPageCommentsResponse200) & {
-  headers: Headers;
-};
-export type getPageCommentsResponseError = (getPageCommentsResponseDefault) & {
-  headers: Headers;
-};
-
-export const getGetPageCommentsUrl = (pagePublicId: string,) => {
-
-
-
-
-  return `/pages/${pagePublicId}/comments`
-}
-
-/**
- * @summary List the comments on a page
- */
-export const getPageComments = async (pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPageCommentsResponseSuccess> => {
-
-  return customFetch<getPageCommentsResponseSuccess>(getGetPageCommentsUrl(pagePublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
-
-export const getGetPageCommentsQueryKey = (pagePublicId: string,) => {
-    return [
-    `/pages/${pagePublicId}/comments`
-    ] as const;
-    }
-
-
-export const getGetPageCommentsQueryOptions = <TData = Awaited<ReturnType<typeof getPageComments>>, TError = ApiError>(pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetPageCommentsQueryKey(pagePublicId);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPageComments>>> = ({ signal }) => getPageComments(pagePublicId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetPageCommentsQueryResult = NonNullable<Awaited<ReturnType<typeof getPageComments>>>
-export type GetPageCommentsQueryError = ApiError
-
-
-/** @summary List the comments on a page */
-export function useGetPageComments<TData = Awaited<ReturnType<typeof getPageComments>>, TError = ApiError>(
- pagePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getPageComments>>,
-          TError,
-          Awaited<ReturnType<typeof getPageComments>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List the comments on a page */
-export function useGetPageComments<TData = Awaited<ReturnType<typeof getPageComments>>, TError = ApiError>(
- pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getPageComments>>,
-          TError,
-          Awaited<ReturnType<typeof getPageComments>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List the comments on a page */
-export function useGetPageComments<TData = Awaited<ReturnType<typeof getPageComments>>, TError = ApiError>(
- pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List the comments on a page */
-export function useGetPageComments<TData = Awaited<ReturnType<typeof getPageComments>>, TError = ApiError>(
- pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageComments>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getGetPageCommentsQueryOptions(pagePublicId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
-
-export type addPageCommentResponse201 = {
-  data: PageCommentDetailDtoOutput
-  status: 201
-}
-
-export type addPageCommentResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 201>
-}
-
-export type addPageCommentResponseSuccess = (addPageCommentResponse201) & {
-  headers: Headers;
-};
-export type addPageCommentResponseError = (addPageCommentResponseDefault) & {
-  headers: Headers;
-};
-
-export const getAddPageCommentUrl = (pagePublicId: string,) => {
-
-
-
-
-  return `/pages/${pagePublicId}/comments`
-}
-
-/**
- * @summary Add a comment to a page
- */
-export const addPageComment = async (pagePublicId: string,
-    pageCommentDto: PageCommentDto, options?: Parameters<typeof customFetch>[1]): Promise<addPageCommentResponseSuccess> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<addPageCommentResponseSuccess>(getAddPageCommentUrl(pagePublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(pageCommentDto)
-  }
-);}
-
-
-
-
-
-export const getAddPageCommentMutationKey = () => ['addPageComment'] as const;
-
-export const getAddPageCommentMutationOptions = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addPageComment>>, TError,AddPageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof addPageComment>>, TError,AddPageCommentMutationVariables, TContext> => {
-
-const mutationKey = getAddPageCommentMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addPageComment>>, AddPageCommentMutationVariables> = (props) => {
-          const {pagePublicId,data} = props ?? {};
-
-          return  addPageComment(pagePublicId,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type AddPageCommentMutationResult = NonNullable<Awaited<ReturnType<typeof addPageComment>>>
-    export type AddPageCommentMutationBody = PageCommentDto
-    export type AddPageCommentMutationError = ApiError
-    export type AddPageCommentMutationVariables = {pagePublicId: string;data: PageCommentDto}
-
-    /** @summary Add a comment to a page */
-export const useAddPageComment = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addPageComment>>, TError,AddPageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof addPageComment>>,
-        TError,
-        AddPageCommentMutationVariables,
-        TContext
-      > => {
-      return useMutation(getAddPageCommentMutationOptions(options), queryClient);
-    }
-
-export type updatePageCommentResponse200 = {
-  data: PageCommentDetailDtoOutput
-  status: 200
-}
-
-export type updatePageCommentResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type updatePageCommentResponseSuccess = (updatePageCommentResponse200) & {
-  headers: Headers;
-};
-export type updatePageCommentResponseError = (updatePageCommentResponseDefault) & {
-  headers: Headers;
-};
-
-export const getUpdatePageCommentUrl = (pagePublicId: string,
-    commentPublicId: string,) => {
-
-
-
-
-  return `/pages/${pagePublicId}/comments/${commentPublicId}`
-}
-
-/**
- * @summary Update a comment on a page
- */
-export const updatePageComment = async (pagePublicId: string,
-    commentPublicId: string,
-    pageCommentDto: PageCommentDto, options?: Parameters<typeof customFetch>[1]): Promise<updatePageCommentResponseSuccess> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<updatePageCommentResponseSuccess>(getUpdatePageCommentUrl(pagePublicId,commentPublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(pageCommentDto)
-  }
-);}
-
-
-
-
-
-export const getUpdatePageCommentMutationKey = () => ['updatePageComment'] as const;
-
-export const getUpdatePageCommentMutationOptions = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updatePageComment>>, TError,UpdatePageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof updatePageComment>>, TError,UpdatePageCommentMutationVariables, TContext> => {
-
-const mutationKey = getUpdatePageCommentMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updatePageComment>>, UpdatePageCommentMutationVariables> = (props) => {
-          const {pagePublicId,commentPublicId,data} = props ?? {};
-
-          return  updatePageComment(pagePublicId,commentPublicId,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type UpdatePageCommentMutationResult = NonNullable<Awaited<ReturnType<typeof updatePageComment>>>
-    export type UpdatePageCommentMutationBody = PageCommentDto
-    export type UpdatePageCommentMutationError = ApiError
-    export type UpdatePageCommentMutationVariables = {pagePublicId: string;commentPublicId: string;data: PageCommentDto}
-
-    /** @summary Update a comment on a page */
-export const useUpdatePageComment = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updatePageComment>>, TError,UpdatePageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof updatePageComment>>,
-        TError,
-        UpdatePageCommentMutationVariables,
-        TContext
-      > => {
-      return useMutation(getUpdatePageCommentMutationOptions(options), queryClient);
-    }
-
-export type deletePageCommentResponse204 = {
-  data: void
-  status: 204
-}
-
-export type deletePageCommentResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 204>
-}
-
-export type deletePageCommentResponseSuccess = (deletePageCommentResponse204) & {
-  headers: Headers;
-};
-export type deletePageCommentResponseError = (deletePageCommentResponseDefault) & {
-  headers: Headers;
-};
-
-export const getDeletePageCommentUrl = (pagePublicId: string,
-    commentPublicId: string,) => {
-
-
-
-
-  return `/pages/${pagePublicId}/comments/${commentPublicId}`
-}
-
-/**
- * @summary Delete a comment on a page
- */
-export const deletePageComment = async (pagePublicId: string,
-    commentPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<deletePageCommentResponseSuccess> => {
-
-  return customFetch<deletePageCommentResponseSuccess>(getDeletePageCommentUrl(pagePublicId,commentPublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'DELETE'
-
-
-  }
-);}
-
-
-
-
-
-export const getDeletePageCommentMutationKey = () => ['deletePageComment'] as const;
-
-export const getDeletePageCommentMutationOptions = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deletePageComment>>, TError,DeletePageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof deletePageComment>>, TError,DeletePageCommentMutationVariables, TContext> => {
-
-const mutationKey = getDeletePageCommentMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deletePageComment>>, DeletePageCommentMutationVariables> = (props) => {
-          const {pagePublicId,commentPublicId} = props ?? {};
-
-          return  deletePageComment(pagePublicId,commentPublicId,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type DeletePageCommentMutationResult = NonNullable<Awaited<ReturnType<typeof deletePageComment>>>
-
-    export type DeletePageCommentMutationError = ApiError
-    export type DeletePageCommentMutationVariables = {pagePublicId: string;commentPublicId: string}
-
-    /** @summary Delete a comment on a page */
-export const useDeletePageComment = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deletePageComment>>, TError,DeletePageCommentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof deletePageComment>>,
-        TError,
-        DeletePageCommentMutationVariables,
-        TContext
-      > => {
-      return useMutation(getDeletePageCommentMutationOptions(options), queryClient);
     }
 
 export type createCardResponse201 = {
@@ -20062,917 +21201,6 @@ export const useRevokeRolePermission = <TError = ApiError,
       return useMutation(getRevokeRolePermissionMutationOptions(options), queryClient);
     }
 
-export type getPageQuestionsResponse200 = {
-  data: PageQuestionsDtoOutput
-  status: 200
-}
-
-export type getPageQuestionsResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type getPageQuestionsResponseSuccess = (getPageQuestionsResponse200) & {
-  headers: Headers;
-};
-export type getPageQuestionsResponseError = (getPageQuestionsResponseDefault) & {
-  headers: Headers;
-};
-
-export const getGetPageQuestionsUrl = (pagePublicId: string,) => {
-
-
-
-
-  return `/pages/${pagePublicId}/questions`
-}
-
-/**
- * @summary List the questions asked on a page, with their answers
- */
-export const getPageQuestions = async (pagePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getPageQuestionsResponseSuccess> => {
-
-  return customFetch<getPageQuestionsResponseSuccess>(getGetPageQuestionsUrl(pagePublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
-
-export const getGetPageQuestionsQueryKey = (pagePublicId: string,) => {
-    return [
-    `/pages/${pagePublicId}/questions`
-    ] as const;
-    }
-
-
-export const getGetPageQuestionsQueryOptions = <TData = Awaited<ReturnType<typeof getPageQuestions>>, TError = ApiError>(pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetPageQuestionsQueryKey(pagePublicId);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPageQuestions>>> = ({ signal }) => getPageQuestions(pagePublicId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: pagePublicId !== null && pagePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetPageQuestionsQueryResult = NonNullable<Awaited<ReturnType<typeof getPageQuestions>>>
-export type GetPageQuestionsQueryError = ApiError
-
-
-/** @summary List the questions asked on a page, with their answers */
-export function useGetPageQuestions<TData = Awaited<ReturnType<typeof getPageQuestions>>, TError = ApiError>(
- pagePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getPageQuestions>>,
-          TError,
-          Awaited<ReturnType<typeof getPageQuestions>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List the questions asked on a page, with their answers */
-export function useGetPageQuestions<TData = Awaited<ReturnType<typeof getPageQuestions>>, TError = ApiError>(
- pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getPageQuestions>>,
-          TError,
-          Awaited<ReturnType<typeof getPageQuestions>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List the questions asked on a page, with their answers */
-export function useGetPageQuestions<TData = Awaited<ReturnType<typeof getPageQuestions>>, TError = ApiError>(
- pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List the questions asked on a page, with their answers */
-export function useGetPageQuestions<TData = Awaited<ReturnType<typeof getPageQuestions>>, TError = ApiError>(
- pagePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPageQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getGetPageQuestionsQueryOptions(pagePublicId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
-
-export type askQuestionResponse201 = {
-  data: QuestionDtoOutput
-  status: 201
-}
-
-export type askQuestionResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 201>
-}
-
-export type askQuestionResponseSuccess = (askQuestionResponse201) & {
-  headers: Headers;
-};
-export type askQuestionResponseError = (askQuestionResponseDefault) & {
-  headers: Headers;
-};
-
-export const getAskQuestionUrl = (pagePublicId: string,) => {
-
-
-
-
-  return `/pages/${pagePublicId}/questions`
-}
-
-/**
- * @summary Ask people something on a page
- */
-export const askQuestion = async (pagePublicId: string,
-    askQuestionDto: AskQuestionDto, options?: Parameters<typeof customFetch>[1]): Promise<askQuestionResponseSuccess> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<askQuestionResponseSuccess>(getAskQuestionUrl(pagePublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(askQuestionDto)
-  }
-);}
-
-
-
-
-
-export const getAskQuestionMutationKey = () => ['askQuestion'] as const;
-
-export const getAskQuestionMutationOptions = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof askQuestion>>, TError,AskQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof askQuestion>>, TError,AskQuestionMutationVariables, TContext> => {
-
-const mutationKey = getAskQuestionMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof askQuestion>>, AskQuestionMutationVariables> = (props) => {
-          const {pagePublicId,data} = props ?? {};
-
-          return  askQuestion(pagePublicId,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type AskQuestionMutationResult = NonNullable<Awaited<ReturnType<typeof askQuestion>>>
-    export type AskQuestionMutationBody = AskQuestionDto
-    export type AskQuestionMutationError = ApiError
-    export type AskQuestionMutationVariables = {pagePublicId: string;data: AskQuestionDto}
-
-    /** @summary Ask people something on a page */
-export const useAskQuestion = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof askQuestion>>, TError,AskQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof askQuestion>>,
-        TError,
-        AskQuestionMutationVariables,
-        TContext
-      > => {
-      return useMutation(getAskQuestionMutationOptions(options), queryClient);
-    }
-
-export type getDecisionsResponse200 = {
-  data: QuestionsDtoOutput
-  status: 200
-}
-
-export type getDecisionsResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type getDecisionsResponseSuccess = (getDecisionsResponse200) & {
-  headers: Headers;
-};
-export type getDecisionsResponseError = (getDecisionsResponseDefault) & {
-  headers: Headers;
-};
-
-export const getGetDecisionsUrl = (workspacePublicId: string,
-    params?: GetDecisionsParams,) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params || {}).forEach(([key, value]) => {
-
-    if (value !== undefined) {
-      normalizedParams.append(key, value === null ? 'null' : String(value))
-    }
-  });
-
-  const stringifiedParams = normalizedParams.toString();
-
-  return stringifiedParams.length > 0 ? `/workspaces/${workspacePublicId}/decisions?${stringifiedParams}` : `/workspaces/${workspacePublicId}/decisions`
-}
-
-/**
- * @summary Look up answered questions in a workspace
- */
-export const getDecisions = async (workspacePublicId: string,
-    params?: GetDecisionsParams, options?: Parameters<typeof customFetch>[1]): Promise<getDecisionsResponseSuccess> => {
-
-  return customFetch<getDecisionsResponseSuccess>(getGetDecisionsUrl(workspacePublicId,params),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
-
-export const getGetDecisionsQueryKey = (workspacePublicId: string,
-    params?: GetDecisionsParams,) => {
-    return [
-    `/workspaces/${workspacePublicId}/decisions`, ...(params ? [params] : [])
-    ] as const;
-    }
-
-
-export const getGetDecisionsQueryOptions = <TData = Awaited<ReturnType<typeof getDecisions>>, TError = ApiError>(workspacePublicId: string,
-    params?: GetDecisionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetDecisionsQueryKey(workspacePublicId,params);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDecisions>>> = ({ signal }) => getDecisions(workspacePublicId,params, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: workspacePublicId !== null && workspacePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetDecisionsQueryResult = NonNullable<Awaited<ReturnType<typeof getDecisions>>>
-export type GetDecisionsQueryError = ApiError
-
-
-/** @summary Look up answered questions in a workspace */
-export function useGetDecisions<TData = Awaited<ReturnType<typeof getDecisions>>, TError = ApiError>(
- workspacePublicId: string,
-    params: undefined |  GetDecisionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDecisions>>,
-          TError,
-          Awaited<ReturnType<typeof getDecisions>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Look up answered questions in a workspace */
-export function useGetDecisions<TData = Awaited<ReturnType<typeof getDecisions>>, TError = ApiError>(
- workspacePublicId: string,
-    params?: GetDecisionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDecisions>>,
-          TError,
-          Awaited<ReturnType<typeof getDecisions>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Look up answered questions in a workspace */
-export function useGetDecisions<TData = Awaited<ReturnType<typeof getDecisions>>, TError = ApiError>(
- workspacePublicId: string,
-    params?: GetDecisionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Look up answered questions in a workspace */
-export function useGetDecisions<TData = Awaited<ReturnType<typeof getDecisions>>, TError = ApiError>(
- workspacePublicId: string,
-    params?: GetDecisionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDecisions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getGetDecisionsQueryOptions(workspacePublicId,params,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
-
-export type getAskedQuestionsResponse200 = {
-  data: QuestionsDtoOutput
-  status: 200
-}
-
-export type getAskedQuestionsResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type getAskedQuestionsResponseSuccess = (getAskedQuestionsResponse200) & {
-  headers: Headers;
-};
-export type getAskedQuestionsResponseError = (getAskedQuestionsResponseDefault) & {
-  headers: Headers;
-};
-
-export const getGetAskedQuestionsUrl = () => {
-
-
-
-
-  return `/questions/asked`
-}
-
-/**
- * @summary List the questions you asked that are open, sent back, or have news for you
- */
-export const getAskedQuestions = async ( options?: Parameters<typeof customFetch>[1]): Promise<getAskedQuestionsResponseSuccess> => {
-
-  return customFetch<getAskedQuestionsResponseSuccess>(getGetAskedQuestionsUrl(),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
-
-export const getGetAskedQuestionsQueryKey = () => {
-    return [
-    `/questions/asked`
-    ] as const;
-    }
-
-
-export const getGetAskedQuestionsQueryOptions = <TData = Awaited<ReturnType<typeof getAskedQuestions>>, TError = ApiError>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetAskedQuestionsQueryKey();
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAskedQuestions>>> = ({ signal }) => getAskedQuestions({ signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetAskedQuestionsQueryResult = NonNullable<Awaited<ReturnType<typeof getAskedQuestions>>>
-export type GetAskedQuestionsQueryError = ApiError
-
-
-/** @summary List the questions you asked that are open, sent back, or have news for you */
-export function useGetAskedQuestions<TData = Awaited<ReturnType<typeof getAskedQuestions>>, TError = ApiError>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getAskedQuestions>>,
-          TError,
-          Awaited<ReturnType<typeof getAskedQuestions>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List the questions you asked that are open, sent back, or have news for you */
-export function useGetAskedQuestions<TData = Awaited<ReturnType<typeof getAskedQuestions>>, TError = ApiError>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getAskedQuestions>>,
-          TError,
-          Awaited<ReturnType<typeof getAskedQuestions>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List the questions you asked that are open, sent back, or have news for you */
-export function useGetAskedQuestions<TData = Awaited<ReturnType<typeof getAskedQuestions>>, TError = ApiError>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary List the questions you asked that are open, sent back, or have news for you */
-export function useGetAskedQuestions<TData = Awaited<ReturnType<typeof getAskedQuestions>>, TError = ApiError>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAskedQuestions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getGetAskedQuestionsQueryOptions(options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
-
-export type getQuestionResponse200 = {
-  data: QuestionDtoOutput
-  status: 200
-}
-
-export type getQuestionResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type getQuestionResponseSuccess = (getQuestionResponse200) & {
-  headers: Headers;
-};
-export type getQuestionResponseError = (getQuestionResponseDefault) & {
-  headers: Headers;
-};
-
-export const getGetQuestionUrl = (questionPublicId: string,) => {
-
-
-
-
-  return `/questions/${questionPublicId}`
-}
-
-/**
- * @summary Get a question with its answer and all that was said about it
- */
-export const getQuestion = async (questionPublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getQuestionResponseSuccess> => {
-
-  return customFetch<getQuestionResponseSuccess>(getGetQuestionUrl(questionPublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-
-
-export const getGetQuestionQueryKey = (questionPublicId: string,) => {
-    return [
-    `/questions/${questionPublicId}`
-    ] as const;
-    }
-
-
-export const getGetQuestionQueryOptions = <TData = Awaited<ReturnType<typeof getQuestion>>, TError = ApiError>(questionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getGetQuestionQueryKey(questionPublicId);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getQuestion>>> = ({ signal }) => getQuestion(questionPublicId, { signal, ...requestOptions });
-
-
-
-
-
-   return  { queryKey, queryFn, enabled: questionPublicId !== null && questionPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetQuestionQueryResult = NonNullable<Awaited<ReturnType<typeof getQuestion>>>
-export type GetQuestionQueryError = ApiError
-
-
-/** @summary Get a question with its answer and all that was said about it */
-export function useGetQuestion<TData = Awaited<ReturnType<typeof getQuestion>>, TError = ApiError>(
- questionPublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getQuestion>>,
-          TError,
-          Awaited<ReturnType<typeof getQuestion>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Get a question with its answer and all that was said about it */
-export function useGetQuestion<TData = Awaited<ReturnType<typeof getQuestion>>, TError = ApiError>(
- questionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getQuestion>>,
-          TError,
-          Awaited<ReturnType<typeof getQuestion>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Get a question with its answer and all that was said about it */
-export function useGetQuestion<TData = Awaited<ReturnType<typeof getQuestion>>, TError = ApiError>(
- questionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/** @summary Get a question with its answer and all that was said about it */
-export function useGetQuestion<TData = Awaited<ReturnType<typeof getQuestion>>, TError = ApiError>(
- questionPublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getQuestion>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getGetQuestionQueryOptions(questionPublicId,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  return withQueryKey(query, queryOptions.queryKey);
-}
-
-
-
-
-
-
-
-export type reviseQuestionResponse200 = {
-  data: QuestionDtoOutput
-  status: 200
-}
-
-export type reviseQuestionResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type reviseQuestionResponseSuccess = (reviseQuestionResponse200) & {
-  headers: Headers;
-};
-export type reviseQuestionResponseError = (reviseQuestionResponseDefault) & {
-  headers: Headers;
-};
-
-export const getReviseQuestionUrl = (questionPublicId: string,) => {
-
-
-
-
-  return `/questions/${questionPublicId}`
-}
-
-/**
- * @summary Change a question you asked and ask it again. An earlier answer no longer counts
- */
-export const reviseQuestion = async (questionPublicId: string,
-    reviseQuestionDto: ReviseQuestionDto, options?: Parameters<typeof customFetch>[1]): Promise<reviseQuestionResponseSuccess> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<reviseQuestionResponseSuccess>(getReviseQuestionUrl(questionPublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(reviseQuestionDto)
-  }
-);}
-
-
-
-
-
-export const getReviseQuestionMutationKey = () => ['reviseQuestion'] as const;
-
-export const getReviseQuestionMutationOptions = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reviseQuestion>>, TError,ReviseQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof reviseQuestion>>, TError,ReviseQuestionMutationVariables, TContext> => {
-
-const mutationKey = getReviseQuestionMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof reviseQuestion>>, ReviseQuestionMutationVariables> = (props) => {
-          const {questionPublicId,data} = props ?? {};
-
-          return  reviseQuestion(questionPublicId,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type ReviseQuestionMutationResult = NonNullable<Awaited<ReturnType<typeof reviseQuestion>>>
-    export type ReviseQuestionMutationBody = ReviseQuestionDto
-    export type ReviseQuestionMutationError = ApiError
-    export type ReviseQuestionMutationVariables = {questionPublicId: string;data: ReviseQuestionDto}
-
-    /** @summary Change a question you asked and ask it again. An earlier answer no longer counts */
-export const useReviseQuestion = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reviseQuestion>>, TError,ReviseQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof reviseQuestion>>,
-        TError,
-        ReviseQuestionMutationVariables,
-        TContext
-      > => {
-      return useMutation(getReviseQuestionMutationOptions(options), queryClient);
-    }
-
-export type respondToQuestionResponse201 = {
-  data: QuestionDtoOutput
-  status: 201
-}
-
-export type respondToQuestionResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 201>
-}
-
-export type respondToQuestionResponseSuccess = (respondToQuestionResponse201) & {
-  headers: Headers;
-};
-export type respondToQuestionResponseError = (respondToQuestionResponseDefault) & {
-  headers: Headers;
-};
-
-export const getRespondToQuestionUrl = (questionPublicId: string,) => {
-
-
-
-
-  return `/questions/${questionPublicId}/responses`
-}
-
-/**
- * @summary Answer a question for you, send it back, pass it on or put it away. Only in person
- */
-export const respondToQuestion = async (questionPublicId: string,
-    respondToQuestionDto: RespondToQuestionDto, options?: Parameters<typeof customFetch>[1]): Promise<respondToQuestionResponseSuccess> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<respondToQuestionResponseSuccess>(getRespondToQuestionUrl(questionPublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(respondToQuestionDto)
-  }
-);}
-
-
-
-
-
-export const getRespondToQuestionMutationKey = () => ['respondToQuestion'] as const;
-
-export const getRespondToQuestionMutationOptions = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof respondToQuestion>>, TError,RespondToQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof respondToQuestion>>, TError,RespondToQuestionMutationVariables, TContext> => {
-
-const mutationKey = getRespondToQuestionMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof respondToQuestion>>, RespondToQuestionMutationVariables> = (props) => {
-          const {questionPublicId,data} = props ?? {};
-
-          return  respondToQuestion(questionPublicId,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type RespondToQuestionMutationResult = NonNullable<Awaited<ReturnType<typeof respondToQuestion>>>
-    export type RespondToQuestionMutationBody = RespondToQuestionDto
-    export type RespondToQuestionMutationError = ApiError
-    export type RespondToQuestionMutationVariables = {questionPublicId: string;data: RespondToQuestionDto}
-
-    /** @summary Answer a question for you, send it back, pass it on or put it away. Only in person */
-export const useRespondToQuestion = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof respondToQuestion>>, TError,RespondToQuestionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof respondToQuestion>>,
-        TError,
-        RespondToQuestionMutationVariables,
-        TContext
-      > => {
-      return useMutation(getRespondToQuestionMutationOptions(options), queryClient);
-    }
-
-export type addQuestionNoteResponse201 = {
-  data: QuestionDtoOutput
-  status: 201
-}
-
-export type addQuestionNoteResponseDefault = {
-  data: ApiError
-  status: Exclude<HTTPStatusCodes, 201>
-}
-
-export type addQuestionNoteResponseSuccess = (addQuestionNoteResponse201) & {
-  headers: Headers;
-};
-export type addQuestionNoteResponseError = (addQuestionNoteResponseDefault) & {
-  headers: Headers;
-};
-
-export const getAddQuestionNoteUrl = (questionPublicId: string,) => {
-
-
-
-
-  return `/questions/${questionPublicId}/notes`
-}
-
-/**
- * @summary Comment on a question, or as its asker say what you understood, what you decided, or withdraw it
- */
-export const addQuestionNote = async (questionPublicId: string,
-    questionNoteDto: QuestionNoteDto, options?: Parameters<typeof customFetch>[1]): Promise<addQuestionNoteResponseSuccess> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<addQuestionNoteResponseSuccess>(getAddQuestionNoteUrl(questionPublicId),
-  {
-      credentials: 'include',
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(questionNoteDto)
-  }
-);}
-
-
-
-
-
-export const getAddQuestionNoteMutationKey = () => ['addQuestionNote'] as const;
-
-export const getAddQuestionNoteMutationOptions = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addQuestionNote>>, TError,AddQuestionNoteMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof addQuestionNote>>, TError,AddQuestionNoteMutationVariables, TContext> => {
-
-const mutationKey = getAddQuestionNoteMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addQuestionNote>>, AddQuestionNoteMutationVariables> = (props) => {
-          const {questionPublicId,data} = props ?? {};
-
-          return  addQuestionNote(questionPublicId,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type AddQuestionNoteMutationResult = NonNullable<Awaited<ReturnType<typeof addQuestionNote>>>
-    export type AddQuestionNoteMutationBody = QuestionNoteDto
-    export type AddQuestionNoteMutationError = ApiError
-    export type AddQuestionNoteMutationVariables = {questionPublicId: string;data: QuestionNoteDto}
-
-    /** @summary Comment on a question, or as its asker say what you understood, what you decided, or withdraw it */
-export const useAddQuestionNote = <TError = ApiError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addQuestionNote>>, TError,AddQuestionNoteMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof addQuestionNote>>,
-        TError,
-        AddQuestionNoteMutationVariables,
-        TContext
-      > => {
-      return useMutation(getAddQuestionNoteMutationOptions(options), queryClient);
-    }
-
 export type getUserResponse200 = {
   data: UserResponseDtoOutput
   status: 200
@@ -23441,6 +23669,519 @@ export function useCheckWorkspaceSlugExists<TData = Awaited<ReturnType<typeof ch
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getCheckWorkspaceSlugExistsQueryOptions(workspaceSlug,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getForYouResponse200 = {
+  data: ForYouDtoOutput
+  status: 200
+}
+
+export type getForYouResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getForYouResponseSuccess = (getForYouResponse200) & {
+  headers: Headers;
+};
+export type getForYouResponseError = (getForYouResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetForYouUrl = (workspacePublicId: string,
+    params?: GetForYouParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/workspaces/${workspacePublicId}/for-you?${stringifiedParams}` : `/workspaces/${workspacePublicId}/for-you`
+}
+
+/**
+ * @summary Open your For you area in a workspace, or a member's as an admin
+ */
+export const getForYou = async (workspacePublicId: string,
+    params?: GetForYouParams, options?: Parameters<typeof customFetch>[1]): Promise<getForYouResponseSuccess> => {
+
+  return customFetch<getForYouResponseSuccess>(getGetForYouUrl(workspacePublicId,params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetForYouQueryKey = (workspacePublicId: string,
+    params?: GetForYouParams,) => {
+    return [
+    `/workspaces/${workspacePublicId}/for-you`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetForYouQueryOptions = <TData = Awaited<ReturnType<typeof getForYou>>, TError = ApiError>(workspacePublicId: string,
+    params?: GetForYouParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetForYouQueryKey(workspacePublicId,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getForYou>>> = ({ signal }) => getForYou(workspacePublicId,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: workspacePublicId !== null && workspacePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetForYouQueryResult = NonNullable<Awaited<ReturnType<typeof getForYou>>>
+export type GetForYouQueryError = ApiError
+
+
+/** @summary Open your For you area in a workspace, or a member's as an admin */
+export function useGetForYou<TData = Awaited<ReturnType<typeof getForYou>>, TError = ApiError>(
+ workspacePublicId: string,
+    params: undefined |  GetForYouParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getForYou>>,
+          TError,
+          Awaited<ReturnType<typeof getForYou>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Open your For you area in a workspace, or a member's as an admin */
+export function useGetForYou<TData = Awaited<ReturnType<typeof getForYou>>, TError = ApiError>(
+ workspacePublicId: string,
+    params?: GetForYouParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getForYou>>,
+          TError,
+          Awaited<ReturnType<typeof getForYou>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Open your For you area in a workspace, or a member's as an admin */
+export function useGetForYou<TData = Awaited<ReturnType<typeof getForYou>>, TError = ApiError>(
+ workspacePublicId: string,
+    params?: GetForYouParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Open your For you area in a workspace, or a member's as an admin */
+export function useGetForYou<TData = Awaited<ReturnType<typeof getForYou>>, TError = ApiError>(
+ workspacePublicId: string,
+    params?: GetForYouParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYou>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetForYouQueryOptions(workspacePublicId,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getForYouPeopleResponse200 = {
+  data: ForYouPeopleDtoOutput
+  status: 200
+}
+
+export type getForYouPeopleResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getForYouPeopleResponseSuccess = (getForYouPeopleResponse200) & {
+  headers: Headers;
+};
+export type getForYouPeopleResponseError = (getForYouPeopleResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetForYouPeopleUrl = (workspacePublicId: string,) => {
+
+
+
+
+  return `/workspaces/${workspacePublicId}/for-you/people`
+}
+
+/**
+ * @summary List whose For you areas you can open in a workspace
+ */
+export const getForYouPeople = async (workspacePublicId: string, options?: Parameters<typeof customFetch>[1]): Promise<getForYouPeopleResponseSuccess> => {
+
+  return customFetch<getForYouPeopleResponseSuccess>(getGetForYouPeopleUrl(workspacePublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetForYouPeopleQueryKey = (workspacePublicId: string,) => {
+    return [
+    `/workspaces/${workspacePublicId}/for-you/people`
+    ] as const;
+    }
+
+
+export const getGetForYouPeopleQueryOptions = <TData = Awaited<ReturnType<typeof getForYouPeople>>, TError = ApiError>(workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetForYouPeopleQueryKey(workspacePublicId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getForYouPeople>>> = ({ signal }) => getForYouPeople(workspacePublicId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: workspacePublicId !== null && workspacePublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetForYouPeopleQueryResult = NonNullable<Awaited<ReturnType<typeof getForYouPeople>>>
+export type GetForYouPeopleQueryError = ApiError
+
+
+/** @summary List whose For you areas you can open in a workspace */
+export function useGetForYouPeople<TData = Awaited<ReturnType<typeof getForYouPeople>>, TError = ApiError>(
+ workspacePublicId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getForYouPeople>>,
+          TError,
+          Awaited<ReturnType<typeof getForYouPeople>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List whose For you areas you can open in a workspace */
+export function useGetForYouPeople<TData = Awaited<ReturnType<typeof getForYouPeople>>, TError = ApiError>(
+ workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getForYouPeople>>,
+          TError,
+          Awaited<ReturnType<typeof getForYouPeople>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List whose For you areas you can open in a workspace */
+export function useGetForYouPeople<TData = Awaited<ReturnType<typeof getForYouPeople>>, TError = ApiError>(
+ workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List whose For you areas you can open in a workspace */
+export function useGetForYouPeople<TData = Awaited<ReturnType<typeof getForYouPeople>>, TError = ApiError>(
+ workspacePublicId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouPeople>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetForYouPeopleQueryOptions(workspacePublicId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getForYouCountsResponse200 = {
+  data: ForYouCountsDtoOutput
+  status: 200
+}
+
+export type getForYouCountsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getForYouCountsResponseSuccess = (getForYouCountsResponse200) & {
+  headers: Headers;
+};
+export type getForYouCountsResponseError = (getForYouCountsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetForYouCountsUrl = (params?: GetForYouCountsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/for-you/counts?${stringifiedParams}` : `/for-you/counts`
+}
+
+/**
+ * @summary Count what needs you now in each of your workspaces
+ */
+export const getForYouCounts = async (params?: GetForYouCountsParams, options?: Parameters<typeof customFetch>[1]): Promise<getForYouCountsResponseSuccess> => {
+
+  return customFetch<getForYouCountsResponseSuccess>(getGetForYouCountsUrl(params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetForYouCountsQueryKey = (params?: GetForYouCountsParams,) => {
+    return [
+    `/for-you/counts`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetForYouCountsQueryOptions = <TData = Awaited<ReturnType<typeof getForYouCounts>>, TError = ApiError>(params?: GetForYouCountsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetForYouCountsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getForYouCounts>>> = ({ signal }) => getForYouCounts(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetForYouCountsQueryResult = NonNullable<Awaited<ReturnType<typeof getForYouCounts>>>
+export type GetForYouCountsQueryError = ApiError
+
+
+/** @summary Count what needs you now in each of your workspaces */
+export function useGetForYouCounts<TData = Awaited<ReturnType<typeof getForYouCounts>>, TError = ApiError>(
+ params: undefined |  GetForYouCountsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getForYouCounts>>,
+          TError,
+          Awaited<ReturnType<typeof getForYouCounts>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Count what needs you now in each of your workspaces */
+export function useGetForYouCounts<TData = Awaited<ReturnType<typeof getForYouCounts>>, TError = ApiError>(
+ params?: GetForYouCountsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getForYouCounts>>,
+          TError,
+          Awaited<ReturnType<typeof getForYouCounts>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Count what needs you now in each of your workspaces */
+export function useGetForYouCounts<TData = Awaited<ReturnType<typeof getForYouCounts>>, TError = ApiError>(
+ params?: GetForYouCountsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Count what needs you now in each of your workspaces */
+export function useGetForYouCounts<TData = Awaited<ReturnType<typeof getForYouCounts>>, TError = ApiError>(
+ params?: GetForYouCountsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouCounts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetForYouCountsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getForYouTasksResponse200 = {
+  data: ForYouTasksDtoOutput
+  status: 200
+}
+
+export type getForYouTasksResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getForYouTasksResponseSuccess = (getForYouTasksResponse200) & {
+  headers: Headers;
+};
+export type getForYouTasksResponseError = (getForYouTasksResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetForYouTasksUrl = (boardPublicId: string,
+    params?: GetForYouTasksParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/for-you/${boardPublicId}/tasks?${stringifiedParams}` : `/for-you/${boardPublicId}/tasks`
+}
+
+/**
+ * @summary List what has someone's name on it, and pages that wait for them
+ */
+export const getForYouTasks = async (boardPublicId: string,
+    params?: GetForYouTasksParams, options?: Parameters<typeof customFetch>[1]): Promise<getForYouTasksResponseSuccess> => {
+
+  return customFetch<getForYouTasksResponseSuccess>(getGetForYouTasksUrl(boardPublicId,params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetForYouTasksQueryKey = (boardPublicId: string,
+    params?: GetForYouTasksParams,) => {
+    return [
+    `/for-you/${boardPublicId}/tasks`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetForYouTasksQueryOptions = <TData = Awaited<ReturnType<typeof getForYouTasks>>, TError = ApiError>(boardPublicId: string,
+    params?: GetForYouTasksParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetForYouTasksQueryKey(boardPublicId,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getForYouTasks>>> = ({ signal }) => getForYouTasks(boardPublicId,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: boardPublicId !== null && boardPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetForYouTasksQueryResult = NonNullable<Awaited<ReturnType<typeof getForYouTasks>>>
+export type GetForYouTasksQueryError = ApiError
+
+
+/** @summary List what has someone's name on it, and pages that wait for them */
+export function useGetForYouTasks<TData = Awaited<ReturnType<typeof getForYouTasks>>, TError = ApiError>(
+ boardPublicId: string,
+    params: undefined |  GetForYouTasksParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getForYouTasks>>,
+          TError,
+          Awaited<ReturnType<typeof getForYouTasks>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List what has someone's name on it, and pages that wait for them */
+export function useGetForYouTasks<TData = Awaited<ReturnType<typeof getForYouTasks>>, TError = ApiError>(
+ boardPublicId: string,
+    params?: GetForYouTasksParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getForYouTasks>>,
+          TError,
+          Awaited<ReturnType<typeof getForYouTasks>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List what has someone's name on it, and pages that wait for them */
+export function useGetForYouTasks<TData = Awaited<ReturnType<typeof getForYouTasks>>, TError = ApiError>(
+ boardPublicId: string,
+    params?: GetForYouTasksParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List what has someone's name on it, and pages that wait for them */
+export function useGetForYouTasks<TData = Awaited<ReturnType<typeof getForYouTasks>>, TError = ApiError>(
+ boardPublicId: string,
+    params?: GetForYouTasksParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getForYouTasks>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetForYouTasksQueryOptions(boardPublicId,params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

@@ -4,14 +4,14 @@ import type { BoardDetail } from "~/utils/boardCache";
 
 export type BoardTab = BoardDetail["tabs"][number];
 
-/** What a board opens on: the tab set as default, or else Board. */
+/** What a board opens on: the tab set as default, or else Board or My tasks. */
 export const defaultTab = <
   T extends Pick<BoardTab, "type"> & { isDefault?: boolean },
 >(
   tabs: T[],
 ) =>
   tabs.find((tab) => tab.isDefault) ??
-  tabs.find((tab) => tab.type === "board") ??
+  tabs.find((tab) => tab.type === "board" || tab.type === "tasks") ??
   tabs[0];
 
 /** The tab in ?view=, or the one the board opens on. */

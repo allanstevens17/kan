@@ -13,6 +13,7 @@ import Button from "~/components/Button";
 import Input from "~/components/Input";
 import { PageHead } from "~/components/PageHead";
 import { usePopup } from "~/providers/popup";
+import { FOR_YOU_URL } from "~/utils/forYou";
 import { AuthLayout } from "../components/AuthLayout";
 
 interface FormValues {
@@ -49,7 +50,7 @@ export default function ResetPasswordPage() {
 
   const { data } = authClient.useSession();
 
-  if (data?.user.id) void router.push("/boards");
+  if (data?.user.id) void router.push(FOR_YOU_URL);
 
   const onSubmit = async (values: FormValues) => {
     if (!token) return;

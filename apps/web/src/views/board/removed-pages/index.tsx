@@ -12,6 +12,7 @@ import Modal from "~/components/modal";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
+import { areaName } from "~/utils/forYou";
 import {
   ArchiveEmpty,
   archiveHeaderClass,
@@ -80,7 +81,7 @@ export default function RemovedPagesView({
         </td>
         <td className="px-2">
           <div className="flex flex-col items-stretch justify-end gap-1 py-2 sm:flex-row sm:items-center">
-            {canEditBoard && (
+            {(canEditBoard || board?.forYou?.isYou) && (
               <Button
                 size="xs"
                 variant="secondary"
@@ -107,7 +108,7 @@ export default function RemovedPagesView({
   return (
     <ArchivePage
       title={t`Removed pages`}
-      boardName={board?.name}
+      boardName={board?.forYou ? areaName(board.forYou) : board?.name}
       boardHref={`/${isTemplate ? "templates" : "boards"}/${boardPublicId}`}
     >
       {isError ? (

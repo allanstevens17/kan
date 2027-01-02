@@ -201,6 +201,7 @@ export const getById = (db: dbClient, workspaceId: number) => {
       plan: true,
       slug: true,
       showEmailsToMembers: true,
+      cardPrefix: true,
     },
     where: eq(workspaces.id, workspaceId),
   });
@@ -470,6 +471,9 @@ export const searchBoardsAndCards = async (
     memberBoardIds?: number[];
     // Fork addition: set when an agent may only open these boards.
     agentBoardIds?: number[];
+    // Fork addition: whose own For you pages to look through. Those of others
+    // stay out of it, also for the admins who may open them.
+    userId: string;
   },
 ) => {
   const text = query.trim();
@@ -525,6 +529,7 @@ export const searchBoardsAndCards = async (
       and(
         has("board"),
         noTicket,
+        isNull(boards.forYouUserId),
         eq(boards.workspaceId, workspaceId),
         isNull(boards.deletedAt),
         boardAccess,
@@ -607,6 +612,7 @@ export const searchBoardsAndCards = async (
         eq(boardTabs.type, "page"),
         isNull(boardTabs.deletedAt),
         isNull(boards.deletedAt),
+        or(isNull(boards.forYouUserId), eq(boards.forYouUserId, args.userId)),
         boardAccess,
         or(
           wordMatch(pageVector),

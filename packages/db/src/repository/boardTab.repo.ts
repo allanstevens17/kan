@@ -22,10 +22,19 @@ import { neighbours } from "./position";
 /** Saving again within this time goes on with the same version. */
 const SAME_VERSION_MS = 10 * 60_000;
 
+/** The tabs Kan fills itself. They are always there. */
 const VIEWS = ["board", "calendar"] as const;
+/** The one in a For you area, stored as its board. */
+const TASKS = "tasks";
 
-/** Board and Calendar are known by what they are, a page by its public ID. */
+/** One Kan fills is known by what it is, a page by its public ID. */
 export type TabKey = string;
+
+/** A board, or a For you area when it is someone's. */
+export interface TabsOwner {
+  id: number;
+  forYouUserId: string | null;
+}
 
 interface Tab {
   publicId: TabKey;
@@ -36,8 +45,14 @@ interface Tab {
   isNarrow: boolean;
 }
 
-export const isView = (key: TabKey): key is (typeof VIEWS)[number] =>
-  (VIEWS as readonly string[]).includes(key);
+export const isView = (key: TabKey) =>
+  key === TASKS || (VIEWS as readonly string[]).includes(key);
+
+/** How each of a board's own tabs is stored, by its key. */
+const viewsOf = (board: TabsOwner) =>
+  board.forYouUserId
+    ? new Map([[TASKS, "board"]] as const)
+    : new Map(VIEWS.map((type) => [type, type] as const));
 
 const keyOf = (tab: { publicId: string; type: BoardTabType }): TabKey =>
   tab.type === "page" ? tab.publicId : tab.type;
@@ -55,9 +70,9 @@ const active = (boardId: number) =>
 
 const inOrder = [asc(boardTabs.position), asc(boardTabs.id)];
 
-export const getByBoardId = async (
+export const getByBoard = async (
   db: dbClient,
-  boardId: number,
+  board: TabsOwner,
 ): Promise<Tab[]> => {
   const rows = await db.query.boardTabs.findMany({
     columns: {
@@ -69,11 +84,11 @@ export const getByBoardId = async (
       isNarrow: true,
     },
     with: withFile,
-    where: active(boardId),
+    where: active(board.id),
     orderBy: inOrder,
   });
   if (!rows.length)
-    return VIEWS.map((type) => ({
+    return [...viewsOf(board).keys()].map((type) => ({
       publicId: type,
       type,
       name: null,
@@ -81,11 +96,11 @@ export const getByBoardId = async (
       isDefault: false,
       isNarrow: false,
     }));
-  return rows.map(({ file, ...row }) => ({
-    ...row,
-    publicId: keyOf(row),
-    type: kindOf({ ...row, file }),
-  }));
+  return rows.map(({ file, ...row }) =>
+    board.forYouUserId && row.type === "board"
+      ? { ...row, publicId: TASKS, type: TASKS }
+      : { ...row, publicId: keyOf(row), type: kindOf({ ...row, file }) },
+  );
 };
 
 /** What the boards of a workspace open on, for those that don't open on Board. */
@@ -102,8 +117,9 @@ export const getDefaults = (db: dbClient, workspaceId: number) =>
       ),
     );
 
-/** Locks the board's tabs, and gives Board and Calendar their rows. */
-const open = async (tx: DbTransaction, boardId: number, createdBy: string) => {
+/** Locks the board's tabs, and gives those Kan fills their rows. */
+const open = async (tx: DbTransaction, board: TabsOwner, createdBy: string) => {
+  const boardId = board.id;
   await tx
     .select({ id: boards.id })
     .from(boards)
@@ -117,7 +133,7 @@ const open = async (tx: DbTransaction, boardId: number, createdBy: string) => {
   if (any) return;
   let position: string | null = null;
   await tx.insert(boardTabs).values(
-    VIEWS.map((type) => ({
+    [...viewsOf(board).values()].map((type) => ({
       publicId: generateUID(),
       boardId,
       type,
@@ -148,23 +164,25 @@ const positionAt = async (
     )),
   );
 
-const find = (tx: DbTransaction, boardId: number, key: TabKey) =>
-  tx.query.boardTabs.findFirst({
+const find = (tx: DbTransaction, board: TabsOwner, key: TabKey) => {
+  const view = new Map<string, BoardTabType>(viewsOf(board)).get(key);
+  return tx.query.boardTabs.findFirst({
     columns: { id: true, type: true, isNarrow: true, deletedAt: true },
     with: withFile,
     where: and(
-      eq(boardTabs.boardId, boardId),
-      isView(key)
-        ? eq(boardTabs.type, key)
+      eq(boardTabs.boardId, board.id),
+      view
+        ? eq(boardTabs.type, view)
         : and(eq(boardTabs.type, "page"), eq(boardTabs.publicId, key)),
     ),
   });
+};
 
 /** Null when the board has no page to copy by that ID. */
 export const createPage = async (
   db: dbClient,
   input: {
-    boardId: number;
+    board: TabsOwner;
     name: string;
     content: string;
     /** A page to take the text from, and to put the new one next to. */
@@ -173,9 +191,9 @@ export const createPage = async (
   },
 ) =>
   db.transaction(async (tx) => {
-    await open(tx, input.boardId, input.createdBy);
+    await open(tx, input.board, input.createdBy);
     const source = input.copyOf
-      ? await find(tx, input.boardId, input.copyOf)
+      ? await find(tx, input.board, input.copyOf)
       : undefined;
     if (
       input.copyOf &&
@@ -191,12 +209,12 @@ export const createPage = async (
       .insert(boardTabs)
       .values({
         publicId,
-        boardId: input.boardId,
+        boardId: input.board.id,
         type: "page",
         name: input.name,
         position: await positionAt(
           tx,
-          input.boardId,
+          input.board.id,
           source && { afterId: source.id },
         ),
         isNarrow: source?.isNarrow,
@@ -218,24 +236,24 @@ export const createPage = async (
 export const createFilePage = async (
   db: dbClient,
   input: {
-    boardId: number;
+    board: TabsOwner;
     name: string;
     file: GitHubFilePlace;
     createdBy: string;
   },
 ) =>
   db.transaction(async (tx) => {
-    const { boardId, name, createdBy } = input;
-    await open(tx, boardId, createdBy);
+    const { board, name, createdBy } = input;
+    await open(tx, board, createdBy);
     const publicId = generateUID();
     const [tab] = await tx
       .insert(boardTabs)
       .values({
         publicId,
-        boardId,
+        boardId: board.id,
         type: "page",
         name,
-        position: await positionAt(tx, boardId),
+        position: await positionAt(tx, board.id),
         createdBy,
       })
       .returning({ id: boardTabs.id });
@@ -261,7 +279,7 @@ export const isFile = async (db: dbClient, boardId: number, key: TabKey) =>
 export const update = async (
   db: dbClient,
   input: {
-    boardId: number;
+    board: TabsOwner;
     key: TabKey;
     name?: string;
     isPublic?: boolean;
@@ -272,8 +290,8 @@ export const update = async (
   },
 ) =>
   db.transaction(async (tx) => {
-    await open(tx, input.boardId, input.updatedBy);
-    const tab = await find(tx, input.boardId, input.key);
+    await open(tx, input.board, input.updatedBy);
+    const tab = await find(tx, input.board, input.key);
     if (!tab || tab.deletedAt) return "missing" as const;
 
     let position: string | undefined;
@@ -282,19 +300,19 @@ export const update = async (
       const anchorKey = after ?? before;
       let slot: Slot = { index };
       if (anchorKey) {
-        const anchor = await find(tx, input.boardId, anchorKey);
+        const anchor = await find(tx, input.board, anchorKey);
         if (!anchor || anchor.deletedAt || anchor.id === tab.id)
           return "no-anchor" as const;
         slot = after ? { afterId: anchor.id } : { beforeId: anchor.id };
       }
-      position = await positionAt(tx, input.boardId, slot, tab.id);
+      position = await positionAt(tx, input.board.id, slot, tab.id);
     }
 
     if (input.isDefault)
       await tx
         .update(boardTabs)
         .set({ isDefault: false })
-        .where(eq(boardTabs.boardId, input.boardId));
+        .where(eq(boardTabs.boardId, input.board.id));
     await tx
       .update(boardTabs)
       .set({
@@ -311,11 +329,11 @@ export const update = async (
 /** Only pages can be removed. False when the board has no such page. */
 export const remove = async (
   db: dbClient,
-  input: { boardId: number; key: TabKey; deletedBy: string },
+  input: { board: TabsOwner; key: TabKey; deletedBy: string },
 ) =>
   db.transaction(async (tx) => {
-    await open(tx, input.boardId, input.deletedBy);
-    const tab = await find(tx, input.boardId, input.key);
+    await open(tx, input.board, input.deletedBy);
+    const tab = await find(tx, input.board, input.key);
     if (tab?.type !== "page" || tab.deletedAt) return false;
     await tx
       .update(boardTabs)
@@ -331,11 +349,11 @@ export const remove = async (
 /** Brings a removed tab back, at the end. */
 export const restore = async (
   db: dbClient,
-  input: { boardId: number; key: TabKey; restoredBy: string },
+  input: { board: TabsOwner; key: TabKey; restoredBy: string },
 ) =>
   db.transaction(async (tx) => {
-    await open(tx, input.boardId, input.restoredBy);
-    const tab = await find(tx, input.boardId, input.key);
+    await open(tx, input.board, input.restoredBy);
+    const tab = await find(tx, input.board, input.key);
     if (!tab) return false;
     if (tab.deletedAt)
       await tx
@@ -345,7 +363,7 @@ export const restore = async (
           deletedBy: null,
           // Whoever brings it back may not know that visitors could see it.
           isPublic: false,
-          position: await positionAt(tx, input.boardId),
+          position: await positionAt(tx, input.board.id),
         })
         .where(eq(boardTabs.id, tab.id));
     return true;
@@ -424,6 +442,7 @@ export const getPage = async (db: dbClient, pagePublicId: string) => {
           name: true,
           workspaceId: true,
           type: true,
+          forYouUserId: true,
           deletedAt: true,
         },
       },

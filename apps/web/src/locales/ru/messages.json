@@ -108,7 +108,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        77
+        86
       ]
     ],
     "translation": "{0} | {1}"
@@ -175,7 +175,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        89
+        94
       ]
     ],
     "translation": "{0} добавлен в избранное."
@@ -191,7 +191,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        90
+        95
       ]
     ],
     "translation": "{0} удалён из избранного."
@@ -240,7 +240,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        981
+        1007
       ]
     ],
     "translation": "{0} не найдено"
@@ -347,6 +347,38 @@
     ],
     "translation": "{boardCount, plural, one {Импортировать доску (1)} few {Импортировать доски ({boardCount})} many {Импортировать досок ({boardCount})} other {Импортировать доски ({boardCount})}}"
   },
+  "-miQjY": {
+    "message": "{count, plural, one {# question} other {# questions}}",
+    "placeholders": {
+      "count": [
+        "count"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        192
+      ]
+    ],
+    "translation": "{count, plural, one {# вопрос} few {# вопроса} many {# вопросов} other {# вопроса}}"
+  },
+  "V5FEgX": {
+    "message": "{late} late",
+    "placeholders": {
+      "late": [
+        "late"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/hooks/useForYou.ts",
+        75
+      ]
+    ],
+    "translation": "Просрочено: {late}"
+  },
   "-54dx9": {
     "message": "{name} (you)",
     "placeholders": {
@@ -359,6 +391,10 @@
       [
         "src/views/board/components/BoardFaces.tsx",
         96
+      ],
+      [
+        "src/views/board/components/ViewAs.tsx",
+        94
       ]
     ],
     "translation": "{name} (вы)"
@@ -382,6 +418,22 @@
     ],
     "translation": "{name}, для {person}"
   },
+  "gkJwaN": {
+    "message": "{pages, plural, one {# page with questions} other {# pages with questions}}",
+    "placeholders": {
+      "pages": [
+        "pages"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/hooks/useForYou.ts",
+        78
+      ]
+    ],
+    "translation": "{pages, plural, one {# страница с вопросами} few {# страницы с вопросами} many {# страниц с вопросами} other {# страницы с вопросами}}"
+  },
   "yndBF-": {
     "message": "{projectCount, plural, one {Import project (1)} other {Import projects ({projectCount})}}",
     "placeholders": {
@@ -397,6 +449,63 @@
       ]
     ],
     "translation": "{projectCount, plural, one {Импортировать проект (1)} few {Импортировать проекта ({projectCount})} many {Импортировать проектов ({projectCount})} other {Импортировать проекта ({projectCount})}}"
+  },
+  "qbAst9": {
+    "message": "{questions} for {who}, from {from}",
+    "placeholders": {
+      "questions": [
+        "questions"
+      ],
+      "who": [
+        "who"
+      ],
+      "from": [
+        "from"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        219
+      ]
+    ],
+    "translation": "{questions}, кому: {who}, от: {from}"
+  },
+  "XuBkdB": {
+    "message": "{questions} for you, from {from}",
+    "placeholders": {
+      "questions": [
+        "questions"
+      ],
+      "from": [
+        "from"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        218
+      ]
+    ],
+    "translation": "{questions} для вас, от: {from}"
+  },
+  "lxY3VW": {
+    "message": "{today} due today",
+    "placeholders": {
+      "today": [
+        "today"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/hooks/useForYou.ts",
+        76
+      ]
+    ],
+    "translation": "На сегодня: {today}"
   },
   "oR9xEY": {
     "message": "{who} answered",
@@ -967,7 +1076,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1037
+        1067
       ]
     ],
     "translation": "Сначала добавьте список"
@@ -979,11 +1088,11 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        276
+        280
       ],
       [
         "src/views/board/components/BoardTabs.tsx",
-        277
+        281
       ]
     ],
     "translation": "Добавить вкладку"
@@ -1056,11 +1165,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        489
+        504
       ],
       [
         "src/views/board/index.tsx",
-        1047
+        1077
       ]
     ],
     "translation": "Добавить карточку"
@@ -1308,7 +1417,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        141
+        186
       ]
     ],
     "translation": "Добавить в избранное"
@@ -1487,7 +1596,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        86
+        91
       ]
     ],
     "translation": "Добавлено в избранное"
@@ -1579,6 +1688,18 @@
     ],
     "translation": "Роли администратора"
   },
+  "vzl4xK": {
+    "message": "Admins can see this",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ViewAs.tsx",
+        57
+      ]
+    ],
+    "translation": "Администраторы это видят"
+  },
   "Kec-_t": {
     "message": "Advanced admin controls",
     "placeholders": {},
@@ -1666,7 +1787,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        198
+        209
       ]
     ],
     "translation": "Агенты"
@@ -1730,7 +1851,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        83
+        86
       ]
     ],
     "translation": "Все доски"
@@ -1947,7 +2068,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        363
+        421
       ]
     ],
     "translation": "Любой на этих досках сможет попросить его о чём-то, а работает он с доступом, который дали вы. Он может скопировать то, что человек сам открыть не может, на карточку, которую тот видит."
@@ -2111,7 +2232,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        266
+        280
       ]
     ],
     "translation": "Архивировать доску"
@@ -2159,7 +2280,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        223
+        248
       ]
     ],
     "translation": "Архивные карточки"
@@ -2823,15 +2944,19 @@
     "origin": [
       [
         "src/components/TabLink.tsx",
-        26
+        37
       ],
       [
         "src/views/board/components/ArchivePage.tsx",
         28
       ],
       [
+        "src/views/board/components/TaskFilters.tsx",
+        24
+      ],
+      [
         "src/views/board/index.tsx",
-        1094
+        1126
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2839,7 +2964,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        77
+        86
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2868,7 +2993,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        75
+        80
       ]
     ],
     "translation": "Доска архивирована"
@@ -2904,7 +3029,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        176
+        209
       ],
       [
         "src/views/board/members/index.tsx",
@@ -2948,7 +3073,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        969
+        995
       ]
     ],
     "translation": "Название доски"
@@ -2996,7 +3121,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        289
+        303
       ]
     ],
     "translation": "Параметры доски"
@@ -3020,7 +3145,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        76
+        81
       ]
     ],
     "translation": "Доска восстановлена из архива"
@@ -3056,7 +3181,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        156
+        143
       ],
       [
         "src/views/public/board/index.tsx",
@@ -3113,7 +3238,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        95
+        100
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -3129,23 +3254,27 @@
     "origin": [
       [
         "src/components/BoardMenu.tsx",
-        112
+        115
       ],
       [
         "src/components/BoardMenu.tsx",
-        208
+        211
       ],
       [
         "src/components/BoardMenu.tsx",
-        209
+        212
       ],
       [
         "src/components/SideNavigation.tsx",
-        85
+        94
       ],
       [
         "src/utils/permission-category-label.ts",
         12
+      ],
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        82
       ],
       [
         "src/views/boards/index.tsx",
@@ -3229,7 +3358,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        89
+        90
       ]
     ],
     "translation": "Вернуть"
@@ -3254,7 +3383,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        204
+        206
       ]
     ],
     "translation": "Вернуть эту версию"
@@ -3354,7 +3483,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        63
+        64
       ]
     ],
     "translation": "от {removedBy}"
@@ -3378,7 +3507,7 @@
     "origin": [
       [
         "src/components/TabLink.tsx",
-        26
+        34
       ]
     ],
     "translation": "Календарь"
@@ -3910,7 +4039,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        77
+        86
       ]
     ],
     "translation": "Карточка"
@@ -3990,7 +4119,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1124
+        1156
       ]
     ],
     "translation": "Карточка перемещена"
@@ -4087,9 +4216,37 @@
       [
         "src/utils/permission-category-label.ts",
         16
+      ],
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        94
       ]
     ],
     "translation": "Карточки"
+  },
+  "5QGQ5d": {
+    "message": "Cards and checklist steps show up here by themselves once their name is on them, and so do pages with a question for them.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        455
+      ]
+    ],
+    "translation": "Карточки и пункты чек-листов появляются здесь сами, как только на них указано имя этого человека, как и страницы с вопросом к нему."
+  },
+  "_6Lgqz": {
+    "message": "Cards and checklist steps show up here by themselves once your name is on them, and so do pages with a question for you.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        454
+      ]
+    ],
+    "translation": "Карточки и пункты чек-листов появляются здесь сами, как только на них указано ваше имя, как и страницы с вопросом к вам."
   },
   "8EraqS": {
     "message": "Cards by due date",
@@ -4115,6 +4272,18 @@
       ]
     ],
     "translation": "Карточки по людям"
+  },
+  "hf56DN": {
+    "message": "Cards or steps",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        89
+      ]
+    ],
+    "translation": "Карточки или пункты"
   },
   "Oolif7": {
     "message": "Cards you archive will appear here.",
@@ -4155,7 +4324,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        205
+        150
       ]
     ],
     "translation": "Изменить фон"
@@ -4353,11 +4522,11 @@
     "origin": [
       [
         "src/views/auth/forgot-password/index.tsx",
-        60
+        61
       ],
       [
         "src/views/auth/login/index.tsx",
-        36
+        37
       ],
       [
         "src/views/auth/signup/index.tsx",
@@ -4393,6 +4562,18 @@
       ]
     ],
     "translation": "Название чек-листа"
+  },
+  "t1Xfcj": {
+    "message": "Checklist steps",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        99
+      ]
+    ],
+    "translation": "Пункты чек-листов"
   },
   "EH8IL3": {
     "message": "Checklists",
@@ -4445,7 +4626,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        384
+        442
       ]
     ],
     "translation": "Выберите хотя бы одну доску."
@@ -4568,6 +4749,10 @@
         225
       ],
       [
+        "src/views/board/components/MyTasks.tsx",
+        441
+      ],
+      [
         "src/views/boards/components/BoardsList.tsx",
         115
       ]
@@ -4585,7 +4770,7 @@
     "origin": [
       [
         "src/views/auth/login/index.tsx",
-        52
+        53
       ],
       [
         "src/views/auth/signup/index.tsx",
@@ -4625,11 +4810,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        186
+        188
       ],
       [
         "src/views/board/components/PageView.tsx",
-        561
+        575
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -4653,7 +4838,7 @@
       ],
       [
         "src/views/settings/components/AgentForm.tsx",
-        32
+        35
       ],
       [
         "src/views/settings/components/NewApiKeyModal.tsx",
@@ -4802,11 +4987,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        70
+        72
       ],
       [
         "src/views/board/components/PageView.tsx",
-        455
+        469
       ],
       [
         "src/views/card/CardDetail.tsx",
@@ -4969,7 +5154,7 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        109
+        110
       ]
     ],
     "translation": "Подтвердите пароль"
@@ -5254,7 +5439,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        377
+        391
       ]
     ],
     "translation": "Скопировать как Markdown"
@@ -5266,7 +5451,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        148
+        135
       ]
     ],
     "translation": "Скопировать ссылку на доску"
@@ -5323,8 +5508,12 @@
     "comments": [],
     "origin": [
       [
+        "src/views/board/components/BoardDropdown.tsx",
+        135
+      ],
+      [
         "src/views/board/components/BoardTabs.tsx",
-        241
+        245
       ],
       [
         "src/views/board/components/FileView.tsx",
@@ -5332,7 +5521,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        372
+        386
       ]
     ],
     "translation": "Скопировать ссылку"
@@ -5382,7 +5571,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        163
+        196
       ]
     ],
     "translation": "Скопировать публичную ссылку"
@@ -5422,7 +5611,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        127
+        160
       ]
     ],
     "translation": "Не удалось загрузить доски. Попробуйте ещё раз."
@@ -5494,7 +5683,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        392
+        450
       ]
     ],
     "translation": "Создать агента"
@@ -5678,7 +5867,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1228
+        1270
       ]
     ],
     "translation": "Создать новый список"
@@ -5714,11 +5903,11 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        234
+        238
       ],
       [
         "src/components/WorkspaceMenu.tsx",
-        184
+        204
       ]
     ],
     "translation": "Создать рабочее пространство"
@@ -6117,7 +6306,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        155
+        156
       ]
     ],
     "translation": "Удалить {0} навсегда?"
@@ -6149,7 +6338,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        275
+        289
       ]
     ],
     "translation": "Удалить доску"
@@ -6221,7 +6410,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        98
+        99
       ]
     ],
     "translation": "Удалить навсегда"
@@ -6281,7 +6470,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        275
+        289
       ]
     ],
     "translation": "Удалить шаблон"
@@ -6714,7 +6903,7 @@
     "origin": [
       [
         "src/views/auth/login/index.tsx",
-        39
+        40
       ]
     ],
     "translation": "Нет аккаунта? <0><1>Зарегистрируйтесь</1></0>"
@@ -6837,7 +7026,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        386
+        400
       ]
     ],
     "translation": "Скачать как Markdown"
@@ -6877,11 +7066,15 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        225
+        236
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
         466
+      ],
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        22
       ],
       [
         "src/views/card/components/CardProperties.tsx",
@@ -6905,7 +7098,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        161
+        172
       ]
     ],
     "translation": "Срок — в следующем месяце"
@@ -6917,7 +7110,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        156
+        167
       ]
     ],
     "translation": "Срок — на следующей неделе"
@@ -6929,7 +7122,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        146
+        157
       ]
     ],
     "translation": "Срок — сегодня"
@@ -6941,7 +7134,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        151
+        162
       ]
     ],
     "translation": "Срок — завтра"
@@ -6982,7 +7175,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        365
+        379
       ]
     ],
     "translation": "Дублировать страницу"
@@ -7019,7 +7212,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        263
+        318
       ]
     ],
     "translation": "Каждый инструмент получает собственный ключ. Позже к этому агенту можно подключить и другие."
@@ -7107,7 +7300,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        243
+        298
       ]
     ],
     "translation": "Изменить агента"
@@ -7119,7 +7312,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        194
+        227
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
@@ -7339,7 +7532,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        71
+        72
       ]
     ],
     "translation": "Пустая страница"
@@ -7408,7 +7601,7 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        97
+        98
       ]
     ],
     "translation": "Введите новый пароль"
@@ -7460,7 +7653,7 @@
       ],
       [
         "src/views/auth/forgot-password/index.tsx",
-        79
+        80
       ]
     ],
     "translation": "Введите адрес электронной почты"
@@ -7884,7 +8077,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        278
+        333
       ]
     ],
     "translation": "Везде"
@@ -8205,7 +8398,11 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        283
+        294
+      ],
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        114
       ]
     ],
     "translation": "Фильтр"
@@ -8319,6 +8516,22 @@
     ],
     "translation": "Размер шрифта"
   },
+  "Mh1BTW": {
+    "message": "For {0}",
+    "placeholders": {
+      "0": [
+        "person.name ?? t`Someone`"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/utils/forYou.ts",
+        9
+      ]
+    ],
+    "translation": "Для: {0}"
+  },
   "zcWaVx": {
     "message": "For example: ask me before you move a card to Done.",
     "placeholders": {},
@@ -8356,6 +8569,38 @@
     "translation": "Для долгосрочной устойчивости мы понимаем, что всем хорошим open source-проектам необходим источник дохода. Наш — это платное облачное решение для рабочих пространств с несколькими пользователями и для индивидуальных адресов рабочих пространств. Нет обязательства использовать его — вы можете развернуть ПО на своей инфраструктуре бесплатно.",
     "obsolete": true
   },
+  "GcibpE": {
+    "message": "For you",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SideNavigation.tsx",
+        218
+      ],
+      [
+        "src/utils/forYou.ts",
+        9
+      ],
+      [
+        "src/views/for-you/index.tsx",
+        47
+      ]
+    ],
+    "translation": "Для вас"
+  },
+  "4AbIhW": {
+    "message": "For you areas, to add and change pages in",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        180
+      ]
+    ],
+    "translation": "Разделы «Для вас», чтобы добавлять и менять страницы"
+  },
   "0fFxhm": {
     "message": "Forgot password | kan",
     "placeholders": {},
@@ -8363,7 +8608,7 @@
     "origin": [
       [
         "src/views/auth/forgot-password/index.tsx",
-        58
+        59
       ]
     ],
     "translation": "Забыли пароль | kan"
@@ -8400,7 +8645,7 @@
     "origin": [
       [
         "src/views/auth/forgot-password/index.tsx",
-        60
+        61
       ]
     ],
     "translation": "Забыли пароль?"
@@ -8610,7 +8855,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1210
+        1252
       ]
     ],
     "translation": "Начните с создания нового списка"
@@ -8745,7 +8990,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        314
+        318
       ]
     ],
     "translation": "Файл с GitHub"
@@ -8837,7 +9082,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        93
+        102
       ],
       [
         "src/pages/404.tsx",
@@ -8845,6 +9090,18 @@
       ]
     ],
     "translation": "Перейти к доскам"
+  },
+  "Jij2_6": {
+    "message": "Go to For you",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SideNavigation.tsx",
+        157
+      ]
+    ],
+    "translation": "Перейти в «Для вас»"
   },
   "XEoGkQ": {
     "message": "Go to homepage",
@@ -8866,7 +9123,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        117
+        126
       ]
     ],
     "translation": "Перейти к участникам"
@@ -8878,7 +9135,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        129
+        138
       ]
     ],
     "translation": "Перейти к настройкам"
@@ -8890,7 +9147,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        105
+        114
       ]
     ],
     "translation": "Перейти к шаблонам"
@@ -9114,7 +9371,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        272
+        283
       ],
       [
         "src/views/card/components/Checklists.tsx",
@@ -9130,11 +9387,11 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        249
+        253
       ],
       [
         "src/views/board/components/PageView.tsx",
-        402
+        416
       ]
     ],
     "translation": "Скрыть от посетителей"
@@ -9186,11 +9443,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        71
+        73
       ],
       [
         "src/views/board/components/PageView.tsx",
-        464
+        478
       ]
     ],
     "translation": "История"
@@ -9846,7 +10103,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        318
+        376
       ]
     ],
     "translation": "Здесь он не может добавлять доски и управлять людьми и настройками, что бы вы ни разрешили ниже."
@@ -9910,6 +10167,18 @@
       ]
     ],
     "translation": "Это последняя вкладка на доске."
+  },
+  "sObhD8": {
+    "message": "It only opens for who can see this area.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/BoardDropdown.tsx",
+        142
+      ]
+    ],
+    "translation": "Ссылка откроется только у тех, кто видит этот раздел."
   },
   "cYYAZT": {
     "message": "It's done",
@@ -9978,7 +10247,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        156
+        157
       ]
     ],
     "translation": "Вместе с ней удалятся текст, история и комментарии. Это нельзя отменить."
@@ -10173,7 +10442,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        507
+        521
       ]
     ],
     "translation": "Оставить мою"
@@ -10209,7 +10478,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        214
+        239
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -10217,7 +10486,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        207
+        218
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -10306,6 +10575,18 @@
     ],
     "translation": "Последняя активность {ago}"
   },
+  "psyqrk": {
+    "message": "Late",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        48
+      ]
+    ],
+    "translation": "Просрочено"
+  },
   "FIq1Ba": {
     "message": "Later",
     "placeholders": {},
@@ -10318,6 +10599,10 @@
       [
         "src/components/Questions/QuestionBlock.tsx",
         367
+      ],
+      [
+        "src/views/board/components/MyTasks.tsx",
+        51
       ]
     ],
     "translation": "Позже"
@@ -10416,7 +10701,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        362
+        420
       ]
     ],
     "translation": "Разрешить другим назначать карточки этому агенту?"
@@ -10428,11 +10713,11 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        347
+        405
       ],
       [
         "src/views/settings/components/AgentForm.tsx",
-        350
+        408
       ]
     ],
     "translation": "Разрешить и другим на этих досках назначать ему карточки"
@@ -10586,7 +10871,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        123
+        128
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -10703,7 +10988,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        216
+        227
       ]
     ],
     "translation": "Списки"
@@ -10784,7 +11069,7 @@
     "origin": [
       [
         "src/views/auth/login/index.tsx",
-        34
+        35
       ]
     ],
     "translation": "Вход | kan"
@@ -10870,7 +11155,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        234
+        238
       ]
     ],
     "translation": "Создать копию"
@@ -10882,7 +11167,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        185
+        218
       ]
     ],
     "translation": "Сделать приватной"
@@ -10894,7 +11179,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        185
+        218
       ]
     ],
     "translation": "Сделать публичной"
@@ -10906,7 +11191,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        246
+        260
       ]
     ],
     "translation": "Создать шаблон"
@@ -10999,7 +11284,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        316
+        320
       ]
     ],
     "translation": "Markdown или текст, только чтение"
@@ -11211,7 +11496,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        109
+        118
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -11223,7 +11508,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        187
+        198
       ],
       [
         "src/views/members/index.tsx",
@@ -11435,7 +11720,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        255
+        269
       ]
     ],
     "translation": "Переместить в рабочее пространство"
@@ -11482,6 +11767,18 @@
       ]
     ],
     "translation": "переместил(а) карточку в другой список"
+  },
+  "R_v9tv": {
+    "message": "My tasks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/TabLink.tsx",
+        36
+      ]
+    ],
+    "translation": "Мои задачи"
   },
   "uEGGDs": {
     "message": "My webhook",
@@ -11530,7 +11827,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        245
+        300
       ]
     ],
     "translation": "Имя (необязательно)"
@@ -11578,7 +11875,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        290
+        345
       ]
     ],
     "translation": "Не больше, чем можете открыть вы сами. Об остальном он не узнает."
@@ -11622,7 +11919,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        243
+        298
       ],
       [
         "src/views/settings/components/AgentList.tsx",
@@ -11650,11 +11947,11 @@
     "origin": [
       [
         "src/components/BoardMenu.tsx",
-        197
+        200
       ],
       [
         "src/components/BoardMenu.tsx",
-        288
+        291
       ]
     ],
     "translation": "Новая доска"
@@ -11726,7 +12023,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        134
+        179
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -11734,7 +12031,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1292
+        1334
       ]
     ],
     "translation": "Новый список"
@@ -11830,7 +12127,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        152
+        156
       ]
     ],
     "translation": "Новый рабочий пространство"
@@ -11846,6 +12143,18 @@
       ]
     ],
     "translation": "Новее"
+  },
+  "cTUByn": {
+    "message": "Newest first",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        23
+      ]
+    ],
+    "translation": "Сначала новые"
   },
   "5ACX4z": {
     "message": "Newsletter",
@@ -11946,7 +12255,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        85
+        88
       ]
     ],
     "translation": "Нет доступа"
@@ -12109,6 +12418,18 @@
     "translation": "Кредитная карта не требуется",
     "obsolete": true
   },
+  "mLhWqs": {
+    "message": "No date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        52
+      ]
+    ],
+    "translation": "Без даты"
+  },
   "MK16u2": {
     "message": "No dates",
     "placeholders": {},
@@ -12116,7 +12437,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        166
+        177
       ]
     ],
     "translation": "Нет дат"
@@ -12201,7 +12522,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1206
+        1248
       ]
     ],
     "translation": "Нет списков"
@@ -12213,7 +12534,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1211
+        1253
       ]
     ],
     "translation": "Списки ещё не созданы"
@@ -12309,7 +12630,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        120
+        121
       ]
     ],
     "translation": "Убранных страниц нет"
@@ -12437,7 +12758,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        350
+        364
       ]
     ],
     "translation": "Не сохранено"
@@ -12449,10 +12770,38 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        349
+        363
       ]
     ],
     "translation": "Ещё не сохранено. Повторяем попытку..."
+  },
+  "2YFHMq": {
+    "message": "Nothing is waiting for {name}",
+    "placeholders": {
+      "name": [
+        "name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        450
+      ]
+    ],
+    "translation": "Ничего не ожидает: {name}"
+  },
+  "Lrj_NP": {
+    "message": "Nothing is waiting for you",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        449
+      ]
+    ],
+    "translation": "Вас ничего не ждёт"
   },
   "v38wAf": {
     "message": "Nothing like that was decided yet.",
@@ -12466,6 +12815,18 @@
     ],
     "translation": "Ничего подобного пока не решали."
   },
+  "Kmz6zM": {
+    "message": "Nothing matches the filter",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        434
+      ]
+    ],
+    "translation": "Ничего не подходит под фильтр"
+  },
   "lScj4z": {
     "message": "Nothing written yet",
     "placeholders": {},
@@ -12473,7 +12834,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        105
+        107
       ]
     ],
     "translation": "Пока ничего не написано"
@@ -12497,7 +12858,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        123
+        125
       ]
     ],
     "translation": "Сейчас на странице"
@@ -12509,7 +12870,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        285
+        340
       ]
     ],
     "translation": "Нигде"
@@ -12557,7 +12918,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        376
+        434
       ]
     ],
     "translation": "На этих досках он всегда может создавать, изменять, перемещать, комментировать и архивировать. Всё, что он архивирует, можно вернуть."
@@ -12669,7 +13030,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        84
+        87
       ]
     ],
     "translation": "Только некоторые доски"
@@ -12733,7 +13094,7 @@
     "origin": [
       [
         "src/components/WorkspaceMenu.tsx",
-        45
+        54
       ]
     ],
     "translation": "Открыть командное меню"
@@ -12991,7 +13352,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        427
+        441
       ]
     ],
     "translation": "Структура"
@@ -13003,7 +13364,7 @@
     "origin": [
       [
         "src/views/board/components/Filters.tsx",
-        141
+        152
       ]
     ],
     "translation": "Просрочено"
@@ -13052,11 +13413,11 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        301
+        305
       ],
       [
         "src/views/board/removed-pages/index.tsx",
-        128
+        129
       ]
     ],
     "translation": "Страница"
@@ -13068,7 +13429,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        381
+        395
       ]
     ],
     "translation": "Страница скопирована"
@@ -13096,11 +13457,11 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        472
+        486
       ],
       [
         "src/views/board/removed-pages/index.tsx",
-        134
+        135
       ]
     ],
     "translation": "Параметры страницы"
@@ -13112,7 +13473,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        121
+        122
       ]
     ],
     "translation": "Убранные страницы остаются здесь, пока вы их не вернёте или не удалите."
@@ -13200,7 +13561,7 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        27
+        28
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -13228,7 +13589,7 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        31
+        32
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -13256,7 +13617,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        382
+        396
       ]
     ],
     "translation": "Вставьте её везде, где поддерживается Markdown."
@@ -13304,7 +13665,7 @@
       ],
       [
         "src/views/board/components/Filters.tsx",
-        100
+        111
       ],
       [
         "src/views/card/components/memberOptions.tsx",
@@ -13668,7 +14029,7 @@
       ],
       [
         "src/views/auth/forgot-password/index.tsx",
-        83
+        84
       ]
     ],
     "translation": "Пожалуйста, введите корректный адрес электронной почты"
@@ -13696,7 +14057,7 @@
       ],
       [
         "src/views/auth/reset-password/index.tsx",
-        101
+        102
       ]
     ],
     "translation": "Пожалуйста, введите корректный пароль"
@@ -13760,7 +14121,7 @@
       ],
       [
         "src/components/NewWorkspaceForm.tsx",
-        117
+        121
       ],
       [
         "src/hooks/useCardArchive.ts",
@@ -13768,7 +14129,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        104
+        109
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -13796,11 +14157,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        357
+        371
       ],
       [
         "src/views/board/index.tsx",
-        422
+        436
       ],
       [
         "src/views/board/members/components/AddBoardMemberForm.tsx",
@@ -13995,12 +14356,20 @@
         186
       ],
       [
-        "src/views/board/components/PageView.tsx",
-        198
+        "src/views/board/components/MyTasks.tsx",
+        307
       ],
       [
         "src/views/board/components/PageView.tsx",
-        340
+        200
+      ],
+      [
+        "src/views/board/components/PageView.tsx",
+        354
+      ],
+      [
+        "src/views/board/components/ViewAs.tsx",
+        46
       ],
       [
         "src/views/board/removed-pages/useRemovedPages.ts",
@@ -14033,6 +14402,10 @@
       [
         "src/views/public/board/index.tsx",
         133
+      ],
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        198
       ],
       [
         "src/views/settings/components/AgentList.tsx",
@@ -14238,7 +14611,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        167
+        200
       ]
     ],
     "translation": "Ссылка на публичную доску скопирована в буфер обмена"
@@ -14330,11 +14703,11 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        69
+        71
       ],
       [
         "src/views/board/components/PageView.tsx",
-        445
+        459
       ]
     ],
     "translation": "Вопросы"
@@ -14435,11 +14808,11 @@
     "origin": [
       [
         "src/views/auth/forgot-password/index.tsx",
-        62
+        63
       ],
       [
         "src/views/auth/reset-password/index.tsx",
-        83
+        84
       ]
     ],
     "translation": "Вспомнили пароль? <0><1>Войти</1></0>"
@@ -14467,7 +14840,7 @@
       ],
       [
         "src/views/board/components/BoardTabs.tsx",
-        260
+        264
       ],
       [
         "src/views/board/members/components/RemoveBoardMemberConfirmation.tsx",
@@ -14607,7 +14980,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        141
+        186
       ]
     ],
     "translation": "Удалить из избранного"
@@ -14703,7 +15076,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        414
+        428
       ]
     ],
     "translation": "Убрать вкладку"
@@ -14715,7 +15088,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        132
+        133
       ]
     ],
     "translation": "Убрана"
@@ -14810,7 +15183,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        87
+        92
       ]
     ],
     "translation": "Удалено из избранного"
@@ -14838,11 +15211,11 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        232
+        159
       ],
       [
         "src/views/board/removed-pages/index.tsx",
-        109
+        110
       ]
     ],
     "translation": "Убранные страницы"
@@ -14898,7 +15271,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        221
+        223
       ]
     ],
     "translation": "Переименовать"
@@ -14994,7 +15367,7 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        124
+        125
       ]
     ],
     "translation": "Сбросить пароль"
@@ -15006,7 +15379,7 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        79
+        80
       ]
     ],
     "translation": "Сброс пароля | kan"
@@ -15233,7 +15606,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        392
+        450
       ],
       [
         "src/views/settings/components/NewWebhookModal.tsx",
@@ -15268,7 +15641,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        356
+        370
       ]
     ],
     "translation": "Сохранено {ago}, автор: {0}"
@@ -15280,7 +15653,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        348
+        362
       ]
     ],
     "translation": "Сохранение..."
@@ -15304,7 +15677,7 @@
     "origin": [
       [
         "src/components/WorkspaceMenu.tsx",
-        116
+        133
       ]
     ],
     "translation": "Поиск"
@@ -15709,7 +16082,7 @@
     "origin": [
       [
         "src/views/auth/forgot-password/index.tsx",
-        94
+        95
       ]
     ],
     "translation": "Отправить ссылку для сброса"
@@ -15773,7 +16146,7 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        81
+        82
       ]
     ],
     "translation": "Задайте новый пароль"
@@ -15797,7 +16170,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        226
+        230
       ]
     ],
     "translation": "Открывать по умолчанию"
@@ -15928,7 +16301,7 @@
       ],
       [
         "src/components/SideNavigation.tsx",
-        121
+        130
       ]
     ],
     "translation": "Настройки"
@@ -16252,11 +16625,11 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        250
+        254
       ],
       [
         "src/views/board/components/PageView.tsx",
-        403
+        417
       ]
     ],
     "translation": "Показывать посетителям этой доски"
@@ -16268,7 +16641,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        248
+        303
       ]
     ],
     "translation": "Показывается рядом с его работой вместе с вашим именем. Без имени показывается название инструмента."
@@ -16627,16 +17000,44 @@
         50
       ],
       [
+        "src/utils/forYou.ts",
+        9
+      ],
+      [
+        "src/views/board/components/MyTasks.tsx",
+        190
+      ],
+      [
+        "src/views/board/components/MyTasks.tsx",
+        191
+      ],
+      [
+        "src/views/board/components/MyTasks.tsx",
+        207
+      ],
+      [
+        "src/views/board/components/MyTasks.tsx",
+        382
+      ],
+      [
         "src/views/board/components/PageComments.tsx",
         99
       ],
       [
         "src/views/board/components/PageView.tsx",
-        78
+        80
       ],
       [
         "src/views/board/components/PageView.tsx",
-        79
+        81
+      ],
+      [
+        "src/views/board/components/ViewAs.tsx",
+        92
+      ],
+      [
+        "src/views/board/components/ViewAs.tsx",
+        110
       ]
     ],
     "translation": "Кто-то"
@@ -16648,7 +17049,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        513
+        527
       ]
     ],
     "translation": "Кто-то изменил эту страницу, пока вы писали."
@@ -16664,10 +17065,26 @@
       ],
       [
         "src/views/settings/components/AgentForm.tsx",
-        64
+        67
       ]
     ],
     "translation": "Что-то другое"
+  },
+  "tUsxVB": {
+    "message": "Something is waiting for you in another workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/WorkspaceMenu.tsx",
+        106
+      ],
+      [
+        "src/components/WorkspaceMenu.tsx",
+        107
+      ]
+    ],
+    "translation": "Вас что-то ждёт в другом рабочем пространстве"
   },
   "J9-zIR": {
     "message": "Something went wrong during activation. Please try again.",
@@ -16702,10 +17119,22 @@
     "origin": [
       [
         "src/views/auth/forgot-password/index.tsx",
-        49
+        50
       ]
     ],
     "translation": "Что-то пошло не так."
+  },
+  "_HgF9q": {
+    "message": "Sort by",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        60
+      ]
+    ],
+    "translation": "Сортировка"
   },
   "vnS6Rf": {
     "message": "SSO",
@@ -16877,7 +17306,7 @@
       ],
       [
         "src/views/auth/reset-password/index.tsx",
-        70
+        71
       ]
     ],
     "translation": "Успех"
@@ -17100,11 +17529,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        991
+        1017
       ],
       [
         "src/views/board/index.tsx",
-        1094
+        1126
       ]
     ],
     "translation": "Шаблон"
@@ -17164,7 +17593,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        155
+        140
       ]
     ],
     "translation": "URL шаблона скопирован в буфер обмена"
@@ -17176,7 +17605,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        97
+        106
       ],
       [
         "src/views/boards/index.tsx",
@@ -17296,7 +17725,7 @@
     "origin": [
       [
         "src/views/board/components/BoardTabs.tsx",
-        303
+        307
       ]
     ],
     "translation": "Текст, таблицы и ссылки"
@@ -17369,7 +17798,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        78
+        83
       ]
     ],
     "translation": "Доска была архивирована."
@@ -17397,7 +17826,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        79
+        84
       ]
     ],
     "translation": "Доска была восстановлена из архива."
@@ -17442,7 +17871,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1125
+        1157
       ]
     ],
     "translation": "Теперь карточка находится в списке {listName}."
@@ -17582,7 +18011,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        210
+        212
       ]
     ],
     "translation": "Страница в версии от {when}, автор: {0}."
@@ -17611,7 +18040,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        96
+        101
       ],
       [
         "src/views/board/components/VisibilityButton.tsx",
@@ -17827,7 +18256,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        524
+        538
       ]
     ],
     "translation": "Эту страницу нельзя сохранить. Возможно, её убрали или у вас больше нет права её менять. Скопируйте написанное, прежде чем уйти."
@@ -17839,7 +18268,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        523
+        537
       ]
     ],
     "translation": "Эта страница слишком длинная, её нельзя сохранить. Перенесите часть на другую страницу."
@@ -17855,7 +18284,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        686
+        713
       ]
     ],
     "translation": "Эту страницу убрали."
@@ -17867,11 +18296,11 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        65
+        66
       ],
       [
         "src/views/auth/reset-password/index.tsx",
-        130
+        131
       ]
     ],
     "translation": "Эта ссылка для сброса пароля недействительна или срок её действия истёк."
@@ -17936,6 +18365,18 @@
     ],
     "translation": "На этот вопрос уже ответили. Если изменить его, ответ перестанет действовать и вопрос будет задан снова."
   },
+  "yByRxz": {
+    "message": "This week",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        50
+      ]
+    ],
+    "translation": "На этой неделе"
+  },
   "OAYToL": {
     "message": "This will remove all custom member permissions in this workspace. Members will inherit permissions only from their roles.",
     "placeholders": {},
@@ -17991,7 +18432,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        129
+        162
       ]
     ],
     "translation": "В этом рабочем пространстве пока нет досок."
@@ -18015,7 +18456,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        196
+        200
       ]
     ],
     "translation": "Этот URL рабочего пространства уже занят"
@@ -18027,7 +18468,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        198
+        202
       ]
     ],
     "translation": "Этот URL рабочей области зарезервирован"
@@ -18072,6 +18513,10 @@
       [
         "src/views/board/components/NewCardForm.tsx",
         229
+      ],
+      [
+        "src/views/board/components/TaskFilters.tsx",
+        25
       ]
     ],
     "translation": "Заголовок"
@@ -18121,6 +18566,10 @@
       [
         "src/views/board/components/CardContextMenu.tsx",
         194
+      ],
+      [
+        "src/views/board/components/MyTasks.tsx",
+        49
       ]
     ],
     "translation": "Сегодня"
@@ -18192,7 +18641,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        261
+        316
       ]
     ],
     "translation": "Инструмент"
@@ -18446,7 +18895,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        197
+        199
       ]
     ],
     "translation": "Не удалось вернуть эту версию"
@@ -18486,6 +18935,18 @@
       ]
     ],
     "translation": "Не удалось изменить вкладки"
+  },
+  "rCuA0t": {
+    "message": "Unable to check this off",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        306
+      ]
+    ],
+    "translation": "Не удалось отметить как сделанное"
   },
   "LeM5RY": {
     "message": "Unable to clear overrides",
@@ -18630,7 +19091,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        116
+        120
       ],
       [
         "src/views/onboarding/workspace-details/index.tsx",
@@ -18758,7 +19219,7 @@
     "origin": [
       [
         "src/views/board/removed-pages/index.tsx",
-        115
+        116
       ]
     ],
     "translation": "Не удалось загрузить убранные страницы."
@@ -18774,6 +19235,18 @@
       ]
     ],
     "translation": "Не удалось загрузить комментарии. Попробуйте ещё раз."
+  },
+  "ctM3t0": {
+    "message": "Unable to load these tasks. Please try again.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        373
+      ]
+    ],
+    "translation": "Не удалось загрузить эти задачи. Попробуйте ещё раз."
   },
   "hHbPcP": {
     "message": "Unable to load this file. Please try again.",
@@ -18798,7 +19271,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        687
+        714
       ]
     ],
     "translation": "Не удалось загрузить страницу. Попробуйте ещё раз."
@@ -18839,6 +19312,22 @@
     ],
     "translation": "Невозможно переместить карточку",
     "obsolete": true
+  },
+  "M-jkLL": {
+    "message": "Unable to open this area",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ViewAs.tsx",
+        45
+      ],
+      [
+        "src/views/settings/components/AgentForm.tsx",
+        197
+      ]
+    ],
+    "translation": "Не удалось открыть этот раздел"
   },
   "o9YO4G": {
     "message": "Unable to remove image",
@@ -18923,7 +19412,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        339
+        353
       ]
     ],
     "translation": "Не удалось сохранить страницу"
@@ -19000,7 +19489,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        103
+        108
       ]
     ],
     "translation": "Не удалось обновить доску"
@@ -19040,7 +19529,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        421
+        435
       ],
       [
         "src/views/board/useCardQuickActions.ts",
@@ -19126,7 +19615,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        356
+        370
       ]
     ],
     "translation": "Не удалось обновить список"
@@ -19219,7 +19708,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        266
+        280
       ]
     ],
     "translation": "Восстановить доску из архива"
@@ -19876,7 +20365,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        394
+        408
       ]
     ],
     "translation": "Сделать узкой"
@@ -19928,7 +20417,7 @@
       ],
       [
         "src/views/board/components/PageView.tsx",
-        394
+        408
       ]
     ],
     "translation": "Сделать на всю ширину"
@@ -19940,7 +20429,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        500
+        514
       ]
     ],
     "translation": "Взять чужую"
@@ -20020,11 +20509,11 @@
     "origin": [
       [
         "src/components/BoardMenu.tsx",
-        185
+        188
       ],
       [
         "src/components/BoardMenu.tsx",
-        274
+        277
       ]
     ],
     "translation": "Показать все доски"
@@ -20052,6 +20541,22 @@
       ]
     ],
     "translation": "Просматривайте и управляйте своими платежами и подпиской."
+  },
+  "UFE2HY": {
+    "message": "View as",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ViewAs.tsx",
+        78
+      ],
+      [
+        "src/views/board/components/ViewAs.tsx",
+        110
+      ]
+    ],
+    "translation": "Смотреть как"
   },
   "aiHZVP": {
     "message": "View docs",
@@ -20128,6 +20633,22 @@
     ],
     "translation": "Вулкан"
   },
+  "n8dSEI": {
+    "message": "Waiting for {name}",
+    "placeholders": {
+      "name": [
+        "name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/MyTasks.tsx",
+        398
+      ]
+    ],
+    "translation": "Ожидает ответа: {name}"
+  },
   "WvLkEt": {
     "message": "Waiting for others",
     "placeholders": {},
@@ -20160,6 +20681,10 @@
       [
         "src/components/Questions/QuestionsPanel.tsx",
         78
+      ],
+      [
+        "src/views/board/components/MyTasks.tsx",
+        398
       ]
     ],
     "translation": "Ждут вас"
@@ -20243,7 +20768,7 @@
     "origin": [
       [
         "src/views/auth/forgot-password/index.tsx",
-        72
+        73
       ]
     ],
     "translation": "Мы отправили ссылку для сброса пароля на {emailSentTo}."
@@ -20423,7 +20948,7 @@
     "origin": [
       [
         "src/views/auth/login/index.tsx",
-        36
+        37
       ]
     ],
     "translation": "С возвращением"
@@ -20471,7 +20996,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        374
+        432
       ]
     ],
     "translation": "Что ему можно"
@@ -20589,7 +21114,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        271
+        326
       ]
     ],
     "translation": "Где он работает"
@@ -20601,7 +21126,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        341
+        399
       ]
     ],
     "translation": "Кто может назначать ему карточки"
@@ -20690,6 +21215,18 @@
       ]
     ],
     "translation": "Рабочее пространство"
+  },
+  "IOQ1rc": {
+    "message": "Workspace admins can open your area and write on its pages, always under their own name. They can't answer a question for you.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/board/components/ViewAs.tsx",
+        58
+      ]
+    ],
+    "translation": "Администраторы рабочего пространства могут открыть ваш раздел и писать на его страницах, всегда под своим именем. Ответить на вопрос за вас они не могут."
   },
   "LTGE7Y": {
     "message": "Workspace created successfully. You can upgrade later in settings.",
@@ -20807,7 +21344,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        171
+        175
       ],
       [
         "src/views/onboarding/workspace-details/index.tsx",
@@ -20948,7 +21485,7 @@
     "origin": [
       [
         "src/components/NewWorkspaceForm.tsx",
-        185
+        189
       ]
     ],
     "translation": "workspace-url"
@@ -20960,11 +21497,11 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        326
+        384
       ],
       [
         "src/views/settings/components/AgentForm.tsx",
-        329
+        387
       ]
     ],
     "translation": "Рабочие пространства, в которые вы вступите позже"
@@ -21193,7 +21730,7 @@
     "origin": [
       [
         "src/views/settings/components/AgentForm.tsx",
-        343
+        401
       ]
     ],
     "translation": "Вы можете всегда, на любой доске, где он работает. Назначенная карточка означает просьбу сделать то, что на ней написано."
@@ -21293,7 +21830,7 @@
     "origin": [
       [
         "src/views/board/components/PageView.tsx",
-        516
+        530
       ]
     ],
     "translation": "Другую версию можно прочитать вверху Истории. Что бы вы ни выбрали, вторая останется там."
@@ -21362,11 +21899,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        1034
+        1064
       ],
       [
         "src/views/board/index.tsx",
-        1217
+        1259
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -21720,7 +22257,7 @@
     "origin": [
       [
         "src/views/auth/reset-password/index.tsx",
-        71
+        72
       ]
     ],
     "translation": "Ваш пароль успешно сброшен."

@@ -11,6 +11,7 @@ import {
 } from "../../board-background/dto/board-background.dto.js";
 import { EMAIL_VISIBILITY } from "../../board-member/dto/board-member.dto.js";
 import { boardTabSchema } from "../../board-tab/dto/board-tab.dto.js";
+import { areaPersonSchema } from "../../for-you/dto/for-you.dto.js";
 import {
   listColourSchema,
   listShowCardIdSchema,
@@ -228,6 +229,11 @@ export const BoardDetailSchema = z.object({
     }),
   ),
   allLists: allListsSchema,
+  forYou: areaPersonSchema
+    .nullable()
+    .describe(
+      "Whose For you area this is. Null for every ordinary board. An area has pages and a 'tasks' tab, and no lists.",
+    ),
   tabs: z
     .array(boardTabSchema)
     .describe(

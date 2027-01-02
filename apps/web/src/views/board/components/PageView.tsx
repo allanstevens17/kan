@@ -1,7 +1,7 @@
 import type { Editor } from "@tiptap/react";
 import { t } from "@lingui/core/macro";
 import { format, formatDistanceToNow } from "date-fns";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   HiBars3BottomLeft,
   HiEllipsisHorizontal,
@@ -59,6 +59,8 @@ import PageComments from "./PageComments";
 
 const ASK_MODAL = "PAGE_QUESTION";
 const MAX_LENGTH = 100_000;
+/** What opens a page at one of its questions. */
+const QUESTION_HASH = "#question-";
 // As in the classes below: under this there is no room for a panel beside it.
 const PANEL_COVERS_PX = 800;
 
@@ -317,6 +319,18 @@ function LoadedPage({
     uncoverPage();
   };
   const sheet = useRef<HTMLDivElement>(null);
+
+  // From My tasks to the first question that waits, once it is there to go to.
+  const hasGone = useRef(false);
+  const isReady = !!editor && !!questions;
+  useEffect(() => {
+    const { hash } = window.location;
+    if (!isReady || hasGone.current || !hash.startsWith(QUESTION_HASH)) return;
+    hasGone.current = true;
+    // After the questions are drawn, and so as tall as they will be.
+    setTimeout(() => showQuestion(hash.slice(QUESTION_HASH.length)), 100);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isReady]);
 
   const download = () => {
     const url = URL.createObjectURL(
@@ -626,9 +640,22 @@ export function PageText({
  * The sheet a page is on, over whatever the board is drawn on. It is as wide as
  * the row of lists.
  */
-export function PageSheet({ children }: { children: React.ReactNode }) {
+export function PageSheet({
+  isBesideCard,
+  children,
+}: {
+  /** Ends before the open card, as far from it as from the other side. */
+  isBesideCard?: boolean;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="z-0 flex min-h-0 flex-1 px-[10px] pb-[calc(10px+env(safe-area-inset-bottom))] md:px-8 md:pb-4">
+    <div
+      className={twMerge(
+        "z-0 flex min-h-0 flex-1 px-[10px] pb-[calc(10px+env(safe-area-inset-bottom))] md:px-8 md:pb-4",
+        // The width of CardPanel, and the margin.
+        isBesideCard && "md:pr-[calc(clamp(480px,46%,760px)+2rem)]",
+      )}
+    >
       <div className="@container/page flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-light-300 bg-light-50 dark:border-dark-300 dark:bg-dark-100">
         {children}
       </div>

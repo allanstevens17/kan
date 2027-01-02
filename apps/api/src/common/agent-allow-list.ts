@@ -72,6 +72,11 @@ export const FOR_AGENTS: ReadonlySet<string> = new Set([
   "addPageComment",
   "updatePageComment",
   "deletePageComment",
+  // For you areas. Changing one goes through its pages.
+  "getForYou",
+  "getForYouPeople",
+  "getForYouTasks",
+  "getForYouCounts",
   // Questions. Agents ask, people answer.
   "getPageQuestions",
   "askQuestion",
@@ -247,6 +252,8 @@ export const TOOLS_FOR_AGENTS: ReadonlySet<string> = new Set([
   "remove_board_tab",
   "get_page_comments",
   "add_page_comment",
+  "get_for_you",
+  "list_for_you_people",
   "list_page_questions",
   "ask_question",
   "get_question",

@@ -10,6 +10,7 @@ import { env } from "@kan/shared/env";
 import type { SocialProvidersProps } from "~/utils/social-providers";
 import { Auth } from "~/components/AuthForm";
 import { PageHead } from "~/components/PageHead";
+import { FOR_YOU_URL } from "~/utils/forYou";
 import { AuthLayout } from "../components/AuthLayout";
 
 export default function LoginPage({ socialProviders }: SocialProvidersProps) {
@@ -27,7 +28,7 @@ export default function LoginPage({ socialProviders }: SocialProvidersProps) {
 
   const { data } = authClient.useSession();
 
-  if (data?.user.id) router.push(redirect ?? "/boards");
+  if (data?.user.id) router.push(redirect ?? FOR_YOU_URL);
 
   return (
     <>
@@ -55,6 +56,7 @@ export default function LoginPage({ socialProviders }: SocialProvidersProps) {
           </p>
         ) : (
           <Auth
+            callbackURL={redirect ?? FOR_YOU_URL}
             setIsMagicLinkSent={handleMagicLinkSent}
             socialProviders={socialProviders}
           />

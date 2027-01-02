@@ -5,6 +5,7 @@ import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { useTheme } from "next-themes";
 import { useEffect, useMemo, useState } from "react";
+import { HiOutlineInbox } from "react-icons/hi2";
 import {
   TbLayoutSidebarLeftCollapse,
   TbLayoutSidebarLeftExpand,
@@ -21,9 +22,17 @@ import settingsIconLight from "~/assets/settings-light.json";
 import templatesIconDark from "~/assets/templates-dark.json";
 import templatesIconLight from "~/assets/templates-light.json";
 import BoardMenu from "~/components/BoardMenu";
+import ForYouCount from "~/components/ForYouCount";
 import ReactiveButton from "~/components/ReactiveButton";
 import UserMenu from "~/components/UserMenu";
 import WorkspaceMenu from "~/components/WorkspaceMenu";
+import {
+  useAreas,
+  useForYouCounts,
+  useRefreshAfterChanges,
+} from "~/hooks/useForYou";
+import { useWorkspace } from "~/providers/workspace";
+import { FOR_YOU_URL } from "~/utils/forYou";
 
 interface SideNavigationProps {
   user: UserType;
@@ -134,6 +143,23 @@ export default function SideNavigation({
     [isDarkMode, i18n.locale],
   );
 
+  // Fork addition: your own area, which is a board of its own kind.
+  const { workspace } = useWorkspace();
+  const { own, current: openArea } = useAreas();
+  const countsIn = useForYouCounts();
+  useRefreshAfterChanges();
+  const forYouShortcut = useMemo<KeyboardShortcut>(
+    () => ({
+      type: "SEQUENCE",
+      strokes: [{ key: "G" }, { key: "F" }],
+      action: () => void router.push(FOR_YOU_URL),
+      group: "NAVIGATION",
+      description: t`Go to For you`,
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [i18n.locale],
+  );
+
   const toggleCollapse = () => {
     setIsCollapsed(!isCollapsed);
   };
@@ -181,6 +207,24 @@ export default function SideNavigation({
 
           <WorkspaceMenu isCollapsed={isCollapsed} />
           <ul role="list" className="space-y-1">
+            <li>
+              <ReactiveButton
+                href={
+                  own?.boardPublicId
+                    ? `/boards/${own.boardPublicId}`
+                    : FOR_YOU_URL
+                }
+                current={pathname.startsWith(FOR_YOU_URL) || !!openArea}
+                name={t`For you`}
+                icon={
+                  <HiOutlineInbox className="h-[18px] w-[18px]" aria-hidden />
+                }
+                badge={<ForYouCount counts={countsIn(workspace.publicId)} />}
+                isCollapsed={isCollapsed}
+                onCloseSideNav={onCloseSideNav}
+                keyboardShortcut={forYouShortcut}
+              />
+            </li>
             {navigation.map((item) => (
               <li key={item.name}>
                 {item.href === "/boards" ? (

@@ -421,6 +421,20 @@
       "when": 1798847885907,
       "tag": "20270101235805_AddPageQuestions",
       "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1798850394092,
+      "tag": "20270102003954_AddForYou",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1798850522396,
+      "tag": "20270102004202_AddCardMemberIndex",
+      "breakpoints": true
     }
   ]
 }

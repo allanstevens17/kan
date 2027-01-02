@@ -39,6 +39,7 @@ import {
 import type { BoardBackgroundInput } from "../board-background/dto/board-background.dto.js";
 import { assertFound } from "../../common/assert-found.util.js";
 import { canShowGitHubFiles } from "../../common/github-files.util.js";
+import { assertOrdinaryBoard } from "../../common/ordinary-board.util.js";
 import { badCursorAs400 } from "../../common/pagination.js";
 import {
   closeBoardStreams,
@@ -50,6 +51,7 @@ import {
   toBackgroundResponse,
   toStoredBackground,
 } from "../board-background/background.util.js";
+import { whoseArea } from "../for-you/area.util.js";
 
 interface StoredCard {
   dueDate: Date | null;
@@ -207,7 +209,8 @@ export class BoardService {
     const resolveAvatarUrl = createAvatarUrlResolver();
     const background = await toBackgroundResponse(result.background);
     const agents = await getBoardAgents(db, userId, board);
-    const tabs = await boardTabRepo.getByBoardId(db, board.id);
+    const tabs = await boardTabRepo.getByBoard(db, board);
+    const forYou = await whoseArea(board, userId);
 
     const workspaceWithAvatarUrls = {
       ...result.workspace,
@@ -252,6 +255,7 @@ export class BoardService {
         background,
         agents,
         tabs,
+        forYou,
         members: members.map(withoutEmails),
         workspace: {
           ...workspaceWithAvatarUrls,
@@ -264,6 +268,7 @@ export class BoardService {
       background,
       agents,
       tabs,
+      forYou,
       members,
       workspace: workspaceWithAvatarUrls,
     });
@@ -359,6 +364,7 @@ export class BoardService {
       // Copying a board exposes all of its content, so the caller must be
       // able to see the source board.
       await assertBoardAccess(db, userId, sourceBoardInfo);
+      assertOrdinaryBoard(sourceBoardInfo);
 
       const sourceBoard = await boardRepo.getByPublicId(
         db,
@@ -494,6 +500,9 @@ export class BoardService {
       board.createdBy ?? null,
     );
     await assertBoardAccess(db, userId, board);
+    // Only what it is drawn on is someone's to choose there.
+    const { boardPublicId: _, userId: __, background: ___, ...rest } = input;
+    if (Object.keys(rest).length > 0) assertOrdinaryBoard(board);
     // Publishing a board lets outsiders in, so it follows the right to invite.
     if (input.visibility === "public")
       await assertNotRevoked(db, userId, board.workspaceId, "member:invite");
@@ -622,6 +631,7 @@ export class BoardService {
       "card:delete",
     ]);
     await assertBoardAccess(db, userId, board);
+    assertOrdinaryBoard(board);
 
     const listIds = board.lists.map((list) => list.id);
 
@@ -701,6 +711,7 @@ export class BoardService {
       board.createdBy ?? null,
     );
     await assertBoardAccess(db, userId, board);
+    assertOrdinaryBoard(board);
     // Moving takes the board, its lists and its cards away from this workspace,
     // like deleting them here, and shows them to the people in the other one.
     await assertContainedDeletesNotRevoked(db, userId, board.workspaceId, [

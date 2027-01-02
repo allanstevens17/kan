@@ -32,6 +32,8 @@ import { useBoardCache } from "~/utils/boardCache";
 
 export default function BoardDropdown({
   isTemplate,
+  isForYou = false,
+  canEditPages,
   isLoading,
   isArchived,
   boardPublicId,
@@ -44,6 +46,9 @@ export default function BoardDropdown({
   onCreateList,
 }: {
   isTemplate: boolean;
+  /** Someone's own area. Most of what a board has doesn't apply to it. */
+  isForYou?: boolean;
+  canEditPages: boolean;
   isLoading: boolean;
   boardPublicId: string;
   isArchived?: boolean;
@@ -126,6 +131,46 @@ export default function BoardDropdown({
 
   const isPublic = visibility === "public";
 
+  const copyBoardLink = {
+    label: isForYou ? t`Copy link` : t`Copy board link`,
+    action: () =>
+      void copyLink(
+        isTemplate ? `/templates/${boardPublicId}` : `/boards/${boardPublicId}`,
+        isTemplate
+          ? t`Template URL copied to clipboard`
+          : isForYou
+            ? t`It only opens for who can see this area.`
+            : t`Board URL copied to clipboard`,
+      ),
+    icon: <HiOutlineLink />,
+  };
+  const changeBackground = canEditBoard
+    ? [
+        {
+          label: t`Change background`,
+          action: onChangeBackground,
+          icon: <HiOutlinePhoto />,
+        },
+      ]
+    : [];
+  const removedPages = canEditPages
+    ? [
+        {
+          label: t`Removed pages`,
+          action: () =>
+            router.push(
+              `/${isTemplate ? "templates" : "boards"}/${boardPublicId}/removed-pages`,
+            ),
+          icon: <HiOutlineDocumentMinus />,
+        },
+      ]
+    : [];
+
+  const areaItems: MenuEntry[][] = [
+    [copyBoardLink],
+    [...changeBackground, ...removedPages],
+  ];
+
   const items: MenuEntry[][] = [
     [
       ...(onCreateList
@@ -144,19 +189,7 @@ export default function BoardDropdown({
       },
     ],
     [
-      {
-        label: t`Copy board link`,
-        action: () =>
-          void copyLink(
-            isTemplate
-              ? `/templates/${boardPublicId}`
-              : `/boards/${boardPublicId}`,
-            isTemplate
-              ? t`Template URL copied to clipboard`
-              : t`Board URL copied to clipboard`,
-          ),
-        icon: <HiOutlineLink />,
-      },
+      copyBoardLink,
       ...(!isTemplate && isPublic && workspaceSlug && boardSlug
         ? [
             {
@@ -199,15 +232,7 @@ export default function BoardDropdown({
         : []),
     ],
     [
-      ...(canEditBoard
-        ? [
-            {
-              label: t`Change background`,
-              action: onChangeBackground,
-              icon: <HiOutlinePhoto />,
-            },
-          ]
-        : []),
+      ...changeBackground,
       ...(!isTemplate && canEditBoard
         ? [
             {
@@ -226,18 +251,7 @@ export default function BoardDropdown({
             },
           ]
         : []),
-      ...(canEditBoard
-        ? [
-            {
-              label: t`Removed pages`,
-              action: () =>
-                router.push(
-                  `/${isTemplate ? "templates" : "boards"}/${boardPublicId}/removed-pages`,
-                ),
-              icon: <HiOutlineDocumentMinus />,
-            },
-          ]
-        : []),
+      ...removedPages,
     ],
     [
       ...(!isTemplate && canCreateBoard
@@ -285,7 +299,7 @@ export default function BoardDropdown({
   return (
     <Dropdown
       disabled={isLoading || isArchiveActionPending}
-      items={items}
+      items={isForYou ? areaItems : items}
       ariaLabel={t`Board options`}
       menuGap="md"
       buttonClassName="-mr-2"

@@ -48,7 +48,7 @@ export const getCount = async (db: dbClient) => {
   const result = await db
     .select({ count: count() })
     .from(boards)
-    .where(isNull(boards.deletedAt));
+    .where(and(isNull(boards.deletedAt), isNull(boards.forYouUserId)));
 
   return result[0]?.count ?? 0;
 };
@@ -114,6 +114,7 @@ export const getAllByWorkspaceId = async (
     where: and(
       eq(boards.workspaceId, workspaceId),
       isNull(boards.deletedAt),
+      isNull(boards.forYouUserId),
       opts?.type ? eq(boards.type, opts.type) : undefined,
       opts?.archived !== undefined
         ? eq(boards.isArchived, opts.archived)
@@ -827,6 +828,7 @@ export const getWithListIdsByPublicId = (
       workspaceId: true,
       createdBy: true,
       type: true,
+      forYouUserId: true,
     },
     with: {
       lists: {
@@ -980,6 +982,7 @@ export const getWorkspaceAndBoardIdByBoardPublicId = async (
       createdBy: true,
       type: true,
       visibility: true,
+      forYouUserId: true,
       deletedAt: true,
     },
     where: eq(boards.publicId, boardPublicId),
@@ -1010,6 +1013,7 @@ export const getBoardForMove = async (db: dbClient, boardPublicId: string) => {
       isArchived: true,
       workspaceId: true,
       createdBy: true,
+      forYouUserId: true,
     },
     where: and(eq(boards.publicId, boardPublicId), isNull(boards.deletedAt)),
   });

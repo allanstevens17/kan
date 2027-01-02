@@ -15,7 +15,7 @@ set -u
 # So a refused request fails the command, even when jq reads its answer.
 set -o pipefail
 
-KAN_VERSION=8
+KAN_VERSION=9
 KAN_HOME="${KAN_HOME:-$HOME/.config/kan}"
 MAX_UPLOAD=52428800 # Kan's 50 MB cap per attachment
 UPDATE_EVERY=60     # minutes between looks for a newer version
@@ -339,6 +339,11 @@ Look around
                                       on them that are yours. Done ones are
                                       left out.
   kan people WORKSPACE                the ids and names of its people
+  kan for-you WORKSPACE [PERSON]      someone's own area: its id, its pages, the
+                                      pages with questions for them, and the
+                                      cards and steps with their name on them.
+                                      Your own person's without PERSON (a name
+                                      or id); others' only if they are an admin
 
 Ask a person
   kan decisions WORKSPACE [WORDS]     what was decided before. Look here first
@@ -381,7 +386,8 @@ Change things
   kan untick STEP_ID                  untick it
   kan add-page BOARD_ID "Name" [TEXT | @file | -]
                                       new page on a board, for things to look
-                                      up; markdown with tables and links
+                                      up; markdown with tables and links. The
+                                      id of a For you area works too
   kan save-page PAGE_ID VERSION TEXT | @file | -
                                       replace the whole page. VERSION is the
                                       one "kan page" gave you; if the page has
@@ -545,6 +551,54 @@ cmd_people() {
   _ws=$(resolve_ws "$1") || exit 1
   req GET "/workspaces/$_ws/members" | jq -r '.results[]
     | select(.status == "active") | [.publicId, .role, .user.name // .email] | @tsv'
+}
+
+# The time zone of this computer, which decides what is late.
+time_zone() {
+  _zone=$(readlink /etc/localtime 2>/dev/null)
+  case "$_zone" in
+    */zoneinfo/*) printf '%s' "${_zone#*/zoneinfo/}" ;;
+    *) printf UTC ;;
+  esac
+}
+
+cmd_for_you() {
+  [ $# -ge 1 ] && [ $# -le 2 ] || die "usage: kan for-you WORKSPACE [PERSON]"
+  _ws=$(resolve_ws "$1") || exit 1
+  _whose=""
+  if [ -n "${2:-}" ]; then
+    _all=$(req GET "/workspaces/$_ws/for-you/people") || return 1
+    # A first name will do when only one person has it.
+    _found=$(printf '%s' "$_all" | jq -r --arg q "$2" '($q | ascii_downcase) as $q
+      | [.results[] | . + {is: (.name // "" | ascii_downcase)}]
+      | (map(select(.memberPublicId == $q or .is == $q)) as $exact
+        | if $exact != [] then $exact else map(select(.is | startswith($q + " "))) end)
+      | .[].memberPublicId')
+    case "$_found" in
+      "")
+        {
+          echo "kan: you can't open a For you area of \"$2\" here. You can open those of:"
+          printf '%s' "$_all" | jq -r '.results[] | "  \(.memberPublicId)\t\(.name // "-")"'
+        } >&2
+        return 1
+        ;;
+      *"$NL"*) die "more than one person is called \"$2\", use an id (run: kan people $1)" ;;
+    esac
+    _whose="?member=$_found"
+  fi
+  _area=$(req GET "/workspaces/$_ws/for-you$_whose" | jq -r .boardPublicId) || return 1
+  _tabs=$(req GET "/boards/$_area/tabs") || return 1
+  _tasks=$(req GET "/for-you/$_area/tasks?timeZone=$(time_zone)") || return 1
+  printf 'FOR YOU\t%s\t%s\n' "$_area" "$(printf '%s' "$_tasks" | jq -r '.person.name // "-"')"
+  printf '%s' "$_tabs" | jq -r '.results[] | select(.type == "page" or .type == "file")
+    | [(.type | ascii_upcase), .publicId, .name] | @tsv'
+  printf '%s' "$_tasks" | jq -r '
+    (.pages[] | ["WAITING", .publicId, "questions: \(.questionPublicIds | length)",
+      "\(.board.name) / \(.name)"]),
+    (.tasks[] | [(.type | ascii_upcase), .publicId, "due: \((.dueDate // "-")[0:10])",
+      "\(.board.name) / \(.card.listName)", .title,
+      (if .type == "step" then "on \(.card.title) (\(.card.publicId))" else empty end)])
+    | @tsv'
 }
 
 # One question on a line: where it stands, and what was said.
@@ -977,6 +1031,7 @@ main() {
     save-page) cmd_save_page "$@" ;;
     mine) cmd_mine "$@" ;;
     people) cmd_people "$@" ;;
+    for-you) cmd_for_you "$@" ;;
     decisions) cmd_decisions "$@" ;;
     ask) cmd_ask "$@" ;;
     questions) cmd_questions "$@" ;;

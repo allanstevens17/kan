@@ -3,27 +3,38 @@ import { t } from "@lingui/core/macro";
 import { FaGithub } from "react-icons/fa";
 import {
   HiOutlineCalendarDays,
+  HiOutlineCheckCircle,
   HiOutlineDocumentText,
   HiOutlineViewColumns,
 } from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
 
 const icons = {
+  tasks: HiOutlineCheckCircle,
   board: HiOutlineViewColumns,
   calendar: HiOutlineCalendarDays,
   page: HiOutlineDocumentText,
   file: FaGithub,
 };
 
-/** What people add, as many as they like. Board and Calendar are always there. */
+/** What people add, as many as they like. The others are always there. */
 export const isAdded = (tab: { type: keyof typeof icons }) =>
   tab.type === "page" || tab.type === "file";
 
-/** Board and Calendar have no name of their own until they are renamed. */
+/**
+ * Board and Calendar have no name of their own until they are renamed. My tasks
+ * never has.
+ */
 export const tabName = (tab: {
   type: keyof typeof icons;
   name: string | null;
-}) => tab.name ?? (tab.type === "calendar" ? t`Calendar` : t`Board`);
+}) =>
+  tab.name ??
+  (tab.type === "calendar"
+    ? t`Calendar`
+    : tab.type === "tasks"
+      ? t`My tasks`
+      : t`Board`);
 
 export function TabIcon({
   type,

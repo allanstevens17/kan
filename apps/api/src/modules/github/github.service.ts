@@ -613,7 +613,7 @@ export class GitHubService {
     await this.assertCanShow(input.userId, board.workspaceId);
     const { place, title } = await this.placeOf(input.url, board.workspaceId);
     const filePublicId = await boardTabRepo.createFilePage(db, {
-      boardId: board.id,
+      board,
       name: title.slice(0, MAX_TAB_NAME_LENGTH),
       file: place,
       createdBy: input.userId,

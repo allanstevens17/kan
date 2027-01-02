@@ -11,6 +11,7 @@ import { NewWorkspaceForm } from "~/components/NewWorkspaceForm";
 import { PageHead } from "~/components/PageHead";
 import { EditYouTubeModal } from "~/components/YouTubeEmbed/EditYouTubeModal";
 import { useBoardEvents } from "~/hooks/useBoardEvents";
+import { useAreas } from "~/hooks/useForYou";
 import { useModal } from "~/providers/modal";
 import { useWorkspace } from "~/providers/workspace";
 import { getApiErrorStatus } from "~/utils/apiError";
@@ -61,9 +62,17 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
   useBoardEvents(boardId);
 
   const boardsUrl = isTemplate ? "/templates" : "/boards";
-  const boardReturnUrl = boardId
-    ? getBoardReturnUrl(router.query.returnUrl, `${boardsUrl}/${boardId}`)
-    : boardsUrl;
+  const { returnUrl } = router.query;
+  const ownUrl = boardId ? `${boardsUrl}/${boardId}` : boardsUrl;
+  const boardUrl = getBoardReturnUrl(returnUrl, ownUrl);
+  // Opened from a For you area it goes back there, unless the link came from
+  // someone whose area this isn't.
+  const { people } = useAreas();
+  const closeUrl = getBoardReturnUrl(
+    returnUrl,
+    ownUrl,
+    people.map(({ boardPublicId }) => `/boards/${boardPublicId}`),
+  );
 
   if (!cardId) return <></>;
 
@@ -83,10 +92,10 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
         isTemplate={isTemplate}
         breadcrumbs={[
           { label: workspace.name, href: boardsUrl },
-          { label: board?.name ?? "", href: boardReturnUrl },
+          { label: board?.name ?? "", href: boardUrl },
         ]}
-        resizeHref={boardUrlWithCard(boardReturnUrl, cardId)}
-        onClose={() => void router.push(boardReturnUrl)}
+        resizeHref={boardUrlWithCard(closeUrl, cardId)}
+        onClose={() => void router.push(closeUrl)}
       />
 
       <Modal
@@ -123,7 +132,7 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
         <DeleteCardConfirmation
           boardPublicId={boardId ?? ""}
           cardPublicId={cardId}
-          returnUrl={boardReturnUrl}
+          returnUrl={closeUrl}
         />
       </Modal>
       <Modal

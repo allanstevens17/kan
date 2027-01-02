@@ -71,6 +71,11 @@ export const boards = pgTable(
     sourceBoardId: bigint("sourceBoardId", { mode: "number" }),
     // Fork addition: what the board is drawn on. Null is the plain dotted page.
     background: jsonb("background").$type<BoardBackground>(),
+    // Fork addition: whose For you area this is. Null for every ordinary board.
+    // It holds tabs and pages like one, but is kept out of every list of boards.
+    forYouUserId: uuid("forYouUserId").references(() => users.id, {
+      onDelete: "cascade",
+    }),
   },
   (table) => [
     index("board_is_archived_idx").on(table.isArchived),
@@ -80,6 +85,9 @@ export const boards = pgTable(
     uniqueIndex("unique_slug_per_workspace")
       .on(table.workspaceId, table.slug)
       .where(sql`${table.deletedAt} IS NULL`),
+    uniqueIndex("board_for_you_idx")
+      .on(table.forYouUserId, table.workspaceId)
+      .where(sql`${table.forYouUserId} IS NOT NULL`),
   ],
 ).enableRLS();
 
@@ -90,6 +98,11 @@ export const boardsRelations = relations(boards, ({ one, many }) => ({
     fields: [boards.createdBy],
     references: [users.id],
     relationName: "boardCreatedByUser",
+  }),
+  forYouUser: one(users, {
+    fields: [boards.forYouUserId],
+    references: [users.id],
+    relationName: "boardForYouUser",
   }),
   lists: many(lists),
   allLists: many(lists),

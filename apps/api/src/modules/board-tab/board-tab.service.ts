@@ -23,6 +23,7 @@ import {
 import { questionIdsIn, withoutQuestions } from "@kan/shared/questions";
 
 import { assertFound } from "../../common/assert-found.util.js";
+import { assertOrdinaryBoard } from "../../common/ordinary-board.util.js";
 import { publishBoardChange } from "../../common/realtime.js";
 import { db } from "../../common/session.util.js";
 
@@ -142,18 +143,26 @@ export class BoardTabService {
       boardTabRepo.getPage(db, pagePublicId),
       `Page with public ID ${pagePublicId} not found`,
     );
-    await assertPermission(db, userId, page.board.workspaceId, permission);
+    // Everyone can write in their own For you area, whatever they may do on
+    // boards. On those this is null, and only the permission counts.
+    await assertCanEdit(
+      db,
+      userId,
+      page.board.workspaceId,
+      permission,
+      page.board.forYouUserId,
+    );
     await assertBoardAccess(db, userId, page.board);
     return page;
   }
 
-  private async list(boardId: number) {
-    return { results: await boardTabRepo.getByBoardId(db, boardId) };
+  private async list(board: boardTabRepo.TabsOwner) {
+    return { results: await boardTabRepo.getByBoard(db, board) };
   }
 
   async getTabs(input: { boardPublicId: string; userId: string }) {
     const board = await this.board(input.boardPublicId, input.userId);
-    return this.list(board.id);
+    return this.list(board);
   }
 
   async getRemovedTabs(input: { boardPublicId: string; userId: string }) {
@@ -177,7 +186,7 @@ export class BoardTabService {
   }) {
     const board = await this.editableBoard(input.boardPublicId, input.userId);
     const publicId = await boardTabRepo.createPage(db, {
-      boardId: board.id,
+      board,
       name: input.name,
       content: input.content ?? "",
       copyOf: input.copyOf,
@@ -215,9 +224,12 @@ export class BoardTabService {
       throw new BadRequestException("Nothing to change");
 
     const board = await this.editableBoard(input.boardPublicId, input.userId);
+    if (input.name !== undefined && input.tab === "tasks")
+      throw new BadRequestException("My tasks can't be renamed");
     if (input.isNarrow !== undefined && boardTabRepo.isView(input.tab))
       throw new BadRequestException("Only a page has a width");
     if (input.isPublic) {
+      assertOrdinaryBoard(board);
       if (boardTabRepo.isView(input.tab))
         throw new BadRequestException("Only a page can be shown to visitors");
       if (await boardTabRepo.isFile(db, board.id, input.tab))
@@ -234,7 +246,7 @@ export class BoardTabService {
     }
 
     const result = await boardTabRepo.update(db, {
-      boardId: board.id,
+      board,
       key: input.tab,
       name: input.name,
       isPublic: input.isPublic,
@@ -251,7 +263,7 @@ export class BoardTabService {
         `${afterTab ?? beforeTab} must be another tab on the same board`,
       );
     publishBoardChange(board.id);
-    return this.list(board.id);
+    return this.list(board);
   }
 
   async removeTab(input: {
@@ -263,13 +275,13 @@ export class BoardTabService {
     if (boardTabRepo.isView(input.tab))
       throw new BadRequestException("Only a page can be removed");
     const isRemoved = await boardTabRepo.remove(db, {
-      boardId: board.id,
+      board,
       key: input.tab,
       deletedBy: input.userId,
     });
     if (!isRemoved) throw new NotFoundException("Tab not found");
     publishBoardChange(board.id);
-    return this.list(board.id);
+    return this.list(board);
   }
 
   async restoreTab(input: {
@@ -279,13 +291,13 @@ export class BoardTabService {
   }) {
     const board = await this.editableBoard(input.boardPublicId, input.userId);
     const isRestored = await boardTabRepo.restore(db, {
-      boardId: board.id,
+      board,
       key: input.tab,
       restoredBy: input.userId,
     });
     if (!isRestored) throw new NotFoundException("Tab not found");
     publishBoardChange(board.id);
-    return this.list(board.id);
+    return this.list(board);
   }
 
   async deleteRemovedPage(input: {

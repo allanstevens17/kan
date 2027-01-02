@@ -11,7 +11,7 @@ const MAX_NAME_LENGTH = 100;
 const tabIdSchema = z
   .string()
   .describe(
-    "A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of.",
+    "A page's public ID, or 'board' or 'calendar' for those two tabs, which every board has one of. A For you area has 'tasks' instead.",
   );
 
 export const boardTabSchema = z.object({
@@ -19,19 +19,21 @@ export const boardTabSchema = z.object({
   type: z
     .enum(boardTabKinds)
     .describe(
-      "'file' is a page that shows a file on GitHub. Read it with getGitHubFile.",
+      "'file' is a page that shows a file on GitHub. Read it with getGitHubFile. 'tasks' is My tasks in a For you area. Read it with getForYouTasks.",
     ),
   name: z
     .string()
     .nullable()
-    .describe("Null for Board and Calendar, unless they were renamed."),
+    .describe(
+      "Null for Board and Calendar, unless they were renamed, and for My tasks.",
+    ),
   isPublic: z
     .boolean()
     .describe("Whether visitors of a public board can read the page."),
   isDefault: z
     .boolean()
     .describe(
-      "Whether the board opens on this tab. When no tab says so, it opens on Board.",
+      "Whether the board opens on this tab. When no tab says so, it opens on Board, or My tasks in a For you area.",
     ),
   isNarrow: z.boolean().describe("Whether the page keeps to a readable width."),
 });

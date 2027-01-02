@@ -17,6 +17,7 @@ import {
   withoutEmails,
 } from "@kan/server/utils/permissions";
 
+import { assertOrdinaryBoard } from "../../common/ordinary-board.util.js";
 import { closeBoardStreams } from "../../common/realtime.js";
 import { db } from "../../common/session.util.js";
 
@@ -39,6 +40,7 @@ export class BoardMemberService {
       throw new BadRequestException(
         `Board membership is only supported for regular boards`,
       );
+    assertOrdinaryBoard(board);
 
     return board;
   }

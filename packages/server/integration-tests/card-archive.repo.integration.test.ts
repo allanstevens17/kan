@@ -114,7 +114,7 @@ describe("card archive", () => {
       db,
       workspaceId,
       "a",
-      { limit: 20, offset: 0 },
+      { limit: 20, offset: 0, userId },
     );
     expect(results.filter((result) => result.type === "card")).toEqual([]);
 

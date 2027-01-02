@@ -15,6 +15,7 @@ import {
 import { isListColour } from "@kan/shared/constants";
 
 import { assertFound } from "../../common/assert-found.util.js";
+import { assertOrdinaryBoard } from "../../common/ordinary-board.util.js";
 import { publishBoardChange } from "../../common/realtime.js";
 import { resolveSlot } from "../../common/resolve-slot.util.js";
 import { db } from "../../common/session.util.js";
@@ -52,6 +53,7 @@ export class ListService {
 
     await assertPermission(db, input.userId, board.workspaceId, "list:create");
     await assertBoardAccess(db, input.userId, board);
+    assertOrdinaryBoard(board);
 
     const list = await listRepo.create(db, {
       name: input.name,

@@ -15,11 +15,14 @@ import {
   useGetWorkspaces,
 } from "@kan/api-client/hooks";
 
+import { FOR_YOU_URL } from "~/utils/forYou";
+
 interface WorkspaceContextProps {
   workspace: Workspace;
   isLoading: boolean;
   hasLoaded: boolean;
-  switchWorkspace: (_workspace: Workspace) => void;
+  /** Opens what waits for you there, unless told otherwise. */
+  switchWorkspace: (_workspace: Workspace, url?: string) => void;
   selectWorkspaceById: (publicId: string) => void;
   availableWorkspaces: Workspace[];
 }
@@ -78,14 +81,14 @@ export const WorkspaceProvider: React.FC<{ children: ReactNode }> = ({
   });
   const queryClient = useQueryClient();
 
-  const switchWorkspace = (_workspace: Workspace) => {
+  const switchWorkspace = (_workspace: Workspace, url = FOR_YOU_URL) => {
     localStorage.setItem("workspacePublicId", _workspace.publicId);
 
     setWorkspace(_workspace);
 
     void queryClient.refetchQueries({ queryKey: getGetWorkspacesQueryKey() });
 
-    router.push(`/boards`);
+    router.push(url);
   };
 
   // Read by selectWorkspaceById, so its identity stays stable and pages

@@ -97,16 +97,20 @@ export function NewWorkspaceForm() {
           void queryClient.invalidateQueries({
             queryKey: getGetWorkspacesQueryKey(),
           });
-          switchWorkspace({
-            publicId: values.publicId,
-            name: values.name,
-            description: values.description,
-            slug: values.slug,
-            plan: values.plan,
-            cardPrefix: values.cardPrefix,
-            role: "admin",
-            weekStartDay: 1,
-          });
+          switchWorkspace(
+            {
+              publicId: values.publicId,
+              name: values.name,
+              description: values.description,
+              slug: values.slug,
+              plan: values.plan,
+              cardPrefix: values.cardPrefix,
+              role: "admin",
+              weekStartDay: 1,
+            },
+            // Nothing can be waiting in a new one. It needs a board first.
+            "/boards",
+          );
 
           closeModal();
         }

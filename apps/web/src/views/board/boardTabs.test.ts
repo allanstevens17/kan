@@ -25,6 +25,10 @@ describe("a board's tabs in its address", () => {
     expect(openTab(tabs, "gone")?.publicId).toBe("board");
     expect(openTab(opensOnPage, undefined)?.publicId).toBe("p1");
     expect(openTab([], "p1")).toBeUndefined();
+    // Someone's own area has My tasks instead, wherever it was dragged to.
+    expect(
+      openTab([tab("p1"), tab("tasks", "tasks")], undefined)?.publicId,
+    ).toBe("tasks");
   });
 
   it("keeps the filters, closes the card and leaves the default out", () => {

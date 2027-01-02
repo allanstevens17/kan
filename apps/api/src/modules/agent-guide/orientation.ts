@@ -85,6 +85,22 @@ const start = (byAgent: boolean) => `## How to work here
 - In a page's text, a question is a small block that starts with
   \`\`\`question. Leave it where it is.
 
+### Someone's For you area
+
+- Everyone has one in each workspace, for what is theirs alone: pages that only
+  they and the workspace's admins see. \`kan for-you WORKSPACE\`, or the
+  \`get_for_you\` tool, opens the one of the person you work for. It has an ID
+  like a board, and you add and change its pages like those of a board.
+- When you are asked for a page that is only for someone, put it there. If there
+  is one about the same thing already, change that one.
+- Its first tab, My tasks, fills itself with every card, step and question that
+  has their name on it. So what someone has to do is a card or a step on the
+  board where the work is, with their name and a date. What they have to decide
+  is a question. Don't repeat either on a page.
+- If the person you work for is an admin, you can open those of others too. Do
+  that only when you were asked to, and change only what you were asked for.
+- Which tab opens first is up to whose it is.
+
 ### How a card reads
 
 - Title: starts with a verb, sentence case, under 70 characters, no full stop.

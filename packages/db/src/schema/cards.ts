@@ -340,7 +340,10 @@ export const cardToWorkspaceMembers = pgTable(
       .notNull()
       .references(() => workspaceMembers.id, { onDelete: "cascade" }),
   },
-  (t) => [primaryKey({ columns: [t.cardId, t.workspaceMemberId] })],
+  (t) => [
+    primaryKey({ columns: [t.cardId, t.workspaceMemberId] }),
+    index("card_workspace_members_member_idx").on(t.workspaceMemberId),
+  ],
 ).enableRLS();
 
 export const cardToWorkspaceMembersRelations = relations(

@@ -27,6 +27,16 @@ describe("getBoardReturnUrl", () => {
     ).toBe("/templates/board123456?members=member123456");
   });
 
+  it("goes back to a For you area, but only one that is known", () => {
+    const area = "/boards/area12345678";
+    const from = `${area}?kinds=card`;
+    expect(getBoardReturnUrl(from, boardUrl, [area])).toBe(from);
+    expect(getBoardReturnUrl(from, boardUrl, [])).toBe(boardUrl);
+    expect(getBoardReturnUrl(`//evil.example${area}`, boardUrl, [area])).toBe(
+      boardUrl,
+    );
+  });
+
   it.each([
     undefined,
     ["/boards/board123456?members=member123456"],

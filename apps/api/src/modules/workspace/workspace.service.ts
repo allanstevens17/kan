@@ -424,6 +424,7 @@ export class WorkspaceService {
         type: input.type,
         memberBoardIds,
         agentBoardIds: agentBoardIds(input.userId, workspace.id),
+        userId: input.userId,
       },
     );
 

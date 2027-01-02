@@ -47,6 +47,17 @@ interface List {
   name: string;
 }
 
+/** On the corner of the button, when anything is filtered. */
+export const FilterCount = ({ count }: { count: number }) =>
+  count > 0 && (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute -top-2.5 -right-2.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-light-100 bg-light-1000 text-[8px] leading-none font-bold text-light-600 dark:border-dark-50 dark:bg-dark-1000 dark:text-dark-600"
+    >
+      {count}
+    </span>
+  );
+
 const Filters = ({
   position = "right",
   labels,
@@ -283,14 +294,7 @@ const Filters = ({
             <span className="hidden sm:inline @max-[800px]/board-header:sr-only">{t`Filter`}</span>
           </span>
         </Button>
-        {numOfFilters > 0 && (
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-2.5 -right-2.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-light-100 bg-light-1000 text-[8px] leading-none font-bold text-light-600 dark:border-dark-50 dark:bg-dark-1000 dark:text-dark-600"
-          >
-            {numOfFilters}
-          </span>
-        )}
+        <FilterCount count={numOfFilters} />
       </CheckboxDropdown>
     </div>
   );

@@ -1,0 +1,1 @@
+CREATE INDEX "card_workspace_members_member_idx" ON "_card_workspace_members" USING btree ("workspaceMemberId");

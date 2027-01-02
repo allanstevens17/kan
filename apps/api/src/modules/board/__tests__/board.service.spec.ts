@@ -60,7 +60,7 @@ beforeEach(() => {
   vi.spyOn(avatarUrls, "createAvatarUrlResolver").mockReturnValue(
     vi.fn((key: string) => Promise.resolve(`signed:${key}`)),
   );
-  vi.spyOn(boardTabRepo, "getByBoardId").mockResolvedValue([]);
+  vi.spyOn(boardTabRepo, "getByBoard").mockResolvedValue([]);
   vi.spyOn(boardTabRepo, "getDefaults").mockResolvedValue([]);
   vi.spyOn(boardTabRepo, "getPublicPages").mockResolvedValue([]);
   vi.spyOn(boardTabRepo, "getForCopy").mockResolvedValue([]);

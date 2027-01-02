@@ -518,7 +518,13 @@ describe("WorkspaceService.search", () => {
       expect.anything(),
       1,
       "foo",
-      { limit: 11, offset: 0, type: undefined, memberBoardIds: undefined },
+      {
+        limit: 11,
+        offset: 0,
+        type: undefined,
+        memberBoardIds: undefined,
+        userId: "user_1",
+      },
     );
   });
 
@@ -537,7 +543,13 @@ describe("WorkspaceService.search", () => {
       expect.anything(),
       1,
       "foo",
-      { limit: 11, offset: 0, type: undefined, memberBoardIds: [3, 4] },
+      {
+        limit: 11,
+        offset: 0,
+        type: undefined,
+        memberBoardIds: [3, 4],
+        userId: "user_1",
+      },
     );
   });
 

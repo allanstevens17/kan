@@ -56,6 +56,7 @@ describe("workspace search", () => {
           limit: 20,
           offset,
           type,
+          userId: user.id,
         })
         .then((rows) => rows.map((row) => row.publicId));
 

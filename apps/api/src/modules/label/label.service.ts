@@ -10,6 +10,7 @@ import {
 } from "@kan/server/utils/permissions";
 
 import { assertFound } from "../../common/assert-found.util.js";
+import { assertOrdinaryBoard } from "../../common/ordinary-board.util.js";
 import { publishBoardChange } from "../../common/realtime.js";
 import { db } from "../../common/session.util.js";
 
@@ -53,6 +54,7 @@ export class LabelService {
 
     await assertPermission(db, input.userId, board.workspaceId, "board:edit");
     await assertBoardAccess(db, input.userId, board);
+    assertOrdinaryBoard(board);
 
     const result = await labelRepo.create(db, {
       name: input.name,

@@ -12,6 +12,7 @@ import { authClient } from "@kan/auth/client";
 import Button from "~/components/Button";
 import Input from "~/components/Input";
 import { PageHead } from "~/components/PageHead";
+import { FOR_YOU_URL } from "~/utils/forYou";
 import { AuthLayout } from "../components/AuthLayout";
 
 interface FormValues {
@@ -38,7 +39,7 @@ export default function ForgotPasswordPage() {
 
   const { data } = authClient.useSession();
 
-  if (data?.user.id) router.push("/boards");
+  if (data?.user.id) router.push(FOR_YOU_URL);
 
   const onSubmit = async (values: FormValues) => {
     setFormError(null);

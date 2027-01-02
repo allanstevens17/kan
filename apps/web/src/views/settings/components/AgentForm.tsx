@@ -4,16 +4,19 @@ import { HiChevronDown, HiXMark } from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
 
 import type { UpdateAgentDto } from "@kan/api-client/hooks";
-import { useGetBoards } from "@kan/api-client/hooks";
+import { useGetBoards, useGetForYouPeople } from "@kan/api-client/hooks";
 
 import type { Agent, AgentAccess, AgentTool } from "~/utils/agents";
 import Button from "~/components/Button";
 import Checkbox from "~/components/Checkbox";
 import Input from "~/components/Input";
 import Toggle from "~/components/Toggle";
+import { useFindArea } from "~/hooks/useForYou";
 import { useModal } from "~/providers/modal";
+import { usePopup } from "~/providers/popup";
 import { useWorkspace } from "~/providers/workspace";
 import { agentToolName, agentTools } from "~/utils/agents";
+import { areaName } from "~/utils/forYou";
 import AgentRightsPicker from "./AgentRights";
 import WarningDialog from "./WarningDialog";
 
@@ -113,14 +116,44 @@ function BoardPicker({
 }: {
   workspacePublicId: string;
   selected: string[];
-  onChange: (boardPublicIds: string[]) => void;
+  onChange: (change: (boardPublicIds: string[]) => string[]) => void;
 }) {
   const { data: boards, isError } = useGetBoards(
     workspacePublicId,
     { type: "regular" },
     { query: { select: (res) => res.data.results } },
   );
-  if (!boards?.length)
+  // Yours, and as an admin everyone's.
+  const { data: people } = useGetForYouPeople(workspacePublicId, {
+    query: { select: (res) => res.data.results },
+  });
+  const findArea = useFindArea();
+  const { showPopup } = usePopup();
+
+  const option = (
+    key: string,
+    name: string,
+    isChecked: boolean,
+    toggle: (isOn: boolean) => void,
+  ) => (
+    <label
+      key={key}
+      className="flex cursor-pointer items-center gap-2 text-xs text-neutral-900 dark:text-dark-1000"
+    >
+      <Checkbox
+        checked={isChecked}
+        onChange={(e) => toggle(e.target.checked)}
+      />
+      <span className="truncate">{name}</span>
+    </label>
+  );
+  const choose = (boardPublicId: string, isOn: boolean) =>
+    onChange((before) => {
+      const others = before.filter((id) => id !== boardPublicId);
+      return isOn ? [...others, boardPublicId] : others;
+    });
+
+  if (!boards?.length && !people?.length)
     return (
       <p className={hintClass}>
         {isError
@@ -131,26 +164,48 @@ function BoardPicker({
       </p>
     );
   return (
-    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-      {boards.map((board) => (
-        <label
-          key={board.publicId}
-          className="flex cursor-pointer items-center gap-2 text-xs text-neutral-900 dark:text-dark-1000"
-        >
-          <Checkbox
-            checked={selected.includes(board.publicId)}
-            onChange={(e) =>
-              onChange(
-                e.target.checked
-                  ? [...selected, board.publicId]
-                  : selected.filter((id) => id !== board.publicId),
-              )
-            }
-          />
-          <span className="truncate">{board.name}</span>
-        </label>
-      ))}
-    </div>
+    <>
+      {!!boards?.length && (
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {boards.map(({ publicId, name }) =>
+            option(publicId, name, selected.includes(publicId), (isOn) =>
+              choose(publicId, isOn),
+            ),
+          )}
+        </div>
+      )}
+      {!!people?.length && (
+        <>
+          <p className={twMerge("mt-3 mb-2", hintClass)}>
+            {t`For you areas, to add and change pages in`}
+          </p>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {people.map((person) =>
+              option(
+                person.memberPublicId,
+                areaName(person),
+                !!person.boardPublicId &&
+                  selected.includes(person.boardPublicId),
+                (isOn) => {
+                  if (person.boardPublicId)
+                    return choose(person.boardPublicId, isOn);
+                  // Nobody opened it yet, so it has to be made first.
+                  findArea(workspacePublicId, person.memberPublicId).then(
+                    (boardPublicId) => choose(boardPublicId, isOn),
+                    () =>
+                      showPopup({
+                        header: t`Unable to open this area`,
+                        message: t`Please try again.`,
+                        icon: "error",
+                      }),
+                  );
+                },
+              ),
+            )}
+          </div>
+        </>
+      )}
+    </>
   );
 }
 
@@ -310,8 +365,11 @@ export default function AgentForm({
                     <BoardPicker
                       workspacePublicId={publicId}
                       selected={boards[publicId] ?? []}
-                      onChange={(ids) =>
-                        setBoards((before) => ({ ...before, [publicId]: ids }))
+                      onChange={(change) =>
+                        setBoards((before) => ({
+                          ...before,
+                          [publicId]: change(before[publicId] ?? []),
+                        }))
                       }
                     />
                     <p className={hintClass}>

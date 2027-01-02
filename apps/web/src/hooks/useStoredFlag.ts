@@ -13,29 +13,36 @@ const subscribe = (listener: () => void) => {
 
 const read = (key: string) => {
   try {
-    return localStorage.getItem(key) === "true";
+    return localStorage.getItem(key);
   } catch {
-    return false;
+    return null;
   }
 };
 
-/** Fork addition: a choice kept per browser. Off until it is turned on. */
-export function useStoredFlag(key: string) {
-  const isOn = useSyncExternalStore(
+/** Fork addition: a choice kept per browser. Null until one is made. */
+export function useStoredChoice(key: string) {
+  const choice = useSyncExternalStore(
     subscribe,
     () => read(key),
-    () => false,
+    () => null,
   );
   const set = useCallback(
-    (isOn: boolean) => {
+    (choice: string) => {
       try {
-        localStorage.setItem(key, String(isOn));
+        localStorage.setItem(key, choice);
       } catch {
-        // Without storage it stays off.
+        // Without storage it stays as it was.
       }
       listeners.forEach((listener) => listener());
     },
     [key],
   );
-  return [isOn, set] as const;
+  return [choice, set] as const;
+}
+
+/** The same for what is on or off. Off until it is turned on. */
+export function useStoredFlag(key: string) {
+  const [choice, choose] = useStoredChoice(key);
+  const set = useCallback((isOn: boolean) => choose(String(isOn)), [choose]);
+  return [choice === "true", set] as const;
 }

@@ -1,6 +1,8 @@
 export function getBoardReturnUrl(
   returnUrl: string | string[] | undefined,
   boardUrl: string,
+  /** Where else it may go back to. */
+  otherUrls: string[] = [],
 ) {
   if (
     typeof returnUrl !== "string" ||
@@ -12,7 +14,10 @@ export function getBoardReturnUrl(
 
   try {
     const url = new URL(returnUrl, "http://localhost");
-    if (url.origin !== "http://localhost" || url.pathname !== boardUrl) {
+    if (
+      url.origin !== "http://localhost" ||
+      ![boardUrl, ...otherUrls].includes(url.pathname)
+    ) {
       return boardUrl;
     }
 

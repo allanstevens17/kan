@@ -9,6 +9,7 @@ import { BoardModule } from "../board/board.module.js";
 import { CardModule } from "../card/card.module.js";
 import { ChecklistModule } from "../checklist/checklist.module.js";
 import { FeedbackModule } from "../feedback/feedback.module.js";
+import { ForYouModule } from "../for-you/for-you.module.js";
 import { GitHubModule } from "../github/github.module.js";
 import { LabelModule } from "../label/label.module.js";
 import { ListModule } from "../list/list.module.js";
@@ -27,6 +28,7 @@ import { BoardTools } from "./tools/board.tools.js";
 import { CardTools } from "./tools/card.tools.js";
 import { ChecklistTools } from "./tools/checklist.tools.js";
 import { FeedbackTools } from "./tools/feedback.tools.js";
+import { ForYouTools } from "./tools/for-you.tools.js";
 import { GitHubTools } from "./tools/github.tools.js";
 import { LabelTools } from "./tools/label.tools.js";
 import { ListTools } from "./tools/list.tools.js";
@@ -48,6 +50,7 @@ import { WorkspaceTools } from "./tools/workspace.tools.js";
     CardModule,
     ChecklistModule,
     FeedbackModule,
+    ForYouModule,
     GitHubModule,
     LabelModule,
     ListModule,
@@ -68,6 +71,7 @@ import { WorkspaceTools } from "./tools/workspace.tools.js";
     CardTools,
     ChecklistTools,
     FeedbackTools,
+    ForYouTools,
     GitHubTools,
     LabelTools,
     ListTools,

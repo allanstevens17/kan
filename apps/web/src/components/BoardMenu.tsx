@@ -23,6 +23,7 @@ import {
   menuSeparatorClass,
 } from "~/components/menuStyles";
 import Modal from "~/components/modal";
+import { useAreas } from "~/hooks/useForYou";
 import { useIsMobile } from "~/hooks/useMediaQuery";
 import { usePermissions } from "~/hooks/usePermissions";
 import { useSidebarBoardsOpen } from "~/hooks/useSidebarBoardsOpen";
@@ -75,7 +76,9 @@ export default function BoardMenu({
     },
   );
 
-  const isCurrent = router.pathname.startsWith("/boards");
+  // Someone's own area has an entry of its own.
+  const { current: openArea } = useAreas();
+  const isCurrent = router.pathname.startsWith("/boards") && !openArea;
   const currentBoardId = isCurrent
     ? [router.query.boardId].flat()[0]
     : undefined;

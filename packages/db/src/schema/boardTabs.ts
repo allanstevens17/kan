@@ -25,8 +25,9 @@ export const boardTabTypes = ["board", "calendar", "page"] as const;
 export type BoardTabType = (typeof boardTabTypes)[number];
 
 /** What people see it as. A page that shows a file on GitHub is stored as a
- * page with a row in github_file. */
-export const boardTabKinds = [...boardTabTypes, "file"] as const;
+ * page with a row in github_file, and My tasks as the board of a For you area,
+ * so that an older version of Kan still knows what to do with them. */
+export const boardTabKinds = [...boardTabTypes, "file", "tasks"] as const;
 export type BoardTabKind = (typeof boardTabKinds)[number];
 
 /**

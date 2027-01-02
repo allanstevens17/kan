@@ -14,10 +14,12 @@ import {
   menuItemClass,
   menuSeparatorClass,
 } from "~/components/menuStyles";
+import { totalOf, useForYouCounts } from "~/hooks/useForYou";
 import { useKeyboardShortcut } from "~/providers/keyboard-shortcuts";
 import { useModal } from "~/providers/modal";
 import { useWorkspace } from "~/providers/workspace";
 import CommandPallette from "./CommandPallette";
+import ForYouCount from "./ForYouCount";
 import { Tooltip } from "./Tooltip";
 
 export default function WorkspaceMenu({
@@ -33,6 +35,13 @@ export default function WorkspaceMenu({
   });
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
+
+  // Fork addition: where else something waits for you.
+  const countsIn = useForYouCounts();
+  const isNeededElsewhere = availableWorkspaces.some(
+    ({ publicId }) =>
+      publicId !== workspace.publicId && totalOf(countsIn(publicId)) > 0,
+  );
 
   const commandPaletteShortcut = useMemo(
     () => ({
@@ -87,10 +96,18 @@ export default function WorkspaceMenu({
                 )}
                 title={isCollapsed ? workspace.name : undefined}
               >
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-indigo-700">
+                <span className="relative inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-indigo-700">
                   <span className="text-xs leading-none font-bold text-white">
                     {workspace.name.charAt(0).toUpperCase()}
                   </span>
+                  {isNeededElsewhere && (
+                    <span
+                      role="img"
+                      aria-label={t`Something is waiting for you in another workspace`}
+                      title={t`Something is waiting for you in another workspace`}
+                      className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full border-2 border-light-100 bg-blue-600 dark:border-dark-100 dark:bg-blue-400"
+                    />
+                  )}
                 </span>
                 <span
                   className={twMerge(
@@ -153,12 +170,15 @@ export default function WorkspaceMenu({
                     {availableWorkspace.name.charAt(0).toUpperCase()}
                   </span>
                   <span className="truncate">{availableWorkspace.name}</span>
-                  {workspace.publicId === availableWorkspace.publicId && (
-                    <HiCheck
-                      className="ml-auto h-3.5 w-3.5 shrink-0"
-                      aria-hidden="true"
+                  <span className="ml-auto flex shrink-0 items-center gap-1.5">
+                    <ForYouCount
+                      counts={countsIn(availableWorkspace.publicId)}
+                      className="h-4 min-w-4 px-1 text-[10px] dark:bg-dark-500"
                     />
-                  )}
+                    {workspace.publicId === availableWorkspace.publicId && (
+                      <HiCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                  </span>
                 </button>
               </Menu.Item>
             ))}
