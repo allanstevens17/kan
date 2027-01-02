@@ -29,6 +29,13 @@ import { db } from "../../common/session.util.js";
 const VERSIONS_SHOWN = 100;
 const EXCERPT_LENGTH = 160;
 
+const pageChanged = () =>
+  new ConflictException({
+    code: "page_changed",
+    message:
+      "Someone changed this page since you read it. Nothing was saved. Read it again and make your change on the new version.",
+  });
+
 /** The start of a page as plain words, to tell pages apart by. */
 const toExcerpt = (markdown: string) =>
   withoutQuestions(markdown)
@@ -360,12 +367,7 @@ export class BoardTabService {
       keepPrevious: input.keepPrevious,
       createdBy: input.userId,
     });
-    if (!isSaved)
-      throw new ConflictException({
-        code: "page_changed",
-        message:
-          "Someone changed this page since you read it. Nothing was saved. Read it again and make your change on the new version.",
-      });
+    if (!isSaved) throw pageChanged();
     publishBoardChange(page.board.id, undefined, page.publicId);
     return this.getPage(input);
   }
@@ -413,12 +415,17 @@ export class BoardTabService {
   }) {
     const page = await this.page(input.pagePublicId, input.userId, "card:edit");
     const version = await this.version(page.id, input.versionPublicId);
-    await boardTabRepo.saveVersion(db, {
+    const isAgent = !!currentAgent();
+    if (isAgent) await this.assertQuestionsStay(page, version.content);
+    const isSaved = await boardTabRepo.saveVersion(db, {
       tabId: page.id,
       content: version.content,
+      // What was checked has to be what it replaces.
+      basedOn: isAgent ? (page.version?.publicId ?? null) : undefined,
       keepPrevious: true,
       createdBy: input.userId,
     });
+    if (!isSaved) throw pageChanged();
     publishBoardChange(page.board.id, undefined, page.publicId);
     return this.getPage(input);
   }

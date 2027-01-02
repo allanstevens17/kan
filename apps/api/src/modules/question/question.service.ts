@@ -266,11 +266,25 @@ export class QuestionService {
       };
   }
 
+  /** Whether they may read comments there, asked once per workspace. */
+  private commentReader(userId: string) {
+    const known = new Map<number, Promise<boolean>>();
+    return (workspaceId: number) => {
+      const answer =
+        known.get(workspaceId) ??
+        hasPermission(db, userId, workspaceId, "comment:view");
+      known.set(workspaceId, answer);
+      return answer;
+    };
+  }
+
   private async present(
     question: StoredQuestion,
     userId: string,
     actor = this.actor(),
+    mayReadComments = this.commentReader(userId),
   ) {
+    const showsComments = await mayReadComments(question.tab.board.workspaceId);
     const answer = currentAnswer(question);
     const sentBack =
       question.status === "back" ? last(question, ["sent_back"]) : undefined;
@@ -326,28 +340,33 @@ export class QuestionService {
         : null,
       mustBeOpen: mustBeOpen(question),
       events: await Promise.all(
-        question.events.map(async (event) => ({
-          publicId: event.publicId,
-          type: event.type,
-          revision: event.revision,
-          text: event.text,
-          by: await actor(event.author, event.agentConnection),
-          at: event.createdAt.toISOString(),
-          reason: event.data.reason ?? null,
-          choices: event.data.answer?.choices ?? [],
-          value: event.data.answer?.value ?? null,
-          outcome: event.data.answer?.outcome ?? null,
-          passedTo: event.data.passedTo ?? [],
-          asked: event.data.asked ?? null,
-        })),
+        question.events
+          .filter(({ type }) => showsComments || type !== "comment")
+          .map(async (event) => ({
+            publicId: event.publicId,
+            type: event.type,
+            revision: event.revision,
+            text: event.text,
+            by: await actor(event.author, event.agentConnection),
+            at: event.createdAt.toISOString(),
+            reason: event.data.reason ?? null,
+            choices: event.data.answer?.choices ?? [],
+            value: event.data.answer?.value ?? null,
+            outcome: event.data.answer?.outcome ?? null,
+            passedTo: event.data.passedTo ?? [],
+            asked: event.data.asked ?? null,
+          })),
       ),
     };
   }
 
   private async presentAll(questions: StoredQuestion[], userId: string) {
     const actor = this.actor();
+    const mayReadComments = this.commentReader(userId);
     return Promise.all(
-      questions.map((question) => this.present(question, userId, actor)),
+      questions.map((question) =>
+        this.present(question, userId, actor, mayReadComments),
+      ),
     );
   }
 
@@ -401,7 +420,7 @@ export class QuestionService {
     );
   }
 
-  private async assertRoomFor(userIds: string[]) {
+  private async assertRoomFor(userIds: string[], besides?: StoredQuestion) {
     const agent = currentAgent();
     if (!agent) return;
     for (const userId of userIds)
@@ -409,6 +428,7 @@ export class QuestionService {
         (await questionRepo.countOpen(db, {
           agentId: agent.agentId,
           userId,
+          besidesId: besides?.id,
         })) >= MAX_OPEN_PER_AGENT
       )
         throw new BadRequestException(
@@ -569,7 +589,7 @@ export class QuestionService {
   async revise(
     input: ReviseQuestionDto & { questionPublicId: string; userId: string },
   ) {
-    const { page } = await this.find(
+    const { page, question: before } = await this.find(
       input.questionPublicId,
       input.userId,
       "card:edit",
@@ -577,6 +597,14 @@ export class QuestionService {
     const userIds =
       input.people &&
       (await this.people(page, input.people)).map(({ id }) => id);
+    // Whoever has it open already has room for it.
+    const asked = before.people.map(({ userId }) => userId);
+    await this.assertRoomFor(
+      (userIds ?? asked).filter(
+        (id) => before.status !== "open" || !asked.includes(id),
+      ),
+      before,
+    );
 
     return this.change(input, page, (question) => {
       if (!isAsker(question, input.userId))

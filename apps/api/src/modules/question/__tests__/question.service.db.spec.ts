@@ -9,6 +9,7 @@ import {
   boardMembers,
   boards,
   users,
+  workspaceMemberPermissions,
   workspaceMembers,
   workspaces,
 } from "@kan/db/schema";
@@ -307,6 +308,22 @@ describe("asking", () => {
     // Someone else still has room.
     await ask({ people: [max.member] });
   });
+
+  it("doesn't let it get around that by changing its questions", async () => {
+    const back = await ask({ title: "Sent back" });
+    await respond(back, { type: "send_back", reason: "more_info" });
+    const other = await ask({ people: [max.member] });
+    const open = [];
+    for (let i = 0; i < 15; i++) open.push(await ask({ title: `No. ${i}` }));
+    await expect(
+      revise(back.publicId, { reason: "Better now." }),
+    ).rejects.toThrow(/15 questions/);
+    await expect(
+      revise(other.publicId, { people: [ada.member] }),
+    ).rejects.toThrow(/15 questions/);
+    // One that is open already takes no extra room.
+    await revise(first(open).publicId, { reason: "Better now." });
+  });
 });
 
 describe("answering", () => {
@@ -534,6 +551,37 @@ describe("whose question it is", () => {
   });
 });
 
+describe("remarks", () => {
+  it("stay with those who may read comments", async () => {
+    const question = await ask({ people: [max.member] });
+    await note(question.publicId, "comment", "Only three have replied.");
+    const seen = async () =>
+      (
+        await questions.get({
+          questionPublicId: question.publicId,
+          userId: max.id,
+        })
+      ).events.map(({ type }) => type);
+    expect(await seen()).toContain("comment");
+    await db.insert(workspaceMemberPermissions).values({
+      workspaceMemberId: max.memberId,
+      permission: "comment:view",
+      granted: false,
+    });
+    try {
+      expect(await seen()).not.toContain("comment");
+      const [listed] = (
+        await questions.getForPage({ pagePublicId: page, userId: max.id })
+      ).results;
+      expect(listed?.events.map(({ type }) => type)).not.toContain("comment");
+    } finally {
+      await db
+        .delete(workspaceMemberPermissions)
+        .where(eq(workspaceMemberPermissions.workspaceMemberId, max.memberId));
+    }
+  });
+});
+
 describe("the page around it", () => {
   const save = async (content: string, agent?: CurrentAgent) => {
     const before = await tabs.getPage({ pagePublicId: page, userId: ada.id });
@@ -553,6 +601,24 @@ describe("the page around it", () => {
     await save(`# New plan\n\n${questionBlock(question.publicId)}`, bo);
     await respond(question, { type: "answer", choices: [0] });
     await save("# Newer plan", bo);
+  });
+
+  it("keeps an agent from losing one by going back to an old text", async () => {
+    await save("# Before");
+    const question = await ask();
+    const [, before] = (
+      await tabs.getPageVersions({ pagePublicId: page, userId: ada.id })
+    ).results;
+    if (!before) throw new Error("Expected an older version");
+    const restore = () =>
+      tabs.restorePageVersion({
+        pagePublicId: page,
+        versionPublicId: before.publicId,
+        userId: ada.id,
+      });
+    await expect(as(bo, restore)).rejects.toThrow(question.title);
+    await restore();
+    expect(await contentOf()).not.toContain(question.publicId);
   });
 
   it("lets a person take one off, which then says so", async () => {

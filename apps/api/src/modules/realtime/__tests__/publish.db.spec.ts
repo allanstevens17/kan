@@ -84,6 +84,7 @@ const PRIVATE = [
   // Of the question service
   "find",
   "actor",
+  "commentReader",
   "present",
   "presentAll",
   "change",

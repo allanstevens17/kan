@@ -8,6 +8,7 @@ import {
   eq,
   inArray,
   isNull,
+  ne,
   or,
   sql,
 } from "drizzle-orm";
@@ -148,7 +149,7 @@ export const getAskedBy = async (
 /** How many questions of this agent this person has yet to answer. */
 export const countOpen = async (
   db: dbClient,
-  input: { agentId: number; userId: string },
+  input: { agentId: number; userId: string; besidesId?: number },
 ) =>
   (
     await db
@@ -170,6 +171,9 @@ export const countOpen = async (
           eq(agentConnections.agentId, input.agentId),
           eq(pageQuestionPeople.userId, input.userId),
           eq(pageQuestions.status, "open"),
+          input.besidesId === undefined
+            ? undefined
+            : ne(pageQuestions.id, input.besidesId),
         ),
       )
   )[0]?.count ?? 0;
